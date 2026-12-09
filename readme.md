@@ -1,3 +1,3 @@
-current rift release: https://acsandmann.github.io/rift-docs/
+Current Rift release at [rift.software](https://rift.software/).
 
-current rift main: https://acsandmann.github.io/rift-docs/latest/
+Current Rift main at [rift.software/latest](https://rift.software/latest/).

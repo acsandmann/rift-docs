@@ -14,10 +14,10 @@ Generated from Rift v0.8.10-9-gf1108e66.
 
 Workspace count, names, focus behavior, and rules for assigning windows to workspaces.
 
-See [Virtual workspaces](/rift-docs/guides/workspaces/) for the difference from macOS Spaces and how to navigate them.
+See [Virtual workspaces](/guides/workspaces/) for the difference from macOS Spaces and how to navigate them.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -76,7 +76,7 @@ Rift uses virtual workspaces on every macOS Space it manages.
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 :::note
-Rift applies matching <a href="/rift-docs/reference/configuration/app-rules/#virtual_workspacesapp_rules"><code>app_rules</code></a> to new windows regardless of this field.
+Rift applies matching <a href="/reference/configuration/app-rules/#virtual_workspacesapp_rules"><code>app_rules</code></a> to new windows regardless of this field.
 :::
 
 </section>
@@ -135,7 +135,7 @@ Rift tracks the last focused window for each workspace regardless of this field.
 
 ### `workspace_names`
 
-<p>Names for workspaces in index order. Names make app and workspace rules easier to read; the list cannot be longer than <a href="/rift-docs/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-default_workspace_count"><code>default_workspace_count</code></a>.</p>
+<p>Names for workspaces in index order. Names make app and workspace rules easier to read; the list cannot be longer than <a href="/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-default_workspace_count"><code>default_workspace_count</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>list of text values</dd></div><div><dt>Default</dt><dd><code>[&quot;Main&quot;, &quot;Development&quot;, &quot;Communication&quot;, &quot;Utilities&quot;]</code></dd></div></dl>
 
 </section>
@@ -144,7 +144,7 @@ Rift tracks the last focused window for each workspace regardless of this field.
 
 ### `default_workspace`
 
-<p>Zero-based workspace selected when a new macOS Space is first managed. It must be less than <a href="/rift-docs/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-default_workspace_count"><code>default_workspace_count</code></a>.</p>
+<p>Zero-based workspace selected when a new macOS Space is first managed. It must be less than <a href="/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-default_workspace_count"><code>default_workspace_count</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>whole number</dd></div><div><dt>Default</dt><dd><code>0</code></dd></div></dl>
 
 </section>
@@ -204,7 +204,7 @@ layout = "traditional"
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/guides/workspaces/">Virtual workspaces guide</a></li>
-<li><a href="/rift-docs/reference/configuration/app-rules/">App rules</a></li>
-<li><a href="/rift-docs/reference/configuration/layouts/">Layout settings</a></li>
+<li><a href="/guides/workspaces/">Virtual workspaces guide</a></li>
+<li><a href="/reference/configuration/app-rules/">App rules</a></li>
+<li><a href="/reference/configuration/layouts/">Layout settings</a></li>
 </ul>

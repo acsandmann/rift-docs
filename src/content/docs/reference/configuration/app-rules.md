@@ -14,10 +14,10 @@ Generated from Rift v0.8.10-9-gf1108e66.
 
 Match windows and control their placement, size, focus, or management.
 
-The [App rules guide](/rift-docs/guides/app-rules/) explains matching and which rule wins.
+The [App rules guide](/guides/app-rules/) explains matching and which rule wins.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 This example uses the default workspace name `Development`. Replace it if you renamed that workspace:
@@ -72,7 +72,7 @@ One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined
 ### `position`
 
 <p>Initial normalized position for a floating window. Both <code>x</code> and <code>y</code> are between <code>0.0</code> and <code>1.0</code>; position is only valid when <code>floating = true</code>.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd><a href="/rift-docs/reference/configuration/app-rules/#virtual_workspacesapp_rulesposition">table</a> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd><a href="/reference/configuration/app-rules/#virtual_workspacesapp_rulesposition">table</a> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 <p class="apple-label">Example</p>
 
@@ -90,7 +90,7 @@ position = { x = 0.5, y = 0.5 }
 ### `size`
 
 <p>Width and height in logical points. Numbers resize once. Comparison strings use <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, or <code>&gt;=</code> to match the initial size before Rift arranges the window. Both comparisons must match when specified.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd><a href="/rift-docs/reference/configuration/app-rules/#virtual_workspacesapp_rulessize">table</a> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd><a href="/reference/configuration/app-rules/#virtual_workspacesapp_rulessize">table</a> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 <p class="apple-label">Example</p>
 
@@ -125,7 +125,7 @@ size = { w = "<400", h = 500 }
 
 ### `app_name`
 
-<p>Case-insensitive containment match against the app name. Rift matches when the rule contains the app name or the app name contains the rule. Prefer <a href="/rift-docs/reference/configuration/app-rules/#setting-virtual_workspaces-app_rules-app_id"><code>app_id</code></a> for an exact application match.</p>
+<p>Case-insensitive containment match against the app name. Rift matches when the rule contains the app name or the app name contains the rule. Prefer <a href="/reference/configuration/app-rules/#setting-virtual_workspaces-app_rules-app_id"><code>app_id</code></a> for an exact application match.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>text (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -134,7 +134,7 @@ size = { w = "<400", h = 500 }
 
 ### `title_regex`
 
-<p>Case-insensitive regular expression matched against the window title. Use <a href="/rift-docs/reference/configuration/app-rules/#setting-virtual_workspaces-app_rules-title_substring"><code>title_substring</code></a> when you do not need a pattern.</p>
+<p>Case-insensitive regular expression matched against the window title. Use <a href="/reference/configuration/app-rules/#setting-virtual_workspaces-app_rules-title_substring"><code>title_substring</code></a> when you do not need a pattern.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>text (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -222,6 +222,6 @@ size = { w = "<400", h = 500 }
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/guides/app-rules/">App rules guide</a></li>
-<li><a href="/rift-docs/guides/workspaces/">Virtual workspaces</a></li>
+<li><a href="/guides/app-rules/">App rules guide</a></li>
+<li><a href="/guides/workspaces/">Virtual workspaces</a></li>
 </ul>

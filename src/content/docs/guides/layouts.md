@@ -3,7 +3,7 @@ title: Adjust layouts
 description: Set a default layout, add gaps, and choose layouts by workspace.
 ---
 
-Rift can use one layout everywhere or a different layout for each workspace. You can change layouts in Rift’s Settings window, or edit the config as shown below. See [Configuration](/rift-docs/configuration/#open-settings) to open Settings, and the [layout overview](/rift-docs/layouts/) to compare layouts.
+Rift can use one layout everywhere or a different layout for each workspace. You can change layouts in Rift’s Settings window, or edit the config as shown below. See [Configuration](/configuration/#open-settings) to open Settings, and the [layout overview](/layouts/) to compare layouts.
 
 Add the examples below to your config. If a table already exists, add the fields to it rather than repeating its header.
 
@@ -60,4 +60,4 @@ Use a workspace name or a zero-based index. A workspace without a matching rule 
 - Windows too tightly packed: add inner and outer gaps.
 - New windows appear in an unexpected place: check `window_insertion_point` and the layout-specific insertion setting.
 
-The [configuration reference](/rift-docs/reference/configuration/layouts/) lists layout settings, defaults, and accepted values.
+The [configuration reference](/reference/configuration/layouts/) lists layout settings, defaults, and accepted values.

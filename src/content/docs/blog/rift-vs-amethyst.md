@@ -12,7 +12,7 @@ tags: [Comparisons, macOS]
 
 Amethyst is inspired by xmonad and documents a wide selection of layouts, including tall, wide, column, and BSP. Rift includes traditional splits, BSP, master-stack, stack, and scrolling columns. Both provide ways to keep a window floating when automatic placement is not useful.
 
-If a scrolling column layout or Rift’s traditional split tree interests you, explore the [Rift layout overview](/rift-docs/layouts/). If you prefer Amethyst’s selection of automatic layouts, its [project documentation](https://github.com/ianyh/Amethyst) explains them in detail.
+If a scrolling column layout or Rift’s traditional split tree interests you, explore the [Rift layout overview](/layouts/). If you prefer Amethyst’s selection of automatic layouts, its [project documentation](https://github.com/ianyh/Amethyst) explains them in detail.
 
 ## Settings and navigation
 
@@ -22,4 +22,4 @@ Both projects offer graphical configuration as well as a configuration file. Rif
 
 Open the same browser, editor, and terminal in each tool. Try switching focus, changing layouts, floating a dialog, and working across your displays. Take note of how often you need to intervene and whether the defaults feel predictable. Enable one window manager at a time to avoid overlapping controls.
 
-To try Rift, follow the [quick start](/rift-docs/quick-start/). For Amethyst, start with its [README and installation instructions](https://github.com/ianyh/Amethyst).
+To try Rift, follow the [quick start](/quick-start/). For Amethyst, start with its [README and installation instructions](https://github.com/ianyh/Amethyst).

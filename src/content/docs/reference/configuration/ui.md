@@ -17,7 +17,7 @@ Optional indicators for the menu bar, stack line, and Mission Control.
 The bundled config enables the stack line and disables the menu bar indicator and Mission Control.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -49,7 +49,7 @@ Show workspace status in the macOS menu bar.
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 :::note
-The bundled config sets this to <code>false</code>, and omitting the whole <a href="/rift-docs/reference/configuration/ui/#settingsuimenu_bar"><code>[settings.ui.menu_bar]</code></a> table also leaves the indicator off. When you include the table without <a href="/rift-docs/reference/configuration/ui/#setting-settings-ui-menu_bar-enabled"><code>enabled</code></a>, the field defaults to <code>true</code>.
+The bundled config sets this to <code>false</code>, and omitting the whole <a href="/reference/configuration/ui/#settingsuimenu_bar"><code>[settings.ui.menu_bar]</code></a> table also leaves the indicator off. When you include the table without <a href="/reference/configuration/ui/#setting-settings-ui-menu_bar-enabled"><code>enabled</code></a>, the field defaults to <code>true</code>.
 :::
 
 </section>
@@ -299,6 +299,6 @@ Omitting the entire containing table gives <code>0</code> instead.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/configuration/">Configuration guide</a></li>
-<li><a href="/rift-docs/guides/window-management/">Window management</a></li>
+<li><a href="/configuration/">Configuration guide</a></li>
+<li><a href="/guides/window-management/">Window management</a></li>
 </ul>

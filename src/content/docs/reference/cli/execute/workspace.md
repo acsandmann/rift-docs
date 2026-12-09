@@ -44,10 +44,10 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## `switch`
 
 <p>Switch to specific workspace.</p>
-<pre class="apple-declaration"><code>rift-cli execute workspace switch &lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute workspace switch &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
 </dl>
 
 </section>
@@ -57,11 +57,11 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## `move-window`
 
 <p>Move current window to workspace.</p>
-<pre class="apple-declaration"><code>rift-cli execute workspace move-window [OPTIONS] &lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt; [<a href="/rift-docs/reference/cli/#value-window-id">WINDOW_ID</a>]</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute workspace move-window [OPTIONS] &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt; [<a href="/reference/cli/#value-window-id">WINDOW_ID</a>]</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
-<div><dt><code>[<a href="/rift-docs/reference/cli/#value-window-id">WINDOW_ID</a>]</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>[<a href="/reference/cli/#value-window-id">WINDOW_ID</a>]</code></dt><dd></dd></div>
 </dl>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
@@ -93,14 +93,14 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## `set-layout`
 
 <p>Set layout mode for a workspace (or active workspace when omitted).</p>
-<pre class="apple-declaration"><code>rift-cli execute workspace set-layout [OPTIONS] &lt;<a href="/rift-docs/reference/cli/#value-mode">MODE</a>&gt;</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute workspace set-layout [OPTIONS] &lt;<a href="/reference/cli/#value-mode">MODE</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/rift-docs/reference/cli/#value-mode">MODE</a>&gt;</code></dt><dd><p>Layout mode: traditional, bsp, stack, master_stack, scrolling, floating.</p></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-mode">MODE</a>&gt;</code></dt><dd><p>Layout mode: traditional, bsp, stack, master_stack, scrolling, floating.</p></dd></div>
 </dl>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--workspace-id &lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>Workspace index (0-based). Defaults to active workspace if omitted.</p></dd></div>
+<div><dt><code>--workspace-id &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>Workspace index (0-based). Defaults to active workspace if omitted.</p></dd></div>
 </dl>
 
 </section>
@@ -108,6 +108,6 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/reference/cli/execute/">Execute overview</a></li>
-<li><a href="/rift-docs/reference/cli/">CLI overview</a></li>
+<li><a href="/reference/cli/execute/">Execute overview</a></li>
+<li><a href="/reference/cli/">CLI overview</a></li>
 </ul>

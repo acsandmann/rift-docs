@@ -9,7 +9,7 @@ When you activate a Space, Rift arranges its windows according to the current la
 
 The focused window receives keyboard input. Change focus to work in another window; move a window to change the arrangement.
 
-The [Quick start keymap](/rift-docs/quick-start/) includes these shortcuts:
+The [Quick start keymap](/quick-start/) includes these shortcuts:
 
 | Shortcut | Action |
 | --- | --- |
@@ -35,19 +35,19 @@ app_id = "com.apple.Calculator"
 floating = true
 ```
 
-See [App rules](/rift-docs/guides/app-rules/) for initial size and position settings.
+See [App rules](/guides/app-rules/) for initial size and position settings.
 
 ## Drag tiled windows
 
 Drag a tiled window by its title bar and move it over another window. A preview shows where the window will go. By default, dropping it in the center swaps the two windows; dropping it near an edge moves it to that side.
 
-You can also hold Fn and drag with the primary mouse button. To change the modifier or drop behavior, see the [drag-and-drop reference](/rift-docs/reference/configuration/drag-drop/).
+You can also hold Fn and drag with the primary mouse button. To change the modifier or drop behavior, see the [drag-and-drop reference](/reference/configuration/drag-drop/).
 
-To move windows between workspaces, see [Workspaces and displays](/rift-docs/guides/workspaces/).
+To move windows between workspaces, see [Workspaces and displays](/guides/workspaces/).
 
 ## Customize keyboard shortcuts
 
-You can edit shortcuts in Rift’s [Settings window](/rift-docs/configuration/#open-settings) or in your config file. In the `[keys]` table, put the shortcut on the left and the command on the right.
+You can edit shortcuts in Rift’s [Settings window](/configuration/#open-settings) or in your config file. In the `[keys]` table, put the shortcut on the left and the command on the right.
 
 :::caution[Your keymap is not merged]
 A custom `[keys]` table replaces the bundled keymap. Keep an activation binding such as `"Alt + Z" = "toggle_space_activated"`. An empty table disables keyboard controls; you can still activate a Space from Terminal with `rift-cli execute space toggle-activated`.
@@ -109,7 +109,7 @@ If reload fails, check the reported command or shortcut. Rift keeps the previous
 
 ### More commands
 
-The [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) lists the starter shortcuts and includes more command examples. The [CLI reference](/rift-docs/reference/cli/) covers terminal commands; CLI syntax and TOML keybinding syntax are related, but they are not interchangeable.
+The [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) lists the starter shortcuts and includes more command examples. The [CLI reference](/reference/cli/) covers terminal commands; CLI syntax and TOML keybinding syntax are related, but they are not interchangeable.
 
 ## Trackpad gestures
 
@@ -148,7 +148,7 @@ Add `propagate_to_workspace_swipe = true` in this table to switch workspaces whe
 - `distance_pct` measures finger travel on the trackpad, not movement across the display. Smaller values need less travel.
 - Keep `[settings.gestures].consume_dock_swipe = true` to prevent macOS or the foreground app from also handling a gesture Rift consumes. This applies to both kinds of gesture.
 
-See the [workspace gesture reference](/rift-docs/reference/configuration/gestures/) or [Scrolling reference](/rift-docs/reference/configuration/scrolling/) for thresholds and defaults.
+See the [workspace gesture reference](/reference/configuration/gestures/) or [Scrolling reference](/reference/configuration/scrolling/) for thresholds and defaults.
 
 ### When a gesture does not work
 

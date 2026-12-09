@@ -14,10 +14,10 @@ Generated from Rift v0.8.10-9-gf1108e66.
 
 Settings for the scrolling-column layout and its optional trackpad gestures.
 
-See [Scrolling](/rift-docs/layouts/scrolling/) for column navigation and multiple-display limitations.
+See [Scrolling](/layouts/scrolling/) for column navigation and multiple-display limitations.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -41,7 +41,7 @@ Options specific to the Scrolling layout.
 
 ### `window_insertion_point`
 
-<p>Override the layout-wide insertion point for Scrolling. Leave it unset to inherit <a href="/rift-docs/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
+<p>Override the layout-wide insertion point for Scrolling. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>next_to_selection</code> or <code>end_of_tree</code> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -50,7 +50,7 @@ Options specific to the Scrolling layout.
 
 ### `animate`
 
-<p>Animate transitions in Scrolling workspaces independently of <a href="/rift-docs/reference/configuration/general/#setting-settings-animate"><code>settings.animate</code></a> and Low Power Mode. Set to <code>false</code> to disable scrolling animations. Leave unset to enable them.</p>
+<p>Animate transitions in Scrolling workspaces independently of <a href="/reference/configuration/general/#setting-settings-animate"><code>settings.animate</code></a> and Low Power Mode. Set to <code>false</code> to disable scrolling animations. Leave unset to enable them.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean (optional)</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 </section>
@@ -59,7 +59,7 @@ Options specific to the Scrolling layout.
 
 ### `column_width_ratio`
 
-<p>Normal width of a column as a fraction of the tiling area. It must stay between <a href="/rift-docs/reference/configuration/scrolling/#setting-settings-layout-scrolling-min_column_width_ratio"><code>min_column_width_ratio</code></a> and <a href="/rift-docs/reference/configuration/scrolling/#setting-settings-layout-scrolling-max_column_width_ratio"><code>max_column_width_ratio</code></a>.</p>
+<p>Normal width of a column as a fraction of the tiling area. It must stay between <a href="/reference/configuration/scrolling/#setting-settings-layout-scrolling-min_column_width_ratio"><code>min_column_width_ratio</code></a> and <a href="/reference/configuration/scrolling/#setting-settings-layout-scrolling-max_column_width_ratio"><code>max_column_width_ratio</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.7</code></dd></div></dl>
 
 </section>
@@ -122,7 +122,7 @@ Options specific to the Scrolling layout.
 
 ### `alignment`
 
-<p>Position used when aligning the focused column: left edge, center, or right edge. <a href="/rift-docs/reference/configuration/scrolling/#setting-settings-layout-scrolling-focus_navigation_style"><code>focus_navigation_style</code></a> determines when that alignment is applied.</p>
+<p>Position used when aligning the focused column: left edge, center, or right edge. <a href="/reference/configuration/scrolling/#setting-settings-layout-scrolling-focus_navigation_style"><code>focus_navigation_style</code></a> determines when that alignment is applied.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>left</code> or <code>center</code> or <code>right</code></dd></div><div><dt>Default</dt><dd><code>&quot;center&quot;</code></dd></div></dl>
 
 </section>
@@ -131,7 +131,7 @@ Options specific to the Scrolling layout.
 
 ### `focus_navigation_style`
 
-<p>Choose how horizontal focus reveals a column. <code>niri</code> scrolls only as needed in the navigation direction; <code>anchored</code> always places the focused column at the chosen <a href="/rift-docs/reference/configuration/scrolling/#setting-settings-layout-scrolling-alignment"><code>alignment</code></a>.</p>
+<p>Choose how horizontal focus reveals a column. <code>niri</code> scrolls only as needed in the navigation direction; <code>anchored</code> always places the focused column at the chosen <a href="/reference/configuration/scrolling/#setting-settings-layout-scrolling-alignment"><code>alignment</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>niri</code> or <code>anchored</code></dd></div><div><dt>Default</dt><dd><code>&quot;niri&quot;</code></dd></div></dl>
 
 </section>
@@ -217,7 +217,7 @@ Optional horizontal gestures for moving between columns in a Scrolling workspace
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/layouts/scrolling/">Scrolling layout guide</a></li>
-<li><a href="/rift-docs/reference/configuration/layouts/">Layout settings</a></li>
-<li><a href="/rift-docs/reference/configuration/gestures/">Gesture settings</a></li>
+<li><a href="/layouts/scrolling/">Scrolling layout guide</a></li>
+<li><a href="/reference/configuration/layouts/">Layout settings</a></li>
+<li><a href="/reference/configuration/gestures/">Gesture settings</a></li>
 </ul>

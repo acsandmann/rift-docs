@@ -172,7 +172,7 @@ function linkedSyntax(value) {
     const name = match[0];
     if (!valueReference[name]) continue;
     output.push(escapeHtml(value.slice(cursor, match.index)));
-    output.push(`<a href="/rift-docs/reference/cli/#${valueId(name)}">${name}</a>`);
+    output.push(`<a href="/reference/cli/#${valueId(name)}">${name}</a>`);
     cursor = match.index + name.length;
   }
   output.push(escapeHtml(value.slice(cursor)));
@@ -307,10 +307,10 @@ Add \`--help\` at any level to see what comes next. For example, \`rift-cli exec
 ## Choose an area
 
 ${topicList([
-  { label: 'Queries', href: '/rift-docs/reference/cli/query/', description: 'Inspect workspaces, windows, displays, layouts, and metrics' },
-  { label: 'Execute', href: '/rift-docs/reference/cli/execute/', description: 'Control windows, workspaces, layouts, configuration, displays, and macOS Spaces' },
-  { label: 'Subscriptions', href: '/rift-docs/reference/cli/subscribe/', description: 'Stream events or run a command when Rift changes' },
-  { label: 'Service', href: '/rift-docs/reference/cli/service/', description: 'Find the corresponding `rift service` commands' },
+  { label: 'Queries', href: '/reference/cli/query/', description: 'Inspect workspaces, windows, displays, layouts, and metrics' },
+  { label: 'Execute', href: '/reference/cli/execute/', description: 'Control windows, workspaces, layouts, configuration, displays, and macOS Spaces' },
+  { label: 'Subscriptions', href: '/reference/cli/subscribe/', description: 'Stream events or run a command when Rift changes' },
+  { label: 'Service', href: '/reference/cli/service/', description: 'Find the corresponding `rift service` commands' },
 ])}
 
 ## Quick examples
@@ -340,10 +340,10 @@ Command synopses use angle brackets for required values and square brackets for 
 Placeholders shown as links, such as <a href="#value-direction"><code>&lt;DIRECTION&gt;</code></a>, lead to their accepted values or identifier format.
 
 ${valueReferenceMarkup}${seeAlso([
-  ['Window management', '/rift-docs/guides/window-management/'],
-  ['Virtual workspaces', '/rift-docs/guides/workspaces/'],
-  ['Keybindings', '/rift-docs/guides/window-management/#customize-keyboard-shortcuts'],
-  ['Configuration reference', '/rift-docs/reference/configuration/'],
+  ['Window management', '/guides/window-management/'],
+  ['Virtual workspaces', '/guides/workspaces/'],
+  ['Keybindings', '/guides/window-management/#customize-keyboard-shortcuts'],
+  ['Configuration reference', '/reference/configuration/'],
 ])}
 `);
 fs.writeFileSync(path.join(cliRoot, 'index.md'), overview);
@@ -360,17 +360,17 @@ function generateArea(area, directory, title, description, intro, related = []) 
 generateArea(
   'query', queryRoot, 'Query commands', 'Inspect Rift state as JSON.',
   'Queries read state without changing it. Set `RIFT_CLI_PRETTY=1` to format returned JSON for reading.',
-  [['Execute commands', '/rift-docs/reference/cli/execute/'], ['Subscriptions', '/rift-docs/reference/cli/subscribe/']],
+  [['Execute commands', '/reference/cli/execute/'], ['Subscriptions', '/reference/cli/subscribe/']],
 );
 generateArea(
   'subscribe', subscribeRoot, 'Subscriptions', 'Stream Rift events or run commands when state changes.',
   'Subscribe to events over Mach IPC, or ask Rift to run another command when an event occurs.',
-  [['Queries', '/rift-docs/reference/cli/query/'], ['Integrations', '/rift-docs/ecosystem/integrations/']],
+  [['Queries', '/reference/cli/query/'], ['Integrations', '/ecosystem/integrations/']],
 );
 generateArea(
   'service', serviceRoot, 'Service commands', 'Manage Rift’s per-user launchd service.',
   ':::note[Use the `rift` binary]\nThese legacy `rift-cli service` names redirect you to the `rift` binary. Use `rift service install`, `start`, `restart`, `stop`, or `uninstall`.\n:::',
-  [['Installation', '/rift-docs/installation/'], ['CLI overview', '/rift-docs/reference/cli/']],
+  [['Installation', '/installation/'], ['CLI overview', '/reference/cli/']],
 );
 
 const executeGroups = direct('execute').filter((command) => command.children.length);
@@ -378,11 +378,11 @@ const executeOther = direct('execute').filter((command) => !command.children.len
 const executeTopics = [
   ...executeGroups.map((command) => ({
     label: command.parts.at(-1),
-    href: `/rift-docs/reference/cli/execute/${command.parts.at(-1)}/`,
+    href: `/reference/cli/execute/${command.parts.at(-1)}/`,
     description: readableDescription(command.description),
     code: true,
   })),
-  { label: 'Other actions', href: '/rift-docs/reference/cli/execute/other/', description: 'Save or restore layouts, inspect debug state, and exit Rift' },
+  { label: 'Other actions', href: '/reference/cli/execute/other/', description: 'Save or restore layouts, inspect debug state, and exit Rift' },
 ];
 fs.writeFileSync(path.join(executeRoot, 'index.md'), page(
   'Execute commands',
@@ -390,7 +390,7 @@ fs.writeFileSync(path.join(executeRoot, 'index.md'), page(
   'Commands under `execute` change windows, workspaces, layouts, and runtime state.',
   `## Choose a command group
 
-${topicList(executeTopics)}${seeAlso([['Queries', '/rift-docs/reference/cli/query/'], ['CLI overview', '/rift-docs/reference/cli/']])}
+${topicList(executeTopics)}${seeAlso([['Queries', '/reference/cli/query/'], ['CLI overview', '/reference/cli/']])}
 `,
 ));
 
@@ -401,9 +401,9 @@ for (const group of executeGroups) {
   fs.writeFileSync(path.join(executeRoot, `${name}.md`), commandPage(
     title,
     readableDescription(group.description),
-    `${sentence(group.description)} All commands act on the running Rift instance.${name === 'config' ? '\n\nChanges apply immediately. Run `rift-cli execute config save` to persist them to the active config path. Saving preserves unrelated TOML comments, formatting, ordering, and source keybindings, and replaces the file atomically. `get` displays normalized runtime values; `reload` reads the file again. See [Configuration](/rift-docs/configuration/) for the save and reload workflow.' : ''}`,
+    `${sentence(group.description)} All commands act on the running Rift instance.${name === 'config' ? '\n\nChanges apply immediately. Run `rift-cli execute config save` to persist them to the active config path. Saving preserves unrelated TOML comments, formatting, ordering, and source keybindings, and replaces the file atomically. `get` displays normalized runtime values; `reload` reads the file again. See [Configuration](/configuration/) for the save and reload workflow.' : ''}`,
     children,
-    [['Execute overview', '/rift-docs/reference/cli/execute/'], ['CLI overview', '/rift-docs/reference/cli/']],
+    [['Execute overview', '/reference/cli/execute/'], ['CLI overview', '/reference/cli/']],
   ));
 }
 fs.writeFileSync(path.join(executeRoot, 'other.md'), commandPage(
@@ -411,7 +411,7 @@ fs.writeFileSync(path.join(executeRoot, 'other.md'), commandPage(
   'Save layouts, inspect Rift, or exit.',
   'These commands work with Rift’s complete runtime or saved layout state rather than one command group.',
   executeOther,
-  [['Execute overview', '/rift-docs/reference/cli/execute/'], ['Configuration commands', '/rift-docs/reference/cli/execute/config/']],
+  [['Execute overview', '/reference/cli/execute/'], ['Configuration commands', '/reference/cli/execute/config/']],
 ));
 
 const pageCount = 6 + executeGroups.length;

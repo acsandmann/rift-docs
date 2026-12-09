@@ -98,7 +98,7 @@ jobs:
         env:
           RIFT_ROOT: ${{ github.workspace }}/rift-stable
           RIFT_REF: ${{ steps.stable.outputs.rift_ref }}
-          SITE_BASE: /rift-docs
+          SITE_BASE: /
         run: |
           bun run check
           bun run build:site
@@ -108,11 +108,10 @@ jobs:
         env:
           RIFT_ROOT: ${{ github.workspace }}/rift-latest
           RIFT_REF: main
-          SITE_BASE: /rift-docs/latest
+          SITE_BASE: /latest
         run: |
           bun run check
           bun run build:site
-          bun run rewrite-base -- /rift-docs/ /rift-docs/latest/
           mkdir -p site/latest
           cp -R dist/. site/latest/
 

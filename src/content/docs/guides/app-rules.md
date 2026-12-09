@@ -3,7 +3,7 @@ title: App rules
 description: Automatically place, float, focus, or ignore windows.
 ---
 
-App rules tell Rift what to do when it finds a window. You can create them in Rift’s [Settings window](/rift-docs/configuration/#open-settings) or in your config file. For example, these rules send Terminal to a workspace and let Calculator float:
+App rules tell Rift what to do when it finds a window. You can create them in Rift’s [Settings window](/configuration/#open-settings) or in your config file. For example, these rules send Terminal to a workspace and let Calculator float:
 
 Add these examples to your existing `[virtual_workspaces]` table and `app_rules` list. `Development` is a default workspace name; replace it if you use your own names.
 
@@ -164,4 +164,4 @@ This is off by default so ordinary title changes do not repeatedly move or focus
 
 After editing, run `rift-cli execute config reload` and open a matching window. If it does not match, start with just `app_id`, then add conditions one at a time. Run `rift-cli query windows` to see the windows Rift knows about.
 
-See the [app-rule reference](/rift-docs/reference/configuration/app-rules/) for all fields and accepted values.
+See the [app-rule reference](/reference/configuration/app-rules/) for all fields and accepted values.

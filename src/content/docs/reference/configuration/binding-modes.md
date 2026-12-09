@@ -21,7 +21,7 @@ TOML table headers set the scope for following entries. After `[binding_modes.re
 :::
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -41,6 +41,6 @@ Mode names can be any TOML key. The default mode is reserved and is defined by `
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/reference/configuration/keybindings/">Keybindings</a></li>
-<li><a href="/rift-docs/reference/configuration/modifiers/">Modifier combinations</a></li>
+<li><a href="/reference/configuration/keybindings/">Keybindings</a></li>
+<li><a href="/reference/configuration/modifiers/">Modifier combinations</a></li>
 </ul>

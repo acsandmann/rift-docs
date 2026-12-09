@@ -10,7 +10,7 @@ tags: [Comparisons, macOS]
 
 ## Layouts
 
-Rift offers traditional splits, BSP, master-stack, stack, and scrolling columns. Its [layout guide](/rift-docs/layouts/) shows what each one does. Yabai’s central tiling model is BSP: windows are arranged by recursively splitting available space. Its [manual](https://github.com/asmvik/yabai/blob/master/doc/yabai.asciidoc) describes its commands and configuration.
+Rift offers traditional splits, BSP, master-stack, stack, and scrolling columns. Its [layout guide](/layouts/) shows what each one does. Yabai’s central tiling model is BSP: windows are arranged by recursively splitting available space. Its [manual](https://github.com/asmvik/yabai/blob/master/doc/yabai.asciidoc) describes its commands and configuration.
 
 If you already like BSP, both are worth trying. If you want to switch between substantially different layout styles, Rift provides several built in.
 
@@ -24,4 +24,4 @@ Yabai is configured through commands and scripts. Its documentation distinguishe
 
 Try Rift if you want multiple layout models, trackpad workspace gestures, or an interface for changing settings. Try yabai if its scripting model and BSP workflow fit your setup. For either tool, check compatibility with your macOS version and your most important apps before investing in a large configuration.
 
-[Install Rift](/rift-docs/installation/) or read the [yabai documentation](https://github.com/asmvik/yabai/wiki) to compare the current setup steps.
+[Install Rift](/installation/) or read the [yabai documentation](https://github.com/asmvik/yabai/wiki) to compare the current setup steps.

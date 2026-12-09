@@ -15,7 +15,7 @@ Generated from Rift v0.8.10-9-gf1108e66.
 Launch helper programs when Rift starts.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 To open Terminal when Rift starts:
@@ -27,7 +27,7 @@ To open Terminal when Rift starts:
 run_on_start = ["open -a Terminal"]
 ```
 
-For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](/rift-docs/ecosystem/integrations/) for a working subscription.
+For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](/ecosystem/integrations/) for a working subscription.
 
 <p class="apple-label">Table</p>
 
@@ -49,6 +49,6 @@ Reloading does not run these entries again. Restart Rift after changing startup 
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/ecosystem/integrations/">Integrations</a></li>
-<li><a href="/rift-docs/guides/window-management/#customize-keyboard-shortcuts">Keybindings</a></li>
+<li><a href="/ecosystem/integrations/">Integrations</a></li>
+<li><a href="/guides/window-management/#customize-keyboard-shortcuts">Keybindings</a></li>
 </ul>

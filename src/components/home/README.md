@@ -8,4 +8,4 @@ Assets are genuine Rift repository captures: the desktop poster is the first fra
 
 Copy was checked against the v0.7.0 release, its bundled configuration, layout systems, and the installation/workspace/gesture guides. The illustrations explain layout geometry; they are not application screenshots. Future marketing changes should continue to use released behavior.
 
-Links use `import.meta.env.BASE_URL`. Verify both `/rift-docs/` and `/rift-docs/latest/`, including the existing latest-build rewriting step. Analytics remain in the site configuration; the two installation actions have homepage-specific event attributes.
+Links use `import.meta.env.BASE_URL`. Verify the homepage with `SITE_BASE=/` for the release docs and `SITE_BASE=/latest` for the main-branch docs. The two installation actions have homepage-specific analytics attributes.

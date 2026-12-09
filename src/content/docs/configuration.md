@@ -32,7 +32,7 @@ A custom file must contain `[settings]` and `[keys]`. Omitted settings use their
 | `[virtual_workspaces]` | Workspace names, counts, app rules, and per-workspace layouts |
 | `[modifier_combinations]` | Names for combinations of keys such as Option + Shift |
 
-For field names, accepted values, and defaults, see the [configuration reference](/rift-docs/reference/configuration/).
+For field names, accepted values, and defaults, see the [configuration reference](/reference/configuration/).
 
 ## Add examples to an existing file
 
@@ -44,7 +44,7 @@ If an example uses a table you already have, edit that table instead of pasting 
 
 ## Start from a working file
 
-Use the complete [Quick start config](/rift-docs/quick-start/) for a small keymap, or copy the [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) to retain all starter shortcuts.
+Use the complete [Quick start config](/quick-start/) for a small keymap, or copy the [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) to retain all starter shortcuts.
 
 ## Defaults worth knowing
 
@@ -52,7 +52,7 @@ Use the complete [Quick start config](/rift-docs/quick-start/) for a small keyma
 - With the default settings, new Spaces start inactive. The bundled config uses `Alt + Z` for activation; a custom config uses whichever key you bind to `toggle_space_activated`.
 - Hot reload is enabled, so a valid saved file normally applies without a restart.
 - Four virtual workspaces are created when `default_workspace_count` is omitted. Workspace names can be set explicitly.
-- Workspaces use a shared global list across displays by default. You can choose separate lists in [Workspaces and displays](/rift-docs/guides/workspaces/#choose-a-workspace-mode).
+- Workspaces use a shared global list across displays by default. You can choose separate lists in [Workspaces and displays](/guides/workspaces/#choose-a-workspace-mode).
 - Gestures, menu bar workspace indicators, and the workspace Overview are disabled by default. Tabs beside stacked windows are enabled.
 
 An omitted table can have different defaults from an explicitly supplied table. For example, omitting `[settings.gestures]` gives `skip_empty = true`, while including that table without `skip_empty` gives `false`. The reference calls out these exceptions.
@@ -78,4 +78,4 @@ If a saved change does not apply, reload the file to check for an error:
 rift-cli execute config reload
 ```
 
-If reload fails, fix the reported field or value and try again. Rift keeps the running configuration until a replacement passes validation. See [Troubleshooting](/rift-docs/guides/troubleshooting/) if a valid change still has no effect.
+If reload fails, fix the reported field or value and try again. Rift keeps the running configuration until a replacement passes validation. See [Troubleshooting](/guides/troubleshooting/) if a valid change still has no effect.

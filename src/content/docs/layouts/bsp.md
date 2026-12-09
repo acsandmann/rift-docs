@@ -16,7 +16,7 @@ Merge this fragment into your existing config:
 mode = "bsp"
 ```
 
-Use directional focus and movement bindings to navigate the layout. The [window management guide](/rift-docs/guides/window-management/) explains those controls.
+Use directional focus and movement bindings to navigate the layout. The [window management guide](/guides/window-management/) explains those controls.
 
 ## Choose where new windows go
 
@@ -27,6 +27,6 @@ New windows are inserted next to the selection by default. To append them at the
 window_insertion_point = "end_of_tree"
 ```
 
-BSP uses the shared inner and outer [gap settings](/rift-docs/reference/configuration/layouts/). Its insertion setting overrides the layout-wide setting.
+BSP uses the shared inner and outer [gap settings](/reference/configuration/layouts/). Its insertion setting overrides the layout-wide setting.
 
-If you want one window to consistently receive more space, try [Master-stack](/rift-docs/layouts/master-stack/). For groups with more than two children, use [Traditional](/rift-docs/layouts/traditional/).
+If you want one window to consistently receive more space, try [Master-stack](/layouts/master-stack/). For groups with more than two children, use [Traditional](/layouts/traditional/).

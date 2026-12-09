@@ -3,7 +3,7 @@ title: Community configurations
 description: Shareable Rift configuration repositories and dotfiles.
 ---
 
-No community configurations are listed yet. For a working starting point, use the [Quick start](/rift-docs/quick-start/) or copy the [bundled configuration](https://github.com/acsandmann/rift/blob/main/rift.default.toml).
+No community configurations are listed yet. For a working starting point, use the [Quick start](/quick-start/) or copy the [bundled configuration](https://github.com/acsandmann/rift/blob/main/rift.default.toml).
 
 ## Share yours
 

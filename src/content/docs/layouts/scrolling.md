@@ -40,7 +40,7 @@ With `top-to-bottom`, higher displays behave as being farther left: moving right
 
 Crossing also works while dragging. The pointer keeps its distance from the source display’s top edge, so crossing into a shorter display only works where the corresponding vertical position exists. This changes pointer crossing only; it does not change the macOS display arrangement.
 
-The feature is disabled by default. Remove the setting to disable it again. See [`horizontal_mouse_warp`](/rift-docs/reference/configuration/general/#setting-settings-horizontal_mouse_warp) for the configuration reference.
+The feature is disabled by default. Remove the setting to disable it again. See [`horizontal_mouse_warp`](/reference/configuration/general/#setting-settings-horizontal_mouse_warp) for the configuration reference.
 
 ## Configure scrolling
 
@@ -64,4 +64,4 @@ The default `niri` navigation scrolls only enough to reveal the focused column. 
 
 Scrolling has its own optional horizontal gesture settings. You can enable them under `[settings.layout.scrolling.gestures]`. With `propagate_to_workspace_swipe = true`, swiping beyond the end of the strip can continue into the next or previous virtual workspace.
 
-See the [Scrolling reference](/rift-docs/reference/configuration/scrolling/) for defaults, resizing limits, and gesture thresholds.
+See the [Scrolling reference](/reference/configuration/scrolling/) for defaults, resizing limits, and gesture thresholds.

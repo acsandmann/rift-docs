@@ -27,10 +27,10 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## `switch`
 
 <p>Switch to an adjacent macOS space (Mission Control spaces, not virtual workspaces).</p>
-<pre class="apple-declaration"><code>rift-cli execute space switch &lt;<a href="/rift-docs/reference/cli/#value-direction">DIRECTION</a>&gt;</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute space switch &lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/rift-docs/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd><p>Direction to switch (left, right, up, down).</p></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd><p>Direction to switch (left, right, up, down).</p></dd></div>
 </dl>
 
 </section>
@@ -38,6 +38,6 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/reference/cli/execute/">Execute overview</a></li>
-<li><a href="/rift-docs/reference/cli/">CLI overview</a></li>
+<li><a href="/reference/cli/execute/">Execute overview</a></li>
+<li><a href="/reference/cli/">CLI overview</a></li>
 </ul>

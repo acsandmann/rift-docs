@@ -245,7 +245,7 @@ function settingReference(code, contextPath, knownPaths) {
   const route = routeForSetting(candidate);
   if (!route) return null;
   const row = knownPaths.get(candidate);
-  return `/rift-docs/reference/configuration/${route}/#${settingAnchor(row)}`;
+  return `/reference/configuration/${route}/#${settingAnchor(row)}`;
 }
 
 // Tables link to their heading. Fields link to their entry, whose id is the full path so
@@ -259,7 +259,7 @@ function typeReference(row) {
   if (!nested) return row.type;
   const route = routeForSetting(row.path);
   if (!route) return row.type;
-  const href = `/rift-docs/reference/configuration/${route}/#${row.path.replaceAll('.', '')}`;
+  const href = `/reference/configuration/${route}/#${row.path.replaceAll('.', '')}`;
   const tableLabel = row.type.startsWith('table') ? 'table' : 'tables';
   return `[${tableLabel}](${href})${row.type.slice(tableLabel.length)}`;
 }
@@ -370,32 +370,32 @@ function markdownGroup(title, prefix, version) {
     'Scrolling layout': '```toml\n[settings.layout]\nmode = "scrolling"\n\n[settings.layout.scrolling]\ncolumn_width_ratio = 0.7\nalignment = "center"\n```',
     Gestures: '```toml\n[settings.gestures]\nenabled = true\nfingers = 3\n```',
     'Virtual workspaces': '```toml\n[virtual_workspaces]\ndefault_workspace_count = 3\nworkspace_names = ["Main", "Code", "Chat"]\ndefault_workspace = 0\n```',
-    Keybindings: '```toml\n[keys]\n"Alt + Z" = "toggle_space_activated"\n"Alt + H" = { move_focus = "left" }\n"Alt + Shift + H" = { move_node = "left" }\n"Alt + 1" = { switch_to_workspace = 0 }\n"Alt + Shift + Space" = "toggle_window_floating"\n```\n\nSimple commands are quoted strings. Commands that need a direction, workspace, amount, or other option use an inline table. See [Keybindings](/rift-docs/guides/window-management/#customize-keyboard-shortcuts) for more commands.',
+    Keybindings: '```toml\n[keys]\n"Alt + Z" = "toggle_space_activated"\n"Alt + H" = { move_focus = "left" }\n"Alt + Shift + H" = { move_node = "left" }\n"Alt + 1" = { switch_to_workspace = 0 }\n"Alt + Shift + Space" = "toggle_window_floating"\n```\n\nSimple commands are quoted strings. Commands that need a direction, workspace, amount, or other option use an inline table. See [Keybindings](/guides/window-management/#customize-keyboard-shortcuts) for more commands.',
     'Binding modes': '```toml\n[keys]\n"Alt + R" = { binding_mode = "resize" }\n\n[binding_modes.resize]\n"H" = { resize_window_shrink = "horizontal" }\n"L" = { resize_window_grow = "horizontal" }\n"Escape" = { binding_mode = "default" }\n```\n\nMode names can be any TOML key. The default mode is reserved and is defined by `[keys]`.',
     'Modifier combinations': '```toml\n[modifier_combinations]\nmain = "Alt + Shift"\n\n[keys]\n"main + H" = { move_focus = "left" }\n```',
     'Commands and startup': 'To open Terminal when Rift starts:\n\n```toml\n[settings]\nrun_on_start = ["open -a Terminal"]\n```',
   };
-  const fragmentNote = ':::note[Examples are config fragments]\nEdit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).\n:::';
+  const fragmentNote = ':::note[Examples are config fragments]\nEdit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).\n:::';
   const warning = group.warning ? `:::caution[${group.warning.title}]\n${group.warning.body}\n:::` : '';
   const introExample = examples[title]
     ? examples[title].replace('```toml', `${exampleLabel}\n\n\`\`\`toml`)
     : '';
   const intro = [group.description, group.next, warning, fragmentNote, introExample].filter(Boolean).join('\n\n');
   const appRuleIntro = title === 'App rules' ? 'This example uses the default workspace name `Development`. Replace it if you renamed that workspace:\n\n' + exampleLabel + '\n\n```toml\n[[virtual_workspaces.app_rules]]\napp_id = "com.apple.Terminal"\nworkspace = "Development"\n\n[[virtual_workspaces.app_rules]]\napp_id = "com.apple.Calculator"\nfloating = true\n```' : '';
-  const commandNotes = title === 'Commands and startup' ? 'For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](/rift-docs/ecosystem/integrations/) for a working subscription.' : '';
+  const commandNotes = title === 'Commands and startup' ? 'For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](/ecosystem/integrations/) for a working subscription.' : '';
   const seeAlso = {
-    General: ['[Quick start](/rift-docs/quick-start/)', '[Configuration guide](/rift-docs/configuration/)', '[Keybindings](/rift-docs/guides/window-management/#customize-keyboard-shortcuts)'],
-    'Drag and drop': ['[Window management](/rift-docs/guides/window-management/)', '[Layout settings](/rift-docs/reference/configuration/layouts/)', '[Configuration guide](/rift-docs/configuration/)'],
-    Layouts: ['[Compare layouts](/rift-docs/layouts/)', '[Adjust layouts](/rift-docs/guides/layouts/)', '[Scrolling settings](/rift-docs/reference/configuration/scrolling/)'],
-    'Scrolling layout': ['[Scrolling layout guide](/rift-docs/layouts/scrolling/)', '[Layout settings](/rift-docs/reference/configuration/layouts/)', '[Gesture settings](/rift-docs/reference/configuration/gestures/)'],
-    Gestures: ['[Gestures guide](/rift-docs/guides/window-management/#trackpad-gestures)', '[Virtual workspaces](/rift-docs/guides/workspaces/)'],
-    'User interface': ['[Configuration guide](/rift-docs/configuration/)', '[Window management](/rift-docs/guides/window-management/)'],
-    'App rules': ['[App rules guide](/rift-docs/guides/app-rules/)', '[Virtual workspaces](/rift-docs/guides/workspaces/)'],
-    'Virtual workspaces': ['[Virtual workspaces guide](/rift-docs/guides/workspaces/)', '[App rules](/rift-docs/reference/configuration/app-rules/)', '[Layout settings](/rift-docs/reference/configuration/layouts/)'],
-    Keybindings: ['[Keybindings guide](/rift-docs/guides/window-management/#customize-keyboard-shortcuts)', '[Binding modes](/rift-docs/reference/configuration/binding-modes/)', '[Modifier combinations](/rift-docs/reference/configuration/modifiers/)', '[Commands and startup](/rift-docs/reference/configuration/commands/)'],
-    'Binding modes': ['[Keybindings](/rift-docs/reference/configuration/keybindings/)', '[Modifier combinations](/rift-docs/reference/configuration/modifiers/)'],
-    'Modifier combinations': ['[Keybindings guide](/rift-docs/guides/window-management/#customize-keyboard-shortcuts)', '[Keybinding reference](/rift-docs/reference/configuration/keybindings/)'],
-    'Commands and startup': ['[Integrations](/rift-docs/ecosystem/integrations/)', '[Keybindings](/rift-docs/guides/window-management/#customize-keyboard-shortcuts)'],
+    General: ['[Quick start](/quick-start/)', '[Configuration guide](/configuration/)', '[Keybindings](/guides/window-management/#customize-keyboard-shortcuts)'],
+    'Drag and drop': ['[Window management](/guides/window-management/)', '[Layout settings](/reference/configuration/layouts/)', '[Configuration guide](/configuration/)'],
+    Layouts: ['[Compare layouts](/layouts/)', '[Adjust layouts](/guides/layouts/)', '[Scrolling settings](/reference/configuration/scrolling/)'],
+    'Scrolling layout': ['[Scrolling layout guide](/layouts/scrolling/)', '[Layout settings](/reference/configuration/layouts/)', '[Gesture settings](/reference/configuration/gestures/)'],
+    Gestures: ['[Gestures guide](/guides/window-management/#trackpad-gestures)', '[Virtual workspaces](/guides/workspaces/)'],
+    'User interface': ['[Configuration guide](/configuration/)', '[Window management](/guides/window-management/)'],
+    'App rules': ['[App rules guide](/guides/app-rules/)', '[Virtual workspaces](/guides/workspaces/)'],
+    'Virtual workspaces': ['[Virtual workspaces guide](/guides/workspaces/)', '[App rules](/reference/configuration/app-rules/)', '[Layout settings](/reference/configuration/layouts/)'],
+    Keybindings: ['[Keybindings guide](/guides/window-management/#customize-keyboard-shortcuts)', '[Binding modes](/reference/configuration/binding-modes/)', '[Modifier combinations](/reference/configuration/modifiers/)', '[Commands and startup](/reference/configuration/commands/)'],
+    'Binding modes': ['[Keybindings](/reference/configuration/keybindings/)', '[Modifier combinations](/reference/configuration/modifiers/)'],
+    'Modifier combinations': ['[Keybindings guide](/guides/window-management/#customize-keyboard-shortcuts)', '[Keybinding reference](/reference/configuration/keybindings/)'],
+    'Commands and startup': ['[Integrations](/ecosystem/integrations/)', '[Keybindings](/guides/window-management/#customize-keyboard-shortcuts)'],
   }[title] || [];
   const related = seeAlso.length ? `## See also\n\n${topicList(seeAlso.map((link) => {
     const [, label, href] = link.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -424,7 +424,7 @@ const categories = [
   ['Binding modes', 'binding-modes', 'Named keymaps and mode transitions'],
   ['Modifiers', 'modifiers', 'Reusable shortcut combinations'],
   ['Startup commands', 'commands', 'Launch helpers and event subscriptions'],
-].map(([label, file, description]) => ({ label, href: `/rift-docs/reference/configuration/${file}/`, description }));
+].map(([label, file, description]) => ({ label, href: `/reference/configuration/${file}/`, description }));
 fs.writeFileSync(path.join(refDir, 'index.md'), `---
 title: Configuration reference
 description: Find Rift settings, accepted values, defaults, and examples.
@@ -433,7 +433,7 @@ editUrl: false
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Look up setting names, accepted values, and defaults. For your first file, use [Quick start](/rift-docs/quick-start/).
+Look up setting names, accepted values, and defaults. For your first file, use [Quick start](/quick-start/).
 
 Source version: \`${version}\`. Newer settings may not exist in older releases.
 
@@ -458,6 +458,6 @@ ${topicList(categories)}
 - Required means you must supply the field when using its containing table.
 - Boolean means \`true\` or \`false\`, without quotes. Text values need quotes; lists use square brackets.
 
-The [JSON Schema](/rift-docs/schema/rift-config.schema.json) supports editor autocomplete and checks names, types, and some bounds. Use config reload to also check shortcuts, commands, and relationships between settings.
+The [JSON Schema](/schema/rift-config.schema.json) supports editor autocomplete and checks names, types, and some bounds. Use config reload to also check shortcuts, commands, and relationships between settings.
 `);
 console.log(`Generated schema and ${groups.length + 1} reference pages from ${sourcePath} (${version}).`);

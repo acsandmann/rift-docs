@@ -10,12 +10,12 @@ You do not need to memorize a huge keymap to benefit from keyboard window manage
 
 ## Start with focus
 
-After [installing Rift](/rift-docs/installation/), open two windows and press **Option + Z** to toggle tiling for the current Space. The default shortcuts **Option + H**, **J**, **K**, and **L** move focus left, down, up, and right. Keep the [quick start](/rift-docs/quick-start/) nearby while you practice.
+After [installing Rift](/installation/), open two windows and press **Option + Z** to toggle tiling for the current Space. The default shortcuts **Option + H**, **J**, **K**, and **L** move focus left, down, up, and right. Keep the [quick start](/quick-start/) nearby while you practice.
 
 Focus changes which window receives your keyboard input. Moving a window is a separate action. Rift supports both, along with resizing, switching workspaces, and toggling floating windows.
 
 ## Change shortcuts deliberately
 
-Open Rift’s Settings from its menu bar icon, or edit a TOML configuration. If you define a `[keys]` table in your config, it replaces the bundled keymap: include every shortcut you want to keep. The [window controls guide](/rift-docs/guides/window-management/#customize-keyboard-shortcuts) and [keybinding reference](/rift-docs/reference/configuration/keybindings/) explain the available options.
+Open Rift’s Settings from its menu bar icon, or edit a TOML configuration. If you define a `[keys]` table in your config, it replaces the bundled keymap: include every shortcut you want to keep. The [window controls guide](/guides/window-management/#customize-keyboard-shortcuts) and [keybinding reference](/reference/configuration/keybindings/) explain the available options.
 
-Pick shortcuts that do not conflict with macOS or your most-used apps. Add one or two at a time, use them for a few days, and adjust what feels awkward. If a shortcut does not work, the [troubleshooting guide](/rift-docs/guides/troubleshooting/) covers permission and shortcut issues.
+Pick shortcuts that do not conflict with macOS or your most-used apps. Add one or two at a time, use them for a few days, and adjust what feels awkward. If a shortcut does not work, the [troubleshooting guide](/guides/troubleshooting/) covers permission and shortcut issues.

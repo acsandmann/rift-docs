@@ -70,4 +70,4 @@ rift-cli query displays
 
 The first command should print paths for both binaries, and `rift --help` should show Rift's options. After the service is running, `rift-cli query displays` should return JSON describing your displays.
 
-Continue with [Quick start](/rift-docs/quick-start/) to activate tiling. If the query cannot connect, see [Troubleshooting](/rift-docs/guides/troubleshooting/).
+Continue with [Quick start](/quick-start/) to activate tiling. If the query cannot connect, see [Troubleshooting](/guides/troubleshooting/).

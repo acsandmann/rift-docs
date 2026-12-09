@@ -22,7 +22,7 @@ Make sure Rift has Accessibility permission in System Settings → Privacy & Sec
 
 Rift reads `~/.config/rift/config.toml`. If you launched Rift with `--config`, edit that file instead. Check the spelling, quotes, and table names in your TOML file. A repeated table header is a common issue after copying an example. If needed, undo your last edit and reload.
 
-Compare the reported field with the [configuration reference](/rift-docs/reference/configuration/), then reload:
+Compare the reported field with the [configuration reference](/reference/configuration/), then reload:
 
 ```sh
 rift-cli execute config reload
@@ -50,11 +50,11 @@ tail -n 100 "/tmp/rift_$USER.err.log"
 
 App rules use zero-based workspace indexes, so `workspace = 0` means the first workspace. When several rules match, the rule with more match fields wins; if they are equally specific, the earlier rule wins.
 
-Start with only `app_id`, then add one matching condition at a time. See the [app rules reference](/rift-docs/reference/configuration/app-rules/).
+Start with only `app_id`, then add one matching condition at a time. See the [app rules reference](/reference/configuration/app-rules/).
 
 ## Windows are too small or crowded
 
-[Adjust the gaps](/rift-docs/guides/layouts/) if window edges are hard to distinguish. If windows need more room, try [Master-stack](/rift-docs/layouts/master-stack/) or [Scrolling](/rift-docs/layouts/scrolling/).
+[Adjust the gaps](/guides/layouts/) if window edges are hard to distinguish. If windows need more room, try [Master-stack](/layouts/master-stack/) or [Scrolling](/layouts/scrolling/).
 
 ## More help
 

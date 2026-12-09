@@ -16,10 +16,10 @@ The best window layout depends on how many things you need to see and how often 
 - **Stack** overlaps windows and brings the focused one forward. Try it when screen space matters more than seeing every window at once.
 - **Scrolling** arranges windows in columns that come into view as focus changes. Try it when you have more windows than comfortably fit at once.
 
-Each layout has its own controls and settings; see the [layout overview](/rift-docs/layouts/) for diagrams and individual pages.
+Each layout has its own controls and settings; see the [layout overview](/layouts/) for diagrams and individual pages.
 
 ## Experiment with real windows
 
 Open the apps you normally use, then try a layout for a full task rather than judging it from an empty desktop. Can you read your main window comfortably? Can you reach the next window without hunting? If a tool needs a free-form window, float it instead of changing your entire layout.
 
-Once you find a good starting point, adjust gaps and other settings in Rift Settings or the [configuration reference](/rift-docs/reference/configuration/layouts/). You can always change your mind as your work changes.
+Once you find a good starting point, adjust gaps and other settings in Rift Settings or the [configuration reference](/reference/configuration/layouts/). You can always change your mind as your work changes.

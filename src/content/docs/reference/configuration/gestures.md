@@ -14,10 +14,10 @@ Generated from Rift v0.8.10-9-gf1108e66.
 
 Trackpad swipes between virtual workspaces. Disabled by default.
 
-On Scrolling workspaces, Rift uses the separate [column gesture settings](/rift-docs/reference/configuration/scrolling/).
+On Scrolling workspaces, Rift uses the separate [column gesture settings](/reference/configuration/scrolling/).
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -78,7 +78,7 @@ Optional horizontal gestures for switching virtual workspaces. The finger count 
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 :::note
-Omitting the entire <a href="/rift-docs/reference/configuration/gestures/#settingsgestures"><code>[settings.gestures]</code></a> table gives <code>true</code>; including the table but omitting this field gives <code>false</code>.
+Omitting the entire <a href="/reference/configuration/gestures/#settingsgestures"><code>[settings.gestures]</code></a> table gives <code>true</code>; including the table but omitting this field gives <code>false</code>.
 :::
 
 </section>
@@ -122,6 +122,6 @@ Omitting the entire <a href="/rift-docs/reference/configuration/gestures/#settin
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/guides/window-management/#trackpad-gestures">Gestures guide</a></li>
-<li><a href="/rift-docs/guides/workspaces/">Virtual workspaces</a></li>
+<li><a href="/guides/window-management/#trackpad-gestures">Gestures guide</a></li>
+<li><a href="/guides/workspaces/">Virtual workspaces</a></li>
 </ul>

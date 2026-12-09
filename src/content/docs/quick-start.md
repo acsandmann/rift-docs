@@ -13,7 +13,7 @@ Turn on **Displays have separate Spaces** in System Settings → Desktop & Dock 
 brew install acsandmann/tap/rift
 ```
 
-For a release archive or permission details, see [Installation](/rift-docs/installation/).
+For a release archive or permission details, see [Installation](/installation/).
 
 ## 2. Start the service
 
@@ -36,7 +36,7 @@ A Space is a macOS desktop, shown in Mission Control. By default, Rift waits for
 
 Open two app windows, such as a browser and Terminal. Press Option (⌥) + Z. Rift should arrange them into tiles. Press the shortcut again to stop tiling this Space. Rift calls the Option key `Alt` in its configuration.
 
-If the windows do not move, check [service, permission, and shortcut problems](/rift-docs/guides/troubleshooting/).
+If the windows do not move, check [service, permission, and shortcut problems](/guides/troubleshooting/).
 
 ## 4. Use keyboard navigation
 
@@ -52,7 +52,7 @@ With Rift running, click its menu bar icon and choose **Settings…** to adjust 
 rift --settings
 ```
 
-If you prefer to edit a file, follow the steps below. See [Configuration](/rift-docs/configuration/) for more about both approaches.
+If you prefer to edit a file, follow the steps below. See [Configuration](/configuration/) for more about both approaches.
 
 ### Create a config file
 
@@ -105,8 +105,8 @@ Later edits normally apply automatically when you save. To retain all starter sh
 
 ## Next steps
 
-- Compare the [five layouts](/rift-docs/layouts/) and choose one for your work.
-- Learn the [basic window controls](/rift-docs/guides/window-management/).
-- Customize [keybindings](/rift-docs/guides/window-management/#customize-keyboard-shortcuts) one command at a time.
-- Organize apps into [virtual workspaces](/rift-docs/guides/workspaces/).
-- Use [app rules](/rift-docs/guides/app-rules/) when a particular app should always float or go to a named workspace.
+- Compare the [five layouts](/layouts/) and choose one for your work.
+- Learn the [basic window controls](/guides/window-management/).
+- Customize [keybindings](/guides/window-management/#customize-keyboard-shortcuts) one command at a time.
+- Organize apps into [virtual workspaces](/guides/workspaces/).
+- Use [app rules](/guides/app-rules/) when a particular app should always float or go to a named workspace.

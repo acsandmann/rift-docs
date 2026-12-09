@@ -1,13 +1,35 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import starlightThemeApple from 'starlight-theme-apple';
 import starlightBlog from 'starlight-blog';
 
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
 
+const prefixContentUrls = {
+  name: 'rift-content-urls',
+  element: {
+    filter: ['a', 'img', 'source', 'video'],
+    visit(node, context) {
+      for (const attribute of ['href', 'src']) {
+        const url = node.properties?.[attribute];
+        if (typeof url === 'string' && /^\/(?!\/)/.test(url)) {
+          context.setProperty(node, attribute, `${base}${url}`);
+        }
+      }
+    },
+  },
+  raw(node) {
+    // The generated reference also includes links written as HTML.
+    const value = node.value.replace(/(\s(?:href|src)\s*=\s*["'])\/(?!\/)/g, `$1${base}/`);
+    if (value !== node.value) return { type: 'raw', value };
+  },
+};
+
 export default defineConfig({
   site: 'https://rift.software',
   base: base || '/',
+  markdown: { processor: satteri({ hastPlugins: base ? [prefixContentUrls] : [] }) },
   redirects: {
     '/guides/keybindings/': `${base}/guides/window-management/#customize-keyboard-shortcuts`,
     '/guides/gestures/': `${base}/guides/window-management/#trackpad-gestures`,
@@ -131,7 +153,7 @@ export default defineConfig({
       tag: 'script',
       attrs: {
         defer: true,
-        src: '/js/x.js',
+        src: `${base}/js/x.js`,
         'data-website-id': '0a216d3d-864b-4197-8c41-cf9d6ba1a7a1',
         'data-host-url': 'https://cloud.umami.is',
       },

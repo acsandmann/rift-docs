@@ -20,10 +20,10 @@ Add `--help` at any level to see what comes next. For example, `rift-cli execute
 ## Choose an area
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/reference/cli/query/">Queries</a><p>Inspect workspaces, windows, displays, layouts, and metrics</p></li>
-<li><a href="/rift-docs/reference/cli/execute/">Execute</a><p>Control windows, workspaces, layouts, configuration, displays, and macOS Spaces</p></li>
-<li><a href="/rift-docs/reference/cli/subscribe/">Subscriptions</a><p>Stream events or run a command when Rift changes</p></li>
-<li><a href="/rift-docs/reference/cli/service/">Service</a><p>Find the corresponding <code>rift service</code> commands</p></li>
+<li><a href="/reference/cli/query/">Queries</a><p>Inspect workspaces, windows, displays, layouts, and metrics</p></li>
+<li><a href="/reference/cli/execute/">Execute</a><p>Control windows, workspaces, layouts, configuration, displays, and macOS Spaces</p></li>
+<li><a href="/reference/cli/subscribe/">Subscriptions</a><p>Stream events or run a command when Rift changes</p></li>
+<li><a href="/reference/cli/service/">Service</a><p>Find the corresponding <code>rift service</code> commands</p></li>
 </ul>
 
 ## Quick examples
@@ -80,9 +80,9 @@ These placeholders identify Rift or macOS objects rather than choosing from a fi
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/guides/window-management/">Window management</a></li>
-<li><a href="/rift-docs/guides/workspaces/">Virtual workspaces</a></li>
-<li><a href="/rift-docs/guides/window-management/#customize-keyboard-shortcuts">Keybindings</a></li>
-<li><a href="/rift-docs/reference/configuration/">Configuration reference</a></li>
+<li><a href="/guides/window-management/">Window management</a></li>
+<li><a href="/guides/workspaces/">Virtual workspaces</a></li>
+<li><a href="/guides/window-management/#customize-keyboard-shortcuts">Keybindings</a></li>
+<li><a href="/reference/configuration/">Configuration reference</a></li>
 </ul>
 

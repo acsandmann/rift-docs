@@ -17,7 +17,7 @@ Configure modifier-assisted window movement and tiled-window drop behavior.
 Native title-bar dragging and modifier-assisted dragging use the same tiled-window drop targets.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -60,7 +60,7 @@ Modifier-assisted window movement and tiled-window drops with previews.
 
 ### `modifier`
 
-<p>Modifier held with <a href="/rift-docs/reference/configuration/drag-drop/#setting-settings-drag_drop-action1"><code>action1</code></a> or <a href="/rift-docs/reference/configuration/drag-drop/#setting-settings-drag_drop-action2"><code>action2</code></a>: <code>cmd</code>, <code>alt</code>, <code>shift</code>, <code>ctrl</code>, <code>fn</code>, or a combination such as <code>Ctrl + Alt + Shift + Meta</code> (<code>fn</code> can't be combined). Left/right spellings such as <code>AltRight</code> match either side. A single modifier works while held; a combination must be held exactly.</p>
+<p>Modifier held with <a href="/reference/configuration/drag-drop/#setting-settings-drag_drop-action1"><code>action1</code></a> or <a href="/reference/configuration/drag-drop/#setting-settings-drag_drop-action2"><code>action2</code></a>: <code>cmd</code>, <code>alt</code>, <code>shift</code>, <code>ctrl</code>, <code>fn</code>, or a combination such as <code>Ctrl + Alt + Shift + Meta</code> (<code>fn</code> can't be combined). Left/right spellings such as <code>AltRight</code> match either side. A single modifier works while held; a combination must be held exactly.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>string</dd></div><div><dt>Default</dt><dd><code>&quot;fn&quot;</code></dd></div></dl>
 
 </section>
@@ -113,7 +113,7 @@ Modifier-assisted window movement and tiled-window drops with previews.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/guides/window-management/">Window management</a></li>
-<li><a href="/rift-docs/reference/configuration/layouts/">Layout settings</a></li>
-<li><a href="/rift-docs/configuration/">Configuration guide</a></li>
+<li><a href="/guides/window-management/">Window management</a></li>
+<li><a href="/reference/configuration/layouts/">Layout settings</a></li>
+<li><a href="/configuration/">Configuration guide</a></li>
 </ul>

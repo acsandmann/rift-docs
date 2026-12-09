@@ -17,7 +17,7 @@ rift-cli execute workspace switch 2
 rift-cli execute window focus left
 ```
 
-The [generated CLI reference](/rift-docs/reference/cli/) provides query and execute examples plus every command and option in the checked-out release.
+The [generated CLI reference](/reference/cli/) provides query and execute examples plus every command and option in the checked-out release.
 
 ## Status bars
 
@@ -60,7 +60,7 @@ run_on_start = [
 ]
 ```
 
-Use `RIFT_EVENT_JSON` for the complete payload; other variables depend on the event. For startup behavior and available events, see the [Commands and startup reference](/rift-docs/reference/configuration/commands/).
+Use `RIFT_EVENT_JSON` for the complete payload; other variables depend on the event. For startup behavior and available events, see the [Commands and startup reference](/reference/configuration/commands/).
 
 Startup entries run when Rift starts; reloading the config does not launch new entries. Restart the service after changing `run_on_start`. Rift launches these command lines directly, so use `sh -c` when you need shell expansion or pipelines. If a helper cannot be found, use its absolute executable path.
 

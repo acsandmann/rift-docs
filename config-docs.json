@@ -13,15 +13,15 @@
     },
     "Layouts": {
       "description": "Choose a default layout and tune spacing, insertion, and layout-specific behavior.",
-      "next": "Compare [layouts](/rift-docs/layouts/) before choosing a mode."
+      "next": "Compare [layouts](/layouts/) before choosing a mode."
     },
     "Scrolling layout": {
       "description": "Settings for the scrolling-column layout and its optional trackpad gestures.",
-      "next": "See [Scrolling](/rift-docs/layouts/scrolling/) for column navigation and multiple-display limitations."
+      "next": "See [Scrolling](/layouts/scrolling/) for column navigation and multiple-display limitations."
     },
     "Gestures": {
       "description": "Trackpad swipes between virtual workspaces. Disabled by default.",
-      "next": "On Scrolling workspaces, Rift uses the separate [column gesture settings](/rift-docs/reference/configuration/scrolling/)."
+      "next": "On Scrolling workspaces, Rift uses the separate [column gesture settings](/reference/configuration/scrolling/)."
     },
     "User interface": {
       "description": "Optional indicators for the menu bar, stack line, and Mission Control.",
@@ -29,15 +29,15 @@
     },
     "App rules": {
       "description": "Match windows and control their placement, size, focus, or management.",
-      "next": "The [App rules guide](/rift-docs/guides/app-rules/) explains matching and which rule wins."
+      "next": "The [App rules guide](/guides/app-rules/) explains matching and which rule wins."
     },
     "Virtual workspaces": {
       "description": "Workspace count, names, focus behavior, and rules for assigning windows to workspaces.",
-      "next": "See [Virtual workspaces](/rift-docs/guides/workspaces/) for the difference from macOS Spaces and how to navigate them."
+      "next": "See [Virtual workspaces](/guides/workspaces/) for the difference from macOS Spaces and how to navigate them."
     },
     "Keybindings": {
       "description": "Assign keyboard shortcuts to Rift commands in the `[keys]` table.",
-      "next": "Your `[keys]` table replaces the bundled keymap. An empty table registers no shortcuts. Add named keymaps with [binding modes](/rift-docs/reference/configuration/binding-modes/).",
+      "next": "Your `[keys]` table replaces the bundled keymap. An empty table registers no shortcuts. Add named keymaps with [binding modes](/reference/configuration/binding-modes/).",
       "details": [
         "## Command names",
         "",
@@ -45,12 +45,12 @@
         "",
         "| TOML value | Action | CLI command |",
         "| --- | --- | --- |",
-        "| `\"toggle_focus_floating\"` | Switch focus between floating and tiled windows | [`layout toggle-focus-float`](/rift-docs/reference/cli/execute/layout/#toggle-focus-float) |",
-        "| `\"toggle_fullscreen_within_gaps\"` | Toggle fullscreen while respecting the configured outer gaps | [`window toggle-fullscreen-within-gaps`](/rift-docs/reference/cli/execute/window/#toggle-fullscreen-within-gaps) |",
-        "| `\"switch_to_last_workspace\"` | Switch to the previously active workspace | [`workspace last`](/rift-docs/reference/cli/execute/workspace/#last) |",
-        "| `\"save_and_exit\"` | Save the current layout to the master file and exit Rift | [`save-and-exit`](/rift-docs/reference/cli/execute/other/#save-and-exit) |",
-        "| `\"serialize\"` | Print Rift's serialized runtime state | [`serialize`](/rift-docs/reference/cli/execute/other/#serialize) |",
-        "| `\"debug\"` | Print the layout tree for debugging | [`debug`](/rift-docs/reference/cli/execute/other/#debug) |",
+        "| `\"toggle_focus_floating\"` | Switch focus between floating and tiled windows | [`layout toggle-focus-float`](/reference/cli/execute/layout/#toggle-focus-float) |",
+        "| `\"toggle_fullscreen_within_gaps\"` | Toggle fullscreen while respecting the configured outer gaps | [`window toggle-fullscreen-within-gaps`](/reference/cli/execute/window/#toggle-fullscreen-within-gaps) |",
+        "| `\"switch_to_last_workspace\"` | Switch to the previously active workspace | [`workspace last`](/reference/cli/execute/workspace/#last) |",
+        "| `\"save_and_exit\"` | Save the current layout to the master file and exit Rift | [`save-and-exit`](/reference/cli/execute/other/#save-and-exit) |",
+        "| `\"serialize\"` | Print Rift's serialized runtime state | [`serialize`](/reference/cli/execute/other/#serialize) |",
+        "| `\"debug\"` | Print the layout tree for debugging | [`debug`](/reference/cli/execute/other/#debug) |",
         "",
         "## Run a program with `exec`",
         "",

@@ -22,4 +22,4 @@ Rift adds virtual workspaces, several layout styles, app rules, Settings, and a 
 
 Choose based on how much of the arrangement you want the tool to manage. If you want to place occasional windows yourself, try Rectangle. If you want an ongoing tiled workspace and keyboard navigation among windows, try Rift. Avoid assigning the same shortcuts to both tools if you experiment with them.
 
-Read the [Rift quick start](/rift-docs/quick-start/) to try automatic tiling, or browse the [Rectangle project](https://github.com/rxhanson/Rectangle) to learn about snapping.
+Read the [Rift quick start](/quick-start/) to try automatic tiling, or browse the [Rectangle project](https://github.com/rxhanson/Rectangle) to learn about snapping.

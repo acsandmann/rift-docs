@@ -11,7 +11,7 @@ If the current Space is inactive, press Option + Z with the bundled keymap, or r
 
 ## Name your workspaces
 
-You can name workspaces in Rift’s [Settings window](/rift-docs/configuration/#open-settings), or add these settings to your config:
+You can name workspaces in Rift’s [Settings window](/configuration/#open-settings), or add these settings to your config:
 
 ```toml
 [virtual_workspaces]
@@ -62,13 +62,13 @@ workspace = "Web"
 layout = "scrolling"
 ```
 
-Workspaces without a rule use the default layout in `[settings.layout].mode`. To send new app windows to a workspace, add an [app rule](/rift-docs/guides/app-rules/).
+Workspaces without a rule use the default layout in `[settings.layout].mode`. To send new app windows to a workspace, add an [app rule](/guides/app-rules/).
 
 ## Adjust navigation
 
 In `[virtual_workspaces]`, `prevent_wrapping = true` stops next/previous navigation at the ends of the workspace list. `workspace_auto_back_and_forth = true` makes selecting the current workspace return to the previous one.
 
-For trackpad navigation, see [Trackpad gestures](/rift-docs/guides/window-management/#trackpad-gestures). The [workspace reference](/rift-docs/reference/configuration/virtual-workspaces/) explains every setting.
+For trackpad navigation, see [Trackpad gestures](/guides/window-management/#trackpad-gestures). The [workspace reference](/reference/configuration/virtual-workspaces/) explains every setting.
 
 ## Multiple displays
 
@@ -94,7 +94,7 @@ The shaded rectangles below illustrate possible window positions at the bottom c
 
 These examples are inspired by the [AeroSpace monitor arrangement diagrams](https://nikitabobko.github.io/AeroSpace/guide.html#_proper_monitor_arrangement). Rift also considers side placements, so a blocked bottom corner does not necessarily mean a window will appear on another display.
 
-For the scrolling layout, a vertical stack is recommended; see [multiple displays with scrolling](/rift-docs/layouts/scrolling/#how-scrolling-works). The macOS arrangement can differ from your physical setup.
+For the scrolling layout, a vertical stack is recommended; see [multiple displays with scrolling](/layouts/scrolling/#how-scrolling-works). The macOS arrangement can differ from your physical setup.
 
 ### Choose a workspace mode
 
@@ -139,6 +139,6 @@ rift-cli execute display move-window --direction right
 rift-cli execute display move-workspace --direction right
 ```
 
-In per-display mode, moving a workspace moves its windows into the destination display's workspace at the same position and activates it. In global mode, the workspace itself moves to the destination display. Display commands also accept an index or UUID; see the [display command reference](/rift-docs/reference/cli/execute/display/).
+In per-display mode, moving a workspace moves its windows into the destination display's workspace at the same position and activates it. In global mode, the workspace itself moves to the destination display. Display commands also accept an index or UUID; see the [display command reference](/reference/cli/execute/display/).
 
-For trackpad gestures, place the pointer over the workspace you want to use. See [Trackpad gestures](/rift-docs/guides/window-management/#trackpad-gestures) for setup.
+For trackpad gestures, place the pointer over the workspace you want to use. See [Trackpad gestures](/guides/window-management/#trackpad-gestures) for setup.

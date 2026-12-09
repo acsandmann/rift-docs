@@ -23,7 +23,7 @@ New windows appear next to the current selection by default. `equalize_nodes = t
 
 ## Work with groups
 
-A group can contain windows and other groups. Use `ascend` to select the group containing the current window; moving or resizing the selection then affects the whole group. See [Window management](/rift-docs/guides/window-management/) and [Keybindings](/rift-docs/guides/window-management/#customize-keyboard-shortcuts) for controls.
+A group can contain windows and other groups. Use `ascend` to select the group containing the current window; moving or resizing the selection then affects the whole group. See [Window management](/guides/window-management/) and [Keybindings](/guides/window-management/#customize-keyboard-shortcuts) for controls.
 
 To append new windows at the end of the tree, add this field to your existing `[settings.layout.traditional]` table:
 
@@ -32,6 +32,6 @@ To append new windows at the end of the tree, add this field to your existing `[
 window_insertion_point = "end_of_tree"
 ```
 
-This overrides the layout-wide insertion setting only for Traditional. See the [layout reference](/rift-docs/reference/configuration/layouts/) for gaps and other shared options.
+This overrides the layout-wide insertion setting only for Traditional. See the [layout reference](/reference/configuration/layouts/) for gaps and other shared options.
 
-For a fixed primary area with supporting windows, try [Master-stack](/rift-docs/layouts/master-stack/).
+For a fixed primary area with supporting windows, try [Master-stack](/layouts/master-stack/).

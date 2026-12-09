@@ -17,7 +17,7 @@ Name a combination of modifier keys, such as Option + Shift, and reuse it in sho
 Use spaces around `+` when referencing a name: `main + H`.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -33,6 +33,6 @@ main = "Alt + Shift"
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/guides/window-management/#customize-keyboard-shortcuts">Keybindings guide</a></li>
-<li><a href="/rift-docs/reference/configuration/keybindings/">Keybinding reference</a></li>
+<li><a href="/guides/window-management/#customize-keyboard-shortcuts">Keybindings guide</a></li>
+<li><a href="/reference/configuration/keybindings/">Keybinding reference</a></li>
 </ul>

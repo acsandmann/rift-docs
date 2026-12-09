@@ -36,15 +36,15 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## `focus`
 
 <p>Focus a window by direction or by a specific window ID.</p>
-<pre class="apple-declaration"><code>rift-cli execute window focus [OPTIONS] [<a href="/rift-docs/reference/cli/#value-direction">DIRECTION</a>]</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute window focus [OPTIONS] [<a href="/reference/cli/#value-direction">DIRECTION</a>]</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>[<a href="/rift-docs/reference/cli/#value-direction">DIRECTION</a>]</code></dt><dd><p>Direction to focus (left, right, up, down).</p></dd></div>
+<div><dt><code>[<a href="/reference/cli/#value-direction">DIRECTION</a>]</code></dt><dd><p>Direction to focus (left, right, up, down).</p></dd></div>
 </dl>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--window-id &lt;<a href="/rift-docs/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Rift window ID as JSON (<code>{&quot;pid&quot;:123,&quot;idx&quot;:456}</code>) or debug text.</p></dd></div>
-<div><dt><code>--window-server-id &lt;<a href="/rift-docs/reference/cli/#value-window-server-id">WINDOW_SERVER_ID</a>&gt;</code></dt><dd><p>Optional macOS window server ID for the target window.</p></dd></div>
+<div><dt><code>--window-id &lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Rift window ID as JSON (<code>{&quot;pid&quot;:123,&quot;idx&quot;:456}</code>) or debug text.</p></dd></div>
+<div><dt><code>--window-server-id &lt;<a href="/reference/cli/#value-window-server-id">WINDOW_SERVER_ID</a>&gt;</code></dt><dd><p>Optional macOS window server ID for the target window.</p></dd></div>
 </dl>
 
 </section>
@@ -84,7 +84,7 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli execute window resize-grow [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--orientation &lt;<a href="/rift-docs/reference/cli/#value-orientation">ORIENTATION</a>&gt;</code></dt><dd><p>Axis to resize; smart chooses the nearest applicable split.</p><dl class="apple-meta"><div><dt>Default</dt><dd><code>horizontal</code></dd></div><div><dt>Values</dt><dd><code>horizontal</code>, <code>vertical</code>, <code>smart</code></dd></div></dl></dd></div>
+<div><dt><code>--orientation &lt;<a href="/reference/cli/#value-orientation">ORIENTATION</a>&gt;</code></dt><dd><p>Axis to resize; smart chooses the nearest applicable split.</p><dl class="apple-meta"><div><dt>Default</dt><dd><code>horizontal</code></dd></div><div><dt>Values</dt><dd><code>horizontal</code>, <code>vertical</code>, <code>smart</code></dd></div></dl></dd></div>
 </dl>
 
 </section>
@@ -97,7 +97,7 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli execute window resize-shrink [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--orientation &lt;<a href="/rift-docs/reference/cli/#value-orientation">ORIENTATION</a>&gt;</code></dt><dd><p>Axis to resize; smart chooses the nearest applicable split.</p><dl class="apple-meta"><div><dt>Default</dt><dd><code>horizontal</code></dd></div><div><dt>Values</dt><dd><code>horizontal</code>, <code>vertical</code>, <code>smart</code></dd></div></dl></dd></div>
+<div><dt><code>--orientation &lt;<a href="/reference/cli/#value-orientation">ORIENTATION</a>&gt;</code></dt><dd><p>Axis to resize; smart chooses the nearest applicable split.</p><dl class="apple-meta"><div><dt>Default</dt><dd><code>horizontal</code></dd></div><div><dt>Values</dt><dd><code>horizontal</code>, <code>vertical</code>, <code>smart</code></dd></div></dl></dd></div>
 </dl>
 
 </section>
@@ -123,7 +123,7 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli execute window close [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--window-id &lt;<a href="/rift-docs/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Optional window server ID; defaults to the focused window [aliases: --window-server-id].</p></dd></div>
+<div><dt><code>--window-id &lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Optional window server ID; defaults to the focused window [aliases: --window-server-id].</p></dd></div>
 </dl>
 
 </section>
@@ -131,6 +131,6 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/reference/cli/execute/">Execute overview</a></li>
-<li><a href="/rift-docs/reference/cli/">CLI overview</a></li>
+<li><a href="/reference/cli/execute/">Execute overview</a></li>
+<li><a href="/reference/cli/">CLI overview</a></li>
 </ul>

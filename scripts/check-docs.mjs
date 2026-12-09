@@ -18,8 +18,7 @@ function filesUnder(directory, ...suffixes) {
 
 function routeExists(target) {
   const clean = target.split('#')[0].split('?')[0];
-  if (!clean.startsWith('/rift-docs/')) return true;
-  const relative = clean.slice('/rift-docs/'.length);
+  const relative = clean.slice(1);
   if (!relative || relative.endsWith('/')) {
     const route = relative ? relative.slice(0, -1) : '';
     return ['.md', '.mdx'].some((extension) =>
@@ -85,7 +84,7 @@ for (const file of docs) {
   // Markdown links and the href attributes of generated reference markup.
   for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)|\bhref="([^"]+)"/g)) {
     const target = match[1] ?? match[2];
-    if (target.startsWith('/rift-docs/')) {
+    if (target.startsWith('/') && !target.startsWith('//')) {
       localLinks += 1;
       if (!routeExists(target)) errors.push(`${path.relative(root, file)} links to missing ${target}`);
     }
@@ -114,7 +113,7 @@ const generatedReferenceText = docs
   .map((file) => fs.readFileSync(file, 'utf8'))
   .join('\n');
 if (!generatedReferenceText.includes('<li data-variant="caution">Unavailable</li>')) errors.push('Generated reference does not mark unavailable settings');
-if (!/href="\/rift-docs\/reference\/configuration\/[a-z-]+\/#setting-/.test(generatedReferenceText)) errors.push('Generated reference does not link related settings');
+if (!/href="\/reference\/configuration\/[a-z-]+\/#setting-/.test(generatedReferenceText)) errors.push('Generated reference does not link related settings');
 
 const cliReference = filesUnder(path.join(contentRoot, 'reference/cli'), '.md')
   .map((file) => fs.readFileSync(file, 'utf8'))

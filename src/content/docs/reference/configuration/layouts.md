@@ -14,10 +14,10 @@ Generated from Rift v0.8.10-9-gf1108e66.
 
 Choose a default layout and tune spacing, insertion, and layout-specific behavior.
 
-Compare [layouts](/rift-docs/layouts/) before choosing a mode.
+Compare [layouts](/layouts/) before choosing a mode.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -50,7 +50,7 @@ Choose the default layout and set options shared by every layout. A layout-speci
 
 ### `mode`
 
-<p>Layout used for a workspace that does not match a <a href="/rift-docs/reference/configuration/virtual-workspaces/#virtual_workspacesworkspace_rules"><code>virtual_workspaces.workspace_rules</code></a> entry.</p>
+<p>Layout used for a workspace that does not match a <a href="/reference/configuration/virtual-workspaces/#virtual_workspacesworkspace_rules"><code>virtual_workspaces.workspace_rules</code></a> entry.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>text</dd></div><div><dt>Default</dt><dd><code>&quot;traditional&quot;</code></dd></div></dl>
 <p class="apple-label">Possible values</p>
 <ul class="apple-values"><li><code>traditional</code></li><li><code>bsp</code></li><li><code>stack</code></li><li><code>master_stack</code></li><li><code>scrolling</code></li><li><code>floating</code></li></ul>
@@ -76,7 +76,7 @@ Options specific to the Traditional tree layout.
 
 ### `window_insertion_point`
 
-<p>Override the layout-wide insertion point for Traditional. Leave it unset to inherit <a href="/rift-docs/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
+<p>Override the layout-wide insertion point for Traditional. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>next_to_selection</code> or <code>end_of_tree</code> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -109,7 +109,7 @@ Options specific to the BSP layout. Shared layout settings can still be set here
 
 ### `window_insertion_point`
 
-<p>Override the layout-wide insertion point for BSP. Leave it unset to inherit <a href="/rift-docs/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
+<p>Override the layout-wide insertion point for BSP. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>next_to_selection</code> or <code>end_of_tree</code> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -133,7 +133,7 @@ Options specific to the Stack layout.
 
 ### `window_insertion_point`
 
-<p>Override the layout-wide insertion point for Stack. Leave it unset to inherit <a href="/rift-docs/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
+<p>Override the layout-wide insertion point for Stack. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>next_to_selection</code> or <code>end_of_tree</code> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -166,7 +166,7 @@ Options specific to the Master-stack layout.
 
 ### `window_insertion_point`
 
-<p>Override the layout-wide insertion point for Master-stack. Leave it unset to inherit <a href="/rift-docs/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
+<p>Override the layout-wide insertion point for Master-stack. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>next_to_selection</code> or <code>end_of_tree</code> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -202,7 +202,7 @@ Options specific to the Master-stack layout.
 
 ### `new_window_placement`
 
-<p>Where to insert a new window after the master area is full. <code>master</code> puts it in the main area and moves an existing window to the stack; <code>stack</code> keeps it in the supporting area; <code>focused</code> uses the focused area. Rift maintains <a href="/rift-docs/reference/configuration/layouts/#setting-settings-layout-master_stack-master_count"><code>master_count</code></a>.</p>
+<p>Where to insert a new window after the master area is full. <code>master</code> puts it in the main area and moves an existing window to the stack; <code>stack</code> keeps it in the supporting area; <code>focused</code> uses the focused area. Rift maintains <a href="/reference/configuration/layouts/#setting-settings-layout-master_stack-master_count"><code>master_count</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>master</code> or <code>stack</code> or <code>focused</code></dd></div><div><dt>Default</dt><dd><code>&quot;master&quot;</code></dd></div></dl>
 
 </section>
@@ -239,7 +239,7 @@ Space between tiled windows and the screen edges, plus space between neighboring
 <dl class="apple-meta"><div><dt>Type</dt><dd>map of text to gap override tables</dd></div><div><dt>Default</dt><dd>Empty table</dd></div></dl>
 
 :::note
-Run <code>rift-cli query displays</code> and replace <code>YOUR-DISPLAY-UUID</code> with the display UUID. Set any of <code>top</code>, <code>bottom</code>, <code>left</code>, and <code>right</code> in an <a href="/rift-docs/reference/configuration/layouts/#settingslayoutgapsouter"><code>outer</code></a> table, or <code>horizontal</code> and <code>vertical</code> in an <a href="/rift-docs/reference/configuration/layouts/#settingslayoutgapsinner"><code>inner</code></a> table. Omitted values within an overridden group become <code>0</code>; omitting the entire group inherits the global group.
+Run <code>rift-cli query displays</code> and replace <code>YOUR-DISPLAY-UUID</code> with the display UUID. Set any of <code>top</code>, <code>bottom</code>, <code>left</code>, and <code>right</code> in an <a href="/reference/configuration/layouts/#settingslayoutgapsouter"><code>outer</code></a> table, or <code>horizontal</code> and <code>vertical</code> in an <a href="/reference/configuration/layouts/#settingslayoutgapsinner"><code>inner</code></a> table. Omitted values within an overridden group become <code>0</code>; omitting the entire group inherits the global group.
 :::
 
 <p class="apple-label">Example</p>
@@ -323,7 +323,7 @@ Space between neighboring tiled windows. Gap values must not be negative.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/layouts/">Compare layouts</a></li>
-<li><a href="/rift-docs/guides/layouts/">Adjust layouts</a></li>
-<li><a href="/rift-docs/reference/configuration/scrolling/">Scrolling settings</a></li>
+<li><a href="/layouts/">Compare layouts</a></li>
+<li><a href="/guides/layouts/">Adjust layouts</a></li>
+<li><a href="/reference/configuration/scrolling/">Scrolling settings</a></li>
 </ul>

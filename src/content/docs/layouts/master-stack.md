@@ -5,7 +5,7 @@ description: Keep a primary window beside a supporting group.
 
 Master-stack divides the tiled area into two parts. With multiple windows and the default settings, one occupies the left 60% and the others share the right side. The supporting “stack” is tiled; it does not overlap like the separate Stack layout.
 
-For example, keep an editor in the main area and terminals beside it. If you do not need a fixed main area, try [BSP](/rift-docs/layouts/bsp/).
+For example, keep an editor in the main area and terminals beside it. If you do not need a fixed main area, try [BSP](/layouts/bsp/).
 
 ## Set it up
 
@@ -38,4 +38,4 @@ The default `new_window_placement` is `master`. A new window enters the master a
 
 `master_ratio` accepts `0.05` through `0.95`. With the master on the left or right, it controls width; with the master on the top or bottom, it controls height. `master_count` must be at least `1`.
 
-For the full set of controls, including how windows are divided inside each area, see the [layout reference](/rift-docs/reference/configuration/layouts/).
+For the full set of controls, including how windows are divided inside each area, see the [layout reference](/reference/configuration/layouts/).

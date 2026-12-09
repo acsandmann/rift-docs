@@ -12,11 +12,11 @@
     "dev": "bun run generate && ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "bun run generate && bun run build:site",
     "build:site": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "rewrite-base": "node scripts/rewrite-built-base.mjs",
     "preview": "bun run generate && ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "check:rust": "bun run generate && node scripts/check-config-rust.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.5",
     "@astrojs/starlight": "^0.41.7",
     "astro": "^7.0.2",
     "starlight-blog": "0.29.0",

@@ -21,8 +21,8 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli query workspaces [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--space-id &lt;<a href="/rift-docs/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
-<div><dt><code>--display &lt;<a href="/rift-docs/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
+<div><dt><code>--space-id &lt;<a href="/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
+<div><dt><code>--display &lt;<a href="/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
 </dl>
 
 </section>
@@ -35,8 +35,8 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli query windows [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--space-id &lt;<a href="/rift-docs/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
-<div><dt><code>--display &lt;<a href="/rift-docs/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
+<div><dt><code>--space-id &lt;<a href="/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
+<div><dt><code>--display &lt;<a href="/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
 </dl>
 
 </section>
@@ -55,10 +55,10 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## `window`
 
 <p>Get information about a specific window.</p>
-<pre class="apple-declaration"><code>rift-cli query window &lt;<a href="/rift-docs/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></pre>
+<pre class="apple-declaration"><code>rift-cli query window &lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/rift-docs/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd></dd></div>
 </dl>
 
 </section>
@@ -80,9 +80,9 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli query layout [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--space-id &lt;<a href="/rift-docs/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
-<div><dt><code>--display &lt;<a href="/rift-docs/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
-<div><dt><code>--workspace-id &lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>Virtual workspace index; defaults to the active workspace.</p></dd></div>
+<div><dt><code>--space-id &lt;<a href="/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
+<div><dt><code>--display &lt;<a href="/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
+<div><dt><code>--workspace-id &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>Virtual workspace index; defaults to the active workspace.</p></dd></div>
 </dl>
 
 </section>
@@ -95,9 +95,9 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 <pre class="apple-declaration"><code>rift-cli query workspace-layout [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--space-id &lt;<a href="/rift-docs/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
-<div><dt><code>--display &lt;<a href="/rift-docs/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
-<div><dt><code>--workspace-id &lt;<a href="/rift-docs/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>--space-id &lt;<a href="/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
+<div><dt><code>--display &lt;<a href="/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
+<div><dt><code>--workspace-id &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
 </dl>
 
 </section>
@@ -123,6 +123,6 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/reference/cli/execute/">Execute commands</a></li>
-<li><a href="/rift-docs/reference/cli/subscribe/">Subscriptions</a></li>
+<li><a href="/reference/cli/execute/">Execute commands</a></li>
+<li><a href="/reference/cli/subscribe/">Subscriptions</a></li>
 </ul>

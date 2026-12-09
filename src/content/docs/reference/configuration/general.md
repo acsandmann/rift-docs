@@ -15,7 +15,7 @@ Generated from Rift v0.8.10-9-gf1108e66.
 Animation, focus behavior, Space activation, and hot reload.
 
 :::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
+Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
 :::
 
 <p class="apple-label">Example</p>
@@ -45,7 +45,7 @@ Global behavior shared by the active layout and the rest of Rift.
 
 ### `animation_duration`
 
-<p>Animation duration in seconds when <a href="/rift-docs/reference/configuration/general/#setting-settings-animate"><code>animate</code></a> is enabled. Must not be negative.</p>
+<p>Animation duration in seconds when <a href="/reference/configuration/general/#setting-settings-animate"><code>animate</code></a> is enabled. Must not be negative.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.3</code></dd></div></dl>
 
 </section>
@@ -92,7 +92,7 @@ Global behavior shared by the active layout and the rest of Rift.
 
 ### `mouse_hides_on_focus`
 
-<p>Hide the pointer after Rift changes the focused window. Rift also hides it after a pointer warp when <a href="/rift-docs/reference/configuration/general/#setting-settings-mouse_follows_focus"><code>mouse_follows_focus</code></a> is enabled.</p>
+<p>Hide the pointer after Rift changes the focused window. Rift also hides it after a pointer warp when <a href="/reference/configuration/general/#setting-settings-mouse_follows_focus"><code>mouse_follows_focus</code></a> is enabled.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 </section>
@@ -168,7 +168,7 @@ focus_follows_mouse_disable_hotkey = "Ctrl"
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/quick-start/">Quick start</a></li>
-<li><a href="/rift-docs/configuration/">Configuration guide</a></li>
-<li><a href="/rift-docs/guides/window-management/#customize-keyboard-shortcuts">Keybindings</a></li>
+<li><a href="/quick-start/">Quick start</a></li>
+<li><a href="/configuration/">Configuration guide</a></li>
+<li><a href="/guides/window-management/#customize-keyboard-shortcuts">Keybindings</a></li>
 </ul>

@@ -63,6 +63,6 @@ Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/rift-docs/installation/">Installation</a></li>
-<li><a href="/rift-docs/reference/cli/">CLI overview</a></li>
+<li><a href="/installation/">Installation</a></li>
+<li><a href="/reference/cli/">CLI overview</a></li>
 </ul>

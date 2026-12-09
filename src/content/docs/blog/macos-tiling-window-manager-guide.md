@@ -21,9 +21,9 @@ Snapping is usually an action you request for an individual window, such as movi
 
 ## Try it with Rift
 
-1. Follow the [installation instructions](/rift-docs/installation/), including the Accessibility permission and display setting.
+1. Follow the [installation instructions](/installation/), including the Accessibility permission and display setting.
 2. Open two windows and press Option + Z to activate tiling on the current Space.
 3. Use Option + H, J, K, and L to move focus between windows.
-4. Explore [layouts](/rift-docs/layouts/) and change settings once you know what you need.
+4. Explore [layouts](/layouts/) and change settings once you know what you need.
 
-If you prefer to start with one app at a time or one display, that is fine. Add shortcuts and rules gradually as you encounter repetitive work. The [troubleshooting guide](/rift-docs/guides/troubleshooting/) covers common setup problems.
+If you prefer to start with one app at a time or one display, that is fine. Add shortcuts and rules gradually as you encounter repetitive work. The [troubleshooting guide](/guides/troubleshooting/) covers common setup problems.
