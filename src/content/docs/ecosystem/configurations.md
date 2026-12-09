@@ -1,17 +1,31 @@
 ---
 title: Community configurations
-description: Shareable Rift configuration repositories and dotfiles.
+description: See how the Rift community sets up their desktops and share your own.
+tableOfContents: false
 ---
 
-No community configurations are listed yet. For a working starting point, use the [Quick start](/quick-start/) or copy the [bundled configuration](https://github.com/acsandmann/rift/blob/main/rift.default.toml).
+See how other Rift users arrange their desktops, from tiled terminals to custom workspace indicators.
 
-## Share yours
+## Community posts
 
-Open an [issue](https://github.com/acsandmann/rift-docs/issues) or pull request with:
+<figure class="apple-figure" data-frame>
+  <video controls playsinline preload="none" poster="/community/tahminator.webp" width="1440" height="936" aria-label="tahminator’s Rift setup: Tiled terminals over a mountain wallpaper">
+    <source src="/community/tahminator.mp4" type="video/mp4">
+    <a href="/community/tahminator.mp4">Download the setup video</a>
+  </video>
+  <figcaption>Posted by <strong><a href="https://github.com/tahminator">@tahminator</a></strong> · <a href="https://github.com/acsandmann/rift/discussions/226#discussioncomment-20248704">View original post</a> · <a href="https://github.com/tahminator/dotfiles">Dotfiles</a></figcaption>
+</figure>
 
-- the repository or dotfiles URL;
-- the Rift version it targets;
-- a short description of the workflow it supports; and
-- any required companion tools, such as SketchyBar or a launcher.
+<figure class="apple-figure" data-frame>
+  <video controls playsinline preload="none" poster="/community/unsecretised.webp" width="1440" height="936" aria-label="unsecretised’s Rift setup: A translucent editor with colored SketchyBar workspace indicators">
+    <source src="/community/unsecretised.mp4" type="video/mp4">
+    <a href="/community/unsecretised.mp4">Download the setup video</a>
+  </video>
+  <figcaption>Posted by <strong><a href="https://github.com/unsecretised">@unsecretised</a></strong> · <a href="https://github.com/acsandmann/rift/discussions/226#discussioncomment-15512922">View original post</a></figcaption>
+</figure>
 
-Include comments explaining unusual bindings and required tools. Remove secrets and replace machine-specific paths with documented placeholders.
+## Share your setup
+
+Post a screenshot or short recording. A link to your dotfiles helps others try your setup.
+
+<a class="sl-link-button primary not-content" href="https://github.com/acsandmann/rift/discussions/226">Share on GitHub <span aria-hidden="true">↗</span></a>

@@ -11,7 +11,7 @@ tableOfContents:
 
 Display/mouse commands. All commands act on the running Rift instance.
 
-Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
+Generated from `rift-cli` at `v0.8.11-12-ga4b77620`.
 
 <section class="apple-entry">
 

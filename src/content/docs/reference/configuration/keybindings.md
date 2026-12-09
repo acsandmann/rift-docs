@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.10-9-gf1108e66.
+Generated from Rift v0.8.11-12-ga4b77620.
 -->
 
 Assign keyboard shortcuts to Rift commands in the `[keys]` table.

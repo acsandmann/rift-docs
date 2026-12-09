@@ -11,7 +11,7 @@ const prefixContentUrls = {
   element: {
     filter: ['a', 'img', 'source', 'video'],
     visit(node, context) {
-      for (const attribute of ['href', 'src']) {
+      for (const attribute of ['href', 'src', 'poster']) {
         const url = node.properties?.[attribute];
         if (typeof url === 'string' && /^\/(?!\/)/.test(url)) {
           context.setProperty(node, attribute, `${base}${url}`);
@@ -21,7 +21,7 @@ const prefixContentUrls = {
   },
   raw(node) {
     // The generated reference also includes links written as HTML.
-    const value = node.value.replace(/(\s(?:href|src)\s*=\s*["'])\/(?!\/)/g, `$1${base}/`);
+    const value = node.value.replace(/(\s(?:href|src|poster)\s*=\s*["'])\/(?!\/)/g, `$1${base}/`);
     if (value !== node.value) return { type: 'raw', value };
   },
 };
@@ -31,6 +31,7 @@ export default defineConfig({
   base: base || '/',
   markdown: { processor: satteri({ hastPlugins: base ? [prefixContentUrls] : [] }) },
   redirects: {
+    '/ecosystem/plugins/': `${base}/ecosystem/integrations/`,
     '/guides/keybindings/': `${base}/guides/window-management/#customize-keyboard-shortcuts`,
     '/guides/gestures/': `${base}/guides/window-management/#trackpad-gestures`,
     '/guides/multiple-displays/': `${base}/guides/workspaces/#multiple-displays`,
@@ -74,7 +75,6 @@ export default defineConfig({
         label: 'Ecosystem',
         collapsed: true,
         items: [
-          { label: 'Plugins', slug: 'ecosystem/plugins' },
           { label: 'Integrations', slug: 'ecosystem/integrations' },
           { label: 'Community configurations', slug: 'ecosystem/configurations' },
         ],
