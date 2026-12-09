@@ -10,9 +10,183 @@ Rift's release notes, newest first. Each entry links back to its original [GitHu
 
 <section class="apple-entry">
 
+## v0.8.11
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-12-07T13:40:54Z">December 7, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">405</dd></div></dl>
+
+### Changes
+* fix: activate empty displays when switching monitors (<a href="https://github.com/acsandmann/rift/issues/741">#741</a>) <a href="https://github.com/acsandmann/rift/commit/82e09600"><code>82e09600</code></a>
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.11">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.11/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.10...v0.8.11">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.10
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-12-07T04:10:44Z">December 7, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">132</dd></div></dl>
+
+### Changes
+* feat: drag with mod to resize <a href="https://github.com/acsandmann/rift/commit/7e8ac770"><code>7e8ac770</code></a>
+* perf: skip startup KVO watches for background apps and expire launch watches after 15s <a href="https://github.com/acsandmann/rift/commit/e0775be7"><code>e0775be7</code></a>
+* perf: malloc_zone_pressure_relief after mission control close <a href="https://github.com/acsandmann/rift/commit/0f34880c"><code>0f34880c</code></a>
+* perf: reduce parked mission control and wallpaper resolution <a href="https://github.com/acsandmann/rift/commit/3ab8d74d"><code>3ab8d74d</code></a>
+* fix: align overview exit previews with resized windows <a href="https://github.com/acsandmann/rift/commit/de229d29"><code>de229d29</code></a>
+* perf: reduce Overview cache memory by storing previews in NV12 <a href="https://github.com/acsandmann/rift/commit/2c3b95b0"><code>2c3b95b0</code></a>
+* perf: reduce actor configuration allocations <a href="https://github.com/acsandmann/rift/commit/c8ca7966"><code>c8ca7966</code></a>
+* perf: defer IPC event dispatch allocation <a href="https://github.com/acsandmann/rift/commit/4cdd7dfb"><code>4cdd7dfb</code></a>
+* fix: reclaim retired accessibility subscriptions <a href="https://github.com/acsandmann/rift/commit/93565e83"><code>93565e83</code></a>
+* fix: release application observers and process exit watches <a href="https://github.com/acsandmann/rift/commit/d962adcc"><code>d962adcc</code></a>
+* fix: preserve native tab visibility and focus across workspace switches (<a href="https://github.com/acsandmann/rift/issues/739">#739</a>) <a href="https://github.com/acsandmann/rift/commit/7f2b0569"><code>7f2b0569</code></a>
+* refactor: reduce Reactor query and wake recovery allocations <a href="https://github.com/acsandmann/rift/commit/69338224"><code>69338224</code></a>
+* refactor: simplify Space reconciliation and trim redundant tests <a href="https://github.com/acsandmann/rift/commit/c99569a1"><code>c99569a1</code></a>
+* refactor: use typed Settings edits and simplify Reactor diagnostics <a href="https://github.com/acsandmann/rift/commit/519faf4d"><code>519faf4d</code></a>
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.10">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.10/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.9...v0.8.10">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.9
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-12-03T21:54:26Z">December 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">430</dd></div></dl>
+
+### Changes
+* feat: optionally switch back after closing a workspace's last window (<a href="https://github.com/acsandmann/rift/issues/736">#736</a>) <a href="https://github.com/acsandmann/rift/commit/34dd4850"><code>34dd4850</code></a>
+* fix: click-through overlays with a dialog subrole no longer pause focus-follows-mouse <a href="https://github.com/acsandmann/rift/commit/bdcc1c09"><code>bdcc1c09</code></a>
+* fix: do not double axraise <a href="https://github.com/acsandmann/rift/commit/84002c29"><code>84002c29</code></a>
+* fix: refresh overview wallpaper cache on appearance changes (<a href="https://github.com/acsandmann/rift/issues/737">#737</a>) <a href="https://github.com/acsandmann/rift/commit/dc5ea53d"><code>dc5ea53d</code></a>
+* test: don't require an exact width for single-digit labels (<a href="https://github.com/acsandmann/rift/issues/735">#735</a>) <a href="https://github.com/acsandmann/rift/commit/2d9413c0"><code>2d9413c0</code></a>
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.9">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.9/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.8...v0.8.9">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.8
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-12-01T03:17:32Z">December 1, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">496</dd></div></dl>
+
+### Changes
+* feat: match app rules against initial window size <a href="https://github.com/acsandmann/rift/commit/f3360caa"><code>f3360caa</code></a>
+* feat: add an opt-out for focus-driven workspace switching (<a href="https://github.com/acsandmann/rift/issues/724">#724</a>) <a href="https://github.com/acsandmann/rift/commit/992b3dc1"><code>992b3dc1</code></a>
+* fix: don't switch workspace when closing a window or visiting an empty one (<a href="https://github.com/acsandmann/rift/issues/727">#727</a>) <a href="https://github.com/acsandmann/rift/commit/54284521"><code>54284521</code></a>
+* feat: plain text menu bar style showing only the current workspace (<a href="https://github.com/acsandmann/rift/issues/654">#654</a>) <a href="https://github.com/acsandmann/rift/commit/b40364d6"><code>b40364d6</code></a>
+* feat: add opt-in restore to the active workspace <a href="https://github.com/acsandmann/rift/commit/b19820ab"><code>b19820ab</code></a>
+* fix: accept apps that refuse AXRaise <a href="https://github.com/acsandmann/rift/commit/46c33551"><code>46c33551</code></a>
+* fix: after resizing past a window's minimum size, resizing back works on the first press (<a href="https://github.com/acsandmann/rift/issues/728">#728</a>) <a href="https://github.com/acsandmann/rift/commit/7f660017"><code>7f660017</code></a>
+* fix: settings text commits via cgs 0.5.5 <a href="https://github.com/acsandmann/rift/commit/a794da9f"><code>a794da9f</code></a>
+* fix(master_stack): hiding or minimizing the master window makes master-stack layout just stack (<a href="https://github.com/acsandmann/rift/issues/719">#719</a>) <a href="https://github.com/acsandmann/rift/commit/9bfb0581"><code>9bfb0581</code></a>
+* fix: resize hidden windows to their tiles when parking them (<a href="https://github.com/acsandmann/rift/issues/726">#726</a>) <a href="https://github.com/acsandmann/rift/commit/c9f98532"><code>c9f98532</code></a>
+* feat: disable wrap around in mission control hotkeys (<a href="https://github.com/acsandmann/rift/issues/725">#725</a>) <a href="https://github.com/acsandmann/rift/commit/51e856a5"><code>51e856a5</code></a>
+* fix: mission control window selection close smoothening <a href="https://github.com/acsandmann/rift/commit/36c4c999"><code>36c4c999</code></a>
+
+### Contributors
+* <a href="https://github.com/0bkoi">@0bkoi</a> made their first contribution in https://github.com/acsandmann/rift/pull/726
+* <a href="https://github.com/abrosimov">@abrosimov</a> made their first contribution in https://github.com/acsandmann/rift/pull/724
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.8">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.8/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.7...v0.8.8">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.7
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-28T04:24:21Z">November 28, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">458</dd></div></dl>
+
+### Changes
+* fix: skip_empty ignores min/hidden <a href="https://github.com/acsandmann/rift/commit/ed7f2f38"><code>ed7f2f38</code></a>
+* fix: replace activation waits with latest-intent focus (<a href="https://github.com/acsandmann/rift/issues/721">#721</a>) <a href="https://github.com/acsandmann/rift/commit/e9c9400e"><code>e9c9400e</code></a>
+* fix: apply floating window options with a single active space (<a href="https://github.com/acsandmann/rift/issues/710">#710</a>) <a href="https://github.com/acsandmann/rift/commit/2d28eac6"><code>2d28eac6</code></a>
+* fix: only select main window for tileable windows (<a href="https://github.com/acsandmann/rift/issues/720">#720</a>) <a href="https://github.com/acsandmann/rift/commit/02d87978"><code>02d87978</code></a>
+* perf: reduce rendering from parked workspace windows <a href="https://github.com/acsandmann/rift/commit/b71a6963"><code>b71a6963</code></a>
+* feat: optionally exit fullscreen on directional focus (<a href="https://github.com/acsandmann/rift/issues/711">#711</a>) <a href="https://github.com/acsandmann/rift/commit/cbbe930b"><code>cbbe930b</code></a>
+* feat: show config error on start before exiting <a href="https://github.com/acsandmann/rift/commit/660f0ef0"><code>660f0ef0</code></a>
+* fix: potential launch agent race <a href="https://github.com/acsandmann/rift/commit/02477d93"><code>02477d93</code></a>
+* fix: keep AX observer retries on the owning run loop and cancel stale retries <a href="https://github.com/acsandmann/rift/commit/eea32edf"><code>eea32edf</code></a>
+* perf: coalesce superseded stackline geometry updates <a href="https://github.com/acsandmann/rift/commit/066d0558"><code>066d0558</code></a>
+* perf: batch drag-preview geometry and opacity updates <a href="https://github.com/acsandmann/rift/commit/b463adb4"><code>b463adb4</code></a>
+* feat: optional aspect aware bsp splitting <a href="https://github.com/acsandmann/rift/commit/5a17e29b"><code>5a17e29b</code></a>
+* feat: preserve insertion order during burst <a href="https://github.com/acsandmann/rift/commit/d99557df"><code>d99557df</code></a>
+* fix: admit thin windows <a href="https://github.com/acsandmann/rift/commit/d0610e87"><code>d0610e87</code></a>
+* perf: reduce Overview memory retention <a href="https://github.com/acsandmann/rift/commit/24188ae7"><code>24188ae7</code></a>
+* perf: animation scheduling <a href="https://github.com/acsandmann/rift/commit/88d24c24"><code>88d24c24</code></a>
+* fix: open the overview at once over an empty workspace (<a href="https://github.com/acsandmann/rift/issues/715">#715</a>) <a href="https://github.com/acsandmann/rift/commit/f53d038d"><code>f53d038d</code></a>
+* feat: cyclic navigation in master stack layout (<a href="https://github.com/acsandmann/rift/issues/706">#706</a>) <a href="https://github.com/acsandmann/rift/commit/d8b83aba"><code>d8b83aba</code></a>
+* fix: ghost tiles after restore (<a href="https://github.com/acsandmann/rift/issues/663">#663</a>) <a href="https://github.com/acsandmann/rift/commit/f08825a4"><code>f08825a4</code></a>
+* fix: mission control background when multi display (<a href="https://github.com/acsandmann/rift/issues/703">#703</a>) <a href="https://github.com/acsandmann/rift/commit/2f9e8062"><code>2f9e8062</code></a>
+* fix: a drag drops on the display under the pointer, for native drags too (<a href="https://github.com/acsandmann/rift/issues/709">#709</a>) <a href="https://github.com/acsandmann/rift/commit/c12631bd"><code>c12631bd</code></a>
+* fix: a window's size constraints last as long as the window (<a href="https://github.com/acsandmann/rift/issues/707">#707</a>) <a href="https://github.com/acsandmann/rift/commit/f6847f70"><code>f6847f70</code></a>
+* fix: stop tests from reading the live window server (<a href="https://github.com/acsandmann/rift/issues/708">#708</a>) <a href="https://github.com/acsandmann/rift/commit/2509ca8c"><code>2509ca8c</code></a>
+
+### Contributors
+* <a href="https://github.com/michaelglass">@michaelglass</a> made their first contribution in https://github.com/acsandmann/rift/pull/708
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.7">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.7/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.6...v0.8.7">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.6
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-22T02:19:51Z">November 22, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">712</dd></div></dl>
+
+### Changes
+* feat: overview hotkey page, fit to workspace(s), hide toolbar (<a href="https://github.com/acsandmann/rift/issues/701">#701</a>) <a href="https://github.com/acsandmann/rift/commit/9a81408a"><code>9a81408a</code></a>
+* fix: eui not being set sometimes for pos only moves <a href="https://github.com/acsandmann/rift/commit/46edf9a3"><code>46edf9a3</code></a>
+* fix: tears in scrolling animation <a href="https://github.com/acsandmann/rift/commit/17a3c021"><code>17a3c021</code></a>
+* fix: reveal the surviving scrolling column after AX invalidation (<a href="https://github.com/acsandmann/rift/issues/705">#705</a>) <a href="https://github.com/acsandmann/rift/commit/f168b6c6"><code>f168b6c6</code></a> <a href="https://github.com/acsandmann/rift/commit/bafcc444"><code>bafcc444</code></a>
+* chore: centralize window admission (<a href="https://github.com/acsandmann/rift/issues/702">#702</a>) <a href="https://github.com/acsandmann/rift/commit/663c8eff"><code>663c8eff</code></a>
+* chore: single commit eventoutcome (<a href="https://github.com/acsandmann/rift/issues/700">#700</a>) <a href="https://github.com/acsandmann/rift/commit/7d0e5e3b"><code>7d0e5e3b</code></a>
+* chore: layout system rework (<a href="https://github.com/acsandmann/rift/issues/688">#688</a>) <a href="https://github.com/acsandmann/rift/commit/eb14120b"><code>eb14120b</code></a>
+* fix: write eui for pos moves (<a href="https://github.com/acsandmann/rift/issues/695">#695</a>) <a href="https://github.com/acsandmann/rift/commit/5bd25641"><code>5bd25641</code></a>
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.6">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.6/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.5...v0.8.6">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.5
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-18T23:39:56Z">November 18, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">394</dd></div></dl>
+
+### Changes
+* fix: preserve workspace catalogs when native desktops close (<a href="https://github.com/acsandmann/rift/issues/691">#691</a>) <a href="https://github.com/acsandmann/rift/commit/9bbe8fe0"><code>9bbe8fe0</code></a>
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.5">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.5/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.4...v0.8.5">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
+## v0.8.4
+
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-18T17:24:40Z">November 18, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">83</dd></div></dl>
+
+### Changes
+* fix: prevent duplicate workspaces on single-display desktop changes (<a href="https://github.com/acsandmann/rift/issues/691">#691</a>) <a href="https://github.com/acsandmann/rift/commit/48f5bbe0"><code>48f5bbe0</code></a>
+* fix: follow the sole admitted window when AXMainWindow is missing (<a href="https://github.com/acsandmann/rift/issues/690">#690</a>) <a href="https://github.com/acsandmann/rift/commit/f2f96e56"><code>f2f96e56</code></a>
+* fix: honor `manage = true` for AXDialog windows (<a href="https://github.com/acsandmann/rift/issues/684">#684</a>) <a href="https://github.com/acsandmann/rift/commit/165e29a5"><code>165e29a5</code></a>
+* fix(focus): ignore nonactivating attached hover blockers <a href="https://github.com/acsandmann/rift/commit/ecdee64e"><code>ecdee64e</code></a>
+* fix: ignore source display when wrapping to nextdisplay <a href="https://github.com/acsandmann/rift/commit/fbf4bb6b"><code>fbf4bb6b</code></a>
+* perf: mission control open/close <a href="https://github.com/acsandmann/rift/commit/8d937711"><code>8d937711</code></a>
+* feat: seed workspaces on displays in global mode <a href="https://github.com/acsandmann/rift/commit/b2f93252"><code>b2f93252</code></a>
+
+<p class="apple-meta"><a href="https://github.com/acsandmann/rift/releases/tag/v0.8.4">GitHub release</a><a href="https://github.com/acsandmann/rift/blob/v0.8.4/rift.default.toml">Default config</a><a href="https://github.com/acsandmann/rift/compare/v0.8.3...v0.8.4">Compare changes</a></p>
+
+</section>
+
+<section class="apple-entry">
+
 ## v0.8.3
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-16T02:48:23Z">November 16, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">249</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-16T02:48:23Z">November 16, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 2 release assets">451</dd></div></dl>
 
 ### Changes
 * feat: bundle rift as .App <a href="https://github.com/acsandmann/rift/commit/92e086d3"><code>92e086d3</code></a>
@@ -31,7 +205,7 @@ Rift's release notes, newest first. Each entry links back to its original [GitHu
 
 ## v0.8.2
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-13T04:27:42Z">November 13, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">390</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-13T04:27:42Z">November 13, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">395</dd></div></dl>
 
 ### Changes
 * fix: dont run space creation logic for non user/fullscreen spaces <a href="https://github.com/acsandmann/rift/commit/4ae023ea"><code>4ae023ea</code></a>
@@ -61,7 +235,7 @@ Rift's release notes, newest first. Each entry links back to its original [GitHu
 
 ## v0.8.1
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-10T00:57:00Z">November 10, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">266</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-10T00:57:00Z">November 10, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">279</dd></div></dl>
 
 ### Changes
 * fix: dont show drag/drop preview for windows arent being tiled <a href="https://github.com/acsandmann/rift/commit/8088ebc3"><code>8088ebc3</code></a>
@@ -80,7 +254,7 @@ Rift's release notes, newest first. Each entry links back to its original [GitHu
 
 ## v0.8.0
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-08T00:08:36Z">November 8, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">326</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-11-08T00:08:36Z">November 8, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">327</dd></div></dl>
 
 ### Changes
 rift 0.8.0 introduces shared workspaces across all connected displays by default, making multi-display setups simpler and more intuitive.
@@ -128,7 +302,7 @@ now for rift's regular changelog:
 
 ## v0.7.2
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-10-29T00:01:59Z">October 29, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">846</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-10-29T00:01:59Z">October 29, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">879</dd></div></dl>
 
 ### Changes
 * feat: ui cleanup and beautification <a href="https://github.com/acsandmann/rift/commit/c35a4f88"><code>c35a4f88</code></a>
@@ -190,7 +364,7 @@ now for rift's regular changelog:
 
 ## v0.7.0
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-10-15T23:12:29Z">October 15, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">812</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-10-15T23:12:29Z">October 15, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">814</dd></div></dl>
 
 ### Changes
 * native tab support! rift now handles native macos tabs in apps like finder and ghostty with no problem
@@ -301,7 +475,7 @@ now, for the regularly scheduled programing:
 
 ## v0.6.4
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-10-03T00:21:57Z">October 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">126</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-10-03T00:21:57Z">October 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">127</dd></div></dl>
 
 ### Changes
 * feat: sort windows by layout in query <a href="https://github.com/acsandmann/rift/commit/3ef20d43"><code>3ef20d43</code></a>
@@ -394,7 +568,7 @@ This update releases a completely new Mission Control and scrolling layout. They
 
 ## v0.6.0
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-23T19:37:57Z">September 23, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">238</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-23T19:37:57Z">September 23, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">240</dd></div></dl>
 
 ### Changes
 * fix: make focus_display focus_desktop_if_active_workspace_empty (<a href="https://github.com/acsandmann/rift/issues/516">#516</a>) <a href="https://github.com/acsandmann/rift/commit/3eceac1"><code>3eceac1</code></a>
@@ -415,7 +589,7 @@ This update releases a completely new Mission Control and scrolling layout. They
 
 ## v0.5.10
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-19T00:13:54Z">September 19, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">568</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-19T00:13:54Z">September 19, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">570</dd></div></dl>
 
 ### Changes
 * fix: apply a rule's focus only when the window is placed (<a href="https://github.com/acsandmann/rift/issues/507">#507</a>) <a href="https://github.com/acsandmann/rift/commit/445f31d"><code>445f31d</code></a>
@@ -438,7 +612,7 @@ This update releases a completely new Mission Control and scrolling layout. They
 
 ## v0.5.9
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-16T13:44:18Z">September 16, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">223</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-16T13:44:18Z">September 16, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">225</dd></div></dl>
 
 ### Changes
 * feat: move-workspace-to-display (<a href="https://github.com/acsandmann/rift/issues/314">#314</a>) <a href="https://github.com/acsandmann/rift/commit/52b2846"><code>52b2846</code></a>
@@ -460,7 +634,7 @@ This update releases a completely new Mission Control and scrolling layout. They
 
 ## v0.5.8.1
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-11T00:55:10Z">September 11, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">321</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-11T00:55:10Z">September 11, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">324</dd></div></dl>
 
 _No release notes were provided._
 
@@ -485,7 +659,7 @@ _No release notes were provided._
 
 ## v0.5.7
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-09T22:00:35Z">September 9, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">117</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-09T22:00:35Z">September 9, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">119</dd></div></dl>
 
 ### Changes
 * fix: memory leaks in ipc <a href="https://github.com/acsandmann/rift/commit/be3bbea"><code>be3bbea</code></a>
@@ -506,7 +680,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.6
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-06T20:35:40Z">September 6, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">238</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-06T20:35:40Z">September 6, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">240</dd></div></dl>
 
 ### Changes
 * fix: only rerun title rule <a href="https://github.com/acsandmann/rift/commit/556b7ad"><code>556b7ad</code></a>
@@ -539,7 +713,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.5-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-01T01:02:31Z">September 1, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">329</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-09-01T01:02:31Z">September 1, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">331</dd></div></dl>
 
 ### Changes
 * fix: warp cursor to the focused window on focus_display <a href="https://github.com/acsandmann/rift/commit/b67cf2e"><code>b67cf2e</code></a>
@@ -559,7 +733,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.4-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-08-31T20:39:20Z">August 31, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">25</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-08-31T20:39:20Z">August 31, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">27</dd></div></dl>
 
 ### Changes
 * fix: duplication of child windows (<a href="https://github.com/acsandmann/rift/issues/462">#462</a>) <a href="https://github.com/acsandmann/rift/commit/f9b152d"><code>f9b152d</code></a>
@@ -600,7 +774,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.3-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-08-04T01:27:41Z">August 4, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">805</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-08-04T01:27:41Z">August 4, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">809</dd></div></dl>
 
 ### Changes
 * feat: more app rule fields (<a href="https://github.com/acsandmann/rift/issues/375">#375</a>) <a href="https://github.com/acsandmann/rift/commit/6c64d8b"><code>6c64d8b</code></a>
@@ -621,7 +795,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.2-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-08-03T14:28:21Z">August 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">57</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-08-03T14:28:21Z">August 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">59</dd></div></dl>
 
 ### Changes
 * fix: make animations respect config (<a href="https://github.com/acsandmann/rift/issues/432">#432</a>) <a href="https://github.com/acsandmann/rift/commit/3185d1c"><code>3185d1c</code></a>
@@ -659,7 +833,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.1-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-07-23T16:01:55Z">July 23, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">349</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-07-23T16:01:55Z">July 23, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">351</dd></div></dl>
 
 ### Changes
 * fix: smarter restoration <a href="https://github.com/acsandmann/rift/commit/f2a2e56"><code>f2a2e56</code></a>  <a href="https://github.com/acsandmann/rift/commit/b47bb75"><code>b47bb75</code></a>
@@ -676,7 +850,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.5.0-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-07-22T22:02:04Z">July 22, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">74</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-07-22T22:02:04Z">July 22, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">76</dd></div></dl>
 
 ### Changes
 * fix: app kvo observers <a href="https://github.com/acsandmann/rift/commit/023cd33"><code>023cd33</code></a>
@@ -701,7 +875,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.4.4-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-07-13T19:18:08Z">July 13, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">349</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-07-13T19:18:08Z">July 13, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">351</dd></div></dl>
 
 ### Changes
 * feat: consume_and_expel (<a href="https://github.com/acsandmann/rift/issues/373">#373</a>) <a href="https://github.com/acsandmann/rift/commit/2933c3e"><code>2933c3e</code></a>
@@ -723,7 +897,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.4.3-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-06-15T17:00:47Z">June 15, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">659</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-06-15T17:00:47Z">June 15, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">661</dd></div></dl>
 
 **Whats Changed**
 * feat: async animations <a href="https://github.com/acsandmann/rift/commit/1852328"><code>1852328</code></a>
@@ -743,7 +917,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.4.2-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-06-14T20:36:10Z">June 14, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">79</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-06-14T20:36:10Z">June 14, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">81</dd></div></dl>
 
 ### Changes
 * fix: stop floating window ping-pong across displays <a href="https://github.com/acsandmann/rift/commit/2f0b55d"><code>2f0b55d</code></a>
@@ -773,7 +947,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.4.1-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-05-15T19:20:04Z">May 15, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">960</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-05-15T19:20:04Z">May 15, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">962</dd></div></dl>
 
 ### Changes
 * fix: stabilize cross-display drag snapback by <a href="https://github.com/leokeba">@leokeba</a> in https://github.com/acsandmann/rift/pull/310
@@ -804,7 +978,7 @@ After over a year of being out in the open, rift now has a docs site! Check it o
 
 ## v0.4.0
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-03-03T13:44:57Z">March 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">1,487</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-03-03T13:44:57Z">March 3, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">1,488</dd></div></dl>
 
 ### Changes
 * feat: stack layout <a href="https://github.com/acsandmann/rift/commit/50b50b3"><code>50b50b3</code></a>
@@ -997,7 +1171,7 @@ Window's in IPC payloads now have the proper bundle_id and the value that it use
 
 ## v0.3.9-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-01-30T22:47:57Z">January 30, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">525</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2026-01-30T22:47:57Z">January 30, 2026</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">527</dd></div></dl>
 
 ### Changes
 * feat: master/stack layout engine (<a href="https://github.com/acsandmann/rift/issues/249">#249</a>) <a href="https://github.com/acsandmann/rift/commit/c0f63ec"><code>c0f63ec</code></a>
@@ -1599,7 +1773,7 @@ emergency fix for pathfinding in service builder
 
 ## v0.0.1-beta
 
-<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2025-10-15T00:59:19Z">October 15, 2025</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">9</dd></div></dl>
+<dl class="apple-meta"><div><dt>Released</dt><dd><time datetime="2025-10-15T00:59:19Z">October 15, 2025</time></dd></div><div><dt>Downloads</dt><dd title="Across 1 release asset">10</dd></div></dl>
 
 rifts first release, and also a test
 

@@ -95,6 +95,14 @@ export default defineConfig({
     editLink: { baseUrl: 'https://github.com/acsandmann/rift-docs/edit/main/' },
     plugins: [
       starlightBlog({ navigation: 'none', metrics: { readingTime: true } }),
+      {
+        name: 'rift-hide-rss-social-link',
+        hooks: {
+          'config:setup'({ config, updateConfig }) {
+            updateConfig({ social: config.social?.filter(({ icon }) => icon !== 'rss') });
+          },
+        },
+      },
       starlightThemeApple({
         nav: [
           { label: 'Install', link: '/installation/' },
