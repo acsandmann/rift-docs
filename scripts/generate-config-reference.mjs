@@ -344,7 +344,7 @@ function markdownGroup(title, prefix, version) {
       : '';
     const unavailable = /currently has no effect\.?$/i.test(r.description);
     const availability = unavailable ? '<ul class="apple-availability"><li data-variant="caution">Unavailable</li></ul>\n' : '';
-    const description = unavailable ? 'Reserved for future use.' : inlineHtml(r.description, r.path, knownPaths);
+    const description = unavailable ? 'Accepted for compatibility with existing configs.' : inlineHtml(r.description, r.path, knownPaths);
     const defaultMeta = r.value === undefined
       ? metadataHtml('Requirement', 'Required')
       : metadataHtml('Default', defaultText);
@@ -401,7 +401,8 @@ function markdownGroup(title, prefix, version) {
     const [, label, href] = link.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     return { label, href };
   }))}` : '';
-  return `<!--\nGENERATED FILE. Do not edit directly.\nGenerated from Rift ${version}.\n-->\n\n${[intro, appRuleIntro, commandNotes, content.join('\n\n'), related].filter(Boolean).join('\n\n')}`;
+  const details = group.details?.join('\n');
+  return `<!--\nGENERATED FILE. Do not edit directly.\nGenerated from Rift ${version}.\n-->\n\n${[intro, appRuleIntro, commandNotes, content.join('\n\n'), details, related].filter(Boolean).join('\n\n')}`;
 }
 let version = process.env.RIFT_REF || 'the checked-out Rift source';
 try { version = process.env.RIFT_REF || execFileSync('git', ['-C', riftRoot, 'describe', '--tags', '--always', '--dirty'], { encoding: 'utf8' }).trim(); } catch {}

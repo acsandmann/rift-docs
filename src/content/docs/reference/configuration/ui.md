@@ -14,7 +14,7 @@ Generated from Rift v0.8.10-9-gf1108e66.
 
 Optional indicators for the menu bar, stack line, and Mission Control.
 
-All three features are disabled by default.
+The bundled config enables the stack line and disables the menu bar indicator and Mission Control.
 
 :::note[Examples are config fragments]
 Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/rift-docs/quick-start/).
@@ -33,7 +33,7 @@ active_label = "name"
 
 ## `[settings.ui]`
 
-Optional visual indicators. All UI helpers are disabled by default.
+Settings for Rift's visual indicators and workspace overview.
 
 <p class="apple-label">Table</p>
 
@@ -47,6 +47,10 @@ Show workspace status in the macOS menu bar.
 
 <p>Enable the menu bar workspace indicator.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
+
+:::note
+The bundled config sets this to <code>false</code>, and omitting the whole <a href="/rift-docs/reference/configuration/ui/#settingsuimenu_bar"><code>[settings.ui.menu_bar]</code></a> table also leaves the indicator off. When you include the table without <a href="/rift-docs/reference/configuration/ui/#setting-settings-ui-menu_bar-enabled"><code>enabled</code></a>, the field defaults to <code>true</code>.
+:::
 
 </section>
 
@@ -176,12 +180,8 @@ hover = "click"
 
 ### `thickness`
 
-<p>Thickness of the stack-line indicator in points.</p>
+<p>Thickness of the stack-line indicator in points. Must be at least 20.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>28</code></dd></div></dl>
-
-:::note
-Omitting the entire containing table gives <code>0</code> instead.
-:::
 
 </section>
 
@@ -191,10 +191,6 @@ Omitting the entire containing table gives <code>0</code> instead.
 
 <p>Distance from the window edge to the indicator, in macOS points.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0</code></dd></div></dl>
-
-:::note
-Omitting the entire containing table gives <code>0</code> instead.
-:::
 
 </section>
 

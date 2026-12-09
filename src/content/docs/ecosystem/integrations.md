@@ -19,6 +19,22 @@ rift-cli execute window focus left
 
 The [generated CLI reference](/rift-docs/reference/cli/) provides query and execute examples plus every command and option in the checked-out release.
 
+## Status bars
+
+### StableBar
+
+[StableBar](https://stablebar.app) is a native macOS menu bar with a built-in Rift workspace widget. Rift support was added in StableBar 0.12.0. The widget displays workspaces per display, lets you switch workspaces and focus windows, and supports dragging a window to another workspace on the same display.
+
+1. On an Apple silicon Mac running macOS 14 or later, install StableBar with `brew install --cask stablebar` or download the DMG from [StableBar's releases](https://github.com/stablebox/StableBar/releases).
+2. Make sure `rift-cli` is on your login shell's `PATH`. Activate Rift on the macOS Space you want to manage with `Alt + Z` (the default shortcut) or `rift-cli execute space toggle-activated`.
+3. Select Rift as StableBar's workspace source and add the Workspaces widget. See [StableBar's Rift setup guide](https://github.com/stablebox/StableBar/blob/main/docs/widgets.md#rift-workspaces).
+
+StableBar subscribes to Rift events directly, so it works without a `run_on_start` hook.
+
+### SketchyBar
+
+[SketchyBar](https://github.com/FelixKratz/SketchyBar) can display Rift workspace information through custom scripts. Use the event subscription below to send workspace changes to the bar.
+
 ## Subscribe to events
 
 `rift-cli subscribe cli` runs a command whenever an event occurs. The event JSON is appended as the command’s final argument, and useful values are also available as environment variables.

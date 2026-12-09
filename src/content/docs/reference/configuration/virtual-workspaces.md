@@ -49,8 +49,12 @@ Rift’s named or numbered work areas. A workspace is a logical layer on top of 
 ### `enabled`
 
 <ul class="apple-availability"><li data-variant="caution">Unavailable</li></ul>
-<p>Reserved for future use.</p>
+<p>Accepted for compatibility with existing configs.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
+
+:::note
+Rift uses virtual workspaces on every macOS Space it manages.
+:::
 
 </section>
 
@@ -58,7 +62,7 @@ Rift’s named or numbered work areas. A workspace is a logical layer on top of 
 
 ### `default_workspace_count`
 
-<p>Number of virtual workspaces to create by default. Must be at least 1 and no more than 128.</p>
+<p>Number of virtual workspaces to create by default. Rift's config validator accepts 1 through 128.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>whole number</dd></div><div><dt>Default</dt><dd><code>4</code></dd></div></dl>
 
 </section>
@@ -68,8 +72,12 @@ Rift’s named or numbered work areas. A workspace is a logical layer on top of 
 ### `auto_assign_windows`
 
 <ul class="apple-availability"><li data-variant="caution">Unavailable</li></ul>
-<p>Reserved for future use.</p>
+<p>Accepted for compatibility with existing configs.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
+
+:::note
+Rift applies matching <a href="/rift-docs/reference/configuration/app-rules/#virtual_workspacesapp_rules"><code>app_rules</code></a> to new windows regardless of this field.
+:::
 
 </section>
 
@@ -78,8 +86,12 @@ Rift’s named or numbered work areas. A workspace is a logical layer on top of 
 ### `preserve_focus_per_workspace`
 
 <ul class="apple-availability"><li data-variant="caution">Unavailable</li></ul>
-<p>Reserved for future use.</p>
+<p>Accepted for compatibility with existing configs.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
+
+:::note
+Rift tracks the last focused window for each workspace regardless of this field.
+:::
 
 </section>
 

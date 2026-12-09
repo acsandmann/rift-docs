@@ -1,9 +1,9 @@
 ---
 title: Plugins
-description: Companion tools that extend Rift through its CLI and IPC interfaces.
+description: Companion tools for Rift and macOS window management.
 ---
 
-Companion tools run alongside Rift and communicate through its terminal tool or IPC (inter-process communication). They are installed separately. Check each project’s supported Rift version before installing or upgrading it.
+Companion tools are installed separately and run alongside Rift. Check each project’s requirements before installing or upgrading it.
 
 ## Window and workspace tools
 
@@ -16,6 +16,17 @@ Companion tools run alongside Rift and communicate through its terminal tool or 
 | [rift-scratchpad](https://github.com/rojnwa/rift-scratchpad) | Use i3-style scratchpads in rift |
 
 The highlighter is useful with Traditional and BSP, where the grouping is otherwise hard to see. Rift App Indicator’s repository is named `rift-companian`; its executable is `rift-app-indicator`.
+
+## Window borders
+
+[riftborders](https://github.com/acsandmann/riftborders) draws configurable borders around macOS windows. Use different colors for focused and unfocused windows, or make the inactive border transparent to highlight only the focused window. It runs alongside Rift as a standalone utility.
+
+```sh
+brew install acsandmann/tap/riftborders
+brew services start acsandmann/tap/riftborders
+```
+
+Edit `~/.config/riftborders/config.toml` to change colors, width, and other options, then run `riftborders reload`. See the [riftborders configuration reference](https://github.com/acsandmann/riftborders#configuration).
 
 ## Libraries for scripts
 

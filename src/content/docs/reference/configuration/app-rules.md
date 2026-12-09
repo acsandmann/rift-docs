@@ -44,7 +44,7 @@ One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined
 
 ### `app_id`
 
-<p>Application bundle ID, matched without regard to letter case. For example, <code>com.apple.Terminal</code>.</p>
+<p>Full application bundle ID, such as <code>com.apple.Terminal</code>. The match ignores ASCII letter case.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>text (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -143,7 +143,7 @@ size = { w = "<400", h = 500 }
 
 ### `title_substring`
 
-<p>Case-insensitive text matched anywhere in the window title.</p>
+<p>Case-insensitive literal text matched anywhere in the window title.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>text (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>

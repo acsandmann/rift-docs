@@ -25,7 +25,7 @@
     },
     "User interface": {
       "description": "Optional indicators for the menu bar, stack line, and Mission Control.",
-      "next": "All three features are disabled by default."
+      "next": "The bundled config enables the stack line and disables the menu bar indicator and Mission Control."
     },
     "App rules": {
       "description": "Match windows and control their placement, size, focus, or management.",
@@ -37,7 +37,27 @@
     },
     "Keybindings": {
       "description": "Assign keyboard shortcuts to Rift commands in the `[keys]` table.",
-      "next": "Your `[keys]` table replaces the bundled keymap; an empty table registers no shortcuts. Add named keymaps with [binding modes](/rift-docs/reference/configuration/binding-modes/)."
+      "next": "Your `[keys]` table replaces the bundled keymap. An empty table registers no shortcuts. Add named keymaps with [binding modes](/rift-docs/reference/configuration/binding-modes/).",
+      "details": [
+        "## Command names",
+        "",
+        "Use the quoted TOML values in `[keys]` or in a binding mode. The CLI column links to the corresponding `rift-cli execute` commands.",
+        "",
+        "| TOML value | Action | CLI command |",
+        "| --- | --- | --- |",
+        "| `\"toggle_focus_floating\"` | Switch focus between floating and tiled windows | [`layout toggle-focus-float`](/rift-docs/reference/cli/execute/layout/#toggle-focus-float) |",
+        "| `\"toggle_fullscreen_within_gaps\"` | Toggle fullscreen while respecting the configured outer gaps | [`window toggle-fullscreen-within-gaps`](/rift-docs/reference/cli/execute/window/#toggle-fullscreen-within-gaps) |",
+        "| `\"switch_to_last_workspace\"` | Switch to the previously active workspace | [`workspace last`](/rift-docs/reference/cli/execute/workspace/#last) |",
+        "| `\"save_and_exit\"` | Save the current layout to the master file and exit Rift | [`save-and-exit`](/rift-docs/reference/cli/execute/other/#save-and-exit) |",
+        "| `\"serialize\"` | Print Rift's serialized runtime state | [`serialize`](/rift-docs/reference/cli/execute/other/#serialize) |",
+        "| `\"debug\"` | Print the layout tree for debugging | [`debug`](/rift-docs/reference/cli/execute/other/#debug) |",
+        "",
+        "## Run a program with `exec`",
+        "",
+        "Bind `exec` with an inline table. Rift splits the string form on spaces and launches the program directly. Use the array form to keep arguments containing spaces together. To use shell features such as pipes or variable expansion, pass the shell, `-c`, and the script as separate array items.",
+        "",
+        "```toml\n[keys]\n\"Ctrl + Alt + T\" = { exec = \"/usr/bin/open -a Terminal\" }\n\"Ctrl + Alt + M\" = { exec = [\"/usr/bin/open\", \"-a\", \"Activity Monitor\"] }\n```"
+      ]
     },
     "Binding modes": {
       "description": "Create named keymaps for workflows such as resizing windows.",
@@ -117,7 +137,7 @@
       "description": "Bundle identifiers that should not cause Rift to switch workspaces when those applications become active, such as Spotlight."
     },
     "settings.hot_reload": {
-      "description": "Reload the config file when it changes. Even when this is false, Rift watches for keymap changes and reloads when the parsed bindings differ."
+      "description": "With `true`, Rift reloads the config automatically when the file changes. With `false`, Rift still reloads the whole config when the parsed `[keys]` bindings change. For other edits, run `rift-cli execute config reload` or restart Rift."
     },
     "settings.layout": {
       "description": "Choose the default layout and set options shared by every layout. A layout-specific table can override a shared option."
@@ -250,13 +270,14 @@
       "note": "Reloading does not run these entries again. Restart Rift after changing startup commands. Commands launch independently, so do not rely on list order to wait for another helper."
     },
     "settings.ui": {
-      "description": "Optional visual indicators. All UI helpers are disabled by default."
+      "description": "Settings for Rift's visual indicators and workspace overview."
     },
     "settings.ui.menu_bar": {
       "description": "Show workspace status in the macOS menu bar."
     },
     "settings.ui.menu_bar.enabled": {
-      "description": "Enable the menu bar workspace indicator."
+      "description": "Enable the menu bar workspace indicator.",
+      "note": "The bundled config sets this to `false`, and omitting the whole `[settings.ui.menu_bar]` table also leaves the indicator off. When you include the table without `enabled`, the field defaults to `true`."
     },
     "settings.ui.menu_bar.show_empty": {
       "description": "Include workspaces that currently have no windows."
@@ -284,8 +305,10 @@
       "description": "Choose whether the indicator responds to a click or pointer hover."
     },
     "settings.ui.stack_line.thickness": {
-      "description": "Thickness of the stack-line indicator in points.",
-      "note": "Omitting the entire containing table gives `0` instead."
+      "description": "Thickness of the stack-line indicator in points. Must be at least 20.",
+      "schema": {
+        "minimum": 20
+      }
     },
     "settings.ui.stack_line.horiz_placement": {
       "description": "Place the stack line at the top or bottom edge of the window."
@@ -388,7 +411,6 @@
       }
     },
     "settings.ui.stack_line.spacing": {
-      "note": "Omitting the entire containing table gives `0` instead.",
       "description": "Distance from the window edge to the indicator, in macOS points."
     },
     "settings.ui.mission_control": {
@@ -413,20 +435,23 @@
       "description": "Rift\u2019s named or numbered work areas. A workspace is a logical layer on top of a macOS Space."
     },
     "virtual_workspaces.enabled": {
-      "description": "Currently has no effect."
+      "description": "Currently has no effect.",
+      "note": "Rift uses virtual workspaces on every macOS Space it manages."
     },
     "virtual_workspaces.default_workspace_count": {
-      "description": "Number of virtual workspaces to create by default. Must be at least 1 and no more than 128.",
+      "description": "Number of virtual workspaces to create by default. Rift's config validator accepts 1 through 128.",
       "schema": {
         "minimum": 1,
         "maximum": 128
       }
     },
     "virtual_workspaces.auto_assign_windows": {
-      "description": "Currently has no effect."
+      "description": "Currently has no effect.",
+      "note": "Rift applies matching `app_rules` to new windows regardless of this field."
     },
     "virtual_workspaces.preserve_focus_per_workspace": {
-      "description": "Currently has no effect."
+      "description": "Currently has no effect.",
+      "note": "Rift tracks the last focused window for each workspace regardless of this field."
     },
     "virtual_workspaces.workspace_auto_back_and_forth": {
       "description": "Switching to the workspace you are already on returns to the previously active workspace."
@@ -481,7 +506,7 @@
       "description": "Case-insensitive regular expression matched against the window title. Use `title_substring` when you do not need a pattern."
     },
     "virtual_workspaces.app_rules.title_substring": {
-      "description": "Case-insensitive text matched anywhere in the window title."
+      "description": "Case-insensitive literal text matched anywhere in the window title."
     },
     "virtual_workspaces.app_rules.ax_role": {
       "description": "Exact macOS Accessibility role, such as `AXWindow`. Useful when an app creates several kinds of windows."
@@ -549,7 +574,7 @@
       "description": "Overscroll, in normalized steps, required before the gesture switches workspaces."
     },
     "virtual_workspaces.app_rules.app_id": {
-      "description": "Application bundle ID, matched without regard to letter case. For example, `com.apple.Terminal`."
+      "description": "Full application bundle ID, such as `com.apple.Terminal`. The match ignores ASCII letter case."
     },
     "virtual_workspaces.app_rules.workspace": {
       "description": "Destination workspace name or zero-based index. Omit it to use the active workspace. Use a name from `workspace_names`."

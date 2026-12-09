@@ -649,7 +649,8 @@
                 },
                 "thickness": {
                   "type": "number",
-                  "description": "Thickness of the stack-line indicator in points.",
+                  "description": "Thickness of the stack-line indicator in points. Must be at least 20.",
+                  "minimum": 20,
                   "default": 28
                 },
                 "spacing": {
@@ -713,7 +714,7 @@
               "description": "Rift’s own Mission Control-style workspace overview."
             }
           },
-          "description": "Optional visual indicators. All UI helpers are disabled by default."
+          "description": "Settings for Rift's visual indicators and workspace overview."
         },
         "gestures": {
           "type": "object",
@@ -846,7 +847,7 @@
         },
         "hot_reload": {
           "type": "boolean",
-          "description": "Reload the config file when it changes. Even when this is false, Rift watches for keymap changes and reloads when the parsed bindings differ.",
+          "description": "With `true`, Rift reloads the config automatically when the file changes. With `false`, Rift still reloads the whole config when the parsed `[keys]` bindings change. For other edits, run `rift-cli execute config reload` or restart Rift.",
           "default": true
         }
       }
@@ -884,7 +885,7 @@
         "default_workspace_count": {
           "type": "integer",
           "minimum": 1,
-          "description": "Number of virtual workspaces to create by default. Must be at least 1 and no more than 128.",
+          "description": "Number of virtual workspaces to create by default. Rift's config validator accepts 1 through 128.",
           "maximum": 128,
           "default": 4
         },
@@ -950,7 +951,7 @@
             "properties": {
               "app_id": {
                 "type": "string",
-                "description": "Application bundle ID, matched without regard to letter case. For example, `com.apple.Terminal`."
+                "description": "Full application bundle ID, such as `com.apple.Terminal`. The match ignores ASCII letter case."
               },
               "workspace": {
                 "oneOf": [
@@ -1042,7 +1043,7 @@
               },
               "title_substring": {
                 "type": "string",
-                "description": "Case-insensitive text matched anywhere in the window title."
+                "description": "Case-insensitive literal text matched anywhere in the window title."
               },
               "ax_role": {
                 "type": "string",

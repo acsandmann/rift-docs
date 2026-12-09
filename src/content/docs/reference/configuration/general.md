@@ -160,7 +160,7 @@ focus_follows_mouse_disable_hotkey = "Ctrl"
 
 ### `hot_reload`
 
-<p>Reload the config file when it changes. Even when this is false, Rift watches for keymap changes and reloads when the parsed bindings differ.</p>
+<p>With <code>true</code>, Rift reloads the config automatically when the file changes. With <code>false</code>, Rift still reloads the whole config when the parsed <code>[keys]</code> bindings change. For other edits, run <code>rift-cli execute config reload</code> or restart Rift.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 </section>
