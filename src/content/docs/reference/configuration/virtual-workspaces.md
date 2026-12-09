@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Workspace count, names, focus behavior, and rules for assigning windows to workspaces.
@@ -83,11 +83,29 @@ Rift’s named or numbered work areas. A workspace is a logical layer on top of 
 
 </section>
 
+<section class="apple-entry" id="setting-virtual_workspaces-restore_windows_to_active_workspace">
+
+### `restore_windows_to_active_workspace`
+
+<p>Bring windows to the active workspace when restoring them or showing a hidden app.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
 <section class="apple-entry" id="setting-virtual_workspaces-workspace_auto_back_and_forth">
 
 ### `workspace_auto_back_and_forth`
 
 <p>Switching to the workspace you are already on returns to the previously active workspace.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-virtual_workspaces-switch_back_when_empty">
+
+### `switch_back_when_empty`
+
+<p>After closing the last window on the active workspace, return to the previous workspace if it has windows.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>

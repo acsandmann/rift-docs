@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeApple from 'starlight-theme-apple';
+import starlightBlog from 'starlight-blog';
 
 const base = (process.env.SITE_BASE ?? '/rift-docs').replace(/\/$/, '');
 
@@ -16,7 +17,7 @@ export default defineConfig({
     title: 'rift',
     customCss: ['./src/styles/wordmark.css'],
     components: { Hero: './src/components/home/HomeHero.astro' },
-    description: 'Documentation for Rift, a macOS tiling window manager.',
+    description: 'rift, a tiling window manager for macOS',
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/acsandmann/rift' },
       { icon: 'matrix', label: 'Matrix', href: 'https://matrix.to/#/%23rift:matrix.org' },
@@ -93,6 +94,7 @@ export default defineConfig({
     ],
     editLink: { baseUrl: 'https://github.com/acsandmann/rift-docs/edit/main/' },
     plugins: [
+      starlightBlog({ navigation: 'none', metrics: { readingTime: true } }),
       starlightThemeApple({
         nav: [
           { label: 'Install', link: '/installation/' },

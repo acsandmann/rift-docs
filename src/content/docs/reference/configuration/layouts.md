@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Choose a default layout and tune spacing, insertion, and layout-specific behavior.
@@ -57,6 +57,15 @@ Choose the default layout and set options shared by every layout. A layout-speci
 
 </section>
 
+<section class="apple-entry" id="setting-settings-layout-exit_fullscreen_on_move_focus">
+
+### `exit_fullscreen_on_move_focus`
+
+<p>Exit fullscreen on the selected window when moving focus directionally.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
 <p class="apple-label">Table</p>
 
 ## `[settings.layout.traditional]`
@@ -86,6 +95,15 @@ Options specific to the Traditional tree layout.
 ## `[settings.layout.bsp]`
 
 Options specific to the BSP layout. Shared layout settings can still be set here.
+
+<section class="apple-entry" id="setting-settings-layout-bsp-split_by_aspect_ratio">
+
+### `split_by_aspect_ratio`
+
+<p>Split along the longer side of the current tile.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
 
 <section class="apple-entry" id="setting-settings-layout-bsp-window_insertion_point">
 

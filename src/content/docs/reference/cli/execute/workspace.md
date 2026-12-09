@@ -11,7 +11,7 @@ tableOfContents:
 
 Virtual workspace commands. All commands act on the running Rift instance.
 
-Generated from `rift-cli` at `v0.8.2-12-gecdee64e`.
+Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 
 <section class="apple-entry">
 

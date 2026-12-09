@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Rift configuration",
-  "description": "Generated from Rift v0.8.2-12-gecdee64e.",
+  "description": "Generated from Rift v0.8.10-9-gf1108e66.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -24,7 +24,7 @@
           "type": "number",
           "description": "Target animation frame rate. Higher values look smoother but use more CPU. Must be greater than zero.",
           "exclusiveMinimum": 0,
-          "default": 100
+          "default": 0
         },
         "animation_easing": {
           "type": "string",
@@ -88,6 +88,11 @@
           "type": "string",
           "description": "Optional hotkey held to temporarily suspend focus-follows-mouse. Use a full hotkey such as `Ctrl + A` or a modifier such as `Ctrl`."
         },
+        "auto_switch_workspace_on_activation": {
+          "type": "boolean",
+          "description": "Follow app activation and same-app window focus to another workspace.",
+          "default": true
+        },
         "auto_focus_blacklist": {
           "type": "array",
           "items": {
@@ -121,6 +126,11 @@
               "description": "Layout used for a workspace that does not match a `virtual_workspaces.workspace_rules` entry.",
               "default": "traditional"
             },
+            "exit_fullscreen_on_move_focus": {
+              "type": "boolean",
+              "description": "Exit fullscreen on the selected window when moving focus directionally.",
+              "default": false
+            },
             "traditional": {
               "type": "object",
               "additionalProperties": false,
@@ -145,6 +155,11 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "split_by_aspect_ratio": {
+                  "type": "boolean",
+                  "description": "Split along the longer side of the current tile.",
+                  "default": false
+                },
                 "window_insertion_point": {
                   "type": "string",
                   "enum": [
@@ -577,14 +592,15 @@
                   "type": "string",
                   "enum": [
                     "layout",
-                    "label"
+                    "label",
+                    "text"
                   ],
                   "description": "Draw a miniature representation of each workspace’s windows (`layout`) or show a number or name (`label`).",
                   "default": "layout"
                 },
                 "show_fullscreen_indicator": {
                   "type": "boolean",
-                  "description": "Wrap workspace labels or layout indicators in brackets when a window is fullscreen.",
+                  "description": "Wrap a fullscreen workspace indicator in brackets.",
                   "default": false
                 },
                 "layout_folder": {
@@ -648,9 +664,19 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "keys": {
+                  "type": "object",
+                  "additionalProperties": {},
+                  "description": "Overview-only shortcuts. An omitted map uses the built-in bindings."
+                },
                 "activate_on_hotkey_release": {
                   "type": "boolean",
                   "description": "Release the shortcut key and all modifier keys to switch to the selected window or workspace. When turned off, press Return or click to switch.",
+                  "default": false
+                },
+                "prevent_wrapping": {
+                  "type": "boolean",
+                  "description": "Stop directional window selection at the first and last windows in Overview.",
                   "default": false
                 },
                 "show_empty_workspaces": {
@@ -662,6 +688,11 @@
                   "type": "boolean",
                   "description": "Show window previews in Rift’s Mission Control overview.",
                   "default": true
+                },
+                "hide_toolbar": {
+                  "type": "boolean",
+                  "description": "Hide the camera and navigation controls in the corner of Overview.",
+                  "default": false
                 },
                 "enabled": {
                   "type": "boolean",
@@ -765,7 +796,8 @@
               "type": "string",
               "enum": [
                 "none",
-                "move"
+                "move",
+                "resize"
               ],
               "description": "Left-button action while the configured modifier is held.",
               "default": "move"
@@ -774,10 +806,11 @@
               "type": "string",
               "enum": [
                 "none",
-                "move"
+                "move",
+                "resize"
               ],
               "description": "Right-button action while the configured modifier is held.",
-              "default": "none"
+              "default": "resize"
             },
             "drop_action": {
               "type": "string",
@@ -865,9 +898,19 @@
           "description": "Currently has no effect.",
           "default": true
         },
+        "restore_windows_to_active_workspace": {
+          "type": "boolean",
+          "description": "Bring windows to the active workspace when restoring them or showing a hidden app.",
+          "default": false
+        },
         "workspace_auto_back_and_forth": {
           "type": "boolean",
           "description": "Switching to the workspace you are already on returns to the previously active workspace.",
+          "default": false
+        },
+        "switch_back_when_empty": {
+          "type": "boolean",
+          "description": "After closing the last window on the active workspace, return to the previous workspace if it has windows.",
           "default": false
         },
         "prevent_wrapping": {
@@ -954,17 +997,31 @@
                 "additionalProperties": false,
                 "properties": {
                   "w": {
-                    "type": "number",
-                    "description": "Initial width in logical pixels. Must be positive when provided.",
-                    "exclusiveMinimum": 0
+                    "oneOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "description": "Resize width or compare the initial width. Use a positive number in either form."
                   },
                   "h": {
-                    "type": "number",
-                    "description": "Initial height in logical pixels. Must be positive when provided.",
-                    "exclusiveMinimum": 0
+                    "oneOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "description": "Resize height or compare the initial height. Use a positive number in either form."
                   }
                 },
-                "description": "Initial size in logical pixels. Set `w`, `h`, or both; this is applied once when the rule matches."
+                "description": "Width and height in logical points. Numbers resize once. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified."
               },
               "focus": {
                 "type": "boolean",

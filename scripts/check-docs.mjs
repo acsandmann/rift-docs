@@ -33,7 +33,7 @@ function routeExists(target) {
 function checkValue(value, schema, location, fragmentRoot = false) {
   if (schema.oneOf) {
     const branch = schema.oneOf.find((item) => matchesType(value, item.type));
-    if (!branch) errors.push(`${location}: invalid workspace selector`);
+    if (!branch) errors.push(`${location}: expected ${schema.oneOf.map((item) => item.type).join(' or ')}`);
     else checkValue(value, branch, location);
     return;
   }

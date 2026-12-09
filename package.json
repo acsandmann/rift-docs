@@ -19,6 +19,7 @@
   "dependencies": {
     "@astrojs/starlight": "^0.41.7",
     "astro": "^7.0.2",
+    "starlight-blog": "0.29.0",
     "starlight-theme-apple": "^0.9.3"
   },
   "devDependencies": {

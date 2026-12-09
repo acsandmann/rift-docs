@@ -11,7 +11,7 @@ tableOfContents:
 
 Layout commands. All commands act on the running Rift instance.
 
-Generated from `rift-cli` at `v0.8.2-12-gecdee64e`.
+Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 
 <section class="apple-entry">
 
@@ -156,6 +156,24 @@ Generated from `rift-cli` at `v0.8.2-12-gecdee64e`.
 
 <p>Swap the first master with the first stack window (master/stack layout only).</p>
 <pre class="apple-declaration"><code>rift-cli execute layout swap-master-stack</code></pre>
+
+</section>
+
+<section class="apple-entry">
+
+## `rotate-master-stack-next`
+
+<p>Rotate windows toward the first master slot (master/stack layout only).</p>
+<pre class="apple-declaration"><code>rift-cli execute layout rotate-master-stack-next</code></pre>
+
+</section>
+
+<section class="apple-entry">
+
+## `rotate-master-stack-prev`
+
+<p>Rotate windows away from the first master slot (master/stack layout only).</p>
+<pre class="apple-declaration"><code>rift-cli execute layout rotate-master-stack-prev</code></pre>
 
 </section>
 

@@ -13,7 +13,7 @@ Configuration management commands. All commands act on the running Rift instance
 
 Changes apply immediately. Run `rift-cli execute config save` to persist them to the active config path. Saving preserves unrelated TOML comments, formatting, ordering, and source keybindings, and replaces the file atomically. `get` displays normalized runtime values; `reload` reads the file again. See [Configuration](/rift-docs/configuration/) for the save and reload workflow.
 
-Generated from `rift-cli` at `v0.8.2-12-gecdee64e`.
+Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 
 <section class="apple-entry">
 

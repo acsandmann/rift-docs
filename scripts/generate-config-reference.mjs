@@ -87,6 +87,7 @@ function baseType(rust) {
   if (rust === 'Option<Vec<String>>') return { oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }], optional, displayType: 'text or array of text' };
   if (inner === 'MouseModifier') return { type: 'string', optional };
   if (inner === 'WorkspaceSelector') return { oneOf: [{ type: 'integer', minimum: 0 }, { type: 'string' }], optional, displayType: 'workspace name or zero-based index' };
+  if (inner === 'RuleDimension') return { oneOf: [{ type: 'number', exclusiveMinimum: 0 }, { type: 'string' }], optional, displayType: 'resize number or comparison string' };
   let type = ({ bool: 'boolean', f64: 'number', f32: 'number', usize: 'integer', u32: 'integer', u64: 'integer', i32: 'integer', String: 'string', PathBuf: 'string', HotkeySpec: 'string' }[inner] || null);
   const values = enumValues(inner); if (values) type = 'string';
   const hashMap = inner.match(/^(?:HashMap|BTreeMap)<\s*([^,]+),\s*(.+)>$/);

@@ -465,20 +465,14 @@
       }
     },
     "virtual_workspaces.app_rules.size": {
-      "description": "Initial size in logical pixels. Set `w`, `h`, or both; this is applied once when the rule matches.",
-      "example": "[[virtual_workspaces.app_rules]]\napp_id = \"com.apple.Calculator\"\nfloating = true\nsize = { w = 420.0, h = 680.0 }"
+      "description": "Width and height in logical points. Numbers resize once. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified.",
+      "example": "[[virtual_workspaces.app_rules]]\napp_id = \"com.apple.Safari\"\nfloating = true\nsize = { w = \"<400\", h = 500 }"
     },
     "virtual_workspaces.app_rules.size.w": {
-      "description": "Initial width in logical pixels. Must be positive when provided.",
-      "schema": {
-        "exclusiveMinimum": 0
-      }
+      "description": "Resize width or compare the initial width. Use a positive number in either form."
     },
     "virtual_workspaces.app_rules.size.h": {
-      "description": "Initial height in logical pixels. Must be positive when provided.",
-      "schema": {
-        "exclusiveMinimum": 0
-      }
+      "description": "Resize height or compare the initial height. Use a positive number in either form."
     },
     "virtual_workspaces.app_rules.app_name": {
       "description": "Case-insensitive containment match against the app name. Rift matches when the rule contains the app name or the app name contains the rule. Prefer `app_id` for an exact application match."

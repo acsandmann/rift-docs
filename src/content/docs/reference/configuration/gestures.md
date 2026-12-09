@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Trackpad swipes between virtual workspaces. Disabled by default.

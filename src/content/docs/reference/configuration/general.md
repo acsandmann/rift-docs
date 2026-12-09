@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Animation, focus behavior, Space activation, and hot reload.
@@ -55,7 +55,7 @@ Global behavior shared by the active layout and the rest of Rift.
 ### `animation_fps`
 
 <p>Target animation frame rate. Higher values look smoother but use more CPU. Must be greater than zero.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>100</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0</code></dd></div></dl>
 
 </section>
 
@@ -135,6 +135,15 @@ horizontal_mouse_warp = "top-to-bottom"
 [settings]
 focus_follows_mouse_disable_hotkey = "Ctrl"
 ```
+
+</section>
+
+<section class="apple-entry" id="setting-settings-auto_switch_workspace_on_activation">
+
+### `auto_switch_workspace_on_activation`
+
+<p>Follow app activation and same-app window focus to another workspace.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 </section>
 

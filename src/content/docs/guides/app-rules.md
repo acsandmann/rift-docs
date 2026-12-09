@@ -59,6 +59,20 @@ app_rules = [
 
 Regular expressions are case-insensitive. A config reload rejects an invalid expression and reports the error. If an invalid rule reaches startup configuration, Rift skips that rule and writes a warning to its log.
 
+### Matching window size
+
+Comparison strings in `size.w` and `size.h` match the window’s initial dimensions in logical points, before Rift arranges it. Use `=`, `<`, `>`, `<=`, or `>=` with a positive number. Both conditions must match when both are present. A rule can match across apps by size alone. In Settings, use **Advanced matching**.
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { size = { w = "<50", h = "<50" }, floating = true },
+  { app_id = "com.apple.Safari", size = { w = "<400", h = 500 }, floating = true },
+]
+```
+
+The Safari rule matches by width and resizes the height to 500 points.
+
 ## Action fields
 
 ```toml
@@ -71,15 +85,15 @@ app_rules = [
 - `workspace` sends the window to a workspace by name or by zero-based index. `0` is the first workspace.
 - `floating = true` keeps the window out of the tiled layout.
 - `position` uses normalized coordinates: `0.0, 0.0` is top-left and `1.0, 1.0` is bottom-right.
-- `size` sets the initial width (`w`), height (`h`), or both, in macOS logical pixels. These follow display scaling, not the physical pixel count.
+- Numeric `size` values resize the width (`w`), height (`h`), or both, in logical points.
 - `focus = true` focuses the window after applying the rule, switching workspaces if needed.
 - `manage = false` tells Rift not to manage the window at all. `manage = true` overrides Rift's normal manageability checks for a visible window.
 
-Position and size apply when the rule is applied; they do not lock the window in place. `position` requires `floating = true`. A size can also be applied once to a tiled window after it is inserted, but it does not turn that window into a floating window. Do not combine `manage = false` with workspace, floating, position, size, or focus actions; Rift rejects that configuration.
+Rift applies position and resize actions once when the rule applies. `position` requires `floating = true`. Tiled windows resize after insertion. With `manage = false`, use size comparisons as conditions and omit workspace, floating, position, resize, and focus actions.
 
 ## When more than one rule matches
 
-Rift uses the matching rule with the most non-empty match fields. If two rules are equally specific, the first one wins.
+Rift uses the matching rule with the most conditions. Each size comparison counts as one condition. If two rules are equally specific, the first one wins.
 
 Only the winning rule supplies the actions; Rift does not combine matching rules. This example floats Terminal windows with titles beginning `ssh ` while keeping other Terminal windows tiled:
 

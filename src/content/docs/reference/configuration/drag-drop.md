@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Configure modifier-assisted window movement and tiled-window drop behavior.
@@ -70,7 +70,7 @@ Modifier-assisted window movement and tiled-window drops with previews.
 ### `action1`
 
 <p>Left-button action while the configured modifier is held.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd><code>none</code> or <code>move</code></dd></div><div><dt>Default</dt><dd><code>&quot;move&quot;</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd><code>none</code> or <code>move</code> or <code>resize</code></dd></div><div><dt>Default</dt><dd><code>&quot;move&quot;</code></dd></div></dl>
 
 </section>
 
@@ -79,7 +79,7 @@ Modifier-assisted window movement and tiled-window drops with previews.
 ### `action2`
 
 <p>Right-button action while the configured modifier is held.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd><code>none</code> or <code>move</code></dd></div><div><dt>Default</dt><dd><code>&quot;none&quot;</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd><code>none</code> or <code>move</code> or <code>resize</code></dd></div><div><dt>Default</dt><dd><code>&quot;resize&quot;</code></dd></div></dl>
 
 </section>
 

@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Match windows and control their placement, size, focus, or management.
@@ -89,16 +89,16 @@ position = { x = 0.5, y = 0.5 }
 
 ### `size`
 
-<p>Initial size in logical pixels. Set <code>w</code>, <code>h</code>, or both; this is applied once when the rule matches.</p>
+<p>Width and height in logical points. Numbers resize once. Comparison strings use <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, or <code>&gt;=</code> to match the initial size before Rift arranges the window. Both comparisons must match when specified.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><a href="/rift-docs/reference/configuration/app-rules/#virtual_workspacesapp_rulessize">table</a> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 <p class="apple-label">Example</p>
 
 ```toml
 [[virtual_workspaces.app_rules]]
-app_id = "com.apple.Calculator"
+app_id = "com.apple.Safari"
 floating = true
-size = { w = 420.0, h = 680.0 }
+size = { w = "<400", h = 500 }
 ```
 
 </section>
@@ -205,8 +205,8 @@ size = { w = 420.0, h = 680.0 }
 
 ### `w`
 
-<p>Initial width in logical pixels. Must be positive when provided.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>number (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+<p>Resize width or compare the initial width. Use a positive number in either form.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>resize number or comparison string (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 
@@ -214,8 +214,8 @@ size = { w = 420.0, h = 680.0 }
 
 ### `h`
 
-<p>Initial height in logical pixels. Must be positive when provided.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>number (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+<p>Resize height or compare the initial height. Use a positive number in either form.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>resize number or comparison string (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 

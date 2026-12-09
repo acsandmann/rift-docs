@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.2-12-gecdee64e.
+Generated from Rift v0.8.10-9-gf1108e66.
 -->
 
 Optional indicators for the menu bar, stack line, and Mission Control.
@@ -100,7 +100,7 @@ Show workspace status in the macOS menu bar.
 ### `display_style`
 
 <p>Draw a miniature representation of each workspace’s windows (<code>layout</code>) or show a number or name (<code>label</code>).</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd><code>layout</code> or <code>label</code></dd></div><div><dt>Default</dt><dd><code>&quot;layout&quot;</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd><code>layout</code> or <code>label</code> or <code>text</code></dd></div><div><dt>Default</dt><dd><code>&quot;layout&quot;</code></dd></div></dl>
 
 </section>
 
@@ -108,7 +108,7 @@ Show workspace status in the macOS menu bar.
 
 ### `show_fullscreen_indicator`
 
-<p>Wrap workspace labels or layout indicators in brackets when a window is fullscreen.</p>
+<p>Wrap a fullscreen workspace indicator in brackets.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
@@ -204,11 +204,29 @@ Omitting the entire containing table gives <code>0</code> instead.
 
 Rift’s own Mission Control-style workspace overview.
 
+<section class="apple-entry" id="setting-settings-ui-mission_control-keys">
+
+### `keys`
+
+<p>Overview-only shortcuts. An omitted map uses the built-in bindings.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>map of text to OverviewCommand (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+
+</section>
+
 <section class="apple-entry" id="setting-settings-ui-mission_control-activate_on_hotkey_release">
 
 ### `activate_on_hotkey_release`
 
 <p>Release the shortcut key and all modifier keys to switch to the selected window or workspace. When turned off, press Return or click to switch.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-prevent_wrapping">
+
+### `prevent_wrapping`
+
+<p>Stop directional window selection at the first and last windows in Overview.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
@@ -232,6 +250,15 @@ Rift’s own Mission Control-style workspace overview.
 :::note
 Omitting the entire containing table gives <code>false</code> instead.
 :::
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-hide_toolbar">
+
+### `hide_toolbar`
+
+<p>Hide the camera and navigation controls in the corner of Overview.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
 

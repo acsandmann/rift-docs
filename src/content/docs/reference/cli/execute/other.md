@@ -11,7 +11,7 @@ tableOfContents:
 
 These commands work with Rift’s complete runtime or saved layout state rather than one command group.
 
-Generated from `rift-cli` at `v0.8.2-12-gecdee64e`.
+Generated from `rift-cli` at `v0.8.10-9-gf1108e66`.
 
 <section class="apple-entry">
 
