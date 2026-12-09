@@ -3,10 +3,10 @@ import starlight from '@astrojs/starlight';
 import starlightThemeApple from 'starlight-theme-apple';
 import starlightBlog from 'starlight-blog';
 
-const base = (process.env.SITE_BASE ?? '/rift-docs').replace(/\/$/, '');
+const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
 
 export default defineConfig({
-  site: 'https://acsandmann.github.io',
+  site: 'https://rift.software',
   base: base || '/',
   redirects: {
     '/guides/keybindings/': `${base}/guides/window-management/#customize-keyboard-shortcuts`,
@@ -131,7 +131,7 @@ export default defineConfig({
       tag: 'script',
       attrs: {
         defer: true,
-        src: '/rift-docs/js/x.js',
+        src: '/js/x.js',
         'data-website-id': '0a216d3d-864b-4197-8c41-cf9d6ba1a7a1',
         'data-host-url': 'https://cloud.umami.is',
       },
