@@ -289,7 +289,18 @@
       "description": "Label a workspace with its one-based workspace number or its configured name."
     },
     "settings.ui.menu_bar.display_style": {
-      "description": "Draw a miniature representation of each workspace\u2019s windows (`layout`) or show a number or name (`label`)."
+      "description": "Draw a miniature representation of each workspace's windows (`layout`), show workspace numbers or names (`label`), or show just the current workspace on the active display (`text`).",
+      "note": "Text style follows the active menu bar. Layout and Label styles use `mode`, `show_empty`, and `current_display_only`. Label also uses `active_label`."
+    },
+    "settings.ui.menu_bar.workspace_symbols": {
+      "description": "In text style, replace the current workspace name with the named SF Symbol. Match the exact workspace name as reported by `rift-cli query workspaces`.",
+      "note": "A missing or unavailable symbol uses the normal workspace text. When fullscreen brackets are enabled and apply, Rift shows the bracketed text. After renaming a workspace, update the corresponding key.",
+      "example": "[settings.ui.menu_bar]\nenabled = true\ndisplay_style = \"text\"\n\n[settings.ui.menu_bar.workspace_symbols]\nDevelopment = \"terminal\"\n\"Reading Room\" = \"book\"",
+      "schema": {
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
     },
     "settings.ui.menu_bar.layout_folder": {
       "description": "Folder containing saved `.ron` layouts shown in the menu bar\u2019s restore menus. `~` expands to your home directory."
