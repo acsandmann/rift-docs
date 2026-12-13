@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.8.11-12-ga4b77620.
+Generated from Rift v0.9.0-dirty.
 -->
 
 Create named keymaps for workflows such as resizing windows.

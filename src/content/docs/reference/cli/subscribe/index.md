@@ -11,7 +11,7 @@ tableOfContents:
 
 Subscribe to events over Mach IPC, or ask Rift to run another command when an event occurs.
 
-Generated from `rift-cli` at `v0.8.11-12-ga4b77620`.
+Generated from `rift-cli` at `v0.9.0-dirty`.
 
 <section class="apple-entry">
 
