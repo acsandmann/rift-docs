@@ -153,9 +153,8 @@ export default defineConfig({
       tag: 'script',
       attrs: {
         defer: true,
-        src: `${base}/js/x.js`,
-        'data-website-id': '0a216d3d-864b-4197-8c41-cf9d6ba1a7a1',
-        'data-host-url': 'https://cloud.umami.is',
+        src: 'https://analytics.atticus.pw/rift-tracker.js',
+        'data-website-id': 'd99e6c2d-a79f-4e27-b9df-87047463ccc7',
       },
     }],
   })]
