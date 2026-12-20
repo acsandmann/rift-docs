@@ -1,0 +1,41 @@
+---
+const { id } = Astro.locals.starlightRoute.entry;
+const showFeedback = /^(quick-start|installation|configuration|guides|reference|layouts|ecosystem)(\/|$)/.test(id);
+---
+
+{showFeedback && (
+  <div class="docs-feedback" data-pagefind-ignore hidden>
+    <span role="status">Was this page helpful?</span>
+    <button type="button" value="yes">Yes</button>
+    <button type="button" value="no">No</button>
+  </div>
+)}
+
+<style>
+  .docs-feedback:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    font-size: 0.9375rem;
+  }
+  span { margin-inline-end: 0.5rem; }
+  button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 1rem;
+    padding: 0.25rem 1rem;
+    cursor: pointer;
+  }
+  button:hover, button:focus-visible { border-color: currentColor; }
+</style>
+
+<script>
+  import { initAnalytics } from "../analytics";
+  initAnalytics();
+</script>

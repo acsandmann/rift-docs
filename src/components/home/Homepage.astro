@@ -20,7 +20,7 @@ const href = (path: string) => `${base}/${path}/`;
     <div class="actions">
       <LinkButton
         href={href("quick-start")}
-        data-home-event="homepage_get_started"
+        data-cta="get_started"
       >
         Get started
       </LinkButton>
@@ -157,7 +157,7 @@ const href = (path: string) => `${base}/${path}/`;
     <p>
       The quick start will help you set up Rift and arrange your first windows.
     </p>
-    <LinkButton href={href("quick-start")} data-home-event="homepage_install">
+    <LinkButton href={href("quick-start")} data-cta="install">
       Follow the quick start
     </LinkButton>
     <a class="text-link install-link" href={href("installation")}>
@@ -479,15 +479,10 @@ const href = (path: string) => `${base}/${path}/`;
   }
 </style>
 <script>
+  import { track } from "../../analytics";
+
   const home = document.querySelector(".rift-home");
   if (home) {
-    home.querySelectorAll<HTMLElement>("[data-home-event]").forEach((link) => {
-      link.addEventListener("click", () => {
-        const event = link.dataset.homeEvent;
-        const analytics = (window as Window & { umami?: { track: (name: string) => Promise<unknown> } }).umami;
-        if (event && analytics) void analytics.track(event).catch(() => {});
-      });
-    });
     const copy = home.querySelector<HTMLButtonElement>(".copy");
     const status = home.querySelector<HTMLElement>(".copy-status");
     if (copy && navigator.clipboard) {
@@ -497,6 +492,7 @@ const href = (path: string) => `${base}/${path}/`;
           await navigator.clipboard.writeText(
             "brew install acsandmann/tap/rift",
           );
+          track("install_copy", { method: "homebrew", source: "homepage" });
           if (status) status.textContent = "Installation command copied.";
           copy.textContent = "Copied";
         } catch {

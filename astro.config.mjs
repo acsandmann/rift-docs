@@ -39,7 +39,11 @@ export default defineConfig({
   integrations: [starlight({
     title: 'rift',
     customCss: ['./src/styles/wordmark.css'],
-    components: { Hero: './src/components/home/HomeHero.astro' },
+    components: {
+      Hero: './src/components/home/HomeHero.astro',
+      // The Apple theme leaves this footer slot empty.
+      Pagination: './src/components/Feedback.astro',
+    },
     description: 'rift, a tiling window manager for macOS',
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/acsandmann/rift' },
@@ -131,11 +135,6 @@ export default defineConfig({
           { label: 'Guides', link: '/guides/window-management/' },
           { label: 'Reference', link: '/reference/configuration/' },
         ],
-        socialAttrs: {
-          github: { 'data-umami-event': 'github_link' },
-          matrix: { 'data-umami-event': 'matrix_link' },
-          heart: { 'data-umami-event': 'sponsor_header_link' },
-        },
         footer: {
           groups: [],
           links: [
@@ -143,7 +142,6 @@ export default defineConfig({
               label: 'support rift’s development',
               link: 'https://github.com/sponsors/acsandmann',
               icon: 'heart',
-              attrs: { 'data-umami-event': 'sponsor_footer_link' },
             },
           ],
         },
@@ -154,6 +152,10 @@ export default defineConfig({
       attrs: {
         defer: true,
         src: 'https://analytics.atticus.pw/rift-tracker.js',
+        'data-domains': 'rift.software',
+        'data-tag': base === '/latest' ? 'latest' : 'stable',
+        'data-do-not-track': 'true',
+        'data-exclude-hash': 'true',
         'data-website-id': 'd99e6c2d-a79f-4e27-b9df-87047463ccc7',
       },
     }],
