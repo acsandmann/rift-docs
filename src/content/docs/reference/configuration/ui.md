@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.0-dirty.
+Generated from Rift v0.9.2-10-gbb74ea02-dirty.
 -->
 
 Optional indicators for the menu bar, stack line, and Mission Control.
@@ -105,6 +105,15 @@ The bundled config sets this to <code>false</code>, and omitting the whole <a hr
 
 <p>Draw a miniature representation of each workspace’s windows (<code>layout</code>) or show a number or name (<code>label</code>).</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>layout</code> or <code>label</code> or <code>text</code></dd></div><div><dt>Default</dt><dd><code>&quot;layout&quot;</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-menu_bar-workspace_symbols">
+
+### `workspace_symbols`
+
+<p>In text style, replace the current workspace name with an SF Symbol. Keys are exact workspace names. Missing or unavailable symbols use text.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>map of text to String</dd></div><div><dt>Default</dt><dd>Empty table</dd></div></dl>
 
 </section>
 

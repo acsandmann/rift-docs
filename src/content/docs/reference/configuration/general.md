@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.0-dirty.
+Generated from Rift v0.9.2-10-gbb74ea02-dirty.
 -->
 
 Animation, focus behavior, Space activation, and hot reload.
@@ -46,7 +46,7 @@ Global behavior shared by the active layout and the rest of Rift.
 ### `animation_duration`
 
 <p>Animation duration in seconds when <a href="/reference/configuration/general/#setting-settings-animate"><code>animate</code></a> is enabled. Must not be negative.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.3</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.18</code></dd></div></dl>
 
 </section>
 
@@ -64,9 +64,9 @@ Global behavior shared by the active layout and the rest of Rift.
 ### `animation_easing`
 
 <p>Curve used to accelerate and decelerate animations.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>text</dd></div><div><dt>Default</dt><dd><code>&quot;ease_in_out&quot;</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd>text</dd></div><div><dt>Default</dt><dd><code>&quot;spring&quot;</code></dd></div></dl>
 <p class="apple-label">Possible values</p>
-<ul class="apple-values"><li><code>ease_in_out</code></li><li><code>linear</code></li><li><code>ease_in_sine</code></li><li><code>ease_out_sine</code></li><li><code>ease_in_out_sine</code></li><li><code>ease_in_quad</code></li><li><code>ease_out_quad</code></li><li><code>ease_in_out_quad</code></li><li><code>ease_in_cubic</code></li><li><code>ease_out_cubic</code></li><li><code>ease_in_out_cubic</code></li><li><code>ease_in_quart</code></li><li><code>ease_out_quart</code></li><li><code>ease_in_out_quart</code></li><li><code>ease_in_quint</code></li><li><code>ease_out_quint</code></li><li><code>ease_in_out_quint</code></li><li><code>ease_in_expo</code></li><li><code>ease_out_expo</code></li><li><code>ease_in_out_expo</code></li><li><code>ease_in_circ</code></li><li><code>ease_out_circ</code></li><li><code>ease_in_out_circ</code></li></ul>
+<ul class="apple-values"><li><code>spring</code></li><li><code>ease_in_out</code></li><li><code>linear</code></li><li><code>ease_in_sine</code></li><li><code>ease_out_sine</code></li><li><code>ease_in_out_sine</code></li><li><code>ease_in_quad</code></li><li><code>ease_out_quad</code></li><li><code>ease_in_out_quad</code></li><li><code>ease_in_cubic</code></li><li><code>ease_out_cubic</code></li><li><code>ease_in_out_cubic</code></li><li><code>ease_in_quart</code></li><li><code>ease_out_quart</code></li><li><code>ease_in_out_quart</code></li><li><code>ease_in_quint</code></li><li><code>ease_out_quint</code></li><li><code>ease_in_out_quint</code></li><li><code>ease_in_expo</code></li><li><code>ease_out_expo</code></li><li><code>ease_in_out_expo</code></li><li><code>ease_in_circ</code></li><li><code>ease_out_circ</code></li><li><code>ease_in_out_circ</code></li></ul>
 
 </section>
 

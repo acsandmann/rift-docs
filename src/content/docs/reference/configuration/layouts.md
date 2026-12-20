@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.0-dirty.
+Generated from Rift v0.9.2-10-gbb74ea02-dirty.
 -->
 
 Choose a default layout and tune spacing, insertion, and layout-specific behavior.
@@ -153,6 +153,15 @@ Options specific to the Stack layout.
 
 <p>Direction of a new stack. <code>perpendicular</code> uses the axis across its parent, <code>same</code> uses the parent's axis, and <code>horizontal</code> or <code>vertical</code> forces an axis.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>perpendicular</code> or <code>same</code> or <code>horizontal</code> or <code>vertical</code></dd></div><div><dt>Default</dt><dd><code>&quot;perpendicular&quot;</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-layout-stack-prevent_focus_escape">
+
+### `prevent_focus_escape`
+
+<p>Stop directional focus at the edge of a stack instead of escaping to another container or display.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
 

@@ -11,7 +11,7 @@ tableOfContents:
 
 Window management commands. All commands act on the running Rift instance.
 
-Generated from `rift-cli` at `v0.9.0-dirty`.
+Generated from `rift-cli` at `v0.9.2-10-gbb74ea02-dirty`.
 
 <section class="apple-entry">
 
@@ -28,6 +28,19 @@ Generated from `rift-cli` at `v0.9.0-dirty`.
 
 <p>Focus the previous window.</p>
 <pre class="apple-declaration"><code>rift-cli execute window prev</code></pre>
+
+</section>
+
+<section class="apple-entry">
+
+## `cycle`
+
+<p>Cycle through all windows on the active workspace by app name and window ID.</p>
+<pre class="apple-declaration"><code>rift-cli execute window cycle [OPTIONS]</code></pre>
+<p class="apple-label">Options</p>
+<dl class="apple-parameters">
+<div><dt><code>--backwards</code></dt><dd><p>Visit windows in reverse order.</p></dd></div>
+</dl>
 
 </section>
 

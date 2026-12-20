@@ -13,7 +13,7 @@ Configuration management commands. All commands act on the running Rift instance
 
 Changes apply immediately. Run `rift-cli execute config save` to persist them to the active config path. Saving preserves unrelated TOML comments, formatting, ordering, and source keybindings, and replaces the file atomically. `get` displays normalized runtime values; `reload` reads the file again. See [Configuration](/configuration/) for the save and reload workflow.
 
-Generated from `rift-cli` at `v0.9.0-dirty`.
+Generated from `rift-cli` at `v0.9.2-10-gbb74ea02-dirty`.
 
 <section class="apple-entry">
 
@@ -58,7 +58,7 @@ Generated from `rift-cli` at `v0.9.0-dirty`.
 
 ## `set-animation-easing`
 
-<p>Set the animation easing curve.</p>
+<p>Set the motion style (spring, linear, ease_out_cubic, etc.).</p>
 <pre class="apple-declaration"><code>rift-cli execute config set-animation-easing &lt;VALUE&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">

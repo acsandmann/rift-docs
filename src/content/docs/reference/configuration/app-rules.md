@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.0-dirty.
+Generated from Rift v0.9.2-10-gbb74ea02-dirty.
 -->
 
 Match windows and control their placement, size, focus, or management.
@@ -63,7 +63,7 @@ One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined
 ### `floating`
 
 <p>Keep matching windows outside the tiled layout. A winning rule with this field omitted uses <code>false</code>; actions are not inherited from other rules.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 
@@ -109,6 +109,15 @@ size = { w = "<400", h = 500 }
 
 <p>Focus the window after applying this rule, switching virtual workspaces if needed.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-virtual_workspaces-app_rules-disable_focus_follows_mouse">
+
+### `disable_focus_follows_mouse`
+
+<p>Optional: Pause focus-follows-mouse while a matching window is active.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 
@@ -163,6 +172,15 @@ size = { w = "<400", h = 500 }
 
 <p>Exact macOS Accessibility subrole, such as <code>AXDialog</code>, to distinguish dialogs from normal windows.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>text (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-virtual_workspaces-app_rules-is_resizable">
+
+### `is_resizable`
+
+<p>Optional: Match whether macOS reports the window as resizable (<code>AXSize</code> settable).</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 

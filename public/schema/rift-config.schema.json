@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Rift configuration",
-  "description": "Generated from Rift v0.9.0-dirty.",
+  "description": "Generated from Rift v0.9.2-10-gbb74ea02-dirty.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -18,7 +18,7 @@
           "type": "number",
           "description": "Animation duration in seconds when `animate` is enabled. Must not be negative.",
           "minimum": 0,
-          "default": 0.3
+          "default": 0.18
         },
         "animation_fps": {
           "type": "number",
@@ -29,6 +29,7 @@
         "animation_easing": {
           "type": "string",
           "enum": [
+            "spring",
             "ease_in_out",
             "linear",
             "ease_in_sine",
@@ -54,7 +55,7 @@
             "ease_in_out_circ"
           ],
           "description": "Curve used to accelerate and decelerate animations.",
-          "default": "ease_in_out"
+          "default": "spring"
         },
         "default_disable": {
           "type": "boolean",
@@ -203,6 +204,11 @@
                   ],
                   "description": "Direction of a new stack. `perpendicular` uses the axis across its parent, `same` uses the parent's axis, and `horizontal` or `vertical` forces an axis.",
                   "default": "perpendicular"
+                },
+                "prevent_focus_escape": {
+                  "type": "boolean",
+                  "description": "Stop directional focus at the edge of a stack instead of escaping to another container or display.",
+                  "default": false
                 }
               },
               "description": "Options specific to the Stack layout."
@@ -598,6 +604,12 @@
                   "description": "Draw a miniature representation of each workspace’s windows (`layout`) or show a number or name (`label`).",
                   "default": "layout"
                 },
+                "workspace_symbols": {
+                  "type": "object",
+                  "additionalProperties": {},
+                  "description": "In text style, replace the current workspace name with an SF Symbol. Keys are exact workspace names. Missing or unavailable symbols use text.",
+                  "default": {}
+                },
                 "show_fullscreen_indicator": {
                   "type": "boolean",
                   "description": "Wrap a fullscreen workspace indicator in brackets.",
@@ -967,8 +979,7 @@
               },
               "floating": {
                 "type": "boolean",
-                "description": "Keep matching windows outside the tiled layout. A winning rule with this field omitted uses `false`; actions are not inherited from other rules.",
-                "default": false
+                "description": "Keep matching windows outside the tiled layout. A winning rule with this field omitted uses `false`; actions are not inherited from other rules."
               },
               "position": {
                 "type": "object",
@@ -1029,6 +1040,10 @@
                 "description": "Focus the window after applying this rule, switching virtual workspaces if needed.",
                 "default": false
               },
+              "disable_focus_follows_mouse": {
+                "type": "boolean",
+                "description": "Optional: Pause focus-follows-mouse while a matching window is active."
+              },
               "manage": {
                 "type": "boolean",
                 "description": "Set `false` to exclude matching windows from Rift. Set `true` to override the normal manageability checks for visible windows. Omit it to keep the normal checks. With `false`, omit placement and focus actions because they are ignored."
@@ -1052,6 +1067,10 @@
               "ax_subrole": {
                 "type": "string",
                 "description": "Exact macOS Accessibility subrole, such as `AXDialog`, to distinguish dialogs from normal windows."
+              },
+              "is_resizable": {
+                "type": "boolean",
+                "description": "Optional: Match whether macOS reports the window as resizable (`AXSize` settable)."
               },
               "window_tags": {
                 "type": "integer",
