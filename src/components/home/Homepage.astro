@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import { LinkButton } from "@astrojs/starlight/components";
 import Layouts from "./Layouts.astro";
 import GlassWordmark from "./GlassWordmark.astro";
-import desktop from "../../assets/rift-desktop.png";
 import menu from "../../assets/rift-menu.png";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const href = (path: string) => `${base}/${path}/`;
@@ -14,9 +13,7 @@ const href = (path: string) => `${base}/${path}/`;
     <h1 id="_top">
       <GlassWordmark />
     </h1>
-    <p class="lead">
-      a tiling window manager for macOS
-    </p>
+    <p class="lead">Automatic window tiling for macOS.</p>
     <div class="actions">
       <LinkButton
         href={href("quick-start")}
@@ -24,52 +21,50 @@ const href = (path: string) => `${base}/${path}/`;
       >
         Get started
       </LinkButton>
-      <LinkButton href={href("layouts")} variant="minimal" icon="right-arrow">
-        Explore the docs
+      <LinkButton href="#layouts" variant="minimal" icon="down-arrow">
+        Try the layouts
       </LinkButton>
     </div>
     <div class="install-command">
       <div class="command">
         <code>brew install acsandmann/tap/rift</code>
         <button type="button" class="copy" aria-label="Copy Homebrew installation command" hidden>
-          Copy
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="5" y="5" width="9" height="10" rx="2" />
+            <path d="M3 11a2 2 0 0 1-1.5-2V3.5a2 2 0 0 1 2-2H9a2 2 0 0 1 2 1.5" />
+          </svg>
+          <span aria-hidden="true">✓</span>
         </button>
       </div>
     </div>
     <span class="copy-status sr-only" role="status"></span>
     <figure class="demo">
       <div class="screen">
-        <Image
-          src={desktop}
-          alt="Rift tiling a browser and Terminal side by side on a macOS desktop"
-          widths={[480, 768, 960]}
-          sizes="(max-width: 700px) 92vw, 960px"
-          format="webp"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <div class="preview" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button class="play-demo" type="button" hidden>
+          <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+            <path d="M1 2Q1 0 3 1L13 7Q14.5 8 13 9L3 15Q1 16 1 14Z" />
+          </svg>
+          Watch Rift in action
+        </button>
         <video
           controls
           playsinline
           preload="none"
           aria-label="Rift window management demonstration"
-          hidden
         >
           <source src={`${base}/rift-demo.mp4`} type="video/mp4" />
         </video>
       </div>
-      <figcaption>
-        <button class="play-demo" type="button" hidden>
-          Watch the demo <span aria-hidden="true">↗</span>
-        </button>
-      </figcaption>
     </figure>
   </section>
-  <section class="section" aria-labelledby="layouts-title">
+  <section class="section" id="layouts" aria-labelledby="layouts-title">
     <div class="section-heading">
-      <h2 id="layouts-title">Make room for your work.</h2>
+      <h2 id="layouts-title">Find your layout.</h2>
       <p>
-        Choose a layout that fits what you’re doing, and let Rift take care of the arranging.
+        Pick a layout to see how Rift arranges your windows.
       </p>
     </div>
     <Layouts />
@@ -77,12 +72,12 @@ const href = (path: string) => `${base}/${path}/`;
   <section class="workspace-section section" aria-labelledby="workspaces-title">
     <div class="section-heading left">
       <h2 id="workspaces-title">
-        A place for everything.
+        Switch tasks in one move.
       </h2>
     </div>
     <div class="workspace-body">
       <p>
-        Keep related windows together in workspaces, and move between them whenever you need a change of focus.
+        Keep your editor and terminal together in one workspace, your notes and browser in another. Switch between them with a swipe.
       </p>
       <a class="text-link" href={href("guides/workspaces")}>
         Explore workspaces <span aria-hidden="true">↗</span>
@@ -91,7 +86,7 @@ const href = (path: string) => `${base}/${path}/`;
   </section>
   <section class="controls section" aria-labelledby="controls-title">
     <div>
-      <h2 id="controls-title">Stay in your flow.</h2>
+      <h2 id="controls-title">Work from the keyboard.</h2>
       <p>
         Focus, move, and resize windows from the keyboard. Make the shortcuts your own as you go.
       </p>
@@ -153,12 +148,12 @@ const href = (path: string) => `${base}/${path}/`;
     </div>
   </section>
   <section class="install section" aria-labelledby="install-title">
-    <h2 id="install-title">Ready to get started?</h2>
+    <h2 id="install-title">Try Rift on one desktop.</h2>
     <p>
-      The quick start will help you set up Rift and arrange your first windows.
+      After setup, press ⌥ Z to tile your windows. Press it again to turn tiling off for that Space.
     </p>
     <LinkButton href={href("quick-start")} data-cta="install">
-      Follow the quick start
+      Get started
     </LinkButton>
     <a class="text-link install-link" href={href("installation")}>
       Other installation options <span aria-hidden="true">↗</span>
@@ -183,17 +178,17 @@ const href = (path: string) => `${base}/${path}/`;
   }
   .intro {
     position: relative;
-    padding-top: clamp(64px, 8vw, 104px);
+    padding-top: clamp(58px, 8vh, 96px);
     text-align: center;
   }
   h1 { line-height: 0; }
   .lead {
     max-width: 520px;
     margin: 20px auto 0 !important;
-    font-size: clamp(19px, 2vw, 24px);
+    font-size: clamp(19px, 2.3vw, 28px);
+    font-weight: 500;
     line-height: 1.5;
-    letter-spacing: -0.018em;
-    color: var(--apple-secondary-foreground);
+    letter-spacing: -0.035em;
   }
   .actions {
     display: flex;
@@ -201,60 +196,94 @@ const href = (path: string) => `${base}/${path}/`;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 24px;
-    margin-top: 28px;
+    margin-top: 24px;
   }
   .actions :global(a) {
     margin: 0;
   }
   .demo {
-    max-width: 900px;
-    margin: clamp(56px, 7vw, 88px) auto 0 !important;
-    text-align: left;
+    max-width: 720px;
+    margin: clamp(32px, 4vh, 48px) auto 0 !important;
   }
   .screen {
-    border: 1px solid
-      color-mix(in srgb, var(--apple-foreground) 16%, transparent);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow:
-      0 32px 72px -36px rgb(0 0 0 / 0.35),
-      0 2px 8px rgb(0 0 0 / 0.06);
-    background: var(--apple-secondary-background);
+    position: relative;
+    display: grid;
+    place-items: center;
     aspect-ratio: 960 / 623;
+    border-radius: clamp(14px, 2vw, 24px);
+    overflow: hidden;
+    background: var(--apple-secondary-background);
+    box-shadow: 0 24px 60px -28px rgb(19 49 91 / 35%);
   }
-  .screen img,
   .screen video {
-    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
-  [hidden] {
+  .preview {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 63% 1fr;
+    gap: 2%;
+    padding: 4%;
+    background:
+      radial-gradient(ellipse 95% 110% at 10% -12%, #effbff 5%, #a5d3ff 54%, transparent 55%),
+      radial-gradient(ellipse 100% 110% at 100% 115%, #192d78, #6f94eb 62%, transparent 63%),
+      linear-gradient(140deg, #426bc3, #bbc6ff 55%, #d9eaff);
+  }
+  .preview span {
+    position: relative;
+    border-radius: clamp(7px, 1vw, 14px);
+    border: 1px solid #fffc;
+    background: linear-gradient(145deg, #ffffffad, #ffffff52);
+    box-shadow: 0 6px 18px #19398a24;
+    backdrop-filter: blur(20px);
+  }
+  .preview span:first-child { grid-row: span 2; }
+  .preview span::before {
+    content: "";
+    position: absolute;
+    top: 1.6em;
+    left: 1.6em;
+    font-size: clamp(4px, .75vw, 9px);
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 1.6em 0 #fffd, 3.2em 0 #fffb;
+  }
+  :global(:root[data-theme="dark"]) .preview {
+    filter: brightness(.72) saturate(1.15);
+  }
+  :global(:root[data-theme="dark"]) .preview span {
+    background: linear-gradient(145deg, #18284980, #091739c9);
+    border-color: #ffffff73;
+  }
+  [hidden], .screen:has(.play-demo[hidden]) .preview {
     display: none !important;
-  }
-  figcaption {
-    font-size: 12px;
-    color: var(--apple-secondary-foreground);
-    line-height: 1.5;
-  }
-  .demo figcaption {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 2px;
   }
   button {
     font: inherit;
     cursor: pointer;
   }
   .play-demo {
-    padding: 5px 0;
-    border: 0;
-    background: none;
-    color: var(--apple-link);
-    font-size: 14px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid #ffffff40;
+    border-radius: 100px;
+    background: #101d37db;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 6px 20px #0b245133;
   }
+  .play-demo:hover { background: #101d37; }
+  #layouts { scroll-margin-top: 8rem; }
   .section {
     margin-top: clamp(88px, 11vw, 144px);
   }
@@ -291,8 +320,7 @@ const href = (path: string) => `${base}/${path}/`;
     font-size: 16px;
     text-decoration: none;
   }
-  .text-link:hover,
-  .play-demo:hover {
+  .text-link:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -386,41 +414,34 @@ const href = (path: string) => `${base}/${path}/`;
     max-width: 440px;
     margin: 20px auto 28px !important;
   }
-  .install-command {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-top: 36px;
-  }
+  .install-command { margin-top: 16px; }
   .command {
     display: inline-flex;
     align-items: center;
-    gap: 20px;
     max-width: 100%;
-    padding: 6px 6px 6px 16px;
-    background: color-mix(in srgb, var(--apple-secondary-background) 75%, transparent);
-    border: 1px solid var(--apple-hairline);
-    border-radius: 10px;
-    text-align: left;
+    gap: 4px;
+    color: var(--apple-secondary-foreground);
   }
   .command code {
     min-width: 0;
     overflow-x: auto;
     white-space: nowrap;
-    padding-block: 4px;
-    font: 13px var(--apple-font-mono);
-    color: var(--apple-foreground);
+    font: clamp(11px, 3vw, 13px) var(--apple-font-mono);
   }
   .copy {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
     border: 0;
-    border-radius: 6px;
-    padding: 7px 10px;
-    background: var(--apple-fill);
-    color: var(--apple-foreground);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
     font-size: 12px;
-    cursor: pointer;
   }
-  .copy:hover { background: color-mix(in srgb, var(--apple-foreground) 18%, transparent); }
+  .copy:not(.copied) span, .copy.copied svg { display: none; }
+  .copy span { font-size: 16px; }
+  .copy:hover { background: var(--apple-fill); }
   .install-link {
     display: block;
     margin-top: 18px;
@@ -431,9 +452,6 @@ const href = (path: string) => `${base}/${path}/`;
     outline-offset: 5px;
   }
   @media (max-width: 40rem) {
-    .desktop-break {
-      display: none;
-    }
     .intro {
       padding-top: 44px;
     }
@@ -444,12 +462,9 @@ const href = (path: string) => `${base}/${path}/`;
     .demo {
       margin-top: 34px !important;
     }
-    .demo figcaption {
-      font-size: 10px;
-    }
     .play-demo {
       font-size: 13px;
-      min-height: 32px;
+      padding: 10px 16px;
     }
     .controls,
     .customize,
@@ -469,13 +484,6 @@ const href = (path: string) => `${base}/${path}/`;
     .install {
       padding-bottom: 35px;
     }
-    .command {
-      gap: 8px;
-      padding: 6px 6px 6px 12px;
-    }
-    .screen {
-      border-radius: 8px;
-    }
   }
 </style>
 <script>
@@ -487,6 +495,7 @@ const href = (path: string) => `${base}/${path}/`;
     const status = home.querySelector<HTMLElement>(".copy-status");
     if (copy && navigator.clipboard) {
       copy.hidden = false;
+      let reset: number;
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(
@@ -494,7 +503,12 @@ const href = (path: string) => `${base}/${path}/`;
           );
           track("install_copy", { method: "homebrew", source: "homepage" });
           if (status) status.textContent = "Installation command copied.";
-          copy.textContent = "Copied";
+          copy.classList.add("copied");
+          clearTimeout(reset);
+          reset = window.setTimeout(() => {
+            copy.classList.remove("copied");
+            if (status) status.textContent = "";
+          }, 1800);
         } catch {
           if (status)
             status.textContent =
@@ -504,11 +518,10 @@ const href = (path: string) => `${base}/${path}/`;
     }
     const play = home.querySelector<HTMLButtonElement>(".play-demo");
     const video = home.querySelector<HTMLVideoElement>("video");
-    const poster = home.querySelector<HTMLImageElement>(".screen img");
-    if (play && video && poster) {
+    if (play && video) {
+      video.hidden = true;
       play.hidden = false;
       play.addEventListener("click", () => {
-        poster.hidden = true;
         video.hidden = false;
         play.hidden = true;
         video.play().catch(() => {});
