@@ -13,7 +13,7 @@ tableOfContents:
 These legacy `rift-cli service` names redirect you to the `rift` binary. Use `rift service install`, `start`, `restart`, `stop`, or `uninstall`.
 :::
 
-Generated from `rift-cli` at `v0.9.3-5-gfd7c3246-dirty`.
+Generated from `rift-cli` at `v0.9.4-dirty`.
 
 <section class="apple-entry">
 

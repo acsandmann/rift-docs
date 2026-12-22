@@ -1,27 +1,41 @@
+import { setupTour } from "./tour";
+import { setupOverview } from "./overview";
 import { track } from "../../analytics";
 
 class RiftDesktop extends HTMLElement {
   connectedCallback() {
     let started = false;
+    let layoutChosen = false;
+    let workspaceChosen = false;
+    let refreshTour = () => {};
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const startDemo = (first: string) => {
       if (started) return;
       started = true;
-      void track("demo_start", { source: "homepage", first });
+      this.dataset.interacted = "";
+      void track("demo_start", { source: "homepage", first, feature: this.dataset.feature ?? "Tiling" });
     };
     this.addEventListener("click", event => {
-      if ((event.target as Element).closest("button, .window, select")) startDemo("click");
+      if (!(event.target as Element).closest(".tour,.features") && (event.target as Element).closest("button, .window, select")) startDemo("click");
     });
     const report = (name: string, data: Record<string, string | boolean>) => {
+      if (name === "layout_select" || name === "demo_command" || name === "demo_setting") layoutChosen = true;
+      if (name === "demo_workspace_switch" || name === "demo_overview_select" || data.action === "transfer") workspaceChosen = true;
+      const task = name === "layout_select" ? "layout"
+        : name === "demo_workspace_switch" ? "workspace"
+        : name === "demo_window" && data.action === "reopen" ? "open" : data.panel === "overview" ? "overview" : "";
+      if (task) this.querySelectorAll(`.note [data-task="${task}"]`).forEach(item => item.classList.add("done"));
       startDemo(String(data.action ?? data.panel ?? name));
       void track(name, {
-        workspace: space.name, windows: space.order.length,
+        feature: this.dataset.feature ?? "Tiling", workspace: space.name, windows: space.order.length,
         current_layout: tiling ? space.mode.dataset.mode! : "untiled", ...data,
       });
     };
     this.querySelector("#demo-keys")!.addEventListener("beforetoggle", event => {
       if ((event as ToggleEvent).newState === "open") report("demo_open", { panel: "shortcuts" });
     });
-    const modes = [...this.querySelectorAll<HTMLButtonElement>("[data-mode]")];
+    const modes = [...this.querySelectorAll<HTMLButtonElement>(".choices [data-mode]")];
+    const layoutDetails = this.querySelectorAll(".layout-description p");
     const descriptions = this.querySelectorAll<HTMLElement>(".description");
     const apps = [...this.querySelectorAll<HTMLButtonElement>(".window")];
     const reset = this.querySelector<HTMLButtonElement>(".reset")!;
@@ -41,10 +55,6 @@ class RiftDesktop extends HTMLElement {
     const stage = this.querySelector<HTMLElement>(".stage")!;
     const hint = this.querySelector<HTMLElement>(".drag-hint")!;
     const hintText = hint.querySelector("span")!;
-    hint.hidden = false;
-    const dismissHint = () => { hint.hidden = true; };
-    this.addEventListener("pointerdown",dismissHint,{once:true,capture:true});
-    this.addEventListener("keydown",dismissHint,{once:true,capture:true});
     // Safari leaves focus on the page after clicking a button. Keep the
     // next shortcut within the demo without listening for keys globally.
     this.addEventListener("click",event => {
@@ -55,22 +65,23 @@ class RiftDesktop extends HTMLElement {
     const photos = this.querySelectorAll<HTMLImageElement>(".strip img");
     const photo = this.querySelector<HTMLImageElement>('[data-app="Photos"] .photo')!;
     const location = this.querySelector(".location")!;
-    const cover = this.querySelector(".cover")!;
     const tasks = this.querySelectorAll<HTMLElement>(".note span");
     function choosePhoto(image: HTMLImageElement) {
       photo.src = image.dataset.full!;
       location.textContent = image.title;
-      cover.textContent = image.title;
+      stage.querySelectorAll(".contact").forEach((item,i) => item.classList.toggle("pick",photos[i] === image));
+      stage.querySelector("figcaption b")!.textContent = image.title;
       photos.forEach(item => item.classList.toggle("chosen",item === image));
     }
     const destinations = [...this.querySelectorAll<HTMLButtonElement>("[data-workspace]")];
+    const dropTargets = [...this.querySelectorAll<HTMLButtonElement>(".drop-strip button")];
     const send = this.querySelector<HTMLSelectElement>(".send select")!;
     const sending = this.querySelector<HTMLElement>(".send strong")!;
     const empty = this.querySelector<HTMLElement>(".empty-space")!;
     const launchers = [...dock.querySelectorAll<HTMLButtonElement>("[data-launch]")];
     // Each app represents one window. The Dock follows its owner across workspaces.
     const newSpaces = () => [
-      {indices:[0,1,2,3], layout:0},
+      {indices:[0,2], layout:0},
       {indices:[4,5], layout:3},
       {indices:[6,7], layout:2},
     ].map(({indices,layout},index) => ({
@@ -91,11 +102,11 @@ class RiftDesktop extends HTMLElement {
       if (source.selected === app) source.selected = source.order[Math.min(from,source.order.length-1)];
       source.pairIndex = Math.max(2, Math.min(source.pairIndex,source.order.length-1));
     }
-    function transfer(app: HTMLButtonElement, index: number, method: string) {
+    function transfer(app: HTMLButtonElement, index: number, method: string, source = space) {
       const destination = spaces[index];
-      if (destination === space || !space.order.includes(app)) return;
-      report("demo_window_move", { action: "transfer", method, destination_layout: destination.mode.dataset.mode!, from: space.name, to: destination.name });
-      removeWindow(space,app);
+      if (destination === source || !source.order.includes(app)) return;
+      report("demo_window_move", { action: "transfer", method, destination_layout: destination.mode.dataset.mode!, from: source.name, to: destination.name });
+      removeWindow(source,app);
       destination.order.push(app);
       destination.selected = app;
       destination.zoom = false;
@@ -103,23 +114,46 @@ class RiftDesktop extends HTMLElement {
       notify(`${app.dataset.app} moved to ${destination.name}`);
       if (document.activeElement === document.body) destinations[spaces.indexOf(space)].focus({preventScroll:true});
     }
+    // Slide the two desktops as a pair, leaving the menu bar and Dock in place.
+    let outgoing: HTMLElement | undefined;
+    function transitionTo(next: Workspace, animate: boolean) {
+      const direction = Math.sign(spaces.indexOf(next)-spaces.indexOf(space));
+      outgoing?.remove();
+      stage.getAnimations().forEach(animation => animation.cancel());
+      if (animate && direction && !reduced.matches) {
+        const old = stage.cloneNode(true) as HTMLElement;
+        old.inert = true;
+        old.style.visibility = "visible";
+        old.setAttribute("aria-hidden","true");
+        old.style.pointerEvents = "none";
+        stage.after(old);
+        outgoing = old;
+        const timing = {duration:580,easing:"cubic-bezier(.19,1,.22,1)"};
+        old.animate([
+          {transform:"none",opacity:1},
+          {transform:`translateX(${-direction*104}%) scale(.965)`,opacity:.7},
+        ],timing).onfinish = () => old.remove();
+        stage.animate([
+          {transform:`translateX(${direction*104}%) scale(.965)`,opacity:.7},
+          {transform:"none",opacity:1},
+        ],timing);
+      }
+      space = next;
+      render();
+    }
     function switchTo(index: number, method: string) {
       if (space !== spaces[index]) {
         report("demo_workspace_switch", { method, from: space.name, to: spaces[index].name });
       }
+      overview.show(false);
       const hadWindowFocus = stage.contains(document.activeElement);
-      const previous = spaces.indexOf(space);
-      space = spaces[index];
       preferences.hidden = notice.hidden = true;
-      render();
+      transitionTo(spaces[index],method !== "overview");
       if (hadWindowFocus) (space.selected ?? destinations[index]).focus({preventScroll:true});
-      if (previous !== index && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        stage.animate([{opacity:.25,transform:`translateX(${Math.sign(index-previous)*7}%)`},
-          {opacity:1,transform:"translateX(0)"}],{duration:245,easing:"cubic-bezier(.2,.8,.2,1)"});
-      }
     }
     destinations.forEach((button,index) => {
       button.onclick = event => {
+        workspaceChosen = true;
         if (event.shiftKey) transfer(space.selected,index,"strip");
         else switchTo(index,"strip");
       };
@@ -127,7 +161,7 @@ class RiftDesktop extends HTMLElement {
     // A horizontal trackpad gesture switches once, including its inertial tail.
     let lastWheel = 0, travel = 0, switched = false;
     stage.addEventListener("wheel", event => {
-      if (event.ctrlKey || !running || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      if (event.ctrlKey || !running || Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.6) return;
       event.preventDefault();
       if (event.timeStamp-lastWheel > 180) {
         travel = 0;
@@ -145,7 +179,8 @@ class RiftDesktop extends HTMLElement {
       const index = Number(send.value);
       send.value = "";
       transfer(space.selected,index,"move_menu");
-      destinations[index].focus({preventScroll:true});
+      this.querySelector<HTMLElement>("#demo-keys")!.hidePopover();
+      (space.selected ?? opener).focus({preventScroll:true});
     };
     let tiling = true;
     let showTabs = true;
@@ -156,6 +191,7 @@ class RiftDesktop extends HTMLElement {
     const folders = finder.querySelectorAll<HTMLElement>(".files div");
     let lastLocation = 0;
     function openFinder(index: number) {
+      if (finder.hidden) report("demo_open", { panel: "finder" });
       closeMenu();
       lastLocation = index;
       finder.hidden = false;
@@ -176,6 +212,14 @@ class RiftDesktop extends HTMLElement {
       finderButton.focus({preventScroll:true});
     };
     const preferences = this.querySelector<HTMLElement>(".preferences")!;
+    const settingsLayout = preferences.querySelector("select")!;
+    dock.querySelector<HTMLButtonElement>(".open-settings")!.onclick = () => {
+      menu.querySelector<HTMLButtonElement>('[data-command="settings"]')!.click();
+    };
+    settingsLayout.onchange = () => {
+      selectLayout(modes[settingsLayout.selectedIndex], "settings");
+      render();
+    };
     const notice = this.querySelector<HTMLElement>(".notice")!;
     let dismissNotice: number;
     function notify(message: string) {
@@ -377,15 +421,8 @@ class RiftDesktop extends HTMLElement {
       destinations.forEach((button,i) => {
         const destination = spaces[i];
         button.setAttribute("aria-pressed",String(space === destination));
-        send.options[i+1].disabled = space === destination;
-        const members = button.querySelector<HTMLElement>(".members")!;
-        const ids = destination.order.map(app => apps.indexOf(app));
-        if (members.dataset.ids !== ids.join()) {
-          members.dataset.ids = ids.join();
-          members.replaceChildren(...ids.slice(0,4).map(id => launchers[id].querySelector("img")!.cloneNode()));
-          if (ids.length > 4) members.append("+" + (ids.length-4));
-          button.setAttribute("aria-label", destination.name + ", " + (destination.order.map(a=>a.dataset.app).join(", ") || "empty"));
-        }
+        send.options[i+1].disabled = dropTargets[i].disabled = space === destination;
+        button.setAttribute("aria-label", destination.name + ", " + (destination.order.map(a=>a.dataset.app).join(", ") || "empty"));
       });
       untiled.hidden = tiling;
       opener.hidden = !running;
@@ -428,6 +465,7 @@ class RiftDesktop extends HTMLElement {
         case "master-stack":
           return index === 0 ? [0,0,60,100] : [60,(index-1)*100/(count-1),40,100/(count-1)];
         case "bsp":
+          if (count === 3) return [[0,0,50,50], [50,0,50,100], [0,50,50,50]][index];
           if (count > 4) {
             const left = Math.ceil(count/2);
             const rows = index < left ? left : count-left;
@@ -438,11 +476,41 @@ class RiftDesktop extends HTMLElement {
       if (count === 2) return [index*50,0,50,100];
       return index === 0 ? [0,0,50,100] : [50,index === 1 ? 0 : 50,50,50];
     }
+    const overview = setupOverview(this, () => spaces, () => space,
+      (row,i) => {
+        const state = spaces[row];
+        const count = state.order.length;
+        // Fit offscreen columns and expose stacked tabs as individual drop targets.
+        if (tiling && (state.mode === modes[1] || state.mode === modes[4])) {
+          return [i*100/count,0,100/count,100];
+        }
+        if (tiling && state.mode === modes[0] && i >= 2 && count > 3) {
+          const width = 50/(count-2);
+          return [50+(i-2)*width,50,width,50];
+        }
+        return rectangle(i,state);
+      },
+      (index,app) => {
+        if (app) spaces[index].selected = app;
+        report("demo_overview_select", { destination: spaces[index].name, target: app ? "window" : "workspace" });
+        switchTo(index,"overview");
+        (space.selected ?? destinations[index]).focus({preventScroll:true});
+      },
+      (app,from,to) => transfer(app,to,"overview",spaces[from]),
+      () => report("demo_open",{panel:"overview"}));
     function render() {
+      refreshTour();
+      overview.draw();
       finder.hidden = true;
       closeMenu();
       renderChrome();
-      modes.forEach(mode => mode.setAttribute("aria-pressed",String(tiling && mode === space.mode)));
+      const mode = tiling ? space.mode : modes[5];
+      settingsLayout.selectedIndex = modes.indexOf(mode);
+      modes.forEach(button => {
+        button.setAttribute("aria-checked", String(button === mode));
+        button.tabIndex = button === mode ? 0 : -1;
+      });
+      layoutDetails.forEach((detail, i) => detail.setAttribute("aria-hidden", String(modes[i] !== mode)));
       descriptions.forEach((description,i) => description.hidden = !tiling || modes[i] !== space.mode);
 
       apps.forEach(app => app.hidden = !space.order.includes(app));
@@ -505,6 +573,7 @@ class RiftDesktop extends HTMLElement {
     }
 
     function selectLayout(mode: HTMLButtonElement, method: string) {
+      layoutChosen = true;
       if (space.mode !== mode || !tiling || !running || space.zoom) {
         report("layout_select", { layout: mode.dataset.mode!, method });
       }
@@ -512,36 +581,98 @@ class RiftDesktop extends HTMLElement {
       space.mode = mode;
       space.zoom = false;
     }
-    modes.forEach(mode => {
+    modes.forEach((mode, index) => {
       mode.onclick = event => {
+        overview.show(false);
         selectLayout(mode, event.detail ? "picker" : "keyboard");
         render();
       };
       mode.onkeydown = event => {
-        const step = {ArrowUp:-1,ArrowDown:1,ArrowLeft:-1,ArrowRight:1}[event.key];
-        if (!step || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-        event.stopPropagation();
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[event.key];
+        if (!offset) return;
         event.preventDefault();
-        const next = modes[(modes.indexOf(mode)+step+modes.length)%modes.length];
-        next.focus({preventScroll:true});
+        event.stopPropagation();
+        const next = modes[(index + offset + modes.length) % modes.length];
+        next.focus({ preventScroll: true });
         next.click();
       };
     });
     reset.onclick = () => {
+      this.querySelector<HTMLElement>("#demo-keys")!.hidePopover();
+      overview.show(false);
       report("demo_reset", {});
+      layoutChosen = workspaceChosen = false;
+      started = false;
+      delete this.dataset.interacted;
       lastLocation = 0;
       choosePhoto(photos[2]);
-      tasks.forEach((task,i) => task.classList.toggle("done",i < 2));
+      tasks.forEach(task => task.classList.remove("done"));
       spaces = newSpaces();
       space = spaces[0];
+      saved = spaces.map(snapshot);
       preferences.hidden = notice.hidden = true;
       running = tiling = showTabs = true;
       dock.hidden = false;
       render();
     };
     render();
-    this.onkeydown = event => {
+    // Only preview choices the visitor hasn't made. A shortcut or a manual
+    // selection takes precedence over subsequent scroll-driven changes.
+    let initial = true;
+    refreshTour = setupTour(this, (chapter,explicit,previewMusic) => {
+      const wasOverview = !overview.view.hidden;
+      if (chapter !== 3) overview.show(false);
+      if (!started) {
+        // Preserve the same app instances so photo and checklist edits survive.
+        spaces[0].order = (chapter === 0 && !previewMusic ? [0,2] : [0,2,3]).map(i => apps[i]);
+      }
+      if (!layoutChosen && !workspaceChosen) spaces[0].mode = modes[chapter === 0 ? 0 : 3];
+      const destination = workspaceChosen ? space : spaces[chapter >= 2 ? 2 : 0];
+      transitionTo(destination,!initial && !wasOverview);
+      if (chapter === 3) overview.show(true,!explicit);
+      else if (wasOverview && !reduced.matches) {
+        stage.animate([{transform:"scale(.36)",opacity:.5},{transform:"none",opacity:1}],
+          {duration:540,easing:"cubic-bezier(.19,1,.22,1)"});
+      } else if (initial && !reduced.matches) {
+        [...space.order,line].filter(node => !node.hidden && !node.inert).forEach((node,i) => {
+          node.animate([{transform:"translateY(24px) scale(.965)",opacity:0},{transform:"none",opacity:1}],
+            {duration:640,delay:75*i,fill:"backwards",easing:"cubic-bezier(.19,1,.22,1)"});
+        });
+      }
+      initial = false;
+    }, () => {
+      startDemo("tour_action");
+      overview.show(false);
+      const music = apps[3];
+      const owner = spaces.find(other => other.order.includes(music));
+      if (owner === space) return closeWindow(music,"tour");
+      if (owner) return switchTo(spaces.indexOf(owner),"tour");
+      report("demo_window",{action:"reopen",method:"tour"});
+      space.zoom = false;
+      space.order.push(music);
+      space.selected = music;
+      render();
+      if (!reduced.matches) music.animate([
+        {opacity:0, transform:"translateY(16%) scale(.86)"},
+        {opacity:1, transform:"none"},
+      ],{duration:520,easing:"cubic-bezier(.19,1,.22,1)"});
+    }, () => {
+      const owner = spaces.find(other => other.order.includes(apps[3]));
+      return owner === space ? "Close Music" : owner ? "Go to Music" : "Open Music";
+    });
 
+    this.onkeydown = event => {
+      if (event.target instanceof HTMLSelectElement || ((event.target as Element).closest(".features,.try") && !event.altKey)) return;
+      if (event.code === "KeyO" && !event.altKey && !event.metaKey && !event.ctrlKey) {
+        event.preventDefault();
+        if (!event.repeat) overview.toggle.click();
+        return;
+      }
+      if (!overview.view.hidden) {
+        if (event.key === "Escape") { event.preventDefault(); overview.close(); }
+        return;
+      }
 
       if (!menu.hidden && ["ArrowDown","ArrowUp","ArrowRight","ArrowLeft"].includes(event.key)) {
         event.preventDefault();
@@ -606,6 +737,7 @@ class RiftDesktop extends HTMLElement {
       if (!menu.hidden || !preferences.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.target === apps[0] && ["[","]"].includes(event.key)) {
         const active = [...photos].findIndex(item => item.classList.contains("chosen"));
+        report("demo_photo", { method: "keyboard" });
         choosePhoto(photos[(active + (event.key === "]" ? 1 : -1) + photos.length) % photos.length]);
         return;
       }
@@ -629,9 +761,15 @@ class RiftDesktop extends HTMLElement {
       app.onclick = event => {
         if (!space.order.includes(app)) return;
         const target = event.target as HTMLElement;
-        if (target.dataset.light === "zoom") space.zoom = !space.zoom;
+        if (target.dataset.light === "zoom") {
+          space.zoom = !space.zoom;
+          report("demo_window", { action: space.zoom ? "zoom" : "unzoom", method: "window" });
+        }
         else if (target.dataset.light) return closeWindow(app);
-        if (target.matches(".strip img")) choosePhoto(target as HTMLImageElement);
+        if (target.matches(".strip img:not(.chosen)")) {
+          choosePhoto(target as HTMLImageElement);
+          report("demo_photo", { method: "thumbnail" });
+        }
         if (target.matches(".note span")) target.classList.toggle("done");
         space.selected = app;
         render();
@@ -642,12 +780,18 @@ class RiftDesktop extends HTMLElement {
         app.setPointerCapture(start.pointerId);
         let drop = -1;
         const trackDestination = (event:PointerEvent) => {
+          this.classList.add("transferring");
           const hit = document.elementFromPoint(event.clientX,event.clientY);
-          drop = destinations.findIndex((button,i) => spaces[i] !== space && button.contains(hit));
-          destinations.forEach((button,i) => button.classList.toggle("drop",i === drop));
+          drop = destinations.findIndex((button,i) => spaces[i] !== space && (button.contains(hit) || dropTargets[i].contains(hit)));
+          for (const group of [destinations,dropTargets]) {
+            group.forEach((button,i) => button.classList.toggle("drop",i === drop));
+          }
           return hit;
         };
-        const clearDrop = () => destinations.forEach(button => button.classList.remove("drop"));
+        const clearDrop = () => {
+          this.classList.remove("transferring");
+          [...destinations,...dropTargets].forEach(button => button.classList.remove("drop"));
+        };
         if (!space.zoom && (!tiling || space.mode.dataset.mode === "floating")) {
           const i = space.order.indexOf(app);
           const [x,y,w,h] = space.frames[i];

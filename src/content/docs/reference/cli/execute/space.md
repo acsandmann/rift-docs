@@ -11,7 +11,7 @@ tableOfContents:
 
 macOS space commands (Mission Control spaces, not virtual workspaces). All commands act on the running Rift instance.
 
-Generated from `rift-cli` at `v0.9.3-5-gfd7c3246-dirty`.
+Generated from `rift-cli` at `v0.9.4-dirty`.
 
 <section class="apple-entry">
 

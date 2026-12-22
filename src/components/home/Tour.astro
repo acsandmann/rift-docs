@@ -1,0 +1,204 @@
+---
+const chapters = [
+  [
+    "Tiling",
+    "Automatic tiling",
+    "Open a window and Rift makes room for it. Close it and the others expand to fill the space.",
+  ],
+  [
+    "Layouts",
+    "Six layouts",
+    "",
+  ],
+  [
+    "Workspaces",
+    "Workspaces",
+    "Switch to Inbox to reply to a message. When you return to Studio, your windows are just where you left them.",
+  ],
+  [
+    "Overview",
+    "Overview",
+    "See all your workspaces at once. Select a window to go straight to it, or drag it to another workspace.",
+  ],
+];
+---
+<aside class="tour" hidden aria-label="Explore Rift">
+  {chapters.map(([label, title, body], i) => (
+    <div class="chapter" data-chapter={label} inert={i !== 0}>
+      <h2>{title}</h2>
+      {i === 1 ? <slot name="layout-description" /> : <p>{body}</p>}
+      <div class="actions">
+        {i === 0 && <button class="try" type="button">Open Music</button>}
+        {i === 1 && <slot name="layouts" />}
+        {i === 2 && <slot name="workspaces" />}
+        {i === 3 && <slot name="overview" />}
+      </div>
+    </div>
+  ))}
+</aside>
+<nav class="features" aria-label="Explore features">
+  {chapters.map(([label], i) => (
+    <button class="step" type="button" aria-current={String(i === 0)}>{label}</button>
+  ))}
+</nav>
+<style>
+  .tour {
+    align-self: center;
+    display: grid;
+    align-items: center;
+    min-width: 0;
+  }
+  .chapter {
+    grid-area: 1 / 1;
+    min-width: 0;
+    will-change: transform, opacity, filter;
+  }
+  .chapter[inert] {
+    visibility: hidden;
+  }
+  .tour.moving .chapter {
+    visibility: visible;
+  }
+  .chapter[inert] .actions {
+    pointer-events: none;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.05;
+    font-weight: 650;
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+  }
+  p, .chapter :global(.layout-description) {
+    color: var(--apple-secondary-foreground);
+    font-size: clamp(16px, 1.28vw, 19px);
+    line-height: 1.48;
+    letter-spacing: -0.014em;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  .actions {
+    margin-top: 20px;
+  }
+  .try {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--apple-link);
+    font-size: 16px;
+    font-weight: 560;
+    padding: 7px 0;
+    letter-spacing: -0.014em;
+  }
+  .try::after {
+    content: "›";
+    font: 21px / 1 system-ui;
+  }
+  .try:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .features {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    display: flex;
+    position: relative;
+    border-radius: 999px;
+    padding: 4px;
+    background: var(--apple-secondary-background);
+    border: 1px solid var(--apple-hairline);
+    isolation: isolate;
+  }
+  .features::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 0;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--apple-foreground);
+    transform: translateX(calc(var(--offset, 4px) + var(--pull, 0) * 5px));
+    width: var(--width, 0);
+  }
+  .step {
+    padding: 9px 17px;
+    font-size: 13.5px;
+    font-weight: 550;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+    color: var(--apple-secondary-foreground);
+  }
+  .step:hover {
+    color: var(--apple-foreground);
+  }
+  .step[aria-current="true"] {
+    color: var(--sl-color-bg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .features.ready::before {
+      transition:
+        transform 0.56s cubic-bezier(0.19, 1, 0.22, 1),
+        width 0.44s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .step {
+      transition: color 0.26s ease;
+    }
+  }
+  @media (max-width: 60rem) {
+    .tour {
+      grid-area: 3 / 1;
+      text-align: center;
+    }
+    h2 {
+      font-size: clamp(26px, 4.8vw, 36px);
+      margin: 0 0 10px;
+    }
+    p, .chapter :global(.layout-description) {
+      max-width: 46ch;
+      margin: auto;
+      font-size: 15.5px;
+      text-wrap: balance;
+    }
+    .actions {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      margin: 12px auto 0;
+      width: min(100%, 380px);
+      min-height: 58px;
+    }
+    .actions :global(.chooser),
+    .actions :global(.destinations) {
+      width: 100%;
+    }
+    .actions :global(button) {
+      justify-content: center;
+    }
+    .features {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+  @media (max-width: 35rem) {
+    .step {
+      font-size: clamp(11px, 3.1vw, 13.5px);
+      padding: 9px 2.3vw;
+    }
+    .features {
+      justify-self: start;
+      padding: 4px;
+    }
+  }
+</style>

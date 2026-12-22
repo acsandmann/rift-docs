@@ -1,111 +1,140 @@
 ---
+import Tour from "./Tour.astro";
 import MacWindow from "./MacWindow.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const layouts = [
-  ["traditional", "Traditional", "Rows and columns", "Drag to another window to swap, or to a workspace to move.", "M13 3v18m0-9h12"],
-  ["scrolling", "Scrolling", "One continuous strip", "Select the window at the edge to slide it into view.", "M7 3v18M21 3v18"],
-  ["bsp", "BSP", "Split panes", "Close a window to see its neighbor fill the gap.", "M14 3v18M3 14h11m0-5h11"],
-  ["master-stack", "Master Stack", "One main window", "Drag a window to the left to make it the main one.", "M17 3v18m0-12h8m-8 6h8"],
-  ["stack", "Stack", "Windows in tabs", "Drag a tab to reorder the stack.", "M9 3v18M6 3v18"],
-  ["floating", "Floating", "Free placement", "Drag a window anywhere on the desktop.", "M10 15H3V3h15v6M10 9h15v12H10z"],
+  ["traditional", "Traditional", "Keep one window on the left and share the other half between the rest.", "Drag onto another window to swap places, or onto a workspace below the desktop to move it.", "M13 3v18m0-9h12"],
+  ["scrolling", "Scrolling", "Move through a row of windows. Select one at the edge to bring it into view.", "Select the window at the edge to slide it into view.", "M7 3v18M21 3v18"],
+  ["bsp", "BSP", "Split a pane in two for each new window. Close one and its neighbor takes the space.", "Close a window to see its neighbor fill the gap.", "M14 3v18M3 14h11m0-5h11"],
+  ["master-stack", "Master Stack", "Give the main window more room and stack the others in a column beside it.", "Drag a window to the left to make it the main one.", "M17 3v18m0-12h8m-8 6h8"],
+  ["stack", "Stack", "Keep windows together in one tile. Select a tab to bring its window forward.", "Drag a tab to reorder the stack.", "M9 3v18M6 3v18"],
+  ["floating", "Floating", "Drag windows anywhere on the desktop, even on top of one another.", "Drag a window anywhere on the desktop.", "M10 15H3V3h15v6M10 9h15v12H10z"],
 ] as const;
 const spaces = ["Studio", "Research", "Inbox"];
-const titles = ["Library", "zsh", "Alpine journal", "Afterglow", "Dolomites", "Valley.jpg", "Trip photos", "Nina"];
+const titles = ["Library", "zsh", "Photo studio", "In Focus", "The photo studio", "Rift Shortcuts", "Cover picks", "Nina"];
 const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail", "Messages"];
 ---
+<div class="journey">
 <rift-desktop>
-  <div class="chooser">
-    <h2 id="try-layout">Try a layout</h2>
-    <div class="choices" role="group" aria-labelledby="try-layout">
-      {layouts.map(([id,name,detail,,path], i) => (
-        <button data-mode={id} aria-pressed={i === 0}>
-          <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true">
-            {id !== "floating" && <rect x="3" y="3" width="22" height="18" rx="3"/>}
-            <path d={path}/>
-          </svg>
-          <span>{name}<small>{detail}</small></span>
+  <div class="atmosphere" aria-hidden="true">
+    <i class="aura aura-tiling"></i>
+    <i class="aura aura-layouts"></i>
+    <i class="aura aura-workspaces"></i>
+    <i class="aura aura-overview"></i>
+  </div>
+  <Tour>
+    <div slot="layout-description" class="layout-description" aria-live="polite">
+      {layouts.map(([, , detail], i) => <p aria-hidden={i !== 0}>{detail}</p>)}
+    </div>
+    <div slot="layouts" class="chooser">
+      <div class="choices" role="radiogroup" aria-label="Layout">
+        {layouts.map(([id, name, , , path], i) => (
+          <button type="button" role="radio" data-mode={id} aria-checked={i === 0} tabindex={i === 0 ? 0 : -1}>
+            <svg viewBox="0 0 28 24" aria-hidden="true">
+              {id !== "floating" && <rect x="3" y="3" width="22" height="18" rx="3" />}
+              <path d={path} />
+            </svg>
+            {name}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div slot="workspaces" class="destinations" role="group" aria-label="Switch workspaces or drop a window">
+      {spaces.map((name, i) => (
+        <button data-workspace={i} data-name={name} aria-pressed={i === 0} title={`Switch to ${name} (⌥${i + 1})`}>
+          {name}
         </button>
       ))}
     </div>
-  </div>
+    <button slot="overview" class="overview-toggle" aria-expanded="false" aria-controls="overview">Open Overview</button>
+  </Tour>
   <div class="playground">
-  <div class="workspaces">
-    <div class="destinations" role="group" aria-label="Switch workspaces or drop a window">
-      {spaces.map((name,i) => (
-        <button data-workspace={i} data-name={name} aria-pressed={i === 0} title={`Switch to ${name} (⌥${i+1})`}>
-          <span class="number">{i+1}</span>{name}
-          <span class="members" aria-hidden="true"></span>
-        </button>
+  <div class="macbook">
+  <div class="desktop-frame">
+  <div class="desktop" style={{ backgroundImage: `url("${base}/desktop/sonoma.webp")` }}>
+    <div id="overview" role="group" aria-label="Overview" hidden>
+      <div class="camera">
+      {spaces.map((name, i) => (
+        <div class="world" data-world={i}>
+          <button class="world-name">{name}</button>
+          <div class="mini"></div>
+        </div>
       ))}
+      </div>
+      <div class="zoom-controls">
+        <button aria-label="Zoom out">−</button>
+        <button aria-label="Reset zoom">34%</button>
+        <button aria-label="Zoom in">+</button>
+        {[
+          ["Fit workspace", "M3 9V3h6M3 3l6 6M21 15v6h-6m6 0-6-6"],
+          ["Fit all workspaces", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+          ["Focus selected window", "M3 4h18v16H3zM3 9h18M6 6.5h.5m2 0H9"],
+          ["Close Overview", "M3 4h18v16H3zM6 6.5h.5m2 0H9m2 0h.5"],
+        ].map(([label, path]) => (
+          <button aria-label={label} title={label}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
+          </button>
+        ))}
+      </div>
     </div>
-    <label class="send">
-      <span>Move <strong>Photos</strong> to</span>
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
-      <select aria-label="Move focused window to workspace">
-        <option value="" disabled selected>Choose workspace</option>
-        {spaces.map((name,i) => <option value={i}>{name}　⌥⇧{i+1}</option>)}
-      </select>
-    </label>
-  </div>
-  <div class="desktop" style={{backgroundImage:`url("${base}/desktop/sonoma.webp")`}}>
     <div class="bar">
-      <svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M10 5C10 2 12 1 14 0Q14 4 10 5M10 6C7 6 6 4 3 6C-2 10 3 21 6 21Q10 19 13 21Q16 22 19 15Q13 12 18 7Q16 4 10 6"/></svg>
+      <svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M10 5C10 2 12 1 14 0Q14 4 10 5M10 6C7 6 6 4 3 6C-2 10 3 21 6 21Q10 19 13 21Q16 22 19 15Q13 12 18 7Q16 4 10 6" /></svg>
       <strong class="current">Photos</strong>
       <span class="app-menu">File　 Edit　 View　 <span class="extra-menu"></span>Window　 Help</span>
       <button class="rift-status" aria-label="Rift menu" aria-expanded="false" title="Rift">
-        {spaces.map((name,i) => (
+        {spaces.map((_, i) => (
           <svg viewBox="0 0 20 15" aria-hidden="true">
             <defs>
               <mask id={`workspace-${i}`}>
-                <rect width="20" height="15" fill="white"/>
+                <rect width="20" height="15" fill="white" />
                 <g fill="white" stroke="black" stroke-width="1.5">
-                  {apps.map(() => <rect rx="1.5"/>)}
+                  {apps.map(() => <rect rx="1.5" />)}
                 </g>
               </mask>
             </defs>
             <g mask={`url(#workspace-${i})`}>
-              <rect class="cell" x=".5" y=".5" width="19" height="14" rx="3" stroke="currentColor" fill="currentColor"/>
-              <g class="tiles" fill="currentColor">{apps.map(() => <rect rx="1.5"/>)}</g>
+              <rect class="cell" x=".5" y=".5" width="19" height="14" rx="3" stroke="currentColor" fill="currentColor" />
+              <g class="tiles" fill="currentColor">{apps.map(() => <rect rx="1.5" />)}</g>
             </g>
           </svg>
         ))}
       </button>
       <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <rect x="1" y="1" width="18" height="12" rx="2"/><path d="M6 15h8M10 13v2M21 5h2v10H13"/>
+        <rect x="1" y="1" width="18" height="12" rx="2" /><path d="M6 15h8M10 13v2M21 5h2v10H13" />
       </svg>
-      <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3" stroke="currentColor" stroke-opacity=".65" fill="none"/><rect x="3" y="3" width="16" height="8" rx="1.5" fill="currentColor"/><path d="M24 5v4" stroke="currentColor" stroke-width="2"/></svg>
-      <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><path d="M1 5Q10-2 19 5M4 9Q10 4 16 9M7 13Q10 10 13 13M10 13v2"/></svg>
-      <svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6"/><path d="m12 12 5 5"/></svg>
-      <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1h10a3.5 3.5 0 0 1 0 7H4a3.5 3.5 0 0 1 0-7m0 1.3a2.2 2.2 0 1 0 .01 0M4 10h10a3.5 3.5 0 0 1 0 7H4a3.5 3.5 0 0 1 0-7m10 1.3a2.2 2.2 0 1 0 .01 0"/></svg>
-      <span>Mon Jun 16  9:41 AM</span>
+      <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3" stroke="currentColor" stroke-opacity=".65" fill="none" /><rect x="3" y="3" width="16" height="8" rx="1.5" fill="currentColor" /><path d="M24 5v4" stroke="currentColor" stroke-width="2" /></svg>
+      <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><path d="M1 5Q10-2 19 5M4 9Q10 4 16 9M7 13Q10 10 13 13M10 13v2" /></svg>
+      <svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6" /><path d="m12 12 5 5" /></svg>
+      <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1h10a3.5 3.5 0 0 1 0 7H4a3.5 3.5 0 0 1 0-7m0 1.3a2.2 2.2 0 1 0 .01 0M4 10h10a3.5 3.5 0 0 1 0 7H4a3.5 3.5 0 0 1 0-7m10 1.3a2.2 2.2 0 1 0 .01 0" /></svg>
+      <span><span class="menu-date">Mon Jun 16 </span>9:41 AM</span>
     </div>
     <div class="popover" hidden>
       <button data-toggle="tiling">Tiling <span>⌥Z</span></button>
-      <hr/>
+      <hr />
       <button data-panel="spaces" aria-expanded="false">Workspace</button>
       <button data-panel="layout" aria-expanded="false">Layout</button>
       <button data-panel="saved" aria-expanded="false">Saved Layouts</button>
-      <hr/>
+      <hr />
       <button data-command="reload">Reload Config</button>
       <button data-command="settings">Settings… <span>⌘,</span></button>
-      <hr/>
+      <hr />
       <button data-panel="help" aria-expanded="false">Help</button>
-      <hr/>
+      <hr />
       <button data-command="quit">Quit Rift</button>
       <div class="submenu" data-list="layout" hidden>
-        {[0,2,5,4,3,1].map(i => <button data-layout={i}>{layouts[i][1]}</button>)}
+        {[0, 2, 5, 4, 3, 1].map((i) => <button data-layout={i}>{layouts[i][1]}</button>)}
       </div>
       <div class="submenu" data-list="spaces" hidden>
         <button data-cycle="1">Next Workspace</button>
         <button data-cycle="-1">Previous Workspace</button>
-        <hr/>
-        {spaces.map((name,i) => <button data-space={i}>{name} ({i+1})<span>⌥{i+1}</span></button>)}
+        <hr />
+        {spaces.map((name, i) => <button data-space={i}>{name} ({i + 1})<span>⌥{i + 1}</span></button>)}
       </div>
       <div class="submenu" data-list="saved" hidden>
         <button data-command="save">Save Layout As…</button>
         <button data-command="master">Update Master Layout</button>
         <button data-command="all">Restore Master Layout on All Displays</button>
-        <hr/>
+        <hr />
         <button data-command="restore">Restore Workspace</button>
         <button data-command="restore-all">Restore Space</button>
       </div>
@@ -115,12 +144,32 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
         <a href="https://matrix.to/#/#rift:matrix.org">Matrix</a>
       </div>
     </div>
-    <div class="preferences" hidden>
-      <strong>Rift Settings</strong>
-      <button data-toggle="tabs">Stackline</button>
-      <button data-toggle="dock">Show Dock</button>
-      <a href={`${base}/configuration/`}>Configuration guide ↗</a>
-      <button data-command="done">Done</button>
+    <div class="preferences" hidden role="dialog" aria-label="Rift Settings">
+      <div class="prefs-sidebar">
+        <div class="traffic">
+          <button data-command="done" aria-label="Close Settings"></button><i></i><i></i>
+        </div>
+        <strong>Rift</strong>
+        <a href="#rules-title">App rules ↗</a>
+        <a href={`${base}/configuration/`}>All settings ↗</a>
+      </div>
+      <div class="prefs-content">
+        <strong>Layouts</strong>
+        <div class="prefs-group">
+          <button data-toggle="tiling">Tiling</button>
+          <label>Layout
+            <select aria-label="Settings layout">
+              {layouts.map(([, name]) => <option>{name}</option>)}
+            </select>
+          </label>
+        </div>
+        <strong>Appearance</strong>
+        <div class="prefs-group">
+          <button data-toggle="tabs">Stack tabs</button>
+          <button data-toggle="dock">Show Dock</button>
+        </div>
+        <button data-command="done">Done</button>
+      </div>
     </div>
     <span class="notice" role="status" hidden></span>
     <div class="stage">
@@ -132,13 +181,13 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       <div class="empty-space" hidden>This workspace is empty. Move a window here from another workspace.</div>
       <span class="drag-hint" aria-hidden="true" hidden>
         <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 10h16M5 7l-3 3 3 3m10-6 3 3-3 3M10 2v16M7 5l3-3 3 3M7 15l3 3 3-3"/>
+          <path d="M2 10h16M5 7l-3 3 3 3m10-6 3 3-3 3M10 2v16M7 5l3-3 3 3M7 15l3 3 3-3" />
         </svg>
         <span>Drag to a workspace</span>
       </span>
       <div class="stackline" role="group" aria-label="Stackline">
         <span class="thumb"></span>
-        {apps.map((app,i) => (
+        {apps.map((app, i) => (
           <div class="slot">
             <button data-tab={i}>
               <img class="icon" alt="" draggable="false" src={`${base}/desktop/${app}.webp`} />
@@ -153,47 +202,57 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       <div class="sidebar">
         <button class="dismiss" aria-label="Close Finder"></button>
         <small>Favorites</small>
-        {["Desktop","Documents","Downloads","Trash"].map((name,i) => (
+        {["Desktop", "Documents", "Downloads", "Trash"].map((name, i) => (
           <button data-location={i}>{name}</button>
         ))}
       </div>
       <div class="files">
         <strong></strong>
-        {[["Rift","Pictures","Projects"],["Design","Research","Writing"],["Archives","Exports"],[]].map(items => (
+        {[["Rift", "Pictures", "Projects"], ["Design", "Research", "Writing"], ["Archives", "Exports"], []].map((items) => (
           <div hidden>
-            {items.map(name => <span><img src={`${base}/desktop/GenericFolder.webp`} draggable="false" alt=""/>{name}</span>)}
+            {items.map((name) => <span><img src={`${base}/desktop/GenericFolder.webp`} draggable="false" alt="" />{name}</span>)}
             {!items.length && <small>Trash is empty</small>}
           </div>
         ))}
       </div>
     </div>
     <div class="dock" role="group" aria-label="Dock">
-      <button class="show-finder" aria-label="Finder" title="Finder"><img class="icon" src={`${base}/desktop/Finder.webp`} alt=""/></button>
-      {apps.map((app,i) => <button data-launch={i} title={app} aria-label={`Show ${app}`}><img class="icon" alt="" draggable="false" src={`${base}/desktop/${app}.webp`} /></button>)}
-      <a href={`${base}/configuration/`} title="Rift settings guide" aria-label="Rift settings guide"><img class="icon" src={`${base}/desktop/Settings.webp`} alt=""/></a>
-      <button class="trash" aria-label="Trash" title="Trash"><img class="icon" src={`${base}/desktop/Trash.webp`} alt=""/></button>
+      <button class="show-finder" aria-label="Finder" title="Finder"><img class="icon" src={`${base}/desktop/Finder.webp`} alt="" /></button>
+      {apps.map((app, i) => <button data-launch={i} title={app} aria-label={`Show ${app}`}><img class="icon" alt="" draggable="false" src={`${base}/desktop/${app}.webp`} /></button>)}
+      <button class="open-settings" title="Rift Settings" aria-label="Rift Settings"><img class="icon" src={`${base}/desktop/Settings.webp`} alt="" /></button>
+      <button class="trash" aria-label="Trash" title="Trash"><img class="icon" src={`${base}/desktop/Trash.webp`} alt="" /></button>
     </div>
   </div>
-  <div class="caption">
-    <svg class="pointer" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <path d="M7 7l5 15 2-7 7-2zM3 3l1.5 1.5M8 1v2m5 0-1.5 1.5M1 8h2m0 5 1.5-1.5"/>
-    </svg>
-    {layouts.map(([id,name,,copy],i) => (
+  </div>
+  <div class="base" aria-hidden="true"></div>
+  </div>
+  </div>
+  <div class="drop-strip" aria-hidden="true">
+    {spaces.map((name) => <button tabindex="-1">{name}</button>)}
+  </div>
+  <button class="keys" popovertarget="demo-keys" aria-label="Demo options and shortcuts" title="Demo options">
+    <svg width="20" height="6" viewBox="0 0 20 6" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.7" /><circle cx="10" cy="3" r="1.7" /><circle cx="17" cy="3" r="1.7" /></svg>
+  </button>
+    <div popover id="demo-keys">
+      <div class="options-title"><strong>Demo options</strong><button class="reset">Reset demo</button></div>
+    <label class="send">
+      <span>Move <strong>Photos</strong> to</span>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
+      <select aria-label="Move focused window to workspace">
+        <option value="" disabled selected>Choose workspace</option>
+        {spaces.map((name, i) => <option value={i}>{name}　⌥⇧{i + 1}</option>)}
+      </select>
+    </label>
+    {layouts.map(([id, name, , copy], i) => (
       <div class="description" hidden={i !== 0}>
         {copy}
-        <a aria-label={`${name} layout guide`} href={id === "floating" ? `${base}/guides/window-management/` : `${base}/layouts/${id}/`}>Learn more ›</a>
+        <a data-cta={`layout_${id}`} aria-label={`${name} layout guide`} href={id === "floating" ? `${base}/guides/window-management/` : `${base}/layouts/${id}/`}>Learn more ›</a>
       </div>
     ))}
-    <div class="untiled" hidden>Choose a layout to arrange your windows.</div>
-    <button class="keys" popovertarget="demo-keys" aria-label="Demo shortcuts" title="Demo shortcuts">
-      <svg width="21" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-        <rect x="1" y="2" width="22" height="14" rx="3"/><path d="M5 6h.1M8.5 6h.1M12 6h.1M15.5 6h.1M19 6h.1M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M8 12h8"/>
-      </svg>
-    </button>
-    <div popover id="demo-keys">
-      <strong>Demo shortcuts</strong>
+      <div class="untiled" hidden>Choose a layout to arrange your windows.</div>
       <p>Click a window first. Use Option (⌥) on Mac or Alt on Windows.</p>
       <dl>
+        <dt>Toggle Overview</dt><dd>O</dd>
         <dt>Switch workspace</dt><dd>⌥ 1 / 2 / 3</dd>
         <dt>Send focused window</dt><dd>⌥ ⇧ 1 / 2 / 3</dd>
         <dt>Focus left, down, up, right</dt><dd>⌥ H J K L</dd>
@@ -202,342 +261,1396 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
         <dt>Swap windows</dt><dd>⇧ ← / →</dd>
       </dl>
       <p>Swipe horizontally on your trackpad to switch workspaces. Shift-click a workspace to send the focused window there.</p>
-      <a href={`${base}/guides/workspaces/`}>Set up workspace shortcuts ›</a>
+      <a data-cta="workspaces" href={`${base}/guides/workspaces/`}>Set up workspace shortcuts ›</a>
     </div>
-    <button class="reset" aria-label="Reset demo" title="Reset demo">
-      <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a7.25 7.25 0 1 1 .5 6M3 3v5h5"/></svg>
-    </button>
-  </div>
-  </div>
   <span class="sr-only" role="status"></span>
 </rift-desktop>
+</div>
 <style>
   rift-desktop {
-    display:grid; grid-template-columns:clamp(196px,18vw,226px) minmax(0,1fr);
-    gap:clamp(22px,3vw,44px); align-items:start;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 28fr) minmax(0, 72fr);
+    gap: 28px clamp(36px, 4.5vw, 68px);
+    align-items: center;
   }
-  [hidden] { display:none; }
+
+  /* Restrained, Sonoma-inspired ambient reflection behind the desktop */
+  .atmosphere {
+    position: absolute;
+    inset: -120px min(0px, calc((100% - 100vw) / 2 + 12px)) -100px;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
+  }
+  .aura {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .aura-tiling {
+    background:
+      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(72 132 246 / 16%), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(110 180 255 / 9%), transparent 70%);
+  }
+  .aura-layouts {
+    background:
+      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(118 106 245 / 16%), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(154 134 255 / 9%), transparent 70%);
+  }
+  .aura-workspaces {
+    background:
+      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(56 178 214 / 15%), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(72 152 246 / 9%), transparent 70%);
+  }
+  .aura-overview {
+    background:
+      radial-gradient(ellipse 48% 58% at 66% 48%, rgb(99 102 241 / 18%), transparent 70%),
+      radial-gradient(ellipse 36% 46% at 38% 54%, rgb(180 110 210 / 9%), transparent 70%);
+  }
+  :global([data-theme="light"]) .aura-tiling {
+    background:
+      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(0 113 227 / 8%), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(72 184 255 / 5%), transparent 70%);
+  }
+  :global([data-theme="light"]) .aura-layouts {
+    background:
+      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(104 82 240 / 8%), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(168 128 255 / 5%), transparent 70%);
+  }
+  :global([data-theme="light"]) .aura-workspaces {
+    background:
+      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(14 165 233 / 8%), transparent 70%),
+      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(45 212 191 / 5%), transparent 70%);
+  }
+  :global([data-theme="light"]) .aura-overview {
+    background:
+      radial-gradient(ellipse 48% 58% at 66% 48%, rgb(99 102 241 / 8%), transparent 70%),
+      radial-gradient(ellipse 36% 46% at 38% 54%, rgb(180 110 210 / 5%), transparent 70%);
+  }
+  rift-desktop:not([data-feature]) .aura-tiling,
+  rift-desktop[data-feature="Tiling"] .aura-tiling,
+  rift-desktop[data-feature="Layouts"] .aura-layouts,
+  rift-desktop[data-feature="Workspaces"] .aura-workspaces,
+  rift-desktop[data-feature="Overview"] .aura-overview {
+    opacity: 1;
+  }
+
+  [hidden] {
+    display: none;
+  }
   button {
-    appearance:none; border:0; color:inherit; background:none;
-    font:inherit; cursor:pointer; padding:0;
+    appearance: none;
+    border: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
   }
-  .chooser { padding-top:7px; }
-  .chooser h2 {
-    font-size:clamp(21px,2vw,26px); line-height:1.2; letter-spacing:-.04em;
-    margin:0 0 18px 14px; font-weight:600;
+  .destinations {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    container-type: inline-size;
   }
-  .choices { display:grid; gap:4px; }
-  .choices button {
-    display:flex; align-items:center; gap:13px; border-radius:15px;
-    padding:clamp(9px,1vw,14px) 12px; font-size:16px; font-weight:550;
-    text-align:left; line-height:1.25; letter-spacing:-.02em;
+  .overview-toggle {
+    display: inline-flex;
   }
-  .choices svg { width:27px; flex:none; color:var(--apple-secondary-foreground); }
-  .choices small {
-    display:block; margin-top:3px; font-size:13px; font-weight:400;
-    letter-spacing:-.01em; color:var(--apple-secondary-foreground);
+  /* Overlap the descriptions so the picker stays put as the line count changes. */
+  .layout-description { display: grid; }
+  .layout-description p {
+    grid-area: 1 / 1;
+    margin: 0;
+    align-self: center;
   }
-  .choices button:hover,.reset:hover { background:var(--apple-secondary-background); }
-  .choices [aria-pressed=true],.choices [aria-pressed=true]:hover {
-    background:#0071e3; color:white;
+  .layout-description [aria-hidden=true] { visibility: hidden; }
+  .chooser { container-type: inline-size; }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
   }
-  .choices [aria-pressed=true] svg { color:white; }
-  .choices [aria-pressed=true] small { color:#fffffff0; }
-  @media(prefers-reduced-motion:no-preference) {
-    .choices button { transition:color .18s,background .18s; }
-    .choices svg { transition:transform .2s; }
-    .choices button:hover svg { transform:scale(1.1); }
-  }
-  .workspaces,.destinations,.destinations button,.send,.members {
-    display:flex; align-items:center;
-  }
-  .workspaces { justify-content:space-between; gap:10px; margin-bottom:14px; font-size:14px; }
-  .destinations { gap:4px; }
+  .choices button,
   .destinations button {
-    gap:7px; padding:9px 12px; min-height:44px; font-weight:500;
-    border-radius:13px; color:var(--apple-secondary-foreground);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: clamp(12px, 4.6cqw, 15px);
+    font-weight: 510;
+    letter-spacing: -.016em;
+    white-space: nowrap;
+    color: var(--apple-secondary-foreground);
   }
-  .number {
-    display:grid; place-items:center; font-size:12px; border-radius:5px;
-    width:19px; height:19px; border:1px solid var(--apple-hairline);
+  .choices button {
+    justify-content: flex-start;
+    gap: clamp(5px, 2.8cqw, 12px);
+    padding-inline: clamp(5px, 3cqw, 14px);
   }
-  .members:empty { display:none; }
-  .members :global(img) { width:22px; height:22px; margin-left:-4px; pointer-events:none; }
-  .members :global(img:first-child) { margin-left:0; }
-  .destinations button:hover { background:var(--apple-secondary-background); }
-  .destinations [aria-pressed=true] {
-    background:color-mix(in srgb,var(--apple-link) 10%,transparent); color:var(--apple-link);
+  .destinations button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: clamp(6px, 3cqw, 14px);
   }
-  .destinations [aria-pressed=true] .number { color:white; background:#0071e3; border-color:transparent; }
-  .destinations button.drop { box-shadow:inset 0 0 0 2px var(--apple-link); background:color-mix(in srgb,var(--apple-link) 16%,transparent); }
-  .send { position:relative; color:var(--apple-link); gap:5px; padding:8px 4px; white-space:nowrap; }
-  .send strong { font-weight:600; }
-  .send select { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
-  .send:focus-within { outline:2px solid var(--apple-focus); border-radius:6px; }
+  .choices button:hover,
+  .destinations button:hover {
+    background: var(--apple-fill-secondary);
+    color: var(--apple-foreground);
+  }
+  .choices [aria-checked="true"],
+  .destinations [aria-pressed="true"] {
+    color: var(--apple-link);
+    background: color-mix(in srgb, currentColor 11%, transparent);
+    font-weight: 620;
+  }
+  .choices button:focus-visible,
+  .destinations button:focus-visible {
+    outline: 2px solid var(--apple-link);
+    outline-offset: 1px;
+  }
+  .choices svg {
+    flex: none;
+    width: clamp(20px, 8cqw, 28px);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .choices [aria-checked="true"] svg { fill: color-mix(in srgb, currentColor 12%, transparent); }
+  .destinations button.drop {
+    box-shadow: inset 0 0 0 2px var(--apple-link);
+    color: var(--apple-link);
+  }
+  .overview-toggle,
+  .reset,
+  .send {
+    color: var(--apple-link);
+    font-weight: 560;
+  }
+  .overview-toggle {
+    padding: 7px 0;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .overview-toggle::after {
+    content: "›";
+    font: 21px / 1 system-ui;
+  }
+  .overview-toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .reset:hover {
+    text-decoration: underline;
+  }
+  .send {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 0;
+  }
+  .send select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    cursor: pointer;
+  }
+  .send:focus-within {
+    outline: 2px solid var(--apple-focus);
+    border-radius: 6px;
+  }
+  .options-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .options-title strong {
+    font-size: 19px;
+  }
+  .description {
+    margin: 6px 0 14px;
+  }
+  .description a {
+    display: block;
+  }
   .empty-space {
-    position:absolute; inset:0; display:grid; place-content:center; text-align:center;
-    color:white; font-size:2cqw; text-shadow:0 1px 6px #0009; padding:4cqw;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: white;
+    font-size: 2cqw;
+    text-shadow: 0 1px 6px #0009;
+    padding: 4cqw;
   }
-  @media(max-width:73rem) {
-    .destinations button { padding:7px; gap:5px; }
-    .members :global(img) { width:18px; height:18px; }
-    .destinations button { min-width:0; }
-    .workspaces { font-size:13px; }
+
+  .playground {
+    min-width: 0;
+    position: relative;
+    grid-area: 1 / 2;
   }
-  @media(max-width:46rem) {
-    .workspaces { flex-wrap:wrap; justify-content:center; gap:3px; margin-bottom:6px; }
-    .destinations { justify-content:space-between; width:100%; }
-    .destinations button { flex:1; justify-content:center; flex-wrap:wrap; gap:4px; padding:6px 2px; }
-    .members { width:100%; justify-content:center; }
-    .members :global(img) { width:20px; height:20px; }
-    .send { padding:6px; }
+  .macbook {
+    position: relative;
+    container-type: inline-size;
+    perspective: 5200px;
+    perspective-origin: center bottom;
+    padding-bottom: 2.9%;
+    width: 89%;
+    margin: auto;
+    transform-origin: center bottom;
   }
-  .playground { min-width:0; }
-  .caption {
-    display:flex; align-items:center; gap:10px; text-align:left;
-    font-size:14px; color:var(--apple-secondary-foreground);
+  .desktop-frame {
+    min-width: 0;
+    container-type: inline-size;
+    position: relative;
+    transform-origin: center bottom;
+    padding: 1.55% 1.55% 2.25%;
+    background: linear-gradient(#09090a, #09090a) padding-box,
+      linear-gradient(112deg, #5e6168, #e0e5ed 8%, #70737a 26%, #35373f 68%, #babdc6 95%, #67696f) border-box;
+    border: max(1px, .23cqw) solid transparent;
+    border-radius: 2.6cqw 2.6cqw .6cqw .6cqw;
+    box-shadow: inset 0 0 0 1px #141518, 0 0 0 .5px #17181b,
+      0 1.6cqw 4cqw -1.7cqw #080e2644;
+    will-change: transform;
   }
-  .pointer { color:var(--apple-link); flex:none; }
-  .caption a { margin-left:4px; }
-  .keys { margin-left:auto; }
+
+  /* Light across the glass fades as the display rises. */
+  .desktop-frame::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(119deg, #ecf3ff55, #ffffff12 28%, transparent 38%) no-repeat,
+      radial-gradient(ellipse at 90% 115%, #03071c55, transparent 57%);
+    background-size: 165% 100%, cover;
+    background-position: calc(100% - var(--fold, 0) * 80%) 0, center;
+    opacity: var(--fold, 0);
+  }
+  .base {
+    position: absolute;
+    inset: auto -5% 0;
+    height: 3.15cqw;
+    border-radius: .25cqw .25cqw 3.6cqw 3.6cqw / .2cqw .2cqw 1.6cqw 1.6cqw;
+    background:
+      linear-gradient(#fff9, transparent 9% 36%, #0002 61%, #0008 89%, #000c),
+      linear-gradient(98deg, transparent 20%, #ffffff87 45%, transparent 70%) calc(var(--fold, 0) * 100%) 0 / 180% 100%,
+      linear-gradient(90deg, #48494e, #d9dadd 1%, #87878c 2%, #bcbec3 5%, #dedfe2 50%, #bcbec3 95%, #87878c 98%, #d9dadd 99%, #48494e);
+    box-shadow: 0 .35cqw .4cqw -.25cqw #000c, 0 .45cqw 1.5cqw -.2cqw #0003;
+  }
+  .base::after {
+    content: "";
+    position: absolute;
+    inset: 98% 5% -15%;
+    background: linear-gradient(90deg, #19191b 6%, transparent 6% 94%, #19191b 94%);
+    border-radius: 0 0 .6cqw .6cqw;
+  }
+  .base::before {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 15%;
+    height: 34%;
+    border-radius: 0 0 1cqw 1cqw;
+    background: linear-gradient(90deg, #54555a, #abaeb3 7% 93%, #54555a);
+    box-shadow: 0 1px 1px #fff9;
+  }
+  .macbook::before {
+    content: "";
+    position: absolute;
+    inset: auto -12% -3.2cqw;
+    height: 6cqw;
+    background: radial-gradient(ellipse, #03061377, transparent 69%);
+    filter: blur(.6cqw);
+  }
+  .macbook::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: -10% -12% -14%;
+    opacity: var(--fold, 0);
+    background:
+      radial-gradient(ellipse 48% 22% at 50% 88%, #5079c455, transparent),
+      radial-gradient(ellipse 64% 40% at 54% 72%, #8ab6ff35, transparent);
+    filter: blur(2cqw);
+  }
+  @container (min-width: 561px) {
+    .bar::before {
+      content: "";
+      position: absolute;
+      inset: 0 45% 0;
+      border-radius: 0 0 .65cqw .65cqw;
+      background: radial-gradient(circle at 50% 38%, #253145 .16cqw, #12131a .33cqw, #09090a .42cqw);
+    }
+  }
+
+  #overview {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    color: white;
+    background: #0c10208c;
+  }
+  .desktop > [inert] {
+    visibility: hidden;
+  }
+  .camera {
+    height: 100%;
+    overflow: auto;
+    scrollbar-width: none;
+    --zoom: 1;
+  }
+  .zoom-controls,
+  .world-name {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    background: rgba(24, 26, 31, 0.8);
+    border: 1px solid #ffffff2e;
+    border-radius: 999px;
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: 0 4px 16px #0004, inset 0 1px 0 #ffffff1a;
+    color: white;
+  }
+  .zoom-controls {
+    left: 1.8cqw;
+    bottom: 10cqw;
+    padding: 2px;
+  }
+  .zoom-controls button {
+    display: grid;
+    place-items: center;
+    width: 3.6cqw;
+    height: 3.6cqw;
+    font-size: 2cqw;
+    border-radius: 99px;
+  }
+  .zoom-controls svg {
+    width: 1.8cqw;
+    stroke: currentColor;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-width: 1.9;
+  }
+  .zoom-controls button:nth-child(2) {
+    font-size: 1.45cqw;
+    width: 4.5cqw;
+  }
+  .zoom-controls button:hover,
+  .world-name:hover {
+    background: #4b4d55ef;
+  }
+  .world {
+    position: relative;
+    overflow: clip;
+    height: calc(33.333% * var(--zoom));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .world-name {
+    left: calc(50% - 17% * var(--zoom));
+    top: 0.45cqw;
+    padding: 0 1.05cqw;
+    height: 2.85cqw;
+    font-size: 1.37cqw;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .world-name[aria-pressed="true"] {
+    border-color: #60a5fa99;
+    box-shadow: 0 4px 18px #0006, 0 0 0 1px #60a5fa66;
+  }
+  .world-name :global(img) {
+    width: 2cqw;
+    height: 2cqw;
+    margin-left: -0.4cqw;
+  }
+  .world-name :global(img:last-of-type) {
+    margin-right: 0.55cqw;
+  }
+  .mini {
+    position: absolute;
+    width: 100%;
+    height: calc((100% - 4.3cqw) / 0.34 / var(--zoom));
+    transform: translateY(1.65cqw) scale(calc(0.34 * var(--zoom)));
+    border-radius: 2cqw;
+  }
+  .mini:empty {
+    border: 4px dashed #ffffff66;
+    background: #fff1;
+  }
+  .world.target .mini {
+    background: #469fff66;
+    box-shadow: 0 0 0 7px #73bcff;
+  }
+  .mini .window {
+    touch-action: none;
+    transition: none;
+  }
+  .mini .window:is(.selected, :hover, :focus-visible) {
+    outline: 6px solid #1689ff;
+    outline-offset: 2px;
+    z-index: 20 !important;
+  }
+  .desktop .ghost {
+    visibility: visible;
+    pointer-events: none;
+    position: absolute;
+    z-index: 70;
+    opacity: 0.95;
+    transform: translate(-50%, -50%);
+  }
+  @container (max-width: 600px) {
+    .camera {
+      height: calc(100% - 35px);
+    }
+    .zoom-controls {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 3px;
+    }
+    .zoom-controls button {
+      width: 29px;
+      height: 25px;
+      font-size: 16px;
+    }
+    .zoom-controls button:nth-child(2) {
+      font-size: 11px;
+      width: 36px;
+    }
+    .zoom-controls svg {
+      width: 14px;
+    }
+    .world-name {
+      left: 1.4cqw;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      height: 24px;
+      padding: 0 6px;
+    }
+    .world-name :global(img) {
+      width: 13px;
+      height: 13px;
+    }
+    .world-name :global(img:nth-child(2)),
+    .world-name :global(span) {
+      display: none;
+    }
+    .world-name :global(img:first-child) {
+      margin-right: 2px;
+    }
+    .camera .mini {
+      transform: scale(calc(0.34 * var(--zoom)));
+      height: calc(265% / var(--zoom));
+    }
+    .camera.zoomed .world-name {
+      display: none;
+    }
+  }
+  #overview[hidden] {
+    display: none;
+  }
+  .journey {
+    position: relative;
+  }
+  .pinned::after {
+    content: "";
+    display: block;
+    height: var(--travel);
+  }
+  .pinned rift-desktop {
+    position: sticky;
+    top: var(--pin);
+  }
+  .drop-strip {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 69%;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    z-index: 4;
+  }
+  .drop-strip button {
+    font-size: 14px;
+    font-weight: 560;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--apple-secondary-background);
+    border: 1px solid var(--apple-hairline-strong);
+    color: var(--apple-foreground);
+    box-shadow: 0 8px 24px -10px rgb(0 0 0 / 35%);
+  }
+  .drop-strip button:disabled {
+    opacity: 0.45;
+  }
+  .drop-strip button.drop {
+    background: var(--apple-link);
+    border-color: var(--apple-link);
+    color: var(--sl-color-bg);
+  }
+  .transferring .drop-strip {
+    display: flex;
+  }
+  .transferring :global(.features),
+  .transferring .keys {
+    visibility: hidden;
+  }
+  @media (max-width: 60rem) {
+    .drop-strip {
+      width: 100%;
+    }
+  }
+  @media (max-width: 35rem) {
+    .drop-strip button {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  }
+  .guided:not(.pinned) rift-desktop {
+    position: relative;
+  }
+  .keys {
+    grid-area: 2 / 2;
+    justify-self: end;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--apple-secondary-foreground);
+    background: color-mix(in srgb, var(--apple-secondary-background) 85%, transparent);
+    border: 1px solid var(--apple-hairline);
+    transition: color 200ms ease, background-color 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .keys:hover {
+    color: var(--apple-foreground);
+    background: var(--apple-fill);
+    transform: scale(1.04);
+  }
+
+  .guided rift-desktop {
+    --reveal: var(--approach, 1);
+    --shift-x: 0px;
+  }
+  .guided .macbook {
+    --fold: clamp(0, var(--reveal) * 1.6 - .6, 1);
+    --angle: calc(-1 * var(--fold) * var(--hero-angle, 31deg));
+    --size: calc(1 + (var(--hero-scale, 1) - 1) * var(--fold));
+    --center: min(1, var(--reveal) * 1.75);
+    transform:
+      translateX(calc(-1 * var(--shift-x) * var(--center)))
+      translateY(calc((var(--size) * cos(var(--angle)) - 1) * 100% + var(--fold) * 4% - var(--pull, 0) * 3px))
+      scale(var(--size));
+  }
+  .playground:has(.desktop-frame[inert]) { cursor: pointer; }
+  .guided .desktop-frame {
+    transform: rotateX(var(--angle));
+  }
+  .guided.entering rift-desktop:not(:has(:focus-visible)) :is(:global(.tour), :global(.features), .keys) {
+    pointer-events: none;
+  }
+  .guided :global(.tour),
+  .guided :global(.features),
+  .guided .keys {
+    opacity: clamp(0, 1 - var(--reveal) * 2.4, 1);
+    transform: translateY(calc(var(--reveal) * 42px));
+  }
+  .guided :global(.tour) {
+    transform: translateY(calc(var(--reveal) * 42px - var(--pull, 0) * 9px));
+  }
+  @media (min-width: 60.01rem) {
+    .guided rift-desktop {
+      --shift-x: var(--shift);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .guided .stage .window {
+      transition-duration: 0.54s;
+      transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .choices button,
+    .destinations button {
+      transition:
+        color 220ms ease,
+        background-color 220ms ease,
+        border-color 220ms ease,
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @media (max-width: 60rem) {
+    rift-desktop {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .playground {
+      grid-area: 1 / 1;
+      width: min(100%, clamp(480px, 72svh, 760px));
+      margin: auto;
+    }
+    .guided :global(.tour), .guided :global(.features), .guided .keys {
+      opacity: 1;
+      transform: none;
+    }
+    .keys {
+      grid-area: 2 / 1;
+    }
+  }
+  @media (max-width: 35rem) {
+    .guided .macbook {
+      --angle: calc(var(--fold) * -15deg);
+      --size: 1;
+    }
+    .base { height: 2.85cqw; }
+    .macbook::after { opacity: calc(var(--fold, 0) * .6); }
+    .keys {
+      width: 34px;
+      height: 34px;
+    }
+  }
   #demo-keys {
-    margin:auto; width:min(370px,94vw); padding:22px; color:var(--apple-foreground);
-    background:var(--apple-secondary-background); border:1px solid var(--apple-hairline);
-    border-radius:20px; box-shadow:0 12px 50px #0003; font-size:14px;
+    margin: auto;
+    width: min(370px, 94vw);
+    padding: 22px;
+    color: var(--apple-foreground);
+    background: var(--apple-secondary-background);
+    border: 1px solid var(--apple-hairline-strong);
+    border-radius: 22px;
+    box-shadow: 0 24px 64px -16px #0006;
+    font-size: 14px;
   }
-  #demo-keys::backdrop { background:#0004; }
-  #demo-keys strong { font-size:19px; }
-  #demo-keys p { margin:8px 0; color:var(--apple-secondary-foreground); }
-  #demo-keys dl { display:grid; grid-template-columns:1fr auto; gap:10px; margin:20px 0; }
-  #demo-keys dd { margin:0; text-align:right; font-weight:550; }
-  .keys:hover { background:var(--apple-secondary-background); }
-  .keys,.reset { display:grid; place-items:center; width:40px; height:40px; flex:none; border-radius:50%; }
+  #demo-keys::backdrop {
+    background: #0005;
+    backdrop-filter: blur(6px);
+  }
+  #demo-keys p {
+    margin: 8px 0;
+    color: var(--apple-secondary-foreground);
+  }
+  #demo-keys dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  #demo-keys dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 550;
+  }
+
   .desktop {
-    position:relative; isolation:isolate; container-type:inline-size;
-    aspect-ratio: 1.65; margin:0 auto 12px;
-    border-radius:clamp(14px,2vw,24px); overflow:hidden;
-    background-size:cover; background-position:center;
-    box-shadow:0 22px 50px -24px #293d9655,inset 0 0 0 1px #7ca0d344;
-    user-select:none; -webkit-user-select:none;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    aspect-ratio: 1.55;
+    margin: 0 auto;
+    border-radius: 1.35cqw 1.35cqw .25cqw .25cqw;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    user-select: none;
+    -webkit-user-select: none;
   }
+
   /* A 1000-point desktop. Rift's preview cells are 20 × 15 with 4pt gaps. */
   .bar {
-    display:flex; align-items:center; gap:1.55cqw; padding:0 1.65cqw;
-    height:2.65cqw; font:500 1.3cqw/1 -apple-system,system-ui;
-    color:white; text-shadow:0 1px 3px #0006; white-space:nowrap;
-    background:#0001; backdrop-filter:blur(14px) saturate(1.4);
+    display: flex;
+    align-items: center;
+    gap: 1.55cqw;
+    padding: 0 1.65cqw;
+    height: 2.65cqw;
+    font: 500 1.3cqw / 1 -apple-system, system-ui;
+    color: white;
+    text-shadow: 0 1px 3px #0006;
+    white-space: nowrap;
+    background: #0001;
+    backdrop-filter: blur(14px) saturate(1.4);
   }
-  .bar svg { height:1.45cqw; filter:drop-shadow(0 1px 1px #0003); }
-  .bar > svg:first-child { height:1.65cqw; }
-  .app-menu { word-spacing:.2cqw; }
+  .bar svg {
+    height: 1.45cqw;
+    filter: drop-shadow(0 1px 1px #0003);
+  }
+  .bar > svg:first-child {
+    height: 1.65cqw;
+  }
+  .app-menu {
+    word-spacing: 0.2cqw;
+  }
   .rift-status {
-    display:flex; align-items:center; gap:.4cqw; margin-left:auto; height:90%;
-    padding:0 .8cqw; border-radius:2cqw;
+    display: flex;
+    align-items: center;
+    gap: 0.4cqw;
+    margin-left: auto;
+    height: 90%;
+    padding: 0 0.8cqw;
+    border-radius: 2cqw;
   }
-  .rift-status svg { height:1.5cqw; }
-  .rift-status .cell { fill-opacity:.45; }
-  .rift-status .active .cell { fill-opacity:1; }
-  .rift-status:hover, .rift-status[aria-expanded=true] { background:#ffffff40; }
-  .popover, .submenu, .dock, .stackline, .preferences {
-    position:absolute; z-index:7; background:#f5f5f5f5; color:#141416;
-    border-radius:1.4cqw;
-    box-shadow:inset 0 0 0 1px #ffffff8c,0 .6cqw 2cqw #0003,0 0 0 .6px #0005;
-    backdrop-filter:blur(25px) saturate(1.7);
-    -webkit-backdrop-filter:blur(25px) saturate(1.7);
+  .rift-status svg {
+    height: 1.5cqw;
   }
-  :global([data-theme=dark]) :is(.popover,.submenu,.dock,.stackline,.preferences) {
-    color:#f5f5f5; background:#252527eb;
-    box-shadow:inset 0 0 0 1px #ffffff35,0 .6cqw 2cqw #0005,0 0 0 .6px #000a;
+  .rift-status .cell {
+    fill-opacity: 0.45;
   }
-  .popover, .submenu, .preferences {
-    font:400 1.3cqw/1.25 -apple-system,system-ui; text-align:left;
-    width:17em; padding:.4em; z-index:10;
+  .rift-status .active .cell {
+    fill-opacity: 1;
   }
-  .popover { top:2.7cqw; right:28cqw; }
-  .submenu { left:calc(100% - .25em); width:max-content; min-width:10em; }
-  .submenu[data-list=spaces] { min-width:15em; }
-  .submenu[data-list=saved] { max-width:27cqw; }
-  :is(.popover,.preferences) :is(button,a) {
-    position:relative; display:block; color:inherit; font:inherit; text-align:left;
-    width:100%; padding:.31em 1.9em .31em 1.55em; border-radius:.53em;
+  .rift-status:hover,
+  .rift-status[aria-expanded="true"] {
+    background: #ffffff40;
   }
-  .popover span { position:absolute; right:.8em; opacity:.58; }
-  .popover small { display:block; font-size:.82em; opacity:.7; }
+  .popover,
+  .submenu,
+  .dock,
+  .stackline,
+  .preferences {
+    position: absolute;
+    z-index: 7;
+    background: #f5f5f5f5;
+    color: #141416;
+    border-radius: 1.4cqw;
+    box-shadow: inset 0 0 0 1px #ffffff8c, 0 0.6cqw 2cqw #0003, 0 0 0 0.6px #0005;
+    backdrop-filter: blur(25px) saturate(1.7);
+    -webkit-backdrop-filter: blur(25px) saturate(1.7);
+  }
+  :global([data-theme="dark"]) :is(.popover, .submenu, .dock, .stackline, .preferences) {
+    color: #f5f5f5;
+    background: #252527eb;
+    box-shadow: inset 0 0 0 1px #ffffff35, 0 0.6cqw 2cqw #0005, 0 0 0 0.6px #000a;
+  }
+  .popover,
+  .submenu,
+  .preferences {
+    font: 400 1.3cqw / 1.25 -apple-system, system-ui;
+    text-align: left;
+    width: 17em;
+    padding: 0.4em;
+    z-index: 10;
+  }
+  .popover {
+    top: 2.7cqw;
+    right: 28cqw;
+  }
+  .submenu {
+    left: calc(100% - 0.25em);
+    width: max-content;
+    min-width: 10em;
+  }
+  .submenu[data-list="spaces"] {
+    min-width: 15em;
+  }
+  .submenu[data-list="saved"] {
+    max-width: 27cqw;
+  }
+  .popover :is(button, a) {
+    position: relative;
+    display: block;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    width: 100%;
+    padding: 0.31em 1.9em 0.31em 1.55em;
+    border-radius: 0.53em;
+  }
+  .popover span {
+    position: absolute;
+    right: 0.8em;
+    opacity: 0.58;
+  }
+  .popover small {
+    display: block;
+    font-size: 0.82em;
+    opacity: 0.7;
+  }
   .popover [data-panel]::after {
-    content:""; position:absolute; top:36%; right:1em; width:.44em; height:.44em;
-    border:solid currentColor; border-width:.13em .13em 0 0; transform:rotate(45deg);
+    content: "";
+    position: absolute;
+    top: 36%;
+    right: 1em;
+    width: 0.44em;
+    height: 0.44em;
+    border: solid currentColor;
+    border-width: 0.13em 0.13em 0 0;
+    transform: rotate(45deg);
   }
-  :is(.popover,.preferences) [aria-pressed=true]::before { content:"✓"; position:absolute; left:.35em; font-weight:600; }
-  .popover [aria-expanded=true] { background:#80808033; }
-  :is(.popover,.preferences) :is(button,a):is(:hover,:focus-visible) {
-    background:#097aff; color:white; text-decoration:none; outline:none;
+  .popover [aria-pressed="true"]::before {
+    content: "✓";
+    position: absolute;
+    left: 0.35em;
+    font-weight: 600;
   }
-  .popover hr { border:0; border-top:1px solid #8885; margin:.35em .7em; }
-  .preferences { top:20%; left:50%; transform:translateX(-50%); padding:1em; }
-  .preferences strong { display:block; text-align:center; margin-bottom:.5em; }
-  .stage { position:absolute; isolation:isolate; inset:3.7cqw .6cqw 7.5cqw; }
-  .desktop:has(.dock[hidden]) .stage { bottom:1cqw; }
-  .dock, .stackline { display:flex; align-items:center; }
-  .desktop [hidden] { display:none; }
-  .desktop:has(.rift-status[hidden]) .app-menu { margin-right:auto; }
+  .popover [aria-expanded="true"] {
+    background: #80808033;
+  }
+  .popover :is(button, a):is(:hover, :focus-visible) {
+    background: #097aff;
+    color: white;
+    text-decoration: none;
+    outline: none;
+  }
+  .popover hr {
+    border: 0;
+    border-top: 1px solid #8885;
+    margin: 0.35em 0.7em;
+  }
+  .desktop .preferences {
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(10px, 1.65cqw, 16px);
+    width: min(34em, 90%);
+    max-height: 81%;
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    overflow: auto;
+    padding: 0;
+    border-radius: 1.2em;
+    background: #fafafaf2;
+  }
+  .prefs-sidebar {
+    padding: 1em;
+    background: #82828b1c;
+    border-right: 1px solid #8883;
+  }
+  .traffic { display: flex; gap: .5em; margin-bottom: 1.6em; }
+  .traffic > * { width: .9em; height: .9em; border-radius: 50%; background: #ffbd2e; }
+  .traffic button { background: #ff5f57; }
+  .traffic i:last-child { background: #28c840; }
+  .prefs-sidebar a { display: block; color: inherit; margin-top: 1em; text-decoration: none; }
+  .prefs-sidebar a:hover { text-decoration: underline; }
+  .prefs-content { padding: 1.2em; }
+  .prefs-group {
+    margin: .6em 0 1em;
+    padding: 0 .8em;
+    background: #8881;
+    border: 1px solid #8883;
+    border-radius: .85em;
+  }
+  .prefs-group > * {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75em;
+    width: 100%;
+  }
+  .prefs-group > * + * { border-top: 1px solid #8883; }
+  .prefs-group select { font: inherit; color: inherit; background: transparent; border: none; }
+  .prefs-group button::after {
+    content: "";
+    width: 2.4em;
+    height: 1.35em;
+    border-radius: 1em;
+    background: radial-gradient(circle at .68em 50%, white .51em, transparent .56em), #8886;
+  }
+  .prefs-group [aria-pressed=true]::after {
+    background: radial-gradient(circle at 1.72em 50%, white .51em, transparent .56em), #087efa;
+  }
+  .prefs-content > button {
+    display: block;
+    margin-left: auto;
+    padding: .3em 1.2em;
+    border-radius: .6em;
+    background: linear-gradient(#149aff, #0071eb);
+    color: white;
+  }
+  .stage {
+    position: absolute;
+    isolation: isolate;
+    inset: 3.7cqw 0.6cqw 7.5cqw;
+  }
+  .desktop:has(.dock[hidden]) .stage {
+    bottom: 1cqw;
+  }
+  .dock,
+  .stackline {
+    display: flex;
+    align-items: center;
+  }
+  .desktop [hidden] {
+    display: none;
+  }
+  .desktop:has(.rift-status[hidden]) .app-menu {
+    margin-right: auto;
+  }
   .dock {
-    bottom:.65cqw; left:50%; transform:translateX(-50%); gap:.05cqw;
-    padding:.1cqw .45cqw .62cqw; border-radius:1.9cqw; background:#ffffff45;
+    bottom: 0.65cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 0.05cqw;
+    padding: 0.1cqw 0.45cqw 0.62cqw;
+    border-radius: 1.9cqw;
+    background: #ffffff45;
   }
-  .dock button { position:relative; }
-  .dock button::after {
-    position:absolute; content:""; bottom:-.32cqw; left:44%; width:.52cqw;
-    height:.52cqw; border-radius:50%; background:currentColor;
+  .dock button {
+    position: relative;
+  }
+  .dock button:not(.open-settings)::after {
+    position: absolute;
+    content: "";
+    bottom: -0.32cqw;
+    left: 44%;
+    width: 0.52cqw;
+    height: 0.52cqw;
+    border-radius: 50%;
+    background: currentColor;
   }
   .finder {
-    position:absolute; display:flex; inset:16% 18% 22%; z-index:6;
-    border-radius:1.7cqw; overflow:hidden; color:#202023; background:#ffffffce;
-    font:1.3cqw system-ui; text-align:left; backdrop-filter:blur(24px);
-    box-shadow:0 2cqw 5cqw #0006,0 0 0 1px #0003;
+    position: absolute;
+    display: flex;
+    inset: 16% 18% 22%;
+    z-index: 6;
+    border-radius: 1.7cqw;
+    overflow: hidden;
+    color: #202023;
+    background: #ffffffce;
+    font: 1.3cqw system-ui;
+    text-align: left;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 2cqw 5cqw #0006, 0 0 0 1px #0003;
   }
-  .sidebar { display:grid; align-content:start; width:28%; padding:1.1em .65em; }
-  .sidebar button { text-align:left; padding:.55em 1em; border-radius:2em; }
-  .sidebar button[aria-pressed=true] { background:#80808035; }
-  .sidebar small { margin:1em; opacity:.6; }
-  .sidebar .dismiss { width:1em; height:1em; margin:0 0 1em .6em; background:#ff6058; padding:0; box-shadow:1.55em 0 #febc2e,3.1em 0 #28c840; }
-  .files { flex:1; background:white; padding:1em; }
-  .files strong { font-size:1.2em; }
-  .files div { display:flex; margin-top:2em; justify-content:space-evenly; text-align:center; }
-  .files img { display:block; width:6em; }
-  .dock a { display:block; }
-  .dock .trash { border-left:1px solid #8889; margin-left:.5cqw; padding-left:.5cqw; }
-  .dock .trash::after { display:none; }
-  .dock :is(a,button) { transition:transform .16s; }
-  .dock :is(a,button):hover { transform:translateY(-.45cqw) scale(1.12); }
-  :global([data-theme=dark]) .desktop { background-color:#0005; background-blend-mode:multiply; }
-  :global([data-theme=dark]) .finder { color:white; background:#222c; }
-  :global([data-theme=dark]) .files { background:#272729; }
-  :global([data-theme=dark]) .dock { background:#20202065; }
-
-  @media (prefers-reduced-motion:reduce) {
-    .dock :is(a,button) { transition:none; }
+  .sidebar {
+    display: grid;
+    align-content: start;
+    width: 28%;
+    padding: 1.1em 0.65em;
+  }
+  .sidebar button {
+    text-align: left;
+    padding: 0.55em 1em;
+    border-radius: 2em;
+  }
+  .sidebar button[aria-pressed="true"] {
+    background: #80808035;
+  }
+  .sidebar small {
+    margin: 1em;
+    opacity: 0.6;
+  }
+  .sidebar .dismiss {
+    width: 1em;
+    height: 1em;
+    margin: 0 0 1em 0.6em;
+    background: #ff6058;
+    padding: 0;
+    box-shadow: 1.55em 0 #febc2e, 3.1em 0 #28c840;
+  }
+  .files {
+    flex: 1;
+    background: white;
+    padding: 1em;
+  }
+  .files strong {
+    font-size: 1.2em;
+  }
+  .files div {
+    display: flex;
+    margin-top: 2em;
+    justify-content: space-evenly;
+    text-align: center;
+  }
+  .files img {
+    display: block;
+    width: 6em;
+  }
+  .dock .trash {
+    border-left: 1px solid #8889;
+    margin-left: 0.5cqw;
+    padding-left: 0.5cqw;
+  }
+  .dock .trash::after {
+    display: none;
+  }
+  .dock :is(a, button) {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dock :is(a, button):hover {
+    transform: translateY(-0.45cqw) scale(1.12);
+  }
+  :global([data-theme="dark"]) .desktop {
+    background-color: #0005;
+    background-blend-mode: multiply;
+  }
+  :global([data-theme="dark"]) .finder {
+    color: white;
+    background: #222c;
+  }
+  :global([data-theme="dark"]) .files {
+    background: #272729;
+  }
+  :global([data-theme="dark"]) .dock {
+    background: #20202065;
   }
 
-  .icon { display:block; width:1em; height:1em; font-size:5.4cqw; pointer-events:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dock :is(a, button) {
+      transition: none;
+    }
+  }
+
+  .icon {
+    display: block;
+    width: 1em;
+    height: 1em;
+    font-size: 5.4cqw;
+    pointer-events: none;
+  }
   /* cgs TabBar uses a 28pt strip, 3pt insets and 2pt between tabs. */
   .stackline {
-    z-index:10; inset:.55cqw .55cqw auto; height:2.8cqw; padding:.3cqw; gap:.2cqw;
-    background:#f4f4f4da; border-radius:2cqw;
-    box-shadow:inset 0 0 0 .6px #fffb,0 1px 5px #0002;
+    z-index: 10;
+    inset: 0.55cqw 0.55cqw auto;
+    height: 2.8cqw;
+    padding: 0.3cqw;
+    gap: 0.2cqw;
+    background: #f4f4f4da;
+    border-radius: 2cqw;
+    box-shadow: inset 0 0 0 0.6px #fffb, 0 1px 5px #0002;
   }
-  .stackline.pair { top:calc(50% + .55cqw); left:calc(50% + .55cqw); }
-  .slot { position:relative; flex:1; min-width:0; height:100%; border-radius:2cqw; }
+  .stackline.pair {
+    top: calc(50% + 0.55cqw);
+    left: calc(50% + 0.55cqw);
+  }
+  .slot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border-radius: 2cqw;
+  }
   [data-tab] {
-    display:flex; align-items:center; justify-content:center; gap:.8cqw;
-    width:100%; height:100%; padding:0 2.2cqw; touch-action:pan-y;
-    font:400 1.2cqw/1 -apple-system,system-ui; color:#3c3c4399;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8cqw;
+    width: 100%;
+    height: 100%;
+    padding: 0 2.2cqw;
+    touch-action: pan-y;
+    font: 400 1.2cqw / 1 -apple-system, system-ui;
+    color: #3c3c4399;
   }
-  [data-tab] span { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
-  .stackline .icon { font-size:1.4cqw; opacity:.85; }
-  .slot:hover { background:#0001; }
-  :global([data-theme=dark]) [data-tab] { color:#ebebf599; }
-  .slot:hover [data-tab], [data-tab][aria-pressed=true] { color:inherit; }
-  [data-tab][aria-pressed=true] { font-weight:500; }
-  [data-tab][aria-pressed=true] .icon { opacity:1; }
-  .slot.divider::before { content:""; position:absolute; left:-.1cqw; top:.5cqw; height:1.2cqw; width:.06cqw; background:#8886; }
-  .thumb, .slot.lift {
-    background:white; border-radius:2cqw;
-    box-shadow:inset 0 0 0 .5px #0002,0 1px 1.5px #0003;
+  [data-tab] span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
   }
-  .thumb { position:absolute; height:calc(100% - .6cqw); pointer-events:none; }
-  :global([data-theme=dark]) :is(.thumb,.slot.lift) { background:#fff3; box-shadow:inset 0 0 0 .5px #fff2,0 1px 2px #0005; }
-  .slot.lift { z-index:2; cursor:grabbing; box-shadow:0 4px 12px #0004; }
+  .stackline .icon {
+    font-size: 1.4cqw;
+    opacity: 0.85;
+  }
+  .slot:hover {
+    background: #0001;
+  }
+  :global([data-theme="dark"]) [data-tab] {
+    color: #ebebf599;
+  }
+  .slot:hover [data-tab],
+  [data-tab][aria-pressed="true"] {
+    color: inherit;
+  }
+  [data-tab][aria-pressed="true"] {
+    font-weight: 500;
+  }
+  [data-tab][aria-pressed="true"] .icon {
+    opacity: 1;
+  }
+  .slot.divider::before {
+    content: "";
+    position: absolute;
+    left: -0.1cqw;
+    top: 0.5cqw;
+    height: 1.2cqw;
+    width: 0.06cqw;
+    background: #8886;
+  }
+  .thumb,
+  .slot.lift {
+    background: white;
+    border-radius: 2cqw;
+    box-shadow: inset 0 0 0 0.5px #0002, 0 1px 1.5px #0003;
+  }
+  .thumb {
+    position: absolute;
+    height: calc(100% - 0.6cqw);
+    pointer-events: none;
+  }
+  :global([data-theme="dark"]) :is(.thumb, .slot.lift) {
+    background: #fff3;
+    box-shadow: inset 0 0 0 0.5px #fff2, 0 1px 2px #0005;
+  }
+  .slot.lift {
+    z-index: 2;
+    cursor: grabbing;
+    box-shadow: 0 4px 12px #0004;
+  }
   .close-tab {
-    position:absolute; left:.55cqw; top:50%; transform:translateY(-50%);
-    opacity:0; width:1.5cqw; height:1.5cqw; font:1.45cqw/1 system-ui;
-    border-radius:50%;
+    position: absolute;
+    left: 0.55cqw;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    width: 1.5cqw;
+    height: 1.5cqw;
+    font: 1.45cqw / 1 system-ui;
+    border-radius: 50%;
   }
-  .slot:hover .close-tab, .close-tab:focus-visible { opacity:1; }
-  .close-tab:hover { background:#8883; }
-  @media (prefers-reduced-motion:no-preference) {
-    .thumb { transition:transform .24s cubic-bezier(.2,.85,.24,1.08); }
+  .slot:hover .close-tab,
+  .close-tab:focus-visible {
+    opacity: 1;
+  }
+  .close-tab:hover {
+    background: #8883;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .thumb {
+      transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.24, 1.06);
+    }
   }
   .stage .window[data-stacked] {
-    top:calc(var(--y) * 1% + 3.35cqw);
-    height:calc(var(--h) * 1% - 3.9cqw);
+    top: calc(var(--y) * 1% + 3.35cqw);
+    height: calc(var(--h) * 1% - 3.9cqw);
   }
-  .dock button.closed::after { display:none; }
+  .dock button.closed::after {
+    display: none;
+  }
   .desktop .notice {
-    position:absolute; left:50%; bottom:9cqw; transform:translateX(-50%); z-index:9;
-    color:white; background:#181818dd; padding:.5em 1em; border-radius:2em; font-size:clamp(11px,1.45cqw,15px); white-space:nowrap;
+    position: absolute;
+    left: 50%;
+    bottom: 9cqw;
+    transform: translateX(-50%);
+    z-index: 9;
+    color: white;
+    background: #181818dd;
+    padding: 0.5em 1em;
+    border-radius: 2em;
+    font-size: clamp(11px, 1.45cqw, 15px);
+    white-space: nowrap;
   }
-  .window[inert] { visibility:hidden; }
-  @container (max-width:560px) {
-    .app-menu { display:none; }
-    .bar { height:7cqw; font-size:2.4cqw; }
-    .bar svg, .bar > svg:first-child { height:2.8cqw; }
-    .rift-status svg { height:4cqw; }
-    .rift-status { gap:1cqw; padding-inline:1.4cqw; }
-    .stage { top:8cqw; }
-
-    .popover { top:7cqw; left:3cqw; }
-
-    [data-tab] { font-size:1.65cqw; }
-    .popover, .submenu, .preferences { font-size:2.6cqw; width:46cqw; min-width:0; }
-    .submenu[data-list=spaces] { min-width:0; }
-    .submenu[data-list=saved] { max-width:46cqw; }
-    .popover button, .popover a { padding:.42em 1.55em; white-space:normal; }
-    .popover [data-panel]::after { right:.8em; }
-    .popover small { font-size:.75em; }
+  .window[inert] {
+    visibility: hidden;
+  }
+  @container (max-width: 560px) {
+    .app-menu {
+      display: none;
+    }
+    .bar {
+      height: 5.3cqw;
+      font-size: 2.1cqw;
+    }
+    .bar::before {
+      content: "";
+      position: absolute;
+      inset: 0 44% 1.65cqw;
+      border-radius: 0 0 1cqw 1cqw;
+      background: radial-gradient(circle at 50% 40%, #28334a .25cqw, #08090a .52cqw);
+    }
+    .menu-date,
+    .bar > svg:nth-last-of-type(2),
+    .bar > svg:nth-last-of-type(4),
+    .bar > svg:nth-last-of-type(5) { display: none; }
+    .bar svg,
+    .bar > svg:first-child {
+      height: 2.8cqw;
+    }
+    .rift-status svg {
+      height: 3.2cqw;
+    }
+    .rift-status {
+      gap: 1cqw;
+      padding-inline: 1.4cqw;
+    }
+    .stage {
+      top: 5.6cqw;
+    }
+    .prefs-content { padding: .85em; }
+    .prefs-group { margin: .35em 0 .65em; }
+    .prefs-group > * { min-height: 2.45em; }
+    .prefs-sidebar { padding: .85em .6em; }
+    .popover {
+      top: 5.4cqw;
+      left: 3cqw;
+    }
+    [data-tab] {
+      font-size: 1.65cqw;
+    }
+    .popover,
+    .submenu,
+    .preferences {
+      font-size: 2.6cqw;
+      width: 46cqw;
+      min-width: 0;
+    }
+    .submenu[data-list="spaces"] {
+      min-width: 0;
+    }
+    .submenu[data-list="saved"] {
+      max-width: 46cqw;
+    }
+    .popover button,
+    .popover a {
+      padding: 0.42em 1.55em;
+      white-space: normal;
+    }
+    .popover [data-panel]::after {
+      right: 0.8em;
+    }
+    .popover small {
+      font-size: 0.75em;
+    }
   }
   .window {
-    position:absolute; overflow:hidden; display:flex; flex-direction:column;
-    left:calc(var(--x) * 1% + .55cqw); top:calc(var(--y) * 1% + .55cqw);
-    width:calc(var(--w) * 1% - 1.1cqw); height:calc(var(--h) * 1% - 1.1cqw);
-    background:#fff; color:#242433; border-radius:1.6cqw;
-    box-shadow:0 .8cqw 2.5cqw #080b1c42,0 0 0 1px #0003;
-    font:1.55cqw/1.55 system-ui; text-align:left; cursor:grab;
-    touch-action:pan-y;
+    position: absolute;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    left: calc(var(--x) * 1% + 0.55cqw);
+    top: calc(var(--y) * 1% + 0.55cqw);
+    width: calc(var(--w) * 1% - 1.1cqw);
+    height: calc(var(--h) * 1% - 1.1cqw);
+    background: #fff;
+    color: #242433;
+    border-radius: 1.6cqw;
+    box-shadow: 0 0.8cqw 2.5cqw #080b1c42, 0 0 0 1px #0003;
+    font: 1.55cqw / 1.55 system-ui;
+    text-align: left;
+    cursor: grab;
+    touch-action: pan-y;
   }
-  .window:nth-child(1) { --x:0; --y:0; --w:50; --h:100; }
-  .window:nth-child(2) { --x:50; --y:0; --w:50; --h:50; background:#15151ba8; backdrop-filter:blur(18px); }
-  .window:nth-child(3) { --x:50; --y:50; --w:27; --h:50; background:#fffdf6; }
-  .window:nth-child(4) { --x:77; --y:50; --w:23; --h:50; }
-  @media (prefers-reduced-motion:no-preference) {
-    .window { transition: left .38s, top .38s, width .38s, height .38s; transition-timing-function:cubic-bezier(.2,.85,.25,1); }
+  /* The same two windows settle into their real tiles as the lid rises. */
+  .entering rift-desktop:not([data-interacted]) .stage .window[data-app="Photos"] {
+    left: 5%; top: 12%; width: 59%; height: 81%;
   }
-  .window[aria-pressed=true] { box-shadow:0 1.1cqw 3cqw #060c2070,0 0 0 1px #ffffffa6; }
+  .entering rift-desktop:not([data-interacted]) .stage .window[data-app="Notes"] {
+    left: 49%; top: 5%; width: 46%; height: 74%;
+  }
+  .window:nth-child(1) {
+    --x: 0;
+    --y: 0;
+    --w: 50;
+    --h: 100;
+  }
+  .window:nth-child(2) {
+    --x: 50;
+    --y: 0;
+    --w: 50;
+    --h: 50;
+    background: #15151ba8;
+    backdrop-filter: blur(18px);
+  }
+  .window:nth-child(3) {
+    --x: 50;
+    --y: 50;
+    --w: 27;
+    --h: 50;
+    background: #fffdf6;
+  }
+  .window:nth-child(4) {
+    --x: 77;
+    --y: 50;
+    --w: 23;
+    --h: 50;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .window {
+      transition:
+        left 0.44s,
+        top 0.44s,
+        width 0.44s,
+        height 0.44s;
+      transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+  }
+  .window[aria-pressed="true"] {
+    box-shadow: 0 1.2cqw 3.2cqw #060c2072, 0 0 0 1px #ffffffad;
+  }
   .drag-hint {
-    position:absolute; z-index:12; left:25%; top:72%; transform:translate(-50%,-50%);
-    pointer-events:none; display:flex; align-items:center; gap:.55em; white-space:nowrap;
-    color:white; background:#101b2cbd; border:1px solid #ffffff57; border-radius:3em;
-    box-shadow:0 4px 18px #05193533; backdrop-filter:blur(16px);
-    padding:.67em 1em; font:500 clamp(11px,1.55cqw,14px)/1.25 system-ui;
+    position: absolute;
+    z-index: 12;
+    left: 25%;
+    top: 72%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    white-space: nowrap;
+    color: white;
+    background: #101b2cbd;
+    border: 1px solid #ffffff57;
+    border-radius: 3em;
+    box-shadow: 0 4px 18px #05193533;
+    backdrop-filter: blur(16px);
+    padding: 0.67em 1em;
+    font: 500 clamp(11px, 1.55cqw, 14px) / 1.25 system-ui;
   }
-  .drag-hint.tracking { transform:translate(-50%,calc(-100% - 18px)); }
-  @media(prefers-reduced-motion:no-preference) {
-    .drag-hint:not(.tracking) svg { animation:nudge 1.6s ease-in-out 2; }
-    @keyframes nudge { 35% { transform:translateX(3px); } 65% { transform:translateX(-3px); } }
+  .drag-hint.tracking {
+    transform: translate(-50%, calc(-100% - 18px));
   }
-  .window:focus-visible { outline:3px solid #ffcf43; outline-offset:1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .drag-hint:not(.tracking) svg {
+      animation: nudge 1.6s ease-in-out 2;
+    }
+    @keyframes nudge {
+      35% {
+        transform: translateX(3px);
+      }
+      65% {
+        transform: translateX(-3px);
+      }
+    }
+  }
+  .window:focus-visible {
+    outline: 3px solid #ffcf43;
+    outline-offset: 1px;
+  }
   .window.target::after {
-    content:""; position:absolute; inset:0; border-radius:inherit;
-    background:#158bff2e; box-shadow:inset 0 0 0 3px #409fff; pointer-events:none;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #158bff2e;
+    box-shadow: inset 0 0 0 3px #409fff;
+    pointer-events: none;
   }
-  .window :global(.toolbar), .window :global(.photo) { touch-action:none; }
-  .window.moving { transition:none; cursor:grabbing; }
-  .window.dragging { opacity:.64; cursor:grabbing; }
-  a { color:var(--apple-link); text-decoration:none; white-space:nowrap; }
-  a:hover { text-decoration:underline; }
-  @media(max-width:64rem) {
-    rift-desktop { grid-template-columns:1fr; gap:16px; }
-    .chooser h2 { margin:0 0 14px; text-align:center; }
-    .choices { grid-template-columns:repeat(3,1fr); gap:6px; }
-    .choices button { justify-content:center; padding:10px 4px; background:var(--apple-secondary-background); font-size:14px; gap:7px; border-radius:12px; }
-    .choices small { display:none; }
-    .choices svg { width:23px; }
+  .window :global(.toolbar),
+  .window :global(.photo) {
+    touch-action: none;
   }
-  @media(max-width:34rem) {
-    .desktop { aspect-ratio:1.22; }
-    .choices button { flex-direction:column; gap:4px; font-size:12px; }
-    .caption { font-size:13px; gap:7px; }
-    .caption a { display:block; margin:2px 0 0; }
+  .window.moving {
+    transition: none;
+    cursor: grabbing;
   }
+  .window.dragging {
+    opacity: 0.64;
+    cursor: grabbing;
+  }
+  a {
+    color: var(--apple-link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
 </style>
 <script>
   import "./desktop";

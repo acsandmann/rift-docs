@@ -139,6 +139,15 @@ export default defineConfig({
           groups: [],
           links: [
             {
+              label: 'by acsandmann',
+              link: 'https://github.com/acsandmann',
+              icon: 'heart',
+              attrs: {
+                'data-credit': '',
+                'aria-label': 'made with love by acsandmann',
+              },
+            },
+            {
               label: 'support rift’s development',
               link: 'https://github.com/sponsors/acsandmann',
               icon: 'heart',

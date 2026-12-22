@@ -1,0 +1,339 @@
+---
+import MacWindow from "./MacWindow.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const tabs = [
+  { app: "Photos", title: "Library" },
+  { app: "Mail", title: "Inbox" },
+  { app: "Music", title: "Now Playing" },
+];
+---
+<div class="scroll-stage" data-stage>
+<section class="stack-demo not-content" aria-labelledby="stack-title"
+  data-showcase="stackline" style={{ "--wallpaper": `url("${base}/desktop/lake-full.webp")` }}>
+  <div class="intro">
+    <h2 id="stack-title">Tab windows together</h2>
+    <p>With Stackline, windows from different apps share one tab bar. Select a tab to switch windows, or drag it to change the order.</p>
+  </div>
+  <div class="showcase">
+    <div class="tab-space">
+      <div class="strip" role="tablist" aria-label="Stackline windows">
+        {tabs.map(({app, title}, i) => (
+          <div class="slot" role="presentation">
+            <button type="button" role="tab" aria-selected={i === 0} tabindex={i ? -1 : 0}
+              id={`stack-tab-${app}`} aria-controls={`stack-panel-${app}`} aria-label={`${app} — ${title}`}>
+              <img src={`${base}/desktop/${app}.webp`} alt="" draggable="false" width="16" height="16" />
+              <span>{app === "Music" && <span class="prefix">Now </span>}{app === "Music" ? "Playing" : title}</span>
+            </button>
+            <button type="button" class="close" aria-label={`Close ${app}`} tabindex="-1">×</button>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="panels">
+      {tabs.map(({app}, i) => (
+        <div id={`stack-panel-${app}`} data-app={app} role="tabpanel" aria-labelledby={`stack-tab-${app}`} hidden={i !== 0}>
+          <MacWindow app={app} />
+        </div>
+      ))}
+    </div>
+    <button type="button" class="undo" hidden>Reopen closed tab</button>
+  </div>
+</section>
+</div>
+
+<script>
+  import { track } from "../../analytics";
+  const demo = document.querySelector<HTMLElement>(".stack-demo")!;
+  const strip = demo.querySelector<HTMLElement>(".strip")!;
+  const undo = demo.querySelector<HTMLButtonElement>(".undo")!;
+  const slots = () => Array.from(strip.querySelectorAll<HTMLElement>(".slot:not([hidden])"));
+  const tabOf = (slot: HTMLElement) => slot.querySelector<HTMLButtonElement>('[role="tab"]')!;
+  const closed: HTMLElement[] = [];
+  function report(action: "switch" | "close" | "reopen" | "reorder") {
+    void track("stackline_action", { action, tabs: slots().length });
+  }
+  function select(slot: HTMLElement, userSwitch = false) {
+    if (userSwitch && tabOf(slot).tabIndex !== 0) report("switch");
+    const visible = slots();
+    const index = visible.indexOf(slot);
+    strip.style.setProperty("--count", String(visible.length));
+    strip.style.setProperty("--index", String(index));
+    strip.hidden = visible.length === 1;
+    undo.hidden = !closed.length;
+    for (const item of strip.querySelectorAll<HTMLElement>(".slot")) {
+      const button = tabOf(item);
+      const active = item === slot;
+      button.tabIndex = active ? 0 : -1;
+      button.setAttribute("aria-selected", String(active));
+      document.getElementById(button.getAttribute("aria-controls")!)!.hidden = !active;
+      const i = visible.indexOf(item);
+      item.classList.toggle("separator", i > 0 && i !== index && i !== index + 1);
+    }
+  }
+  function close(slot: HTMLElement) {
+    const visible = slots();
+    if (visible.length < 2) return;
+    const index = visible.indexOf(slot);
+    slot.hidden = true;
+    closed.push(slot);
+    const remaining = slots();
+    const next = remaining.find(s => tabOf(s).tabIndex === 0) ?? remaining[Math.min(index, remaining.length - 1)];
+    select(next);
+    report("close");
+    (strip.hidden ? undo : tabOf(next)).focus({preventScroll:true});
+  }
+  undo.onclick = () => {
+    const slot = closed.pop()!;
+    slot.hidden = false;
+    report("reopen");
+    select(slot);
+    tabOf(slot).focus({preventScroll:true});
+  };
+  function move(slot: HTMLElement, index: number) {
+    const others = slots().filter(item => item !== slot);
+    strip.insertBefore(slot, others[index] ?? null);
+    report("reorder");
+    select(slot);
+    tabOf(slot).focus({preventScroll:true});
+  }
+  select(slots()[0]);
+  for (const slot of slots()) {
+    const tab = tabOf(slot);
+    slot.querySelector<HTMLButtonElement>(".close")!.onclick = () => close(slot);
+    // Touch focus can reveal the close button between pointerdown and click.
+    // In that case the browser sends the click to their common parent.
+    slot.onclick = event => {
+      if (event.target === slot) tab.click();
+    };
+    tab.onclick = () => {
+      select(slot, true);
+      tab.focus({ preventScroll: true });
+    };
+    tab.onkeydown = event => {
+      const visible = slots();
+      if (event.key === "Delete" || event.key === "Backspace") {
+        event.preventDefault();
+        close(slot);
+        return;
+      }
+      const offset = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!offset) return;
+      event.preventDefault();
+      const index = (visible.indexOf(slot) + offset + visible.length) % visible.length;
+      if (event.shiftKey) move(slot, index);
+      else {
+        select(visible[index], true);
+        tabOf(visible[index]).focus({preventScroll:true});
+      }
+    };
+    tab.onpointerdown = start => {
+      if (!start.isPrimary || start.button !== 0) return;
+      tab.setPointerCapture(start.pointerId);
+      const visible = slots();
+      const from = visible.indexOf(slot);
+      const width = slot.getBoundingClientRect().width + 2;
+      let to = from;
+      function clear() {
+        slot.classList.remove("dragging");
+        for (const item of visible) item.style.removeProperty("transform");
+        tab.onpointermove = tab.onpointerup = tab.onlostpointercapture = null;
+      }
+      tab.onpointermove = event => {
+        const dx = event.clientX - start.clientX;
+        if (Math.abs(dx) < 4 && !slot.classList.contains("dragging")) return;
+        slot.classList.add("dragging");
+        const x = Math.max(-from * width, Math.min(dx, (visible.length - 1 - from) * width));
+        to = from + Math.round(x / width);
+        slot.style.transform = `translateX(${x}px)`;
+        visible.forEach((item, i) => {
+          if (i === from) return;
+          const shift = i > from && i <= to ? -1 : i < from && i >= to ? 1 : 0;
+          item.style.transform = `translateX(${shift * width}px)`;
+        });
+      };
+      tab.onpointerup = () => {
+        clear();
+        if (from !== to) move(slot, to);
+      };
+      tab.onlostpointercapture = clear;
+    };
+  }
+</script>
+
+<style>
+  .stack-demo {
+    position: relative;
+    isolation: isolate;
+    background: #283443;
+    border-radius: clamp(22px, 3vw, 38px);
+    overflow: hidden;
+    padding: clamp(38px, 5vw, 70px) 5% clamp(46px, 5vw, 68px);
+  }
+  .stack-demo::before {
+    content: "";
+    position: absolute;
+    inset: -48px;
+    z-index: -1;
+    background: linear-gradient(#081326ed, #11243876 52%, #06162738),
+      var(--wallpaper) 50% 44% / cover;
+    filter: blur(8px);
+  }
+  .intro { text-align: center; color: white; }
+  h2 {
+    margin: 0;
+    font-size: clamp(34px, 4.8vw, 64px);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -.048em;
+    text-wrap: balance;
+  }
+  p {
+    margin: 16px auto clamp(26px, 3vw, 40px);
+    max-width: 57ch;
+    color: #ffffffed;
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.4;
+    letter-spacing: -.012em;
+    text-wrap: balance;
+  }
+  .showcase { position: relative; max-width: 780px; margin: auto; container-type: inline-size; }
+  [hidden] { display: none !important; }
+  .strip {
+    --count: 3;
+    --thumb: #fff;
+    --step: calc((100% + 2px) / var(--count));
+    position: relative;
+    display: flex;
+    gap: 2px;
+    isolation: isolate;
+    border: 3px solid transparent;
+    border-radius: 50px;
+    background: #f4f4f4e0;
+    backdrop-filter: blur(20px) saturate(1.65);
+    box-shadow: inset 0 1px #fff7, 0 1px 5px #0002;
+    color: #252527;
+
+  }
+  :global([data-theme=dark]) .strip {
+    color: #f5f5f7;
+    background: #242429e0;
+    --thumb: #515156;
+    box-shadow: inset 0 1px #ffffff18, 0 1px 5px #0003;
+  }
+  /* Keep the window and reopen control stationary when one tab remains. */
+  .tab-space { height: 41px; }
+  .strip::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--step) - 2px);
+    border-radius: inherit;
+    transform: translateX(calc(var(--index, 0) * (100% + 2px)));
+    background: var(--thumb);
+    box-shadow: 0 1px 3px #0002, inset 0 0 0 .5px #8883;
+    z-index: -1;
+  }
+  .slot { flex: 1; min-width: 0; position: relative; border-radius: inherit; }
+  .slot.separator::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    height: 14px;
+    top: calc(50% - 7px);
+    background: currentColor;
+    opacity: .2;
+    width: 1px;
+  }
+  button { cursor: pointer; border: 0; padding: 0; background: transparent; color: inherit; }
+  [role=tab] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 28px;
+    padding-inline: 22px;
+    border-radius: inherit;
+    font: 400 14px/1 -apple-system, system-ui;
+    opacity: .72;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  [role=tab] span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  [role=tab] img { flex: none; width: 17px; height: 17px; }
+  [role=tab][aria-selected=true] { opacity: 1; font-weight: 550; }
+  .slot:hover [aria-selected=false] { opacity: 1; background: #8882; }
+  .close {
+    position: absolute;
+    left: 5px;
+    top: calc(50% - 9px);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    opacity: 0;
+    font: 16px/1 system-ui;
+  }
+  .slot:hover .close, .slot:focus-within .close { opacity: .8; }
+  @media (hover: none) {
+    .slot:not(:focus-within) .close { opacity: 0; pointer-events: none; }
+  }
+  .close:hover { background: #8884; }
+  .slot.dragging { z-index: 2; background: var(--thumb); box-shadow: 0 4px 10px #0003; }
+  .slot.dragging button { cursor: grabbing; }
+  .undo {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font: 500 13px/1.25 system-ui;
+    padding: 6px 13px;
+    background: #111a;
+    color: white;
+    border-radius: 20px;
+  }
+  .panels {
+    aspect-ratio: 2.05;
+    overflow: hidden;
+    border-radius: clamp(10px, 1.8cqw, 18px);
+    box-shadow: 0 1.6cqw 5cqw #1017264d;
+  }
+  [role=tabpanel] { height: 100%; pointer-events: none; }
+  .panels :global(.surface) { font-size: 1.64cqw; }
+  @media (prefers-reduced-motion: no-preference) {
+    .strip::before, .slot:not(.dragging) { transition: transform .29s cubic-bezier(.2,.85,.25,1); }
+    [role=tabpanel]:not([hidden]) { animation: reveal-tab .22s ease-out; }
+    @keyframes reveal-tab { from { opacity: .6; transform: scale(.99); } }
+    :global(.rift-home.scroll-ready) .stack-demo {
+      will-change: transform, opacity;
+      opacity: clamp(0.18, calc(0.18 + var(--enter, 1) * 0.82), 1);
+      transform:
+        translate3d(0, calc((1 - var(--enter, 1)) * 28px), 0)
+        scale(calc(0.945 + var(--enter, 1) * 0.055));
+    }
+    :global(.rift-home.scroll-ready) .stack-demo::before {
+      will-change: transform;
+      transform:
+        translate3d(0, calc(var(--drift, 0) * -22px), 0)
+        scale(calc(1.06 - var(--enter, 1) * 0.03));
+    }
+    :global(.rift-home.scroll-ready) .stack-demo .intro {
+      transform: translate3d(0, calc((1 - var(--enter, 1)) * 18px + var(--drift, 0) * -6px), 0);
+    }
+    :global(.rift-home.scroll-ready) .stack-demo .showcase {
+      transform: translate3d(0, calc((1 - var(--enter, 1)) * 26px + var(--drift, 0) * -10px), 0);
+    }
+  }
+  @container (max-width: 530px) {
+    .tab-space { height: 47px; }
+    .prefix { display: none; }
+    .panels { aspect-ratio: 1.4; }
+    .panels :global(.surface) { font-size: 2.45cqw; }
+    [role=tab] { height: 34px; padding: 0 4px; gap: 4px; font-size: 12px; }
+    .slot:focus-within [role=tab] img, .slot:hover [role=tab] img { visibility: hidden; }
+    @media (hover: none) {
+      .slot:not(:focus-within) [role=tab] img { visibility: visible; }
+    }
+    .close { left: 2px; }
+  }
+</style>

@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.3-5-gfd7c3246-dirty.
+Generated from Rift v0.9.4-dirty.
 -->
 
 Optional indicators for the menu bar, stack line, and Mission Control.
@@ -105,6 +105,15 @@ The bundled config sets this to <code>false</code>, and omitting the whole <a hr
 
 <p>Draw a miniature representation of each workspace’s windows (<code>layout</code>) or show a number or name (<code>label</code>).</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>layout</code> or <code>label</code> or <code>text</code></dd></div><div><dt>Default</dt><dd><code>&quot;layout&quot;</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-menu_bar-text_indicator_style">
+
+### `text_indicator_style`
+
+<p>Show the current workspace label or symbol plain or inside a rounded badge in Text style.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd><code>plain</code> or <code>badge</code></dd></div><div><dt>Default</dt><dd><code>&quot;plain&quot;</code></dd></div></dl>
 
 </section>
 

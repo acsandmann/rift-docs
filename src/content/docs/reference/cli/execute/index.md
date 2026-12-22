@@ -11,7 +11,7 @@ tableOfContents:
 
 Commands under `execute` change windows, workspaces, layouts, and runtime state.
 
-Generated from `rift-cli` at `v0.9.3-5-gfd7c3246-dirty`.
+Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## Choose a command group
 

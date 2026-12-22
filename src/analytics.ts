@@ -13,12 +13,13 @@ const page = canonical ? route(new URL(canonical.href).pathname) : "/unknown/";
 const area = page.split("/")[1] || "home";
 const enabled = () => window.umami && navigator.doNotTrack !== "1";
 const key = "rift:journey:" + base;
-const steps = ["demo", "layout", "workspace", "move", "search", "install", "service", "config"] as const;
+const steps = ["demo", "layout", "workspace", "move", "stackline", "rules", "saved", "search", "install", "service", "config"] as const;
 type Step = typeof steps[number];
 const milestones: Record<string, Step> = {
   demo_start: "demo", layout_select: "layout", demo_workspace_switch: "workspace",
   demo_window_move: "move", search_result_click: "search", install_copy: "install",
   service_copy: "service", config_copy: "config",
+  stackline_action: "stackline", rule_preview: "rules", rule_action: "rules", saved_layout: "saved",
 };
 let progress = new Set<Step>();
 let updated = 0;
@@ -46,6 +47,9 @@ function journey(name: string, properties: Properties) {
   const data = {
     entry, cta, demo: !progress.has("demo") ? "none" : progress.has("move") ? "moved"
       : progress.has("workspace") ? "switched" : progress.has("layout") ? "layout" : "started",
+    ...(progress.has("stackline") && { tried_stackline: true }),
+    ...(progress.has("rules") && { tried_rules: true }),
+    ...(progress.has("saved") && { tried_saved_layouts: true }),
     via_search: progress.has("search"), copied_install: progress.has("install"),
     copied_service: progress.has("service"), copied_config: progress.has("config"),
   };
@@ -68,7 +72,7 @@ export async function track(name: string, data: Properties) {
 
 function placement(link: Element) {
   if (link.closest("header, .apple-social-link")) return "header";
-  if (link.closest("footer")) return "footer";
+  if (link.closest("footer, .apple-site-footer")) return "footer";
   if (link.closest(".apple-breadcrumbs")) return "breadcrumb";
   if (link.closest(".right-sidebar, .right-sidebar-container, mobile-starlight-toc")) return "contents";
   if (link.closest(".sidebar")) return "sidebar";
@@ -89,7 +93,7 @@ function trackLink(event: MouseEvent) {
     const result = link.closest(".pagefind-ui__result");
     void track("search_result_click", { destination: destinationPath, rank: result ? results.indexOf(result) + 1 : 0, topic: searchTopic(), ...searchStats() });
   } else if (link.dataset.cta) {
-    void track("homepage_cta", { placement: link.dataset.cta, destination: destinationPath });
+    void track("homepage_cta", { placement: link.dataset.cta, destination: destinationPath, ...(section && { section }) });
   } else if (link.origin === location.origin) {
     if (destinationPath !== page || section) {
       void track("docs_navigation", {
@@ -100,6 +104,7 @@ function trackLink(event: MouseEvent) {
     }
   } else {
     const destinations: Record<string, string> = {
+      "github.com/acsandmann": "author",
       "github.com/acsandmann/rift": "github",
       "github.com/acsandmann/rift/issues": "issues",
       "github.com/acsandmann/rift/releases": "releases",
@@ -125,7 +130,7 @@ function observeCopies() {
       const block = target.closest(".expressive-code");
       const code = block?.querySelector<HTMLButtonElement>("button[data-code]")?.dataset.code;
       if (!block || !code) continue;
-      const source = page.replace(/^\/|\/$/g, "");
+      const source = page.replace(/^\/|\/$/g, "") || "homepage";
       const heading = Array.from(document.querySelectorAll(".sl-markdown-content :is(h2,h3,h4)[id]"))
         .reverse().find(h => h.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
       const context = { source, heading: heading?.id ?? "overview" };
@@ -202,19 +207,49 @@ function observeSearch() {
   }).observe(search, { childList: true, subtree: true, characterData: true });
 }
 
+// Count a showcase once, after a continuous look rather than a scroll past it.
+function observeShowcases(desktop: Element) {
+  const waiting = new Map<Element, number>();
+  const pending = new Set([desktop, ...document.querySelectorAll("[data-showcase]")]);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const target = entry.target;
+      if (entry.intersectionRatio < 0.25) {
+        clearTimeout(waiting.get(target));
+        waiting.delete(target);
+      } else if (!document.hidden && !waiting.has(target)) {
+        waiting.set(target, window.setTimeout(() => {
+          observer.unobserve(target);
+          pending.delete(target);
+          waiting.delete(target);
+          if (target === desktop) void track("demo_visible", {});
+          else void track("showcase_visible", { feature: target.getAttribute("data-showcase")! });
+        }, 750));
+      }
+    }
+  }, { threshold: 0.25 });
+  pending.forEach(target => observer.observe(target));
+  document.addEventListener("visibilitychange", () => {
+    waiting.forEach(timer => clearTimeout(timer));
+    waiting.clear();
+    observer.disconnect();
+    if (!document.hidden) pending.forEach(target => observer.observe(target));
+  });
+}
+
 function observeReading() {
   const article = document.querySelector(".sl-markdown-content");
-  const desktop = document.querySelector("rift-desktop .stage");
+  const desktop = document.querySelector("rift-desktop .desktop");
   if ((!article && !desktop) || !("IntersectionObserver" in window)) return;
-  const last = desktop ? null : article?.lastElementChild;
+  if (desktop) return observeShowcases(desktop);
+  const last = article?.lastElementChild;
   const pending = new Set<Element>();
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || document.hidden) continue;
       observer.unobserve(target);
       pending.delete(target);
-      if (target === desktop) void track("demo_visible", {});
-      else if (target === last) void track("docs_end_visible", { elapsed_s: Math.round(performance.now()/1000) });
+      if (target === last) void track("docs_end_visible", { elapsed_s: Math.round(performance.now()/1000) });
       else void track("setup_step_visible", { step: target.id });
     }
   });
@@ -224,7 +259,7 @@ function observeReading() {
       observer.observe(target);
     });
   });
-  if (desktop) pending.add(desktop);
+
   if (last) pending.add(last);
   if (area === "quick-start" || area === "installation") {
     article?.querySelectorAll("h2[id]").forEach(h => pending.add(h));

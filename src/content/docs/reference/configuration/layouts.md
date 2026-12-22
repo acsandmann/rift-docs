@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.3-5-gfd7c3246-dirty.
+Generated from Rift v0.9.4-dirty.
 -->
 
 Choose a default layout and tune spacing, insertion, and layout-specific behavior.

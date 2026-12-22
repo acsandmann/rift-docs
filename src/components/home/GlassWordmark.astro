@@ -25,7 +25,7 @@ import dark from "../../assets/glass/rift-dark.webp";
 
 <style>
   .glass-wrap {
-    width: clamp(140px, 16vw, 200px);
+    width: clamp(155px, min(22vw, 28svh), 300px);
     max-width: 100%;
     margin: -10px auto -6px;
     pointer-events: none;
@@ -42,13 +42,13 @@ import dark from "../../assets/glass/rift-dark.webp";
     .write-main {
       stroke-dasharray: 5910;
       stroke-dashoffset: 5910;
-      animation: write 2.2s ease-in-out forwards;
+      animation: write 1.35s ease-in-out forwards;
     }
-    .write-dot { animation: dot 120ms 2.2s both; }
+    .write-dot { animation: dot 120ms 1.35s both; }
     .write-cross {
       stroke-dasharray: 263;
       stroke-dashoffset: 263;
-      animation: write 320ms 2.4s ease-out forwards, dot 60ms 2.4s both;
+      animation: write 320ms 1.5s ease-out forwards, dot 60ms 1.5s both;
     }
   }
 

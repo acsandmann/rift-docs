@@ -1,0 +1,540 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const apps = ["Safari", "Photos", "Notes", "Mail", "Terminal", "Preview", "Music", "Messages", "Any application"];
+const spaces = ["Unchanged", "1 · Studio", "2 · Research", "3 · Inbox"];
+const behavior = [
+  ["workspace", "Workspace", spaces],
+  ["floating", "Floating", ["Unchanged", "Float", "Tile"]],
+  ["focus", "Focus window", []],
+  ["mouse", "Focus follows mouse", ["Unchanged", "Disable while active", "Allow"]],
+  ["management", "Management", ["Automatic", "Manage", "Ignore"]],
+] as const;
+const hints: Record<string, string> = {
+  resizable: "Match windows by whether macOS allows them to resize.",
+  floating: "Float keeps the window outside the tiled layout. Tile puts it back in the layout.",
+  mouse: "Disable while active keeps the window focused when the pointer moves away.",
+  management: "Manage includes a window Rift would normally skip. Ignore leaves it alone.",
+};
+const sidebar = [
+  ["General", "#898992", "M8 3h4l1 3 3-1 2 4-2 2 1 3-3 3-3-1-2 2-4-2 1-3-3-2 1-4 3 0Z M13 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"],
+  ["Layouts", "#3898e9", "M3 4h14v12H3zM10 4v12M10 10h7"],
+  ["Workspaces", "#7260c9", "M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"],
+  ["Rules", "#dc942a", "M3 6h14M5 10h10M7 14h6"],
+  ["Keyboard", "#85858f", "M2 5h16v10H2zM5 8h1m2 0h1m2 0h1m2 0h1M6 12h8"],
+  ["Mouse", "#8f8f97", "M5 8a5 5 0 1 1 10 0v4a5 5 0 1 1-10 0ZM5 9h10M10 3v6"],
+  ["Menu Bar", "#28a3aa", "M3 4h14v12H3zM3 7h14"],
+  ["Overview", "#379e91", "M3 4h6v4H3zM12 4h5v12h-5zM3 11h6v5H3z"],
+  ["Stack Tabs", "#29989a", "M3 7l7-4 7 4-7 4zM3 10l7 4 7-4M3 13l7 4 7-4"],
+  ["Advanced", "#85858f", "M3 6h14M3 14h14M7 4v4m6 4v4"],
+  ["About", "#85858f", "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M10 9v5m0-8v.5"],
+];
+---
+<div id="rule-preview" class="preview">
+  <div class="settings" inert>
+    <div class="sidebar" aria-hidden="true">
+      <div class="lights"><i></i><i></i><i></i></div>
+      {sidebar.map(([name, color, path]) => (
+        <span class:list={{active: name === "Rules"}}>
+          <svg viewBox="0 0 20 20" style={{background:color}}><path d={path}/></svg>{name}
+        </span>
+      ))}
+    </div>
+    <div class="rules-list">
+      <div class="toolbar"><strong>Rules</strong><button type="button" aria-label="Add App Rule">+</button></div>
+      <p>Choose which windows Rift manages and where they open. Drag rules to change their order.</p>
+      <input type="search" aria-label="Search example rules" placeholder="Search rules" />
+      <div class="rows"></div>
+      <p class="empty" hidden>No matching rules</p>
+    </div>
+  </div>
+  <form aria-labelledby="rule-heading" autocomplete="off">
+    <strong id="rule-heading">Add App Rule</strong>
+    <div class="fields">
+      <strong>Match windows</strong>
+      <p>All conditions must match. Leave the application unset to match across apps.</p>
+      <div class="group">
+        <div class="row">
+          <span>Application</span>
+          <span class="chosen">Safari</span>
+          <span class="change">Change…
+            <select name="app" aria-label="Change application">
+              {apps.map(app => <option>{app}</option>)}
+            </select>
+          </span>
+          <button class="any" type="button">Any application</button>
+        </div>
+        <label>Window title contains<input name="title" maxlength="80" /></label>
+        <label><span>Resizable <i title={hints.resizable}>i</i></span><select name="resizable"><option>Any</option><option>Resizable</option><option>Not resizable</option></select></label>
+      </div>
+      <details>
+        <summary>Advanced matching</summary>
+        <div class="group">
+          <label>Bundle identifier<input name="bundle" maxlength="128" /></label>
+          <label>Application name<input name="appName" maxlength="80" /></label>
+          <label>Title regex<input name="regex" maxlength="80" /></label>
+          <label>Accessibility role<input name="roleMatch" maxlength="64" /></label>
+          <label>Accessibility subrole<input name="subrole" maxlength="64" /></label>
+        </div>
+      </details>
+      <strong>Window behavior</strong>
+      <div class="group">
+        {behavior.map(([name, label, options]) => (
+          <label><span>{label} {hints[name] && <i title={hints[name]}>i</i>}</span>
+            {name === "focus" ? <input type="checkbox" role="switch" name={name} /> :
+              <select name={name}>{options.map((option, i) => <option selected={name === "workspace" && i === 2}>{option}</option>)}</select>}
+          </label>
+        ))}
+      </div>
+      <strong class="geometry">Initial size and position</strong>
+      <p>Leave blank to use the existing geometry. Position applies when floating. Size accepts points (pt) or percent of screen (%).</p>
+      <div class="group">
+        <label>Horizontal position (%)<input type="number" name="posX" step="any" disabled /></label>
+        <label>Vertical position (%)<input type="number" name="posY" step="any" disabled /></label>
+        <label>Width<input name="width" placeholder="80%" maxlength="12" /></label>
+        <label>Height<input name="height" placeholder="600pt" maxlength="12" /></label>
+      </div>
+    </div>
+    <div class="buttons">
+      <button type="button" class="remove" hidden>Delete</button>
+      <button type="button" class="cancel">Cancel</button>
+      <button type="submit">Done</button>
+    </div>
+  </form>
+  <template>
+    <button class="item" type="button">
+      <img width="24" height="24" alt="" data-path={`${base}/desktop/`} />
+      <span><span></span><small></small></span>›
+    </button>
+  </template>
+</div>
+
+<script>
+  import { track } from "../../analytics";
+  const preview = document.getElementById("rule-preview")!;
+  const settings = preview.querySelector<HTMLElement>(".settings")!;
+  const form = preview.querySelector("form")!;
+  const heading = form.querySelector("strong")!;
+  const app = form.querySelector<HTMLSelectElement>('[name="app"]')!;
+  const chosen = form.querySelector<HTMLElement>(".chosen")!;
+  const add = settings.querySelector("button")!;
+  const remove = form.querySelector<HTMLButtonElement>(".remove")!;
+  const search = settings.querySelector("input")!;
+  const rows = settings.querySelector<HTMLElement>(".rows")!;
+  const template = preview.querySelector("template")!;
+  const rules: Record<string, string>[] = [
+    {app:"Photos", workspace:"1 · Studio", floating:"Tile"},
+    {app:"Mail", workspace:"3 · Inbox", floating:"Unchanged"},
+    {app:"Music", workspace:"1 · Studio", floating:"Float"},
+    {app:"Terminal", workspace:"2 · Research", floating:"Tile"},
+    {app:"Notes", workspace:"1 · Studio", floating:"Tile"},
+    {app:"Messages", workspace:"3 · Inbox", floating:"Unchanged"},
+    {app:"Preview", workspace:"2 · Research", floating:"Unchanged"},
+  ];
+  let editing = -1;
+  let dragged = -1;
+  const floating = form.querySelector<HTMLSelectElement>('[name="floating"]')!;
+  function syncPosition() {
+    form.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach(field => {
+      field.disabled = floating.value !== "Float";
+    });
+  }
+  floating.onchange = syncPosition;
+
+
+  const examples = document.querySelectorAll<HTMLButtonElement>("[data-example]");
+  function markExample() {
+    examples.forEach(button => button.setAttribute("aria-pressed", String(
+      !form.inert && app.value === button.dataset.example
+    )));
+  }
+  examples.forEach(button => {
+    button.onclick = () => {
+      const name = button.dataset.example!;
+      const sample: Record<string, string> = name === "Music" ? {app:name, floating:"Float", workspace:"Unchanged"}
+        : {app:name, workspace:name === "Mail" ? "3 · Inbox" : "2 · Research"};
+      edit(-1, sample);
+      void track("rule_action", { action: "example", app: name });
+      button.focus({preventScroll:true});
+    };
+  });
+
+  function edit(index: number, sample: Record<string, string> = {}) {
+    editing = index;
+    form.reset();
+    const rule = rules[index] ?? sample;
+    for (const [key, value] of Object.entries(rule)) {
+      const field = form.elements.namedItem(key);
+      if (field instanceof HTMLInputElement && field.type === "checkbox") field.checked = true;
+      else if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) field.value = value;
+    }
+    chosen.textContent = app.value;
+    syncPosition();
+    form.querySelector("details")!.open = !!(rule.bundle || rule.appName || rule.regex || rule.roleMatch || rule.subrole);
+    heading.textContent = index < 0 ? "Add App Rule" : "Edit App Rule";
+    remove.hidden = index < 0;
+    settings.inert = true;
+    form.inert = false;
+    markExample();
+    form.querySelector(".fields")!.scrollTop = 0;
+    if (!sample.app) app.focus({preventScroll:true});
+  }
+
+  function render() {
+    rows.replaceChildren();
+    rules.forEach((rule, i) => {
+      const title = rule.app + (rule.title ? " · " + rule.title : "");
+      if (!title.toLowerCase().includes(search.value.toLowerCase())) return;
+      const row = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      const image = row.querySelector("img")!;
+      image.src = image.dataset.path + (rule.app === "Any application" ? "Settings" : rule.app) + ".webp";
+      row.querySelector("span span")!.textContent = title;
+      row.querySelector("small")!.textContent = [
+        rule.management === "Ignore" ? "Ignored" : rule.floating === "Float" ? "Floating" : rule.floating === "Tile" ? "Tiled" : "Automatic",
+        rule.workspace === "Unchanged" ? "" : rule.workspace.split(" · ")[1],
+        rule.focus ? "Focus" : "",
+      ].filter(Boolean).join(" · ");
+      row.onclick = () => edit(i);
+      row.draggable = !search.value;
+      row.title = "Edit rule. Use Option and the up or down arrow to reorder.";
+      function move(from: number, to: number) {
+        if (from < 0 || to < 0 || to >= rules.length || from === to) return;
+        void track("rule_action", { action: "reorder" });
+        rules.splice(to, 0, rules.splice(from, 1)[0]);
+        render();
+        rows.querySelectorAll("button")[to]?.focus({ preventScroll: true });
+      }
+      row.onkeydown = event => {
+        if (!event.altKey || search.value || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        move(i, i + (event.key === "ArrowUp" ? -1 : 1));
+      };
+      row.ondragstart = event => {
+        dragged = i;
+        event.dataTransfer?.setData("text/plain", String(i));
+      };
+      row.ondragover = event => {
+        if (dragged < 0 || dragged === i) return;
+        event.preventDefault();
+        row.dataset.drop = dragged < i ? "after" : "before";
+      };
+      row.ondragleave = () => { delete row.dataset.drop; };
+      row.ondrop = event => {
+        event.preventDefault();
+        move(dragged, i);
+        dragged = -1;
+      };
+      row.ondragend = () => { dragged = -1; };
+      rows.append(row);
+    });
+    settings.querySelector<HTMLElement>(".empty")!.hidden = !!rows.childElementCount;
+  }
+  function closeEditor() {
+    form.inert = true;
+    markExample();
+    form.querySelector("details")!.open = false;
+    settings.inert = false;
+    settings.querySelector(".rules-list")!.scrollTop = 0;
+    search.value = "";
+    render();
+    add.focus({preventScroll:true});
+  }
+  app.onchange = () => { chosen.textContent = app.value; markExample(); };
+  form.querySelector<HTMLButtonElement>(".any")!.onclick = () => {
+    app.value = "Any application";
+    markExample();
+    chosen.textContent = app.value;
+  };
+  add.onclick = () => edit(-1);
+  search.oninput = render;
+  form.querySelector<HTMLButtonElement>(".cancel")!.onclick = closeEditor;
+  remove.onclick = () => {
+    rules.splice(editing, 1);
+    void track("rule_action", { action: "delete" });
+    closeEditor();
+  };
+  form.onkeydown = event => { if (event.key === "Escape") closeEditor(); };
+  form.onsubmit = event => {
+    event.preventDefault();
+    const rule = Object.fromEntries(new FormData(form)) as Record<string,string>;
+    if (editing < 0) rules.unshift(rule);
+    else rules[editing] = rule;
+    // Keep free-form window titles and matching conditions local to the preview.
+    void track("rule_preview", { action: editing < 0 ? "create" : "update", app: rule.app, destination: rule.workspace, floating: rule.floating });
+    closeEditor();
+  };
+  render();
+</script>
+
+<style>
+  .preview {
+    --sheet: #fff;
+    --line: #16181c1a;
+    --dim: #66666b;
+    --control: linear-gradient(white,#f5f5f6);
+    --tint: #11131a10;
+    --chrome: #f7f7f8ef;
+    color: #242426;
+    color-scheme: light;
+    background: radial-gradient(ellipse at 48% 63%, #899dc035, transparent 68%);
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    border-radius: 26px;
+    overflow: hidden;
+    min-width: 0;
+    font: 400 13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    letter-spacing: -.012em;
+  }
+  :global([data-theme=dark]) .preview {
+    color-scheme: dark;
+    color: #f4f4f5;
+    --sheet: #28282b;
+    --line: #ffffff22;
+    --control: linear-gradient(#555559,#46464a);
+    --tint: #ffffff0c;
+    --chrome: #1e1e21ee;
+    --dim: #b4b4bb;
+  }
+  [hidden] { display: none !important; }
+  button, input, select {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    min-width: 0;
+  }
+  button, select, summary, input[type=checkbox] { cursor: pointer; }
+  :is(button, input, select, summary):focus-visible, .change:focus-within {
+    outline: 3px solid #5097ffb3;
+    outline-offset: 1px;
+  }
+  strong, summary { font-weight: 620; }
+  p, small { color: var(--dim); margin: 0; }
+  .settings {
+    position: absolute;
+    inset: 2% 4%;
+    display: grid;
+    grid-template-columns: 24% 1fr;
+    border-radius: 18px;
+    background: var(--chrome);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 0 0 1px #0002, 0 10px 30px #0004;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .settings[inert]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #16171b38;
+  }
+  .settings[inert] > div { opacity: .5; }
+  .sidebar {
+    background: var(--tint);
+    padding: 10px;
+    border-right: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .lights { display:flex; gap:7px; margin: 8px 4px 28px; }
+  .lights i { width: 11px; height: 11px; border-radius: 50%; background:#ff6058; }
+  .lights i:nth-child(2) { background:#ffbd2e; }
+  .lights i:last-child { background:#28c841; }
+  .sidebar span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px;
+    border-radius: 7px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .sidebar svg {
+    flex: none;
+    width: 18px;
+    border-radius: 5px;
+    fill: none;
+    stroke: white;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.25;
+    box-shadow: inset 0 1px 2px #fff3, 0 1px 2px #0001;
+  }
+  .sidebar span:nth-child(6), .sidebar span:nth-child(8), .sidebar span:nth-child(11) { margin-top: 12px; }
+  .sidebar .active { background:var(--tint); font-weight:600; }
+
+  .rules-list { min-width:0; padding: 12px 18px; overflow:auto; }
+  .toolbar, .buttons, .item, label, .row {
+    display:flex;
+    align-items:center;
+    gap: 9px;
+  }
+  .toolbar { justify-content: space-between; font-size:16px; margin-bottom: 15px; }
+  .toolbar button {
+    background: var(--control);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  input:not([type=checkbox]), .group {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--tint);
+    padding: 0 11px;
+  }
+  input[type=search] { margin:12px 0; height:28px; width:100%; }
+  .item {
+    width: 100%;
+    text-align: left;
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rows { border-radius: 11px; background: var(--tint); padding: 0 8px; }
+  .item:last-child { border: none; }
+  .item[data-drop=after] { box-shadow: inset 0 -2px #087efa; }
+  .item[data-drop=before] { box-shadow: inset 0 2px #087efa; }
+  .item > * { pointer-events: none; }
+  .item:hover { background: var(--tint); }
+  .item > span { flex:1; overflow:hidden; }
+  .item span span, small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  form {
+    position: relative;
+    width: 85%;
+    margin: 13% auto;
+    background: var(--sheet);
+    box-shadow: 0 0 0 1px #0002, 0 16px 52px #0004, inset 0 1px #ffffff24;
+    border-radius: 18px;
+    padding: 18px 0 14px;
+  }
+  /* Keep the demo the same size when the sheet is dismissed. */
+  form[inert] { visibility: hidden; }
+  #rule-heading { display:block; margin: 0 18px 14px; }
+  .fields { height: 378px; overflow: auto; scrollbar-width: thin; padding: 0 18px; }
+  .fields i {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    margin-left: 3px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    color: white;
+    background: #94949b99;
+    font: 600 10px/1 system-ui;
+    cursor: help;
+  }
+  .fields label:has(:disabled) { opacity: .45; }
+  .fields > .geometry { margin-top: 16px; }
+  .fields > strong, .fields p { display:block; margin: 0 10px; }
+  .fields p { font-size: 11.5px; margin-top: 2px; text-wrap: pretty; }
+  .group { margin-top:7px; background:transparent; }
+  label, .row { min-height: 36px; justify-content:space-between; }
+  label + label, .row + label { border-top:1px solid var(--line); }
+  .chosen { margin-left:auto; }
+  .change, .buttons button {
+    position: relative;
+    padding: 3px 11px;
+    border-radius: 7px;
+    background: var(--control);
+    box-shadow: inset 0 0 0 1px var(--line), 0 1px 3px #0001;
+    white-space: nowrap;
+  }
+  .change select { position:absolute; inset:0; width:100%; opacity:0; }
+  .any { color:var(--dim); white-space:nowrap; }
+  .any:hover { color:inherit; }
+  .group input:not([type=checkbox]) { width:29%; height:24px; border-radius:6px; padding:0 6px; background:transparent; }
+  label select {
+    appearance: none;
+    text-align: right;
+    max-width: 54%;
+    field-sizing: content;
+    padding: 5px 27px 5px 0;
+  }
+  label:has(select) { position: relative; }
+  label:has(select)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--tint);
+  }
+  label:has(select)::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 5px;
+    width: 9px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(50% 0,100% 32%,85% 44%,50% 22%,15% 44%,0 32%,50% 0,50% 100%,0 68%,15% 56%,50% 78%,85% 56%,100% 68%,50% 100%);
+  }
+  .row:has(option:last-child:checked) .any { display:none; }
+  input[type=checkbox] {
+    appearance:none;
+    width: 32px;
+    height:18px;
+    background: #86868b55;
+    border-radius: 10px;
+    padding: 2px;
+    margin: 0;
+  }
+  input[type=checkbox]::before {
+    display:block;
+    content:"";
+    background:white;
+    border-radius:50%;
+    width:14px;
+    height:14px;
+    box-shadow:0 1px 3px #0003;
+  }
+  input:checked { background:#087efa; }
+  input:checked::before { transform: translateX(14px); }
+  details { margin: 8px 0 14px; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::before { content:"›"; display:inline-block; color:var(--dim); margin:0 9px 0 3px; font: 600 16px/1 system-ui; }
+  details[open] summary::before { transform:rotate(90deg); }
+  .buttons {
+    justify-content: flex-end;
+    margin: 0 18px;
+    padding-top: 13px;
+    box-shadow: 0 -8px 9px var(--sheet);
+    position: relative;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    form:not([inert]) { animation: show-sheet .28s cubic-bezier(.18,.8,.24,1); }
+    @keyframes show-sheet { from { opacity: 0; transform: scale(.975) translateY(6px); } }
+    input:checked::before { transition: transform .16s; }
+  }
+  .buttons button { min-width:62px; padding-block:5px; }
+  .buttons .remove { margin-right:auto; color:#ed514a; }
+  .buttons [type=submit] { background:linear-gradient(#1395ff,#0075f3); color:white; }
+  .buttons button:active, .change:active { filter: brightness(.92); }
+  @container (max-width: 540px) {
+    form { width: 93%; margin: 14% auto; }
+    .settings { inset: 2%; grid-template-columns: 1fr; }
+    .sidebar { display:none; }
+    .fields { padding: 0 12px; }
+    .row { gap: 6px; }
+    .group { padding:0 8px; }
+    .any { display:none; }
+    .chosen { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+    .rules-list { padding:10px; }
+  }
+  @container (max-width: 390px) {
+    form { font-size:12px; width:96%; }
+    .buttons { gap:5px; margin-inline:12px; }
+    .buttons button { min-width:52px; padding-inline:8px; }
+    .row { padding:6px 0; }
+    .fields i { display: none; }
+    .fields p { font-size:11px; }
+    label select { max-width: 49%; }
+  }
+</style>
