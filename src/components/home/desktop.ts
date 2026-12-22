@@ -3,15 +3,20 @@ import { track } from "../../analytics";
 class RiftDesktop extends HTMLElement {
   connectedCallback() {
     let started = false;
-    const startDemo = () => {
+    const startDemo = (first: string) => {
       if (started) return;
       started = true;
-      void track("demo_start", { source: "homepage" });
+      void track("demo_start", { source: "homepage", first });
     };
-    this.addEventListener("click", startDemo, { once: true });
-    const report = (name: string, data: Record<string, string>) => {
-      startDemo();
-      void track(name, data);
+    this.addEventListener("click", event => {
+      if ((event.target as Element).closest("button, .window, select")) startDemo("click");
+    });
+    const report = (name: string, data: Record<string, string | boolean>) => {
+      startDemo(String(data.action ?? data.panel ?? name));
+      void track(name, {
+        workspace: space.name, windows: space.order.length,
+        current_layout: tiling ? space.mode.dataset.mode! : "untiled", ...data,
+      });
     };
     this.querySelector("#demo-keys")!.addEventListener("beforetoggle", event => {
       if ((event as ToggleEvent).newState === "open") report("demo_open", { panel: "shortcuts" });
@@ -89,7 +94,7 @@ class RiftDesktop extends HTMLElement {
     function transfer(app: HTMLButtonElement, index: number, method: string) {
       const destination = spaces[index];
       if (destination === space || !space.order.includes(app)) return;
-      report("demo_window_move", { action: "transfer", method, from: space.name, to: destination.name });
+      report("demo_window_move", { action: "transfer", method, destination_layout: destination.mode.dataset.mode!, from: space.name, to: destination.name });
       removeWindow(space,app);
       destination.order.push(app);
       destination.selected = app;
@@ -246,6 +251,10 @@ class RiftDesktop extends HTMLElement {
         }
         if (toggle === "tabs") showTabs = !showTabs;
         if (toggle === "dock") dock.hidden = !dock.hidden;
+        if (toggle) report("demo_setting", {
+          setting: toggle, enabled: toggle === "tiling" ? tiling : toggle === "tabs" ? showTabs : !dock.hidden,
+        });
+        if (command && command !== "done") report("demo_command", { command });
         switch (command) {
           case "save":
             saved = spaces.map(snapshot);
@@ -292,18 +301,23 @@ class RiftDesktop extends HTMLElement {
           return switchTo(spaces.indexOf(owner),"dock");
         }
         space.selected = app;
-        if (!owner) space.order.push(app);
+        if (!owner) {
+          report("demo_window", { action: "reopen", method: "dock" });
+          space.order.push(app);
+        }
         render();
       };
     });
 
-    function closeWindow(app: HTMLButtonElement) {
+    function closeWindow(app: HTMLButtonElement, method = "window") {
+      if (!space.order.includes(app)) return;
+      report("demo_window", { action: "close", method });
       removeWindow(space,app);
       render();
     }
     tabs.forEach((tab,i) => {
       const slot = tab.parentElement!;
-      slot.querySelector<HTMLButtonElement>(".close-tab")!.onclick = () => closeWindow(apps[i]);
+      slot.querySelector<HTMLButtonElement>(".close-tab")!.onclick = () => closeWindow(apps[i], "stackline");
       tab.onpointerdown = start => {
         if (start.button !== 0 || !start.isPrimary) return;
         tab.setPointerCapture(start.pointerId);
@@ -514,6 +528,7 @@ class RiftDesktop extends HTMLElement {
       };
     });
     reset.onclick = () => {
+      report("demo_reset", {});
       lastLocation = 0;
       choosePhoto(photos[2]);
       tasks.forEach((task,i) => task.classList.toggle("done",i < 2));
@@ -596,7 +611,7 @@ class RiftDesktop extends HTMLElement {
       }
       if (event.key === "Delete" && apps.includes(event.target as HTMLButtonElement)) {
         event.preventDefault();
-        closeWindow(space.selected);
+        closeWindow(space.selected, "keyboard");
         (space.selected ?? destinations[spaces.indexOf(space)]).focus({preventScroll:true});
         return;
       }

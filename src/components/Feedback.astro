@@ -8,6 +8,12 @@ const showFeedback = /^(quick-start|installation|configuration|guides|reference|
     <span role="status">Was this page helpful?</span>
     <button type="button" value="yes">Yes</button>
     <button type="button" value="no">No</button>
+    <div class="reasons" hidden>
+      <button type="button" value="missing">Missing information</button>
+      <button type="button" value="unclear">Hard to follow</button>
+      <button type="button" value="incorrect">Out of date or incorrect</button>
+      <button type="button" value="failed">Steps didn’t work</button>
+    </div>
   </div>
 )}
 
@@ -22,6 +28,7 @@ const showFeedback = /^(quick-start|installation|configuration|guides|reference|
     border-top: 1px solid var(--sl-color-hairline-light);
     font-size: 0.9375rem;
   }
+  .reasons:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   span { margin-inline-end: 0.5rem; }
   button {
     font: inherit;
