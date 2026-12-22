@@ -104,11 +104,6 @@ function observeSearch() {
 export function initAnalytics() {
   document.addEventListener("click", trackLink, true);
   document.addEventListener("auxclick", trackLink, true);
-  document.querySelector(".layout-explorer")?.addEventListener("change", ({ target }) => {
-    if (target instanceof HTMLInputElement && target.name === "rift-layout") {
-      void track("layout_select", { layout: target.id.slice("layout-".length) });
-    }
-  });
   observeSearch();
   observeCopies();
 
