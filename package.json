@@ -13,7 +13,7 @@
     "build": "bun run generate && bun run build:site",
     "build:site": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "bun run generate && ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "check:rust": "bun run generate && node scripts/check-config-rust.mjs"
+    "check:rust": "bun run generate && bun scripts/generate-cli-reference.mjs --verify && node scripts/check-config-rust.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.5",
