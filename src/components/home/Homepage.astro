@@ -1,33 +1,33 @@
 ---
-import { Image } from "astro:assets";
 import { LinkButton } from "@astrojs/starlight/components";
 import Layouts from "./Layouts.astro";
 import GlassWordmark from "./GlassWordmark.astro";
-import menu from "../../assets/rift-menu.png";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const href = (path: string) => `${base}/${path}/`;
 ---
 
 <div class="rift-home not-content">
   <section class="intro" aria-labelledby="_top">
-    <h1 id="_top">
-      <GlassWordmark />
-    </h1>
-    <p class="lead">Automatic window tiling for macOS.</p>
-    <div class="actions">
-      <LinkButton
-        href={href("quick-start")}
-        data-cta="get_started"
-      >
-        Get started
-      </LinkButton>
-      <LinkButton href="#layouts" variant="minimal" icon="down-arrow">
-        Try the layouts
-      </LinkButton>
+    <h1 id="_top"><GlassWordmark /></h1>
+    <p class="lead">a tiling window manager for Mac</p>
+    <LinkButton href={href("quick-start")} data-cta="get_started">Get Rift</LinkButton>
+  </section>
+  <section id="layouts" aria-label="Interactive layout demo">
+    <Layouts />
+  </section>
+  <section class="install" aria-labelledby="install-title">
+    <div>
+      <h2 id="install-title">Rift for Mac</h2>
+      <p>Free and open source. Runs on Apple silicon and Intel.</p>
+      <div class="links">
+        <a href={href("quick-start")} data-cta="install">Setup guide ›</a>
+        <a href={href("installation")}>Installation options ›</a>
+      </div>
     </div>
-    <div class="install-command">
+    <div class="brew">
+      <span>Install with Homebrew</span>
       <div class="command">
-        <code>brew install acsandmann/tap/rift</code>
+        <code id="brew-command">brew install acsandmann/tap/rift</code>
         <button type="button" class="copy" aria-label="Copy Homebrew installation command" hidden>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
             <rect x="5" y="5" width="9" height="10" rx="2" />
@@ -36,128 +36,8 @@ const href = (path: string) => `${base}/${path}/`;
           <span aria-hidden="true">✓</span>
         </button>
       </div>
+      <span class="copy-status sr-only" role="status"></span>
     </div>
-    <span class="copy-status sr-only" role="status"></span>
-    <figure class="demo">
-      <div class="screen">
-        <div class="preview" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <button class="play-demo" type="button" hidden>
-          <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
-            <path d="M1 2Q1 0 3 1L13 7Q14.5 8 13 9L3 15Q1 16 1 14Z" />
-          </svg>
-          Watch Rift in action
-        </button>
-        <video
-          controls
-          playsinline
-          preload="none"
-          aria-label="Rift window management demonstration"
-        >
-          <source src={`${base}/rift-demo.mp4`} type="video/mp4" />
-        </video>
-      </div>
-    </figure>
-  </section>
-  <section class="section" id="layouts" aria-labelledby="layouts-title">
-    <div class="section-heading">
-      <h2 id="layouts-title">Find your layout.</h2>
-      <p>
-        Pick a layout to see how Rift arranges your windows.
-      </p>
-    </div>
-    <Layouts />
-  </section>
-  <section class="workspace-section section" aria-labelledby="workspaces-title">
-    <div class="section-heading left">
-      <h2 id="workspaces-title">
-        Switch tasks in one move.
-      </h2>
-    </div>
-    <div class="workspace-body">
-      <p>
-        Keep your editor and terminal together in one workspace, your notes and browser in another. Switch between them with a swipe.
-      </p>
-      <a class="text-link" href={href("guides/workspaces")}>
-        Explore workspaces <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
-  <section class="controls section" aria-labelledby="controls-title">
-    <div>
-      <h2 id="controls-title">Work from the keyboard.</h2>
-      <p>
-        Focus, move, and resize windows from the keyboard. Make the shortcuts your own as you go.
-      </p>
-      <div
-        class="keys"
-        aria-label="Option H, J, K, and L for directional focus"
-      >
-        <kbd>⌥</kbd>
-        <span>+</span>
-        <kbd>H</kbd>
-        <kbd>J</kbd>
-        <kbd>K</kbd>
-        <kbd>L</kbd>
-      </div>
-      <a class="text-link" href={href("guides/window-management") + "#customize-keyboard-shortcuts"}>
-        Explore keybindings <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <div class="mac-details">
-      <div>
-        <h3>Trackpad gestures</h3>
-        <p>
-          Swipe between workspaces and navigate scrolling layouts with your trackpad.
-        </p>
-        <a class="text-link" href={href("guides/window-management") + "#trackpad-gestures"}>
-          Set up gestures <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div>
-        <h3>Built for macOS</h3>
-        <p>
-          Use Rift alongside macOS Spaces and native window tabs.
-        </p>
-        <a class="text-link" href={href("installation")}>
-          View requirements <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-  <section class="customize section" aria-labelledby="customize-title">
-    <figure>
-      <Image
-        src={menu}
-        alt="Rift’s macOS menu bar controls for layouts, workspaces, tiling, and settings"
-        widths={[350, 700]}
-        sizes="(max-width: 700px) 84vw, 480px"
-        format="webp"
-        loading="lazy"
-      />
-    </figure>
-    <div>
-      <h2 id="customize-title">Make it yours.</h2>
-      <p>
-        Adjust layouts, shortcuts, and app rules in Settings, or use a TOML file if you prefer.
-      </p>
-      <a class="text-link" href={href("configuration")}>
-        Configure Rift <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
-  <section class="install section" aria-labelledby="install-title">
-    <h2 id="install-title">Try Rift on one desktop.</h2>
-    <p>
-      After setup, press ⌥ Z to tile your windows. Press it again to turn tiling off for that Space.
-    </p>
-    <LinkButton href={href("quick-start")} data-cta="install">
-      Get started
-    </LinkButton>
-    <a class="text-link install-link" href={href("installation")}>
-      Other installation options <span aria-hidden="true">↗</span>
-    </a>
   </section>
 </div>
 <style>
@@ -173,254 +53,38 @@ const href = (path: string) => `${base}/${path}/`;
     color: var(--apple-foreground);
     isolation: isolate;
   }
-  .rift-home :is(h1, h2, h3, p, figure) {
-    margin: 0;
-  }
-  .intro {
-    position: relative;
-    padding-top: clamp(58px, 8vh, 96px);
-    text-align: center;
-  }
-  h1 { line-height: 0; }
+  .intro { text-align:center; padding-top:clamp(22px,4vh,48px); }
+  h1 { line-height:0; margin:0; }
   .lead {
-    max-width: 520px;
-    margin: 20px auto 0 !important;
-    font-size: clamp(19px, 2.3vw, 28px);
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -0.035em;
+    margin:10px auto 0; font-size:clamp(21px,2.4vw,32px);
+    font-weight:550; letter-spacing:-.04em; line-height:1.24;
   }
-  .actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 24px;
-    margin-top: 24px;
+  .intro :global(a) { margin:20px 0 0; }
+  .install a { text-decoration:none; color:var(--apple-link); }
+  .install a:hover { text-decoration:underline; }
+  button { font:inherit; cursor:pointer; }
+  [hidden] { display:none !important; }
+  #layouts {
+    margin-top:clamp(32px,5vh,56px);
+    scroll-margin-top:6rem; position:relative;
   }
-  .actions :global(a) {
-    margin: 0;
-  }
-  .demo {
-    max-width: 720px;
-    margin: clamp(32px, 4vh, 48px) auto 0 !important;
-  }
-  .screen {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 960 / 623;
-    border-radius: clamp(14px, 2vw, 24px);
-    overflow: hidden;
-    background: var(--apple-secondary-background);
-    box-shadow: 0 24px 60px -28px rgb(19 49 91 / 35%);
-  }
-  .screen video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  .preview {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    grid-template-rows: 63% 1fr;
-    gap: 2%;
-    padding: 4%;
-    background:
-      radial-gradient(ellipse 95% 110% at 10% -12%, #effbff 5%, #a5d3ff 54%, transparent 55%),
-      radial-gradient(ellipse 100% 110% at 100% 115%, #192d78, #6f94eb 62%, transparent 63%),
-      linear-gradient(140deg, #426bc3, #bbc6ff 55%, #d9eaff);
-  }
-  .preview span {
-    position: relative;
-    border-radius: clamp(7px, 1vw, 14px);
-    border: 1px solid #fffc;
-    background: linear-gradient(145deg, #ffffffad, #ffffff52);
-    box-shadow: 0 6px 18px #19398a24;
-    backdrop-filter: blur(20px);
-  }
-  .preview span:first-child { grid-row: span 2; }
-  .preview span::before {
-    content: "";
-    position: absolute;
-    top: 1.6em;
-    left: 1.6em;
-    font-size: clamp(4px, .75vw, 9px);
-    width: 1em;
-    height: 1em;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 1.6em 0 #fffd, 3.2em 0 #fffb;
-  }
-  :global(:root[data-theme="dark"]) .preview {
-    filter: brightness(.72) saturate(1.15);
-  }
-  :global(:root[data-theme="dark"]) .preview span {
-    background: linear-gradient(145deg, #18284980, #091739c9);
-    border-color: #ffffff73;
-  }
-  [hidden], .screen:has(.play-demo[hidden]) .preview {
-    display: none !important;
-  }
-  button {
-    font: inherit;
-    cursor: pointer;
-  }
-  .play-demo {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 22px;
-    border: 1px solid #ffffff40;
-    border-radius: 100px;
-    background: #101d37db;
-    color: white;
-    font-size: 15px;
-    font-weight: 500;
-    box-shadow: 0 6px 20px #0b245133;
-  }
-  .play-demo:hover { background: #101d37; }
-  #layouts { scroll-margin-top: 8rem; }
-  .section {
-    margin-top: clamp(88px, 11vw, 144px);
-  }
-  .section-heading {
-    max-width: 760px;
-    margin: 0 auto 36px;
-    text-align: center;
-  }
-  h2 {
-    font-size: clamp(32px, 3.8vw, 48px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-  .section p {
-    font-size: 18px;
-    line-height: 1.55;
-    letter-spacing: -0.015em;
-    color: var(--apple-secondary-foreground);
-  }
-  .section h2 + p {
-    margin-top: 22px;
-  }
-  .left {
-    text-align: left;
-    margin: 0 0 38px;
-    max-width: 620px;
-  }
-  .text-link {
-    display: inline-block;
-    margin-top: 20px;
-    color: var(--apple-link);
-    font-size: 16px;
-    text-decoration: none;
-  }
-  .text-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .workspace-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 8%;
-    border-block: 1px solid var(--apple-hairline);
-    padding-block: clamp(36px, 6vw, 64px);
-  }
-  .workspace-section .left {
-    margin: 0;
-  }
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10%;
-    padding-block: 30px;
-  }
-  .keys {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 30px;
-  }
-  .keys span {
-    color: var(--apple-secondary-foreground);
-    padding: 0 7px;
-  }
-  kbd {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 46px;
-    border: 1px solid var(--apple-hairline);
-    border-bottom-width: 3px;
-    border-radius: 8px;
-    font: 18px var(--apple-font-sans);
-    background: var(--apple-secondary-background);
-  }
-  .mac-details {
-    display: grid;
-    align-content: center;
-    gap: 40px;
-  }
-  .mac-details > div + div {
-    border-top: 1px solid var(--apple-hairline);
-    padding-top: 34px;
-  }
-  h3 {
-    font-size: 24px;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    font-weight: 600;
-  }
-  .mac-details p {
-    margin-top: 12px !important;
-  }
-  .mac-details .text-link {
-    margin-top: 10px;
-  }
-  .customize {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 8%;
-    padding-block: clamp(32px, 5vw, 56px);
-    border-block: 1px solid var(--apple-hairline);
-  }
-  .customize figure {
-    padding: clamp(20px, 4vw, 44px);
-    border-radius: 20px;
-    background: var(--apple-secondary-background);
-  }
-  .customize img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    box-shadow: 0 18px 40px -20px #0006;
-  }
-  .customize h2 {
-    font-size: clamp(32px, 3.8vw, 48px);
+  #layouts::before {
+    content:""; position:absolute; z-index:-1; inset:-12% 0 0;
+    background:radial-gradient(ellipse closest-side,#498bf626,transparent);
+    pointer-events:none;
   }
   .install {
-    text-align: center;
-    padding: 0 0 70px;
+    display:flex; justify-content:space-between; gap:28px; max-width:1024px;
+    align-items:center; margin:clamp(40px,5vw,68px) auto 0;
+    padding-block:clamp(40px,6vw,80px); border-top:1px solid var(--apple-hairline);
   }
-  .install p {
-    max-width: 440px;
-    margin: 20px auto 28px !important;
-  }
-  .install-command { margin-top: 16px; }
+  h2 { font-size:clamp(28px,3vw,40px); letter-spacing:-.045em; line-height:1.1; margin:0; }
+  .install p { color:var(--apple-secondary-foreground); margin:12px 0 0; font-size:16px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px; font-size:15px; }
+  .brew { display:grid; gap:10px; font-size:15px; font-weight:500; max-width:100%; }
   .command {
-    display: inline-flex;
-    align-items: center;
-    max-width: 100%;
-    gap: 4px;
-    color: var(--apple-secondary-foreground);
+    display:inline-flex; align-items:center; max-width:100%; gap:8px; padding:7px 8px 7px 18px;
+    border:1px solid var(--apple-hairline); border-radius:14px; background:var(--apple-secondary-background);
   }
   .command code {
     min-width: 0;
@@ -442,48 +106,15 @@ const href = (path: string) => `${base}/${path}/`;
   .copy:not(.copied) span, .copy.copied svg { display: none; }
   .copy span { font-size: 16px; }
   .copy:hover { background: var(--apple-fill); }
-  .install-link {
-    display: block;
-    margin-top: 18px;
-    font-size: 14px;
-  }
   :is(a, button):focus-visible {
     outline: 3px solid var(--apple-focus);
     outline-offset: 5px;
   }
-  @media (max-width: 40rem) {
-    .intro {
-      padding-top: 44px;
-    }
-    .lead {
-      max-width: 340px;
-      margin-inline: auto !important;
-    }
-    .demo {
-      margin-top: 34px !important;
-    }
-    .play-demo {
-      font-size: 13px;
-      padding: 10px 16px;
-    }
-    .controls,
-    .customize,
-    .workspace-section {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .customize figure {
-      order: 2;
-    }
-    .section p {
-      font-size: 17px;
-    }
-    .section-heading {
-      margin-bottom: 28px;
-    }
-    .install {
-      padding-bottom: 35px;
-    }
+  @media (max-width:48rem) {
+    .install { align-items:flex-start; flex-direction:column; }
+    .install p { font-size:14px; }
+    .intro :global(a) { margin-top:16px; }
+    .command { padding:4px 6px 4px 10px; gap:0; }
   }
 </style>
 <script>
@@ -514,32 +145,6 @@ const href = (path: string) => `${base}/${path}/`;
             status.textContent =
               "Unable to copy. Select the command and copy it manually.";
         }
-      });
-    }
-    const play = home.querySelector<HTMLButtonElement>(".play-demo");
-    const video = home.querySelector<HTMLVideoElement>("video");
-    if (play && video) {
-      video.hidden = true;
-      play.hidden = false;
-      play.addEventListener("click", () => {
-        video.hidden = false;
-        play.hidden = true;
-        video.play().catch(() => {});
-        video.focus();
-      });
-      const pause = () => {
-        if (document.hidden) video.pause();
-      };
-      document.addEventListener("visibilitychange", pause);
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) video.pause();
-      });
-      observer.observe(video);
-      window.addEventListener("pagehide", (event) => {
-        video.pause();
-        if (event.persisted) return;
-        observer.disconnect();
-        document.removeEventListener("visibilitychange", pause);
       });
     }
   }

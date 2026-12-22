@@ -1,0 +1,197 @@
+---
+interface Props { app: string }
+const { app } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const photos = ["lake", "1464822759023-fed622ff2c3b", "1470770841072-f978cf4d019e", "1501785888041-af3ef285b470", "1470770903676-69b98201ea1c"];
+const names = ["Yosemite", "The valley", "Lago di Braies", "On the water", "The village"];
+const symbols = {
+  back: "M14 4l-8 8 8 8",
+  share: "M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3",
+  heart: "M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5Z",
+  info: "M12 2a10 10 0 1 0 .01 0M11 11h1v6m-1 0h3M12 7v.5",
+  sidebar: "M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M9 4v16",
+  compose: "M13 4H5Q3 4 3 6v13q0 2 2 2h13q2 0 2-2v-8M9 15l1-4 10-10 3 3-10 10Z",
+  list: "M2 5l2 2 4-5M11 6h11M11 16h11M5 13a3 3 0 1 0 .01 0",
+  clip: "M18 10l-8 8c-4 4-9-1-5-5L15 3c5-5 11 2 6 7L10 21c-6 5-14-3-8-9l9-9",
+  more: "M12 2a10 10 0 1 0 .01 0M7 12h.5m4 0h.5m4 0h.5",
+};
+const groups = app === "Photos" ? [["back"], ["info","share","heart"]] :
+  app === "Notes" ? [["sidebar","compose"], ["Aa","list","clip"], ["share","more"]] : [];
+---
+<span class="surface" aria-hidden="true">
+  <span class="toolbar">
+    <span class="lights">
+      <i data-light="close" title="Close window">×</i>
+      <i data-light="minimize" title="Minimize window">−</i>
+      <i data-light="zoom" title="Zoom window">⤢</i>
+    </span>
+    {groups.map((group,index) => (
+      <Fragment>
+        {app === "Photos" && index === 1 && <span class="date"><span class="location">Lago di Braies</span><small>June 14, 2025</small></span>}
+        <span class="capsule">
+          {group.map(symbol => symbol === "Aa" ? symbol : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d={symbols[symbol as keyof typeof symbols]}/>
+            </svg>
+          ))}
+        </span>
+      </Fragment>
+    ))}
+    {app === "Photos" && <span class="edit">Edit</span>}
+    {app === "Terminal" && <span class="terminal-title"><i></i>fieldnotes — -zsh</span>}
+    {app === "Safari" && <span class="address">fieldnotes.local</span>}
+    {app === "Preview" && <span class="music-title">Valley.jpg</span>}
+    {app === "Mail" && <span class="music-title">Inbox</span>}
+    {app === "Messages" && <span class="music-title">Nina Park</span>}
+    {app === "Music" && <span class="music-title">Now Playing</span>}
+  </span>
+  {app === "Safari" && <span class="browser">
+    <small>FIELD GUIDE　 /　 ITALY</small>
+    <strong>In the Dolomites</strong>
+    <img src={`${base}/desktop/braies.webp`} draggable="false" alt=""/>
+    <b>Morning at Lago di Braies</b>
+    <span>Follow the trail along the western shore for a clear view of the boathouse and the peaks beyond.</span>
+  </span>}
+  {app === "Preview" && <img loading="lazy" class="photo" draggable="false" src={`${base}/desktop/1464822759023-fed622ff2c3b-full.webp`} alt=""/>}
+  {app === "Mail" && <span class="letter">
+    <strong>Photos for the journal</strong>
+    <b>Nina Park</b><small>To: Alex　 ·　 Today, 9:32 AM</small>
+    <span>Hi Alex,</span>
+    <span>The lake shot is my pick for the cover. Can you send me the gallery link when the captions are ready?</span>
+    <span>Thanks!<br/>Nina</span>
+  </span>}
+  {app === "Messages" && <span class="chat">
+    <small>Today 9:36 AM</small>
+    <span>What time did you get to the lake?</span>
+    <span>Just before sunrise. We had the whole place to ourselves.</span>
+    <span>Worth the early start!</span>
+  </span>}
+  {app === "Photos" && <>
+    <img class="photo" draggable="false" src={`${base}/desktop/braies.webp`} alt=""/>
+    <span class="strip">
+      {photos.map((id,i) => <img title={names[i]} data-full={`${base}/desktop/${i === 2 ? "braies" : id+"-full"}.webp`} class:list={{chosen:i === 2}} draggable="false" src={`${base}/desktop/${id}.webp`} alt=""/>)}
+    </span>
+  </>}
+  {app === "Terminal" && <span class="shell">
+    <em>~/fieldnotes</em> <b>❯</b> bun run build<br/>
+    <span class="muted">$ astro build</span><br/><br/>
+    <b>✓</b> Cover: <span class="cover">Lago di Braies</span><br/>
+    <b>✓</b> Optimized 5 images<br/>
+    <b>✓</b> Built 5 pages in 842ms<br/><br/>
+    <em>~/fieldnotes</em> <b>❯</b> <span class="cursor"></span>
+  </span>}
+  {app === "Notes" && <span class="note">
+    <small>June 16, 2025 at 9:38 AM</small>
+    <strong>Alpine journal</strong>
+    <span class="done">Pick a cover photo</span>
+    <span class="done">Build the gallery</span>
+    <span>Write the captions</span>
+    <span>Send the link to Nina</span>
+  </span>}
+  {app === "Music" && <span class="player">
+    <img draggable="false" src={`${base}/desktop/1464822759023-fed622ff2c3b.webp`} alt=""/>
+    <span><strong>Afterglow</strong>Blue Hour
+      <span class="progress"></span>
+      <svg viewBox="0 0 120 24" fill="currentColor"><path d="M0 12 14 3v9l14-9v18l-14-9v9ZM52 1l19 11-19 11zM120 12l-14-9v9L92 3v18l14-9v9z"/></svg>
+    </span>
+  </span>}
+</span>
+<style>
+  .surface {
+    display:flex; flex-direction:column; width:100%; height:100%; container-type:size;
+    font:400 1.24cqw/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    color:#202023; background:#fff;
+  }
+  .address { margin:auto; width:62%; text-align:center; padding:.45em; background:#8882; border-radius:2em; }
+  .browser,.letter,.chat { display:grid; gap:1em; padding:1em 2em; font-size:1.1em; }
+  .browser { font:1.25em/1.4 Georgia,serif; }
+  .browser img { object-fit:cover; width:100%; height:33cqh; border-radius:.3em; }
+  .browser strong { font-size:2.1em; font-weight:400; }
+  .browser small { font:600 .65em system-ui; letter-spacing:.18em; }
+  .letter strong { font-size:1.5em; }
+  .letter small { margin-top:-1em; }
+  .chat small { text-align:center; }
+  .chat span { justify-self:start; border-radius:1.2em; background:#8882; padding:.6em 1em; max-width:80%; }
+  .chat span:nth-child(odd) { justify-self:end; background:#0071e3; color:white; }
+  .toolbar {
+    position:relative; display:flex; align-items:center; gap:.7em; flex:none;
+    padding:0 1em; height:3.65em; justify-content:space-between; font-weight:500;
+  }
+  .lights { display:flex; gap:.6em; }
+  .lights i {
+    width:.94em; height:.94em; display:grid; place-content:center; border-radius:50%;
+    background:#ff6058; color:transparent; font:600 1em/1 system-ui; cursor:pointer;
+  }
+  .lights i:nth-child(2) { background:#febc2e; }
+  .lights i:nth-child(3) { background:#28c840; }
+  .lights:hover i { color:#0009; }
+  .capsule, .edit {
+    display:flex; align-items:center; gap:1.45em; padding:0 .85em; height:2.45em;
+    border-radius:3em; box-shadow:0 1px 6px #0001,0 0 0 1px #00000009;
+  }
+  .capsule svg { width:1.35em; height:1.35em; }
+  .date { flex:1; text-align:center; line-height:1.15; font-weight:600; white-space:nowrap; }
+  small { display:block; font-size:.86em; color:#76767b; font-weight:400; }
+  .photo { min-height:0; flex:1; width:100%; object-fit:cover; }
+  .strip { display:flex; align-items:center; justify-content:center; gap:2px; height:4em; }
+  .strip img { object-fit:cover; height:2.5em; width:2em; border-radius:.25em; }
+  .strip img { cursor:pointer; }
+  .strip img:hover { outline:1px solid #888; outline-offset:1px; }
+  .strip img.chosen { width:4em; margin:0 .4em; outline:1.5px solid #007aff; outline-offset:1px; }
+  :global([data-app="Terminal"]) .surface { background:#191a1ddf; color:#f4f4f6; }
+  :global([data-app="Terminal"]) .toolbar { height:2.25em; background:linear-gradient(#454548,#37373a); border-bottom:1px solid #151515; }
+  .terminal-title,.music-title { pointer-events:none; position:absolute; inset-inline:0; text-align:center; font-weight:600; }
+  .terminal-title i { display:inline-block; width:1.12em; height:.85em; background:linear-gradient(#b1e3ff,#52b7f7); border-radius:.13em; margin-right:.35em; }
+  .shell { font:1.02em/1.35 Menlo,monospace; white-space:nowrap; padding:.55em .65em; }
+  .shell b { color:#89d8b6; font-weight:500; }
+  .shell em { font-style:normal; color:#88b9ff; }
+  .muted { color:#a9adbb; }
+  .cursor { display:inline-block; background:#ddd; width:.6em; height:1.1em; vertical-align:text-bottom; }
+  .note { padding:0 1.6em; display:grid; gap:.22em; }
+  .note small { text-align:center; }
+  .note strong { font-size:1.65em; letter-spacing:-.035em; margin:.12em 0 .18em; }
+  .note span { cursor:pointer; display:flex; align-items:center; gap:.65em; font-size:1.14em; }
+  .note span::before { content:""; border:1px solid #b3b3b6; border-radius:50%; width:1.15em; height:1.15em; }
+  .note .done::before { content:"✓"; display:grid; place-content:center; background:#f7bb29; border-color:#f7bb29; color:white; }
+  @container (max-width:210px) {
+    .note { font-size:1.27em; }
+    .note small { display:none; }
+    .shell { font-size:1.14em; }
+    .strip img { width:3em; }
+  }
+  .note span:hover::before { border-color:#f7bb29; }
+  .player { margin:auto; display:flex; align-items:center; gap:2em; color:#777; }
+  .player img { width:min(60cqh,38cqw); aspect-ratio:1; object-fit:cover; border-radius:1em; box-shadow:0 .4em 1em #0002; }
+  .player strong { display:block; color:#121214; font-size:1.45em; }
+  .progress { display:block; height:.35em; border-radius:1em; background:linear-gradient(to right,#888 35%,#ddd 35%); margin:1em 0; width:15em; }
+  .player svg { width:8em; margin:auto; display:block; color:#242428; }
+  @container (aspect-ratio > 2.2) {
+    .address { margin:auto; width:62%; text-align:center; padding:.45em; background:#8882; border-radius:2em; }
+  .browser,.letter,.chat { display:grid; gap:1em; padding:1em 2em; font-size:1.1em; }
+  .browser { font:1.25em/1.4 Georgia,serif; }
+  .browser img { object-fit:cover; width:100%; height:33cqh; border-radius:.3em; }
+  .browser strong { font-size:2.1em; font-weight:400; }
+  .browser small { font:600 .65em system-ui; letter-spacing:.18em; }
+  .letter strong { font-size:1.5em; }
+  .letter small { margin-top:-1em; }
+  .chat small { text-align:center; }
+  .chat span { justify-self:start; border-radius:1.2em; background:#8882; padding:.6em 1em; max-width:80%; }
+  .chat span:nth-child(odd) { justify-self:end; background:#0071e3; color:white; }
+  .toolbar { height:3em; }
+    .note { gap:.1em; }
+    .note small { display:none; }
+    .note strong { font-size:1.35em; }
+    .strip { height:3em; }
+  }
+  :global([data-theme=dark]) .surface { background:#28282a; color:#f2f2f4; }
+  :global([data-theme=dark]) :is(.edit,.capsule) { background:#ffffff0d; box-shadow:0 0 0 1px #ffffff12; }
+  :global([data-theme=dark]) :is(small,.player) { color:#afafb5; }
+  :global([data-theme=dark]) .player :is(strong,svg) { color:white; }
+  :global(.window[aria-pressed=false]:not(:hover)) .lights { filter:grayscale(1); opacity:.55; }
+
+  @container (aspect-ratio > 2.2) {
+    .shell br + br { display:none; }
+    .shell { font-size:.89em; line-height:1.27; }
+    .note span { font-size:1em; }
+  }
+</style>

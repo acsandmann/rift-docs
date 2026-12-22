@@ -8,7 +8,7 @@ editUrl: false
 
 Look up setting names, accepted values, and defaults. For your first file, use [Quick start](/quick-start/).
 
-Source version: `v0.9.2-10-gbb74ea02-dirty`. Newer settings may not exist in older releases.
+Source version: `v0.9.3-5-gfd7c3246-dirty`. Newer settings may not exist in older releases.
 
 :::caution[Keybindings are different]
 A custom config must contain `[settings]` and `[keys]`. Omitted settings use defaults, but `[keys]` replaces the bundled keymap. An empty table registers no keyboard shortcuts.

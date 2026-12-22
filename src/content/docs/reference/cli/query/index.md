@@ -11,7 +11,7 @@ tableOfContents:
 
 Queries read state without changing it. Set `RIFT_CLI_PRETTY=1` to format returned JSON for reading.
 
-Generated from `rift-cli` at `v0.9.2-10-gbb74ea02-dirty`.
+Generated from `rift-cli` at `v0.9.3-5-gfd7c3246-dirty`.
 
 <section class="apple-entry">
 
