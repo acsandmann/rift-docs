@@ -1,6 +1,6 @@
 ---
 title: User interface
-description: "Optional indicators for the menu bar, stack line, and Mission Control."
+description: "Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -12,12 +12,12 @@ GENERATED FILE. Do not edit directly.
 Generated from Rift v0.9.4-dirty.
 -->
 
-Optional indicators for the menu bar, stack line, and Mission Control.
+Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview.
 
 The bundled config enables the stack line and disables the menu bar indicator and Mission Control.
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>
@@ -222,8 +222,19 @@ Rift’s own Mission Control-style workspace overview.
 
 ### `keys`
 
-<p>Overview-only shortcuts. An omitted map uses the built-in bindings.</p>
+<p>Assign zoom and fit shortcuts that work only in Overview. Supplying this table replaces the built-in zoom and fit shortcuts. Leave it out to keep them.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>map of text to OverviewCommand (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+
+<p class="apple-label">Example</p>
+
+```toml
+[settings.ui.mission_control.keys]
+Equal = "zoom_in"
+Minus = "zoom_out"
+"0" = "actual_size"
+F = "fit_workspace"
+"Shift + F" = "fit_all_workspaces"
+```
 
 </section>
 
@@ -258,7 +269,7 @@ Rift’s own Mission Control-style workspace overview.
 
 ### `window_previews`
 
-<p>Show window previews in Rift’s Mission Control overview.</p>
+<p>Show window contents in Overview. Previews require Screen Recording permission. Turn this off to use Overview without previews.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 :::note
@@ -280,7 +291,7 @@ Omitting the entire containing table gives <code>false</code> instead.
 
 ### `enabled`
 
-<p>Enable Rift’s Mission Control helper.</p>
+<p>Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 <p class="apple-label">Example</p>
@@ -296,7 +307,7 @@ enabled = true
 
 ### `fade_enabled`
 
-<p>Fade managed windows during Mission Control transitions.</p>
+<p>Fade labels and decorations in and out when you open or close Overview.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
@@ -305,7 +316,7 @@ enabled = true
 
 ### `fade_duration_ms`
 
-<p>Fade duration in milliseconds.</p>
+<p>Time in milliseconds for opening Overview and moving between views.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>180</code></dd></div></dl>
 
 :::note
@@ -317,6 +328,6 @@ Omitting the entire containing table gives <code>0</code> instead.
 ## See also
 
 <ul class="apple-topics">
-<li><a href="/configuration/">Configuration guide</a></li>
-<li><a href="/guides/window-management/">Window management</a></li>
+<li><a href="/guides/overview/">Find a window in Overview</a></li>
+<li><a href="/guides/saved-layouts/">Save and restore a layout</a></li>
 </ul>

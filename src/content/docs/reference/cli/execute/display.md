@@ -1,6 +1,6 @@
 ---
 title: "Display commands"
-description: "Display/mouse commands"
+description: "Move focus, a window, or a workspace to another display"
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Display/mouse commands. All commands act on the running Rift instance.
+Move focus, a window, or a workspace to another display. Run `rift-cli query displays` to find its index or UUID, or choose a direction such as `--direction right`.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -80,7 +80,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <div><dt><code>--direction &lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd><p>Direction relative to the current display (left, right, up, down).</p></dd></div>
 <div><dt><code>--index &lt;<a href="/reference/cli/#value-index">INDEX</a>&gt;</code></dt><dd><p>Display index (0-based).</p></dd></div>
 <div><dt><code>--uuid &lt;<a href="/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID.</p></dd></div>
-<div><dt><code>--window-id &lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Optional window id (window idx); defaults to the focused window if omitted.</p></dd></div>
+<div><dt><code>--window-id &lt;WINDOW_ID&gt;</code></dt><dd><p>Optional window id (window idx); defaults to the focused window if omitted.</p></dd></div>
 </dl>
 
 </section>

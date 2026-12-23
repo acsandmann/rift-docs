@@ -1,61 +1,61 @@
 ---
 title: Troubleshooting
-description: Diagnose common Rift setup and configuration issues.
+description: Check the service, restore shortcuts, and find out why a window stays in place.
 ---
-Find the issue below to check the most common causes. If you need more detail, look at the error log.
+
+Start in Terminal with `rift-cli query displays`. If you see a list of displays, Rift is running. Skip to the issue that matches what you see.
 
 ## The terminal tool cannot connect
 
-Run `rift-cli query displays`. A successful response lists your displays. If it cannot connect, restart the background service:
+- If Terminal says **command not found**, run `command -v rift rift-cli`. If either path is missing, [check the installation](/installation/).
+- If both tools are available, run `rift service restart`. If the service isn’t installed, run `rift service start`.
+- If Rift stops again, [read the error log](#find-the-logs). Check **System Settings > Desktop & Dock > Mission Control** and turn on **Displays have separate Spaces**.
 
-```sh
-rift service restart
-```
-
-If Rift exits immediately, check the logs below and confirm Displays have separate Spaces is enabled in System Settings → Desktop & Dock → Mission Control.
+Run `rift-cli query displays` again before testing shortcuts.
 
 ## Windows are not being managed
 
-Make sure Rift has Accessibility permission in System Settings → Privacy & Security → Accessibility. Then check that the current Space is activated. With `default_disable = true`, each Space starts disabled; use your activation shortcut or run `rift-cli execute space toggle-activated`.
-
-## A config change fails to reload
-
-Rift reads `~/.config/rift/config.toml`. If you launched Rift with `--config`, edit that file instead. Check the spelling, quotes, and table names in your TOML file. A repeated table header is a common issue after copying an example. If needed, undo your last edit and reload.
-
-Compare the reported field with the [configuration reference](/reference/configuration/), then reload:
-
-```sh
-rift-cli execute config reload
-```
-
-Unknown fields and invalid values are rejected. Rift reports the problem and keeps the running configuration when a reload fails. `rift --validate` checks a saved layout snapshot; it does not validate this config file.
+1. Check that [Rift has permission to move windows](/installation/#give-rift-accessibility-access).
+2. Open two ordinary, resizable windows on the same macOS desktop. Open the Rift menu and check **Tiling**. If it’s off, click it or press **Option–Z** with the bundled shortcuts.
+3. Run `rift-cli query workspace-layout`. If you’re using Floating, [try Traditional](/guides/layouts/).
+4. If only one window stays in place, check **Settings > Rules** for a rule that floats it or excludes it from management.
 
 ## Keyboard shortcuts do nothing
 
-Check the `[keys]` table in `~/.config/rift/config.toml`. A custom keymap replaces the bundled keymap completely; it is not merged. If `[keys]` is empty, Rift registers no keyboard shortcuts. Add the commands you need, including `toggle_space_activated` while `default_disable = true`, and reload the config. You can activate the current Space without a keybinding while you fix the file:
+Try `rift-cli execute space toggle-activated` once. If that changes tiling, check **Settings > Keyboard** for the activation shortcut. Check for conflicts with macOS shortcuts or another window manager.
 
-```sh
-rift-cli execute space toggle-activated
-```
+Your `[keys]` table replaces all bundled shortcuts. Restore `"Alt + Z" = "toggle_space_activated"` under `[keys]` if it’s missing. If you use [binding modes](/reference/configuration/binding-modes/), run `rift-cli execute binding-mode default` to return to your main shortcuts.
+
+## A config change fails to reload
+
+Run `rift-cli execute config reload`. Rift keeps the previous settings if the new file fails validation.
+
+- Check the file path. Rift normally reads `~/.config/rift/config.toml`. If you launched it with `--config`, edit that file.
+- For a duplicate key or table, [merge the example into the existing section](/configuration/#add-examples-to-an-existing-file). Check for an empty `app_rules = []` above a new rule.
+- For an unknown field or invalid value, check the [configuration reference](/reference/configuration/). Fix the reported entry and reload again.
+
+Use `rift-cli execute config get` to check the running values. The `rift --validate` option checks a saved layout snapshot.
+
+## A window goes to the wrong workspace
+
+Run `rift-cli query workspaces` and check the destination. Index `0` is the first workspace. Open a new window to test the rule. If more than one rule matches, [check which settings each supplies](/guides/app-rules/#when-more-than-one-rule-matches).
+
+If part of a hidden window appears on another display, [check the display arrangement](/guides/workspaces/#arrange-displays-in-macos).
+
+## Overview doesn’t open
+
+Turn on **Enabled** in **Rift Settings > Overview** and restart Rift. Reloading the file alone won’t start Overview. Run `rift-cli execute mission-control show-all` to test it without a shortcut. If Overview opens but the windows have no previews, [check the preview setting and permission](/guides/overview/#turn-on-overview).
 
 ## Find the logs
 
-The background service writes standard output to `/tmp/rift_$USER.out.log` and errors to `/tmp/rift_$USER.err.log`. Start with the error log:
+The service writes errors to `/tmp/rift_$USER.err.log` and other output to `/tmp/rift_$USER.out.log`. To read the most recent errors, run this command.
 
 ```sh
 tail -n 100 "/tmp/rift_$USER.err.log"
 ```
 
-## A window goes to the wrong workspace
-
-App rules use zero-based workspace indexes, so `workspace = 0` means the first workspace. When several rules match, the rule with more match fields wins; if they are equally specific, the earlier rule wins.
-
-Start with only `app_id`, then add one matching condition at a time. See the [app rules reference](/reference/configuration/app-rules/).
-
-## Windows are too small or crowded
-
-[Adjust the gaps](/guides/layouts/) if window edges are hard to distinguish. If windows need more room, try [Master-stack](/layouts/master-stack/) or [Scrolling](/layouts/scrolling/).
-
 ## More help
 
 Use the [Rift issues](https://github.com/acsandmann/rift/issues) for bugs and the [Matrix room](https://matrix.to/#/#rift:matrix.org) for discussion and setup help. Include your macOS version, Rift version, layout, and the smallest config that reproduces the problem.
+
+Review logs and configuration excerpts for private window titles, paths, and credentials before posting.

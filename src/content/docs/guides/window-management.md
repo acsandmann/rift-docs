@@ -3,69 +3,54 @@ title: Windows and controls
 description: Move and resize windows, customize shortcuts, and set up gestures.
 ---
 
-When you activate a Space, Rift arranges its windows according to the current layout. You can also make a window float, which lets you position it freely.
+Use the keyboard to move between windows, or drag a window to put it exactly where you want it. Start on a [Space with tiling turned on](/quick-start/#arrange-two-windows).
 
 ## Focus, move, and resize
 
-The focused window receives keyboard input. Change focus to work in another window; move a window to change the arrangement.
+Focus determines which window receives your typing. To read a document on the left, press **Option–H**. To put the current window on the left, press **Option–Shift–H**.
 
-The [Quick start keymap](/quick-start/) includes these shortcuts:
+These are some of the [shortcuts that come with Rift](/guides/shortcuts/). If you use a custom configuration, check **Settings > Keyboard** for your shortcuts.
 
-| Shortcut | Action |
+| Action | Shortcut |
 | --- | --- |
-| Option + H / J / K / L | Focus left / down / up / right |
-| Option + Shift + H / J / K / L | Move in that direction |
-| Option + Shift + Space | Toggle floating |
+| Focus left, down, up, or right | Option–H, J, K, or L |
+| Move the selection left, down, up, or right | Option–Shift–H, J, K, or L |
+| Grow or shrink the selection | Option–Shift–Equal or Option–Shift–Minus |
+| Fill the workspace | Option–F |
+| Fill the workspace and keep the outer gaps | Option–Shift–F |
 
-For resizing, add a shortcut using the keybindings section below, or run this in Terminal:
-
-```sh
-rift-cli execute window resize-by --amount 0.05
-```
-
-Rift also tracks a selection in the layout. Usually it is a single window, but `ascend` selects the group containing it. You can then move or resize the group together.
+Press the same full-screen shortcut again to return to the layout. In Traditional and BSP, run `rift-cli execute layout balance` to even out the splits after resizing.
 
 ## Float a utility window
 
-Floating is useful for calculators, dialogs, and small tools. To make Calculator float whenever Rift discovers it, add this rule to your config:
+Click a window and press **Option–Shift–Space**. Drag it by the title bar and resize it by an edge. The tiled windows use the space it leaves behind. Press the shortcut again to put it back.
 
-```toml
-[[virtual_workspaces.app_rules]]
-app_id = "com.apple.Calculator"
-floating = true
-```
-
-See [App rules](/guides/app-rules/) for initial size and position settings.
+To float the same app every time it opens, [create an app rule](/guides/app-rules/). To arrange every window in a workspace by hand, choose [Floating](/layouts/floating/).
 
 ## Drag tiled windows
 
-Drag a tiled window by its title bar and move it over another window. A preview shows where the window will go. By default, dropping it in the center swaps the two windows; dropping it near an edge moves it to that side.
+Drag a window by its title bar over a second tile. Watch the preview before you release.
 
-You can also hold Fn and drag with the primary mouse button. To change the modifier or drop behavior, see the [drag-and-drop reference](/reference/configuration/drag-drop/).
+- Drop in the center to swap the two windows.
+- Drop near an edge to place the window on that side.
 
-To move windows between workspaces, see [Workspaces and displays](/guides/workspaces/).
+With the bundled settings, you can also hold **Fn** and drag from inside a window with the primary mouse button. Use the secondary button to resize. [Change the modifier, preview, or drop action](/reference/configuration/drag-drop/).
 
 ## Customize keyboard shortcuts
 
-You can edit shortcuts in Rift’s [Settings window](/configuration/#open-settings) or in your config file. In the `[keys]` table, put the shortcut on the left and the command on the right.
+Open [Rift Settings](/configuration/#open-settings) and choose **Keyboard**. Add a shortcut, choose a command, then record the key combination. To change an existing shortcut, select its recorder and press the new keys.
 
-:::caution[Your keymap is not merged]
-A custom `[keys]` table replaces the bundled keymap. Keep an activation binding such as `"Alt + Z" = "toggle_space_activated"`. An empty table disables keyboard controls; you can still activate a Space from Terminal with `rift-cli execute space toggle-activated`.
-:::
+### Add a shortcut in the file
 
-### Add a shortcut
-
-Add these shortcuts to your existing `[keys]` table. Keep the other shortcuts you still need.
-
-Put each shortcut in quotes. Commands without arguments are quoted too; commands with arguments use braces:
+To grow a window horizontally with **Option–R**, add the last line below to your existing `[keys]` table. If you already use Option–R, edit that entry or choose another key.
 
 ```toml
 [keys]
 "Alt + Z" = "toggle_space_activated"
-"Alt + H" = { move_focus = "left" }
-"Alt + Shift + H" = { move_node = "left" }
 "Alt + R" = { resize_window_grow = "horizontal" }
 ```
+
+Keep your other shortcuts, including the one that turns tiling on. A custom `[keys]` table replaces the bundled keymap.
 
 `Alt` is Option on macOS and `Meta` is Command. Rift also accepts `Ctrl` or `Control`, `Shift`, and arrow names such as `Left` or `ArrowLeft`. Spacing around `+` is optional for ordinary shortcuts. Named modifier combinations require the form `main + H`, with spaces around `+`.
 
@@ -86,11 +71,11 @@ Directions are `left`, `right`, `up`, or `down`. Workspace indexes are zero-base
 
 ### Reusable modifiers
 
-If you use the same modifiers in several shortcuts, give the combination a name:
+Give a combination a name to update several shortcuts at once. This example uses Option–Control to change focus.
 
 ```toml
 [modifier_combinations]
-main = "Alt + Shift"
+main = "Alt + Ctrl"
 
 [keys]
 "main + H" = { move_focus = "left" }
@@ -99,7 +84,7 @@ main = "Alt + Shift"
 
 ### Apply and diagnose changes
 
-With hot reload enabled, saving a valid config updates the keymap. You can also reload it explicitly:
+With hot reload enabled, saving a valid config updates the keymap. To check for an error, reload the file in Terminal.
 
 ```sh
 rift-cli execute config reload
@@ -107,9 +92,13 @@ rift-cli execute config reload
 
 If reload fails, check the reported command or shortcut. Rift keeps the previous configuration until the new one passes validation.
 
+### Give the same keys a second job
+
+[Create a resize mode](/guides/shortcuts/#create-a-resize-mode) to resize windows with single keys, then press Escape to return to your usual shortcuts.
+
 ### More commands
 
-The [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) lists the starter shortcuts and includes more command examples. The [CLI reference](/reference/cli/) covers terminal commands; CLI syntax and TOML keybinding syntax are related, but they are not interchangeable.
+See the [keybinding reference](/reference/configuration/keybindings/) for TOML commands. The [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) lists the starter shortcuts and includes more command examples. The [CLI reference](/reference/cli/) covers Terminal commands. Use TOML syntax in your file.
 
 ## Trackpad gestures
 
@@ -119,7 +108,7 @@ Add the settings you want to your config. If a table already exists, add the fie
 
 ### Swipe between workspaces
 
-To switch workspaces in layouts other than Scrolling, add:
+Use three fingers to switch workspaces, including empty ones.
 
 ```toml
 [settings.gestures]
@@ -132,12 +121,12 @@ Swipe left for the next workspace and right for the previous one. `skip_empty = 
 
 ### Scroll through columns
 
-To move through columns in a Scrolling workspace, add:
+Use four fingers for columns so you can still switch workspaces with three. If both gestures use the same number of fingers, column scrolling takes priority on Scrolling workspaces.
 
 ```toml
 [settings.layout.scrolling.gestures]
 enabled = true
-fingers = 3
+fingers = 4
 ```
 
 Add `propagate_to_workspace_swipe = true` in this table to switch workspaces when you scroll past the end of the column strip.

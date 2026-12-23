@@ -1,6 +1,6 @@
 ---
 title: "Service commands"
-description: "Manage Rift’s per-user launchd service."
+description: "Start and stop Rift for your macOS account."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,9 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-:::note[Use the `rift` binary]
-These legacy `rift-cli service` names redirect you to the `rift` binary. Use `rift service install`, `start`, `restart`, `stop`, or `uninstall`.
-:::
+Run these commands with `rift`. The old `rift-cli service` commands only print a reminder. The first start installs the service automatically. Use `rift service install` to install it without starting it. Stop the service before you uninstall it.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -19,8 +17,8 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `install`
 
-<p>Install the per-user launchd service.</p>
-<pre class="apple-declaration"><code>rift-cli service install</code></pre>
+<p>Install the background service for your account.</p>
+<pre class="apple-declaration"><code>rift service install</code></pre>
 
 </section>
 
@@ -28,8 +26,8 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `uninstall`
 
-<p>Uninstall the per-user launchd service.</p>
-<pre class="apple-declaration"><code>rift-cli service uninstall</code></pre>
+<p>Remove the stopped service from your account.</p>
+<pre class="apple-declaration"><code>rift service uninstall</code></pre>
 
 </section>
 
@@ -37,8 +35,8 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `start`
 
-<p>Start (or bootstrap) the service.</p>
-<pre class="apple-declaration"><code>rift-cli service start</code></pre>
+<p>Start Rift in the background.</p>
+<pre class="apple-declaration"><code>rift service start</code></pre>
 
 </section>
 
@@ -46,8 +44,8 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `stop`
 
-<p>Stop (or bootout/kill) the service.</p>
-<pre class="apple-declaration"><code>rift-cli service stop</code></pre>
+<p>Stop Rift and leave the service installed.</p>
+<pre class="apple-declaration"><code>rift service stop</code></pre>
 
 </section>
 
@@ -55,8 +53,8 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `restart`
 
-<p>Restart the service (kickstart -k).</p>
-<pre class="apple-declaration"><code>rift-cli service restart</code></pre>
+<p>Restart Rift after an update or a change to Accessibility access.</p>
+<pre class="apple-declaration"><code>rift service restart</code></pre>
 
 </section>
 
@@ -64,5 +62,5 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 <ul class="apple-topics">
 <li><a href="/installation/">Installation</a></li>
-<li><a href="/reference/cli/">CLI overview</a></li>
+<li><a href="/guides/troubleshooting/">Troubleshooting</a></li>
 </ul>

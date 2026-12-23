@@ -14,20 +14,20 @@ Generated from Rift v0.9.4-dirty.
 
 Match windows and control their placement, size, focus, or management.
 
-The [App rules guide](/guides/app-rules/) explains matching and which rule wins.
+See how [matching rules work together](/guides/app-rules/#when-more-than-one-rule-matches). If this is your first rule, check your [workspace mode](/guides/workspaces/#choose-a-workspace-mode).
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
-This example uses the default workspace name `Development`. Replace it if you renamed that workspace:
+Send Terminal to the second workspace and keep Calculator floating. Replace an empty `app_rules = []` before adding these entries. If you already have an inline list, [add the rules inside it](/guides/app-rules/#keep-calculator-floating).
 
 <p class="apple-label">Example</p>
 
 ```toml
 [[virtual_workspaces.app_rules]]
 app_id = "com.apple.Terminal"
-workspace = "Development"
+workspace = 1
 
 [[virtual_workspaces.app_rules]]
 app_id = "com.apple.Calculator"
@@ -38,7 +38,7 @@ floating = true
 
 ## `[[virtual_workspaces.app_rules]]`
 
-One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined with AND; the most specific matching rule wins.
+Every condition in a rule must match. Rules can contribute different actions to the same window. More specific rules take priority for placement.
 
 <section class="apple-entry" id="setting-virtual_workspaces-app_rules-app_id">
 
@@ -53,7 +53,7 @@ One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined
 
 ### `workspace`
 
-<p>Destination workspace name or zero-based index. Omit it to use the active workspace. Use a name from <code>workspace_names</code>.</p>
+<p>Use a name from <code>workspace_names</code> or a zero-based index. If you omit this field, another matching rule can supply the destination.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>workspace name or zero-based index (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -62,7 +62,7 @@ One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined
 
 ### `floating`
 
-<p>Keep matching windows outside the tiled layout. A winning rule with this field omitted uses <code>false</code>; actions are not inherited from other rules.</p>
+<p>Set <code>true</code> to float a window or <code>false</code> to tile it. Omit this field to let another matching rule supply it or leave the floating state unchanged.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -89,7 +89,7 @@ position = { x = 0.5, y = 0.5 }
 
 ### `size`
 
-<p>Width and height in logical points. Numbers resize once. Comparison strings use <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, or <code>&gt;=</code> to match the initial size before Rift arranges the window. Both comparisons must match when specified.</p>
+<p>Set width or height once with a number above <code>1</code> in points or a percentage such as <code>&quot;50%&quot;</code>. Numbers greater than <code>0</code> and at most <code>1</code> are fractions of the display dimension. Comparison strings use <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, or <code>&gt;=</code> to match the initial size before Rift arranges the window. Both comparisons must match when specified.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><a href="/reference/configuration/app-rules/#virtual_workspacesapp_rulessize">table</a> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 <p class="apple-label">Example</p>
@@ -223,8 +223,8 @@ size = { w = "<400", h = 500 }
 
 ### `w`
 
-<p>Resize width or compare the initial width. Use a positive number in either form.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>resize number or comparison string (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+<p>Resize width or compare the initial width. Use points, a percentage, or a comparison such as <code>&quot;&lt;400&quot;</code>.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>points, percentage, fraction, or comparison (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 
@@ -232,8 +232,8 @@ size = { w = "<400", h = 500 }
 
 ### `h`
 
-<p>Resize height or compare the initial height. Use a positive number in either form.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>resize number or comparison string (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
+<p>Resize height or compare the initial height. Use points, a percentage, or a comparison such as <code>&quot;&lt;400&quot;</code>.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>points, percentage, fraction, or comparison (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
 

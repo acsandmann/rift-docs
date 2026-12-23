@@ -1,112 +1,57 @@
 ---
 title: Quick start
-description: Install Rift, activate a Space, and make your first small config.
+description: Install Rift, tile two windows, and use the keyboard to switch between them or move them.
 ---
 
-Install Rift, arrange your first windows, and try the keyboard controls. The commands on this page run in Terminal. The final step shows how to customize Rift.
+Tile your browser and Terminal side by side, then move between them with the keyboard. No configuration file is needed.
 
-## 1. Install Rift
+Already installed Rift? [Start Rift](#start-rift) or [try the shortcuts](#arrange-two-windows) if it’s running.
 
-Turn on **Displays have separate Spaces** in System Settings → Desktop & Dock → Mission Control. Then install Rift with Homebrew:
+## Install Rift
+
+Open **System Settings > Desktop & Dock**. Under **Mission Control**, turn on **Displays have separate Spaces**. If macOS asks you to log out, log back in before continuing.
+
+If you use Homebrew, open Terminal and run this command. You can also [install without Homebrew](/installation/#install-from-a-release-archive).
 
 ```sh
 brew install acsandmann/tap/rift
 ```
 
-For a release archive or permission details, see [Installation](/installation/).
+## Start Rift
 
-## 2. Start the service
-
-Install the background service so Rift can run without an open Terminal window:
+Run this command in Terminal. Rift starts in the background and waits for permission to move windows.
 
 ```sh
-rift service install
 rift service start
 ```
 
-The first launch may stop after asking for Accessibility access. Allow Rift in System Settings → Privacy & Security → Accessibility, then run:
+Choose **Open System Settings** when prompted, then allow Rift. If you missed the prompt, [open it again from the menu bar](/installation/#give-rift-accessibility-access).
 
-```sh
-rift service restart
-```
+## Arrange two windows
 
-## 3. Activate the current Space
+1. Keep Terminal and one browser window on the same desktop, both out of full screen. Minimize any other windows on that desktop.
+2. Press **Option (⌥)–Z** to turn on tiling. Skip this step if Rift is already arranging your windows.
 
-A Space is a macOS desktop, shown in Mission Control. By default, Rift waits for you to enable tiling on each Space.
+The two windows should fill the desktop side by side.
 
-Open two app windows, such as a browser and Terminal. Press Option (⌥) + Z. Rift should arrange them into tiles. Press the shortcut again to stop tiling this Space. Rift calls the Option key `Alt` in its configuration.
+:::tip[Nothing moved?]
+Check that **Tiling** is selected in the Rift menu. Run `rift-cli query displays` in Terminal. If it lists your displays, [check window access](/guides/troubleshooting/#windows-are-not-being-managed). If it can’t connect, [check the service](/guides/troubleshooting/#the-terminal-tool-cannot-connect).
+:::
 
-If the windows do not move, check [service, permission, and shortcut problems](/guides/troubleshooting/).
+## Switch windows, then move one
 
-## 4. Use keyboard navigation
+Click the window on the right. Watch the app name next to the Apple menu as you try these shortcuts in order.
 
-Press Option + H to focus the window on the left, or Option + L to focus the window on the right. Use Option + J and Option + K to focus windows below and above. The focused window receives your keyboard input.
+| Press | What happens |
+| --- | --- |
+| **Option–H** | The app on the left becomes active. Both windows stay in place. |
+| **Option–L** | The app on the right becomes active again. |
+| **Option–Shift–H** | The active window moves to the left. |
 
-These shortcuts are included with Rift. Continue if you want to make a configuration of your own.
+Now click your browser and press **Command–N** to open another window. Rift makes room for it automatically. Close the new window and the other two expand again.
 
-## 5. Customize Rift
+## Turn tiling off
 
-With Rift running, click its menu bar icon and choose **Settings…** to adjust layouts, workspaces, shortcuts, and other options. You can also open Settings from Terminal:
+Press **Option–Z** again to stop tiling this desktop. Rift keeps running in the background. You can turn tiling on or off for each macOS desktop, also called a *Space*.
 
-```sh
-rift --settings
-```
-
-If you prefer to edit a file, follow the steps below. See [Configuration](/configuration/) for more about both approaches.
-
-### Create a config file
-
-Create the configuration folder:
-
-```sh
-mkdir -p ~/.config/rift
-```
-
-Save the following as `~/.config/rift/config.toml` in a plain-text editor. Back up that file first if it already exists.
-
-```toml
-[keys]
-"Alt + Z" = "toggle_space_activated"
-"Alt + H" = { move_focus = "left" }
-"Alt + J" = { move_focus = "down" }
-"Alt + K" = { move_focus = "up" }
-"Alt + L" = { move_focus = "right" }
-"Alt + Shift + H" = { move_node = "left" }
-"Alt + Shift + J" = { move_node = "down" }
-"Alt + Shift + K" = { move_node = "up" }
-"Alt + Shift + L" = { move_node = "right" }
-"Alt + Shift + Space" = "toggle_window_floating"
-
-[settings.layout]
-mode = "master_stack"
-
-[settings.layout.gaps.outer]
-top = 8.0
-left = 8.0
-bottom = 8.0
-right = 8.0
-
-[settings.layout.gaps.inner]
-horizontal = 8.0
-vertical = 8.0
-```
-
-Your `[keys]` table replaces the bundled keymap, so include every shortcut you want to keep.
-
-The example adds Shift to the direction keys to move a window. Option + Shift + Space toggles floating, which lets you position that window freely. Master-stack gives one window a larger area; the gaps leave space between windows.
-
-Apply the file with `rift-cli`:
-
-```sh
-rift-cli execute config reload
-```
-
-Later edits normally apply automatically when you save. To retain all starter shortcuts, use the [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) as your starting point instead.
-
-## Next steps
-
-- Compare the [five layouts](/layouts/) and choose one for your work.
-- Learn the [basic window controls](/guides/window-management/).
-- Customize [keybindings](/guides/window-management/#customize-keyboard-shortcuts) one command at a time.
-- Organize apps into [virtual workspaces](/guides/workspaces/).
-- Use [app rules](/guides/app-rules/) when a particular app should always float or go to a named workspace.
+To keep exploring, try the [keyboard shortcuts](/guides/shortcuts/) or [choose a layout](/layouts/).

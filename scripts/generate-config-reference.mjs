@@ -87,7 +87,7 @@ function baseType(rust) {
   if (rust === 'Option<Vec<String>>') return { oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }], optional, displayType: 'text or array of text' };
   if (inner === 'MouseModifier') return { type: 'string', optional };
   if (inner === 'WorkspaceSelector') return { oneOf: [{ type: 'integer', minimum: 0 }, { type: 'string' }], optional, displayType: 'workspace name or zero-based index' };
-  if (inner === 'RuleDimension') return { oneOf: [{ type: 'number', exclusiveMinimum: 0 }, { type: 'string' }], optional, displayType: 'resize number or comparison string' };
+  if (inner === 'RuleDimension') return { oneOf: [{ type: 'number', exclusiveMinimum: 0 }, { type: 'string' }], optional, displayType: 'points, percentage, fraction, or comparison' };
   let type = ({ bool: 'boolean', f64: 'number', f32: 'number', usize: 'integer', u32: 'integer', u64: 'integer', i32: 'integer', String: 'string', PathBuf: 'string', HotkeySpec: 'string' }[inner] || null);
   const values = enumValues(inner); if (values) type = 'string';
   const hashMap = inner.match(/^(?:HashMap|BTreeMap)<\s*([^,]+),\s*(.+)>$/);
@@ -116,9 +116,13 @@ function schemaFor(typeName, seen = new Set(), prefix = []) {
       if (s.type === 'array') s.items = nestedSchema;
       else if (s.type === 'object' || (Array.isArray(s.type) && s.type.includes('object'))) Object.assign(s, nestedSchema, { type: s.type });
     }
-    const mapValue = f.rust.match(/^(?:HashMap|BTreeMap)<\s*[^,]+,\s*(.+)>$/)?.[1]?.trim();
+    const mapValue = f.rust.replace(/^Option<(.+)>$/, '$1').match(/^(?:HashMap|BTreeMap)<\s*[^,]+,\s*(.+)>$/)?.[1]?.trim();
     if (mapValue && types.get(mapValue)?.kind === 'struct') {
       s.additionalProperties = schemaFor(mapValue, new Set(branchSeen), pathParts);
+    }
+    if (mapValue && types.get(mapValue)?.kind === 'enum') {
+      s.additionalProperties = { type: 'string', enum: enumValues(mapValue) };
+      s.displayType = 'shortcut names mapped to commands';
     }
     const fieldOverride = overrides.overrides?.[pathParts.join('.')];
     const description = fieldOverride?.description || f.description;
@@ -367,7 +371,7 @@ function markdownGroup(title, prefix, version) {
     'Drag and drop': '```toml\n[settings.drag_drop]\nenabled = true\nmodifier = "fn"\naction1 = "move"\naction2 = "none"\ndrop_action = "swap"\npreview = true\n```',
     Layouts: '```toml\n[settings.layout]\nmode = "master_stack"\n\n[settings.layout.gaps.inner]\nhorizontal = 8.0\nvertical = 8.0\n```',
     'User interface': '```toml\n[settings.ui.menu_bar]\nenabled = true\ndisplay_style = "label"\nactive_label = "name"\n```',
-    'Scrolling layout': '```toml\n[settings.layout]\nmode = "scrolling"\n\n[settings.layout.scrolling]\ncolumn_width_ratio = 0.7\nalignment = "center"\n```',
+    'Scrolling layout': '```toml\n[settings.layout]\nmode = "scrolling"\n\n[settings.layout.scrolling]\ncolumn_width_ratio = 0.7\npreserve_window_sizes = false\nfocus_navigation_style = "anchored"\nalignment = "center"\n```',
     Gestures: '```toml\n[settings.gestures]\nenabled = true\nfingers = 3\n```',
     'Virtual workspaces': '```toml\n[virtual_workspaces]\ndefault_workspace_count = 3\nworkspace_names = ["Main", "Code", "Chat"]\ndefault_workspace = 0\n```',
     Keybindings: '```toml\n[keys]\n"Alt + Z" = "toggle_space_activated"\n"Alt + H" = { move_focus = "left" }\n"Alt + Shift + H" = { move_node = "left" }\n"Alt + 1" = { switch_to_workspace = 0 }\n"Alt + Shift + Space" = "toggle_window_floating"\n```\n\nSimple commands are quoted strings. Commands that need a direction, workspace, amount, or other option use an inline table. See [Keybindings](/guides/window-management/#customize-keyboard-shortcuts) for more commands.',
@@ -375,25 +379,25 @@ function markdownGroup(title, prefix, version) {
     'Modifier combinations': '```toml\n[modifier_combinations]\nmain = "Alt + Shift"\n\n[keys]\n"main + H" = { move_focus = "left" }\n```',
     'Commands and startup': 'To open Terminal when Rift starts:\n\n```toml\n[settings]\nrun_on_start = ["open -a Terminal"]\n```',
   };
-  const fragmentNote = ':::note[Examples are config fragments]\nEdit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).\n:::';
+  const fragmentNote = ':::note[Add this to your configuration]\nEdit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).\n:::';
   const warning = group.warning ? `:::caution[${group.warning.title}]\n${group.warning.body}\n:::` : '';
   const introExample = examples[title]
     ? examples[title].replace('```toml', `${exampleLabel}\n\n\`\`\`toml`)
     : '';
   const intro = [group.description, group.next, warning, fragmentNote, introExample].filter(Boolean).join('\n\n');
-  const appRuleIntro = title === 'App rules' ? 'This example uses the default workspace name `Development`. Replace it if you renamed that workspace:\n\n' + exampleLabel + '\n\n```toml\n[[virtual_workspaces.app_rules]]\napp_id = "com.apple.Terminal"\nworkspace = "Development"\n\n[[virtual_workspaces.app_rules]]\napp_id = "com.apple.Calculator"\nfloating = true\n```' : '';
-  const commandNotes = title === 'Commands and startup' ? 'For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](/ecosystem/integrations/) for a working subscription.' : '';
+  const appRuleIntro = title === 'App rules' ? 'Send Terminal to the second workspace and keep Calculator floating. Replace an empty `app_rules = []` before adding these entries. If you already have an inline list, [add the rules inside it](/guides/app-rules/#keep-calculator-floating).\n\n' + exampleLabel + '\n\n```toml\n[[virtual_workspaces.app_rules]]\napp_id = "com.apple.Terminal"\nworkspace = 1\n\n[[virtual_workspaces.app_rules]]\napp_id = "com.apple.Calculator"\nfloating = true\n```' : '';
+  const commandNotes = title === 'Commands and startup' ? 'For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, `binding_mode_changed`, `config_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](/ecosystem/integrations/) for a working subscription.' : '';
   const seeAlso = {
     General: ['[Quick start](/quick-start/)', '[Configuration guide](/configuration/)', '[Keybindings](/guides/window-management/#customize-keyboard-shortcuts)'],
     'Drag and drop': ['[Window management](/guides/window-management/)', '[Layout settings](/reference/configuration/layouts/)', '[Configuration guide](/configuration/)'],
     Layouts: ['[Compare layouts](/layouts/)', '[Adjust layouts](/guides/layouts/)', '[Scrolling settings](/reference/configuration/scrolling/)'],
     'Scrolling layout': ['[Scrolling layout guide](/layouts/scrolling/)', '[Layout settings](/reference/configuration/layouts/)', '[Gesture settings](/reference/configuration/gestures/)'],
     Gestures: ['[Gestures guide](/guides/window-management/#trackpad-gestures)', '[Virtual workspaces](/guides/workspaces/)'],
-    'User interface': ['[Configuration guide](/configuration/)', '[Window management](/guides/window-management/)'],
+    'User interface': ['[Find a window in Overview](/guides/overview/)', '[Save and restore a layout](/guides/saved-layouts/)'],
     'App rules': ['[App rules guide](/guides/app-rules/)', '[Virtual workspaces](/guides/workspaces/)'],
     'Virtual workspaces': ['[Virtual workspaces guide](/guides/workspaces/)', '[App rules](/reference/configuration/app-rules/)', '[Layout settings](/reference/configuration/layouts/)'],
-    Keybindings: ['[Keybindings guide](/guides/window-management/#customize-keyboard-shortcuts)', '[Binding modes](/reference/configuration/binding-modes/)', '[Modifier combinations](/reference/configuration/modifiers/)', '[Commands and startup](/reference/configuration/commands/)'],
-    'Binding modes': ['[Keybindings](/reference/configuration/keybindings/)', '[Modifier combinations](/reference/configuration/modifiers/)'],
+    Keybindings: ['[Bundled shortcuts](/guides/shortcuts/)', '[Keybindings guide](/guides/window-management/#customize-keyboard-shortcuts)', '[Binding modes](/reference/configuration/binding-modes/)', '[Modifier combinations](/reference/configuration/modifiers/)', '[Commands and startup](/reference/configuration/commands/)'],
+    'Binding modes': ['[Create a resize mode](/guides/shortcuts/#create-a-resize-mode)', '[Keybindings](/reference/configuration/keybindings/)', '[Modifier combinations](/reference/configuration/modifiers/)'],
     'Modifier combinations': ['[Keybindings guide](/guides/window-management/#customize-keyboard-shortcuts)', '[Keybinding reference](/reference/configuration/keybindings/)'],
     'Commands and startup': ['[Integrations](/ecosystem/integrations/)', '[Keybindings](/guides/window-management/#customize-keyboard-shortcuts)'],
   }[title] || [];
@@ -414,7 +418,7 @@ for (const [file, title, prefix] of groups) fs.writeFileSync(path.join(refDir, `
 const categories = [
   ['General', 'general', 'Animation, focus behavior, activation, hot reload'],
   ['Drag and drop', 'drag-drop', 'Modifier-assisted movement and tiled-window drops'],
-  ['Layouts', 'layouts', 'Mode, gaps, Traditional, BSP, Stack, Master-stack'],
+  ['Layouts', 'layouts', 'Default layout, Floating, splits, stacks, and gaps'],
   ['Scrolling', 'scrolling', 'Column widths, focus navigation, column gestures'],
   ['Gestures', 'gestures', 'Trackpad workspace navigation'],
   ['User interface', 'ui', 'Menu bar, stack indicators, Mission Control'],
@@ -433,11 +437,11 @@ editUrl: false
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Look up setting names, accepted values, and defaults. For your first file, use [Quick start](/quick-start/).
+Look up setting names, accepted values, and defaults. To get started, [create a configuration file](/configuration/#create-a-configuration-file).
 
 Source version: \`${version}\`. Newer settings may not exist in older releases.
 
-:::caution[Keybindings are different]
+:::caution[Keep your shortcuts]
 A custom config must contain \`[settings]\` and \`[keys]\`. Omitted settings use defaults, but \`[keys]\` replaces the bundled keymap. An empty table registers no keyboard shortcuts.
 :::
 

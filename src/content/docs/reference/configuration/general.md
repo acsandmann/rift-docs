@@ -1,6 +1,6 @@
 ---
 title: General
-description: "Animation, focus behavior, Space activation, and hot reload."
+description: "Control how Rift starts, moves focus, animates windows, and reloads your changes."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -12,10 +12,10 @@ GENERATED FILE. Do not edit directly.
 Generated from Rift v0.9.4-dirty.
 -->
 
-Animation, focus behavior, Space activation, and hot reload.
+Control how Rift starts, moves focus, animates windows, and reloads your changes.
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>

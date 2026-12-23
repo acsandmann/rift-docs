@@ -688,8 +688,18 @@
               "properties": {
                 "keys": {
                   "type": "object",
-                  "additionalProperties": {},
-                  "description": "Overview-only shortcuts. An omitted map uses the built-in bindings."
+                  "additionalProperties": {
+                    "type": "string",
+                    "enum": [
+                      "zoom_in",
+                      "zoom_out",
+                      "actual_size",
+                      "fit_workspace",
+                      "fit_all_workspaces"
+                    ]
+                  },
+                  "displayType": "shortcut names mapped to commands",
+                  "description": "Assign zoom and fit shortcuts that work only in Overview. Supplying this table replaces the built-in zoom and fit shortcuts. Leave it out to keep them."
                 },
                 "activate_on_hotkey_release": {
                   "type": "boolean",
@@ -708,7 +718,7 @@
                 },
                 "window_previews": {
                   "type": "boolean",
-                  "description": "Show window previews in Rift’s Mission Control overview.",
+                  "description": "Show window contents in Overview. Previews require Screen Recording permission. Turn this off to use Overview without previews.",
                   "default": true
                 },
                 "hide_toolbar": {
@@ -718,17 +728,17 @@
                 },
                 "enabled": {
                   "type": "boolean",
-                  "description": "Enable Rift’s Mission Control helper.",
+                  "description": "Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.",
                   "default": false
                 },
                 "fade_enabled": {
                   "type": "boolean",
-                  "description": "Fade managed windows during Mission Control transitions.",
+                  "description": "Fade labels and decorations in and out when you open or close Overview.",
                   "default": false
                 },
                 "fade_duration_ms": {
                   "type": "number",
-                  "description": "Fade duration in milliseconds.",
+                  "description": "Time in milliseconds for opening Overview and moving between views.",
                   "default": 180
                 }
               },
@@ -895,7 +905,7 @@
             "per_display",
             "global"
           ],
-          "description": "`per_display`: each display has its own workspaces, numbered from 1. Like macOS Spaces, each desktop on a display has its own set. `global`: workspaces are numbered across all displays. Each one stays on a single display and is never mirrored; selecting it focuses that display.",
+          "description": "Use `per_display` for separate lists on each macOS desktop. Use `global` to share one list across displays and focus the display that owns the selected workspace.",
           "default": "global"
         },
         "enabled": {
@@ -984,11 +994,11 @@
                     "type": "string"
                   }
                 ],
-                "description": "Destination workspace name or zero-based index. Omit it to use the active workspace. Use a name from `workspace_names`."
+                "description": "Use a name from `workspace_names` or a zero-based index. If you omit this field, another matching rule can supply the destination."
               },
               "floating": {
                 "type": "boolean",
-                "description": "Keep matching windows outside the tiled layout. A winning rule with this field omitted uses `false`; actions are not inherited from other rules."
+                "description": "Set `true` to float a window or `false` to tile it. Omit this field to let another matching rule supply it or leave the floating state unchanged."
               },
               "position": {
                 "type": "object",
@@ -1027,7 +1037,7 @@
                         "type": "string"
                       }
                     ],
-                    "description": "Resize width or compare the initial width. Use a positive number in either form."
+                    "description": "Resize width or compare the initial width. Use points, a percentage, or a comparison such as `\"<400\"`."
                   },
                   "h": {
                     "oneOf": [
@@ -1039,10 +1049,10 @@
                         "type": "string"
                       }
                     ],
-                    "description": "Resize height or compare the initial height. Use a positive number in either form."
+                    "description": "Resize height or compare the initial height. Use points, a percentage, or a comparison such as `\"<400\"`."
                   }
                 },
-                "description": "Width and height in logical points. Numbers resize once. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified."
+                "description": "Set width or height once with a number above `1` in points or a percentage such as `\"50%\"`. Numbers greater than `0` and at most `1` are fractions of the display dimension. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified."
               },
               "focus": {
                 "type": "boolean",
@@ -1088,7 +1098,7 @@
               }
             }
           },
-          "description": "One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined with AND; the most specific matching rule wins.",
+          "description": "Every condition in a rule must match. Rules can contribute different actions to the same window. More specific rules take priority for placement.",
           "default": []
         },
         "workspace_rules": {

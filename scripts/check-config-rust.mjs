@@ -13,13 +13,17 @@ try {
     cwd: riftRoot, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'inherit'],
   });
   const artifacts = output.trim().split('\n').filter(Boolean).map((line) => JSON.parse(line));
-  const library = artifacts.findLast((item) => item.reason === 'compiler-artifact' && item.target.name === 'rift_wm')
-    ?.filenames.find((file) => file.endsWith('.rlib'));
-  if (!library) throw new Error('Cargo did not produce the Rift library');
+  const libraries = artifacts.findLast((item) => item.reason === 'compiler-artifact' && item.target.name === 'rift_wm')
+    ?.filenames.filter((file) => /\.(rlib|rmeta)$/.test(file));
+  if (!libraries?.some((file) => file.endsWith('.rlib'))) throw new Error('Cargo did not produce the Rift library');
+  // Cargo can put each crate in a separate directory and split metadata from the rlib.
+  const directories = new Set(artifacts.flatMap((item) =>
+    (item.filenames ?? []).map((file) => path.dirname(file))));
   const binary = path.join(temporary, 'validate');
   execFileSync('rustc', [
     '--edition=2024', path.join(docsRoot, 'scripts/check-config-rust.rs'),
-    '--extern', `rift_wm=${library}`, '-L', `dependency=${path.join(path.dirname(library), 'deps')}`,
+    ...libraries.flatMap((file) => ['--extern', `rift_wm=${file}`]),
+    ...Array.from(directories).flatMap((dir) => ['-L', `dependency=${dir}`]),
     '-L', 'framework=/System/Library/PrivateFrameworks', '-o', binary,
   ], { stdio: 'inherit' });
   const files = fs.readdirSync(path.join(docsRoot, 'src/content/docs'), { recursive: true })

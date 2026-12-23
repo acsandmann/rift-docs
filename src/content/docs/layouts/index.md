@@ -1,22 +1,23 @@
 ---
 title: Layouts
-description: See how Rift arranges windows and choose a starting point.
+description: Choose how windows share a workspace and try a layout without editing your file.
 ---
 
-A layout determines how Rift arranges tiled windows. Choose a default for all workspaces, or give individual workspaces their own layouts.
+Choose a layout for the way you work. You can keep an editor and Terminal side by side on one workspace and browse full-width documents on another.
 
 ## Choose a layout
 
-| Layout | Arrangement | Useful when… |
+| What you want to do | Layout | Name in Terminal and TOML |
 | --- | --- | --- |
-| [Traditional](/layouts/traditional/) | A flexible tree of horizontal and vertical splits | you want the most control over individual relationships |
-| [BSP](/layouts/bsp/) | Repeated two-way rectangular splits | you want two-way splits without a fixed main window |
-| [Master-stack](/layouts/master-stack/) | One main area plus a supporting stack | one app is usually more important than the others |
-| [Stack](/layouts/stack/) | Overlapping windows offset along one axis | you want every window large while keeping the rest of the group visible |
-| [Scrolling](/layouts/scrolling/) | A horizontal strip of columns, including columns beyond the display | you keep many windows open but want each active column to stay readable |
+| Arrange windows in rows, columns, and groups | [Traditional](/layouts/traditional/) | `traditional` |
+| Split one region at a time while leaving the others in place | [BSP](/layouts/bsp/) | `bsp` |
+| Keep one main window beside smaller windows | [Master-stack](/layouts/master-stack/) | `master_stack` |
+| Bring one overlapping window at a time to the front | [Stack](/layouts/stack/) | `stack` |
+| Move through wide columns that extend beyond the display | [Scrolling](/layouts/scrolling/) | `scrolling` |
+| Place and resize every window yourself | [Floating](/layouts/floating/) | `floating` |
 
-## Getting started
+## Try a layout
 
-Traditional is the default and a good place to start. Try Master-stack if one window needs a larger area, or Scrolling if you want to keep many windows open at a readable size.
+Open three windows on a Space with tiling enabled. In Terminal, run `rift-cli execute workspace set-layout scrolling`. Press **Option–H** or **Option–L** with the bundled shortcuts to move between columns.
 
-The [layout guide](/guides/layouts/) shows how to set a default, add gaps, and assign a layout to a workspace.
+To switch back to the bundled layout, run `rift-cli execute workspace set-layout traditional`. Once you’ve chosen a layout, [set it as the default or assign it to a workspace](/guides/layouts/).

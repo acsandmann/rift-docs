@@ -3,23 +3,59 @@ title: Configuration
 description: Configure Rift in Settings or edit its TOML file.
 ---
 
-You can configure Rift in its Settings window or edit a TOML file. Settings is a good place to start if you prefer a graphical interface.
+Use Settings to change a shortcut or try a new layout. Use the configuration file when you want to review several changes together or share your setup across Macs.
 
 ## Open Settings
 
-With Rift running, click the Rift icon in the menu bar and choose **Settings…**. You can also open the window from Terminal:
+Choose **Settings…** from the Rift menu in the menu bar. If you don’t see the icon, run this command in Terminal while Rift is running.
 
 ```sh
 rift --settings
 ```
 
-Use Settings to adjust options such as layouts, workspaces, shortcuts, and app rules. Rift must be running for the window to connect to it.
+Choose **Keyboard** to record a shortcut, **Mouse & Trackpad** to change how you move windows, or **Rules** to choose where apps open. Use the search field to find a setting by name.
 
-## Edit the config file
+## Create a configuration file
 
-Rift reads its configuration from `~/.config/rift/config.toml`. The file is plain text in TOML format, with settings grouped under headers such as `[settings]`.
+Rift uses `~/.config/rift/config.toml` unless you start it with `--config`. If the file already exists, [edit the matching sections](#add-examples-to-an-existing-file) and keep your other settings.
 
-A custom file must contain `[settings]` and `[keys]`. Omitted settings use their defaults. The `[keys]` table replaces the bundled keymap rather than extending it, so an empty table leaves Rift without keyboard shortcuts.
+To start with all the shortcuts that come with your version of Rift, run this command **only if you don’t have a file yet**. It writes the running configuration to disk.
+
+```sh
+rift-cli execute config save
+```
+
+Or create the folder with `mkdir -p ~/.config/rift` and save this complete example as `config.toml` inside it. It gives windows a little breathing room and includes a small set of shortcuts.
+
+:::caution[Keep the shortcuts you use]
+Your `[keys]` table replaces the bundled keymap. This example includes activation, focus, movement, and floating. Add any other shortcuts you want to keep.
+:::
+
+```toml
+[settings]
+hot_reload = true
+
+[settings.layout]
+mode = "traditional"
+
+[settings.layout.gaps.inner]
+horizontal = 8.0
+vertical = 8.0
+
+[keys]
+"Alt + Z" = "toggle_space_activated"
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
+"Alt + Shift + Space" = "toggle_window_floating"
+```
+
+Run `rift-cli execute config reload`. With two windows tiled, look for a gap between them. Change both gap values to `16.0` and save again. With hot reload on, the gap should widen automatically.
 
 ## Where settings belong
 
@@ -36,26 +72,19 @@ For field names, accepted values, and defaults, see the [configuration reference
 
 ## Add examples to an existing file
 
-A TOML header applies to every setting below it until the next header. For example, `mode` belongs under `[settings.layout]`; it is not a top-level setting.
+A TOML header applies to every setting below it until the next header. For example, put the default layout’s `mode` under `[settings.layout]`.
 
 If an example uses a table you already have, edit that table instead of pasting a second copy of its header. Repeating `[settings.layout]` is a TOML error. Headers with double brackets, such as `[[virtual_workspaces.app_rules]]`, are different: each one adds an entry to a list.
 
 `[settings.layout]` also creates its parent `[settings]` table, so files using it do not need a separate empty `[settings]` header. Leave out optional fields you do not need; TOML does not support `null`.
 
-## Start from a working file
+If you see `app_rules = []` or `workspace_rules = []`, replace the empty list before adding entries with double brackets. If the list already contains rules, add your rule inside the list or convert all its entries to double brackets. Mixing the two forms for the same list causes a TOML error.
 
-Use the complete [Quick start config](/quick-start/) for a small keymap, or copy the [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) to retain all starter shortcuts.
+## Understand the defaults
 
-## Defaults worth knowing
+Without a file, Rift loads its [bundled configuration](https://github.com/acsandmann/rift/blob/main/rift.default.toml). A custom file needs `[settings]` and `[keys]`. Rift fills in missing settings using the defaults in the reference. These can differ from the values in the bundled file.
 
-- The default layout is `traditional`.
-- With the default settings, new Spaces start inactive. The bundled config uses `Alt + Z` for activation; a custom config uses whichever key you bind to `toggle_space_activated`.
-- Hot reload is enabled, so a valid saved file normally applies without a restart.
-- Four virtual workspaces are created when `default_workspace_count` is omitted. Workspace names can be set explicitly.
-- Workspaces use a shared global list across displays by default. You can choose separate lists in [Workspaces and displays](/guides/workspaces/#choose-a-workspace-mode).
-- Gestures, menu bar workspace indicators, and the workspace Overview are disabled by default. Tabs beside stacked windows are enabled.
-
-An omitted table can have different defaults from an explicitly supplied table. For example, omitting `[settings.gestures]` gives `skip_empty = true`, while including that table without `skip_empty` gives `false`. The reference calls out these exceptions.
+For example, the bundled file sets `mode = "per_display"` under `[virtual_workspaces]`. Leaving out the whole table also gives you separate lists. Adding the table without `mode` switches to `"global"`, even if you only added an app rule. [Choose a workspace mode](/guides/workspaces/#choose-a-workspace-mode) before moving your setup to a second display.
 
 ## Change settings from the CLI
 
@@ -68,7 +97,7 @@ rift-cli execute config save
 
 `save` writes to the active config path, including a path selected with `--config`. It preserves unrelated comments, formatting, table order, and source keybindings such as `comb1 + H`. New files start from the bundled config template. Writes replace the file atomically, so hot reload does not read a partially written config.
 
-`rift-cli execute config get` shows the normalized runtime config. Modifier aliases and key names may be expanded there; the displayed JSON is not a replacement for your source TOML.
+`rift-cli execute config get` shows the normalized runtime config. Modifier aliases and key names may be expanded there. Keep editing the original TOML file.
 
 ## Reload and troubleshoot
 

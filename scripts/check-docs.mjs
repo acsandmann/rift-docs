@@ -118,11 +118,14 @@ if (!/href="\/reference\/configuration\/[a-z-]+\/#setting-/.test(generatedRefere
 const cliReference = filesUnder(path.join(contentRoot, 'reference/cli'), '.md')
   .map((file) => fs.readFileSync(file, 'utf8'))
   .join('\n');
+if (/<dd>\s*<\/dd>|\$\{/.test(cliReference)) errors.push('CLI reference contains an empty definition or unexpanded template');
+if (cliReference.includes('<code>rift-cli service ')) errors.push('Service examples must use the rift binary');
 if (/CLI guide|guides\/cli/i.test(cliReference)) {
   errors.push('Generated CLI reference links to the removed CLI guide');
 }
 for (const required of [
   '<!-- GENERATED FILE. Do not edit directly. -->',
+  'rift service install',
   'rift-cli query windows',
   'rift-cli execute window focus',
   'rift-cli execute config reload',
@@ -143,6 +146,7 @@ const requiredKeymapWarnings = [
 ];
 for (const relative of requiredKeymapWarnings) {
   const source = fs.readFileSync(path.join(root, relative), 'utf8');
+  if (relative.endsWith('/quick-start.md') && !source.includes('[keys]')) continue;
   if (!source.includes('[keys]') || !/replaces? (?:the )?bundled keymap|not merged|does not merge/i.test(source)) {
     errors.push(`${relative} must explain that a custom [keys] table replaces the bundled keymap`);
   }

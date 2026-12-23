@@ -1,6 +1,6 @@
 ---
 title: "Window commands"
-description: "Window management commands"
+description: "Focus, resize, or close a window"
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Window management commands. All commands act on the running Rift instance.
+Focus, resize, or close a window. To move focus to the window on the left, run `rift-cli execute window focus left`.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -66,7 +66,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `toggle-float`
 
-<p>Toggle window floating state.</p>
+<p>Float the focused window or return it to the tiled layout.</p>
 <pre class="apple-declaration"><code>rift-cli execute window toggle-float</code></pre>
 
 </section>
@@ -84,7 +84,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `toggle-fullscreen-within-gaps`
 
-<p>Toggle fullscreen within configured outer gaps (respects outer gaps / fills tiling area).</p>
+<p>Fill the available area inside the outer gaps. Run again to restore the window.</p>
 <pre class="apple-declaration"><code>rift-cli execute window toggle-fullscreen-within-gaps</code></pre>
 
 </section>
@@ -119,11 +119,11 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `resize-by`
 
-<p>Resize the selected window by a fractional amount. Pass a signed floating value: positive to grow, negative to shrink. The value is a fraction of the current size (e.g. <code>0.05</code> = 5%).</p>
+<p>Use a positive fraction to grow the selection or a negative fraction to shrink it.</p>
 <pre class="apple-declaration"><code>rift-cli execute window resize-by --amount &lt;AMOUNT&gt;</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--amount &lt;AMOUNT&gt;</code></dt><dd></dd></div>
+<div><dt><code>--amount &lt;AMOUNT&gt;</code></dt><dd><p>Change as a fraction of the current size. Use <code>0.05</code> to grow by 5%.</p></dd></div>
 </dl>
 
 </section>
@@ -132,11 +132,11 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `close`
 
-<p>Close a window as if Command-W was pressed.</p>
+<p>Close a window as you would with Command–W.</p>
 <pre class="apple-declaration"><code>rift-cli execute window close [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--window-id &lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Optional window server ID; defaults to the focused window [aliases: --window-server-id].</p></dd></div>
+<div><dt><code>--window-id &lt;<a href="/reference/cli/#value-window-server-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Optional window server ID; defaults to the focused window [aliases: --window-server-id].</p></dd></div>
 </dl>
 
 </section>

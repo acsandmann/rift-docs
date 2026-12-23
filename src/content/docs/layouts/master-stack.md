@@ -7,9 +7,13 @@ Master-stack divides the tiled area into two parts. With multiple windows and th
 
 For example, keep an editor in the main area and terminals beside it. If you do not need a fixed main area, try [BSP](/layouts/bsp/).
 
+## Try it on this workspace
+
+Run `rift-cli execute workspace set-layout master_stack` in Terminal. Open three windows. With the bundled settings, the newest window takes the main area. To keep an editor there while you open more windows, use the configuration below and open the editor first.
+
 ## Set it up
 
-Merge this fragment into your existing config:
+To use this layout by default, edit the matching sections in your [configuration file](/configuration/).
 
 ```toml
 [settings.layout]
@@ -22,7 +26,7 @@ master_side = "left"
 new_window_placement = "stack"
 ```
 
-With this configuration, new windows go into the supporting area once the main area is full. The default is different: new windows enter the main area.
+To bring a supporting window into the main area, focus it and use the `promote_to_master` command in a [shortcut](/guides/window-management/#customize-keyboard-shortcuts).
 
 ## Choose where new windows go
 

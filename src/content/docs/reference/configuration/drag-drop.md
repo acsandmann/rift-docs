@@ -1,6 +1,6 @@
 ---
 title: Drag and drop
-description: "Configure modifier-assisted window movement and tiled-window drop behavior."
+description: "Choose a modifier key and decide what happens when you drop a window on another tile."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -12,12 +12,12 @@ GENERATED FILE. Do not edit directly.
 Generated from Rift v0.9.4-dirty.
 -->
 
-Configure modifier-assisted window movement and tiled-window drop behavior.
+Choose a modifier key and decide what happens when you drop a window on another tile.
 
 Native title-bar dragging and modifier-assisted dragging use the same tiled-window drop targets.
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>

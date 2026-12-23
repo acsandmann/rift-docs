@@ -1,6 +1,6 @@
 ---
 title: "Layout commands"
-description: "Layout commands"
+description: "Arrange the selected window or group"
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Layout commands. All commands act on the running Rift instance.
+Arrange the selected window or group. In Traditional and BSP, use `rift-cli execute layout balance` to even out the splits.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -17,7 +17,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `ascend`
 
-<p>Move selection up the tree.</p>
+<p>Select the group that contains the current selection.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout ascend</code></pre>
 
 </section>
@@ -26,7 +26,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `descend`
 
-<p>Move selection down the tree.</p>
+<p>Select a child of the current group.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout descend</code></pre>
 
 </section>
@@ -39,7 +39,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli execute layout move-node &lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd><p>One of <code>left</code>, <code>right</code>, <code>up</code>, or <code>down</code>, relative to the current window, selection, display, or macOS Space.</p></dd></div>
 </dl>
 
 </section>
@@ -48,11 +48,11 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `join-window`
 
-<p>Join the selected window with neighbor in a direction.</p>
+<p>Group the selected window with its neighbor in the chosen direction.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout join-window &lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd><p>One of <code>left</code>, <code>right</code>, <code>up</code>, or <code>down</code>, relative to the current window, selection, display, or macOS Space.</p></dd></div>
 </dl>
 
 </section>
@@ -65,7 +65,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli execute layout consume-or-expel-window &lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></dt><dd><p>One of <code>left</code>, <code>right</code>, <code>up</code>, or <code>down</code>, relative to the current window, selection, display, or macOS Space.</p></dd></div>
 </dl>
 
 </section>
@@ -83,7 +83,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `toggle-orientation`
 
-<p>Global orientation toggle that works consistently across layout modes (and between splits/stacks).</p>
+<p>Switch between horizontal and vertical arrangements.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout toggle-orientation</code></pre>
 
 </section>
@@ -110,7 +110,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `toggle-focus-float`
 
-<p>Toggle floating on the focused selection (tree focus).</p>
+<p>Switch focus between tiled and floating windows.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout toggle-focus-float</code></pre>
 
 </section>
@@ -119,11 +119,11 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `adjust-master-ratio`
 
-<p>Adjust master ratio by a delta (master/stack layout only).</p>
+<p>Change how much space the main area occupies in Master-stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout adjust-master-ratio &lt;DELTA&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;DELTA&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;DELTA&gt;</code></dt><dd><p>Change in the main area’s share. Use <code>0.05</code> to add five percentage points.</p></dd></div>
 </dl>
 
 </section>
@@ -132,11 +132,11 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `adjust-master-count`
 
-<p>Adjust master count by a delta (master/stack layout only).</p>
+<p>Change how many windows share the main area in Master-stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout adjust-master-count &lt;DELTA&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;DELTA&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;DELTA&gt;</code></dt><dd><p>Number of windows to add to or remove from the main area.</p></dd></div>
 </dl>
 
 </section>
@@ -185,8 +185,8 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli execute layout swap-windows &lt;A&gt; &lt;B&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;A&gt;</code></dt><dd></dd></div>
-<div><dt><code>&lt;B&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;A&gt;</code></dt><dd><p>First window ID from <code>rift-cli query windows</code>.</p></dd></div>
+<div><dt><code>&lt;B&gt;</code></dt><dd><p>Second window ID from <code>rift-cli query windows</code>.</p></dd></div>
 </dl>
 
 </section>
@@ -199,7 +199,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli execute layout scroll-strip &lt;DELTA&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;DELTA&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;DELTA&gt;</code></dt><dd><p>Amount to scroll as a fraction of the strip viewport.</p></dd></div>
 </dl>
 
 </section>
@@ -221,7 +221,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli execute layout switch-preset-column-width [OPTIONS]</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
-<div><dt><code>--backwards</code></dt><dd></dd></div>
+<div><dt><code>--backwards</code></dt><dd><p>Step through the choices in reverse order.</p></dd></div>
 </dl>
 
 </section>

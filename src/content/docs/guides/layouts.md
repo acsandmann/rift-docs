@@ -3,13 +3,23 @@ title: Adjust layouts
 description: Set a default layout, add gaps, and choose layouts by workspace.
 ---
 
-Rift can use one layout everywhere or a different layout for each workspace. You can change layouts in Rift’s Settings window, or edit the config as shown below. See [Configuration](/configuration/#open-settings) to open Settings, and the [layout overview](/layouts/) to compare layouts.
+Try a layout on one workspace before you use it everywhere. Open three windows on an active Space so you can see how Rift divides the screen.
 
-Add the examples below to your config. If a table already exists, add the fields to it rather than repeating its header.
+## Try a layout now
+
+Run `rift-cli query workspace-layout` to check the current layout. Then try Master-stack on the active workspace.
+
+```sh
+rift-cli execute workspace set-layout master_stack
+```
+
+One window takes the main area and the other two share the space beside it. To return to Traditional, run `rift-cli execute workspace set-layout traditional`. You can substitute any [layout name](/layouts/).
 
 ## Set the default layout
 
-To use Master-stack by default, add:
+In [Rift Settings](/configuration/#open-settings), choose **Layouts** and change **Default layout**. This sets the layout for new workspaces without a layout rule.
+
+To make the same choice in your file, update the existing `[settings.layout]` table. For this and the following examples, add only the fields you need and keep each table header once.
 
 ```toml
 [settings.layout]
@@ -24,7 +34,7 @@ rift-cli execute config reload
 
 ## Add space between windows
 
-Outer gaps separate windows from display edges. Inner gaps separate neighboring windows. Values use macOS logical pixels, so they follow the display’s scaling rather than its physical pixel count:
+Outer gaps separate windows from display edges. Inner gaps separate neighboring windows. Start with eight points on each side. To keep more room for windows, reduce the outer gaps first.
 
 ```toml
 [settings.layout.gaps.outer]
@@ -40,7 +50,7 @@ vertical = 8.0
 
 ## Set a layout per workspace
 
-For example, use Traditional for `Code` and Scrolling for `Reading`:
+In **Settings > Workspaces**, open a workspace and choose its layout. In your file, edit `workspace_rules`. This example uses Traditional for Code and Scrolling for Reading. Keep your existing workspace names and count if you already have them.
 
 ```toml
 [virtual_workspaces]
@@ -53,6 +63,10 @@ workspace_rules = [
 ```
 
 Use a workspace name or a zero-based index. A workspace without a matching rule uses the default layout.
+
+## Return to an arrangement
+
+A layout choice tells Rift how to arrange new windows. To keep a particular arrangement of open windows, choose **Saved Layouts > Save Layout As…** in the Rift menu. See [Save and restore a layout](/guides/saved-layouts/) to bring it back later.
 
 ## Make the layout comfortable
 

@@ -1,6 +1,6 @@
 ---
 title: "macOS Space commands"
-description: "macOS space commands (Mission Control spaces, not virtual workspaces)"
+description: "Control macOS desktops"
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-macOS space commands (Mission Control spaces, not virtual workspaces). All commands act on the running Rift instance.
+Control macOS desktops. Run `rift-cli execute space toggle-activated` to turn tiling on or off for the current Space. For Rift workspaces, use [workspace commands](/reference/cli/execute/workspace/).
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -17,7 +17,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `toggle-activated`
 
-<p>Toggle whether rift manages the current macOS space.</p>
+<p>Turn window management on or off for the current macOS Space.</p>
 <pre class="apple-declaration"><code>rift-cli execute space toggle-activated</code></pre>
 
 </section>
@@ -26,7 +26,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `switch`
 
-<p>Switch to an adjacent macOS space (Mission Control spaces, not virtual workspaces).</p>
+<p>Switch to an adjacent macOS desktop.</p>
 <pre class="apple-declaration"><code>rift-cli execute space switch &lt;<a href="/reference/cli/#value-direction">DIRECTION</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">

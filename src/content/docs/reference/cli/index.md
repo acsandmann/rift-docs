@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Use `rift-cli` to inspect Rift, control windows and workspaces, change runtime settings, and subscribe to events. Every command, description, argument, and option in this reference comes directly from the checked-out CLI.
+With Rift running, open Terminal and enter `rift-cli query displays`. If you see a list of displays, you can run the examples below. If the command fails, [check the service](/guides/troubleshooting/).
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -42,7 +42,7 @@ rift-cli execute workspace next
 rift-cli execute config reload
 ```
 
-Queries print JSON; set `RIFT_CLI_PRETTY=1` for readable output. Commands under `execute` act on the running Rift instance. Virtual workspace indexes are zero-based, so `0` means the first workspace.
+Queries print JSON. Set `RIFT_CLI_PRETTY=1` for readable output. Commands under `execute` act on the running Rift instance. Virtual workspace indexes are zero-based, so `0` means the first workspace.
 
 ## Reading command values
 
@@ -59,9 +59,9 @@ These placeholders have a fixed set of accepted values.
 <dl class="apple-parameters">
 <div id="value-direction"><dt><code>&lt;DIRECTION&gt;</code></dt><dd>One of <code>left</code>, <code>right</code>, <code>up</code>, or <code>down</code>, relative to the current window, selection, display, or macOS Space.</dd></div>
 <div id="value-orientation"><dt><code>&lt;ORIENTATION&gt;</code></dt><dd>The resize axis: <code>horizontal</code>, <code>vertical</code>, or <code>smart</code>. Smart chooses the nearest applicable split.</dd></div>
-<div id="value-mode"><dt><code>&lt;MODE&gt;</code></dt><dd>A layout mode: <code>traditional</code>, <code>bsp</code>, <code>stack</code>, <code>master_stack</code>, or <code>scrolling</code>.</dd></div>
-<div id="value-event"><dt><code>&lt;EVENT&gt;</code></dt><dd>One of <code>workspace_changed</code>, <code>windows_changed</code>, <code>window_title_changed</code>, <code>focused_window_changed</code>, <code>stacks_changed</code>, or <code>*</code> for every event.</dd></div>
-<div id="value-scope"><dt><code>&lt;SCOPE&gt;</code></dt><dd>The restore scope: <code>workspace</code> for one workspace or <code>space</code> for all saved workspaces in the current macOS Space.</dd></div>
+<div id="value-mode"><dt><code>&lt;MODE&gt;</code></dt><dd>A layout mode: <code>traditional</code>, <code>bsp</code>, <code>stack</code>, <code>master_stack</code>, <code>scrolling</code>, or <code>floating</code>.</dd></div>
+<div id="value-event"><dt><code>&lt;EVENT&gt;</code></dt><dd>One of <code>workspace_changed</code>, <code>windows_changed</code>, <code>window_title_changed</code>, <code>focused_window_changed</code>, <code>stacks_changed</code>, <code>layout_changed</code>, <code>selection_changed</code>, <code>binding_mode_changed</code>, <code>config_changed</code>, or <code>*</code> for every event.</dd></div>
+<div id="value-scope"><dt><code>&lt;SCOPE&gt;</code></dt><dd>The restore scope: <code>workspace</code> for one workspace, <code>space</code> for the current macOS Space, or <code>displays</code> for the current Space on every display.</dd></div>
 </dl>
 
 ## Identifiers

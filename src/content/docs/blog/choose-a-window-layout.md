@@ -16,7 +16,7 @@ The best window layout depends on how many things you need to see and how often 
 - **Stack** overlaps windows and brings the focused one forward. Try it when screen space matters more than seeing every window at once.
 - **Scrolling** arranges windows in columns that come into view as focus changes. Try it when you have more windows than comfortably fit at once.
 
-Each layout has its own controls and settings; see the [layout overview](/layouts/) for diagrams and individual pages.
+If you want to place every window yourself, choose [Floating](/layouts/floating/). The [layout overview](/layouts/) shows how to try each option on your current workspace.
 
 ## Experiment with real windows
 

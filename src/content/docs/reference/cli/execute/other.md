@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-These commands work with Rift’s complete runtime or saved layout state rather than one command group.
+Switch keyboard modes, save or restore an arrangement, and inspect Rift. To leave a custom keyboard mode, run `rift-cli execute binding-mode default`.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -18,10 +18,10 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 ## `binding-mode`
 
 <p>Switch to a configured binding mode (use default to reset).</p>
-<pre class="apple-declaration"><code>rift-cli execute binding-mode &lt;<a href="/reference/cli/#value-mode">MODE</a>&gt;</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute binding-mode &lt;MODE&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-mode">MODE</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;MODE&gt;</code></dt><dd><p>A configured keyboard mode name or <code>default</code> to restore the main shortcuts.</p></dd></div>
 </dl>
 
 </section>
@@ -109,6 +109,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 ## See also
 
 <ul class="apple-topics">
+<li><a href="/guides/saved-layouts/">Save and restore a layout</a></li>
 <li><a href="/reference/cli/execute/">Execute overview</a></li>
 <li><a href="/reference/cli/execute/config/">Configuration commands</a></li>
 </ul>

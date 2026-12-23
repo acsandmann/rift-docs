@@ -20,8 +20,8 @@ Create named keymaps for workflows such as resizing windows.
 TOML table headers set the scope for following entries. After `[binding_modes.resize]`, later key/value entries belong to that mode. Finish all `[keys]` entries before the first `[binding_modes.*]` table.
 :::
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>
@@ -41,6 +41,7 @@ Mode names can be any TOML key. The default mode is reserved and is defined by `
 ## See also
 
 <ul class="apple-topics">
+<li><a href="/guides/shortcuts/#create-a-resize-mode">Create a resize mode</a></li>
 <li><a href="/reference/configuration/keybindings/">Keybindings</a></li>
 <li><a href="/reference/configuration/modifiers/">Modifier combinations</a></li>
 </ul>

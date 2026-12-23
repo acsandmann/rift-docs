@@ -7,9 +7,13 @@ BSP divides the screen into two regions, then divides those regions again as you
 
 It works well when several windows should share the screen. They will not necessarily be the same size: their place in the split tree and any resizing both matter. BSP stands for binary space partitioning.
 
+## Try it on this workspace
+
+Run `rift-cli execute workspace set-layout bsp` in Terminal. Open two windows, click one of them, then open a third. With the usual insertion setting, the selected region splits again. Click a different region before you open the next window to choose where the split goes.
+
 ## Set it up
 
-Merge this fragment into your existing config:
+To use this layout by default, edit the matching sections in your [configuration file](/configuration/).
 
 ```toml
 [settings.layout]

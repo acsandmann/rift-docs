@@ -51,14 +51,16 @@ export default defineConfig({
       { icon: 'heart', label: 'Sponsor Rift', href: 'https://github.com/sponsors/acsandmann' },
     ],
     sidebar: [
-      { label: 'Start here', items: ['index', 'quick-start', 'installation', 'configuration', 'changelog'] },
+      { label: 'Start here', items: ['index', 'quick-start', 'guides/shortcuts', 'installation', 'configuration', 'changelog'] },
       {
         label: 'Guides',
         collapsed: true,
         items: [
-          { label: 'Adjust layouts', slug: 'guides/layouts' },
           { label: 'Windows and controls', slug: 'guides/window-management' },
+          { label: 'Adjust layouts', slug: 'guides/layouts' },
           { label: 'Workspaces and displays', slug: 'guides/workspaces' },
+          { label: 'Find a window in Overview', slug: 'guides/overview' },
+          { label: 'Save and restore a layout', slug: 'guides/saved-layouts' },
           { label: 'App rules', slug: 'guides/app-rules' },
           { label: 'Troubleshooting', slug: 'guides/troubleshooting' },
         ],
@@ -73,6 +75,7 @@ export default defineConfig({
           { label: 'Master-stack', slug: 'layouts/master-stack' },
           { label: 'Stack', slug: 'layouts/stack' },
           { label: 'Scrolling', slug: 'layouts/scrolling' },
+          { label: 'Floating', slug: 'layouts/floating' },
         ],
       },
       {
@@ -95,6 +98,8 @@ export default defineConfig({
           { label: 'Gesture settings', slug: 'reference/configuration/gestures' },
           { label: 'UI settings', slug: 'reference/configuration/ui' },
           { label: 'Virtual workspaces', slug: 'reference/configuration/virtual-workspaces' },
+          { label: 'Find a window in Overview', slug: 'guides/overview' },
+          { label: 'Save and restore a layout', slug: 'guides/saved-layouts' },
           { label: 'App rules', slug: 'reference/configuration/app-rules' },
           { label: 'Keybindings', slug: 'reference/configuration/keybindings' },
           { label: 'Binding modes', slug: 'reference/configuration/binding-modes' },

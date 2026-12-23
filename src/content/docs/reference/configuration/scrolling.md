@@ -1,6 +1,6 @@
 ---
 title: Scrolling layout
-description: "Settings for the scrolling-column layout and its optional trackpad gestures."
+description: "Choose a column width, follow the focused window, and swipe between columns."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -12,12 +12,12 @@ GENERATED FILE. Do not edit directly.
 Generated from Rift v0.9.4-dirty.
 -->
 
-Settings for the scrolling-column layout and its optional trackpad gestures.
+Choose a column width, follow the focused window, and swipe between columns.
 
 See [Scrolling](/layouts/scrolling/) for column navigation and multiple-display limitations.
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>
@@ -28,6 +28,8 @@ mode = "scrolling"
 
 [settings.layout.scrolling]
 column_width_ratio = 0.7
+preserve_window_sizes = false
+focus_navigation_style = "anchored"
 alignment = "center"
 ```
 

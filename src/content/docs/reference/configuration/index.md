@@ -6,11 +6,11 @@ editUrl: false
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Look up setting names, accepted values, and defaults. For your first file, use [Quick start](/quick-start/).
+Look up setting names, accepted values, and defaults. To get started, [create a configuration file](/configuration/#create-a-configuration-file).
 
 Source version: `v0.9.4-dirty`. Newer settings may not exist in older releases.
 
-:::caution[Keybindings are different]
+:::caution[Keep your shortcuts]
 A custom config must contain `[settings]` and `[keys]`. Omitted settings use defaults, but `[keys]` replaces the bundled keymap. An empty table registers no keyboard shortcuts.
 :::
 
@@ -19,7 +19,7 @@ A custom config must contain `[settings]` and `[keys]`. Omitted settings use def
 <ul class="apple-topics">
 <li><a href="/reference/configuration/general/">General</a><p>Animation, focus behavior, activation, hot reload</p></li>
 <li><a href="/reference/configuration/drag-drop/">Drag and drop</a><p>Modifier-assisted movement and tiled-window drops</p></li>
-<li><a href="/reference/configuration/layouts/">Layouts</a><p>Mode, gaps, Traditional, BSP, Stack, Master-stack</p></li>
+<li><a href="/reference/configuration/layouts/">Layouts</a><p>Default layout, Floating, splits, stacks, and gaps</p></li>
 <li><a href="/reference/configuration/scrolling/">Scrolling</a><p>Column widths, focus navigation, column gestures</p></li>
 <li><a href="/reference/configuration/gestures/">Gestures</a><p>Trackpad workspace navigation</p></li>
 <li><a href="/reference/configuration/ui/">User interface</a><p>Menu bar, stack indicators, Mission Control</p></li>

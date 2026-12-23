@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Queries read state without changing it. Set `RIFT_CLI_PRETTY=1` to format returned JSON for reading.
+Run `RIFT_CLI_PRETTY=1 rift-cli query windows` to list windows in readable JSON. Use the IDs in the result to inspect a specific window.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -58,7 +58,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli query window &lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-window-id">WINDOW_ID</a>&gt;</code></dt><dd><p>Use the window ID from <code>rift-cli query windows</code>.</p></dd></div>
 </dl>
 
 </section>
@@ -97,7 +97,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <dl class="apple-parameters">
 <div><dt><code>--space-id &lt;<a href="/reference/cli/#value-space-id">SPACE_ID</a>&gt;</code></dt><dd><p>macOS space ID; defaults to the active display space.</p></dd></div>
 <div><dt><code>--display &lt;<a href="/reference/cli/#value-uuid">UUID</a>&gt;</code></dt><dd><p>Display UUID; uses the display's current macOS space.</p></dd></div>
-<div><dt><code>--workspace-id &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>--workspace-id &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>A zero-based Rift virtual-workspace index. <code>0</code> identifies the first workspace.</p></dd></div>
 </dl>
 
 </section>
@@ -123,6 +123,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 ## See also
 
 <ul class="apple-topics">
+<li><a href="/ecosystem/integrations/#focus-a-particular-window">Focus a particular window</a></li>
 <li><a href="/reference/cli/execute/">Execute commands</a></li>
 <li><a href="/reference/cli/subscribe/">Subscriptions</a></li>
 </ul>

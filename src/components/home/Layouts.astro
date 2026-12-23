@@ -246,7 +246,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     {layouts.map(([id, name, , copy], i) => (
       <div class="description" hidden={i !== 0}>
         {copy}
-        <a data-cta={`layout_${id}`} aria-label={`${name} layout guide`} href={id === "floating" ? `${base}/guides/window-management/` : `${base}/layouts/${id}/`}>Learn more ›</a>
+        <a data-cta={`layout_${id}`} aria-label={`${name} layout guide`} href={`${base}/layouts/${id}/`}>Learn more ›</a>
       </div>
     ))}
       <div class="untiled" hidden>Choose a layout to arrange your windows.</div>

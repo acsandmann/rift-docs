@@ -1,6 +1,6 @@
 ---
 title: "Mission Control commands"
-description: "Mission control commands"
+description: "Open or dismiss Rift’s Overview"
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Mission control commands. All commands act on the running Rift instance.
+Open or dismiss Rift’s Overview. Enable it in **Rift Settings > Overview**, then restart Rift. See [Find a window in Overview](/guides/overview/) for navigation shortcuts.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -17,7 +17,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `show-all`
 
-<p>Show all workspaces in mission control.</p>
+<p>Show all workspaces in Overview.</p>
 <pre class="apple-declaration"><code>rift-cli execute mission-control show-all</code></pre>
 
 </section>
@@ -26,7 +26,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `show-current`
 
-<p>Show current workspace in mission control.</p>
+<p>Open the same Overview as show-all. Press F to fit the selected workspace.</p>
 <pre class="apple-declaration"><code>rift-cli execute mission-control show-current</code></pre>
 
 </section>
@@ -35,7 +35,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `dismiss`
 
-<p>Dismiss mission control.</p>
+<p>Close Overview.</p>
 <pre class="apple-declaration"><code>rift-cli execute mission-control dismiss</code></pre>
 
 </section>

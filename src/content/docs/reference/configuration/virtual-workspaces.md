@@ -1,6 +1,6 @@
 ---
 title: Virtual workspaces
-description: "Workspace count, names, focus behavior, and rules for assigning windows to workspaces."
+description: "Name workspaces, choose how to move between them, and assign layouts and displays."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -12,12 +12,12 @@ GENERATED FILE. Do not edit directly.
 Generated from Rift v0.9.4-dirty.
 -->
 
-Workspace count, names, focus behavior, and rules for assigning windows to workspaces.
+Name workspaces, choose how to move between them, and assign layouts and displays.
 
 See [Virtual workspaces](/guides/workspaces/) for the difference from macOS Spaces and how to navigate them.
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>
@@ -39,8 +39,12 @@ Rift’s named or numbered work areas. A workspace is a logical layer on top of 
 
 ### `mode`
 
-<p><code>per_display</code>: each display has its own workspaces, numbered from 1. Like macOS Spaces, each desktop on a display has its own set. <code>global</code>: workspaces are numbered across all displays. Each one stays on a single display and is never mirrored; selecting it focuses that display.</p>
+<p>Use <code>per_display</code> for separate lists on each macOS desktop. Use <code>global</code> to share one list across displays and focus the display that owns the selected workspace.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>per_display</code> or <code>global</code></dd></div><div><dt>Default</dt><dd><code>&quot;global&quot;</code></dd></div></dl>
+
+:::note
+The bundled file sets <code>per_display</code>. Omitting the entire <code>[virtual_workspaces]</code> table also gives <code>per_display</code>. Supplying the table without <a href="/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-mode"><code>mode</code></a> gives <code>global</code>.
+:::
 
 </section>
 

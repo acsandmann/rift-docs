@@ -816,11 +816,11 @@ function inlineCode(value) {
 
 const valueReference = {
   DIRECTION: 'One of `left`, `right`, `up`, or `down`, relative to the current window, selection, display, or macOS Space.',
-  EVENT: 'One of `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, or `*` for every event.',
+  EVENT: 'One of `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, `binding_mode_changed`, `config_changed`, or `*` for every event.',
   INDEX: 'A zero-based display index. Use `rift-cli query displays` to inspect connected displays.',
-  MODE: 'A layout mode: `traditional`, `bsp`, `stack`, `master_stack`, or `scrolling`.',
+  MODE: 'A layout mode: `traditional`, `bsp`, `stack`, `master_stack`, `scrolling`, or `floating`.',
   ORIENTATION: 'The resize axis: `horizontal`, `vertical`, or `smart`. Smart chooses the nearest applicable split.',
-  SCOPE: 'The restore scope: `workspace` for one workspace or `space` for all saved workspaces in the current macOS Space.',
+  SCOPE: 'The restore scope: `workspace` for one workspace, `space` for the current macOS Space, or `displays` for the current Space on every display.',
   SPACE_ID: 'The numeric macOS Space identifier returned by Rift query output. This is distinct from a virtual workspace index.',
   UUID: 'A display UUID. Use `rift-cli query displays` to find the UUIDs of connected displays.',
   WINDOW_ID: 'A Rift window identifier. Commands accept the JSON form, such as `{"pid":123,"idx":456}`, or the debug-text form where noted.',
@@ -837,14 +837,18 @@ function valueId(name) {
   return `value-${name.toLowerCase().replaceAll('_', '-')}`;
 }
 
-function linkedSyntax(value) {
+function linkedSyntax(value, command) {
   let cursor = 0;
   const output = [];
   for (const match of value.matchAll(/[A-Z][A-Z0-9_]*/g)) {
     const name = match[0];
+    const action = command.parts.at(-1);
+    if (name === 'MODE' && action === 'binding-mode') continue;
+    if (name === 'WINDOW_ID' && action === 'move-window') continue;
+    const target = name === 'WINDOW_ID' && action === 'close' ? 'WINDOW_SERVER_ID' : name;
     if (!valueReference[name]) continue;
     output.push(escapeHtml(value.slice(cursor, match.index)));
-    output.push(`<a href="/reference/cli/#${valueId(name)}">${name}</a>`);
+    output.push(`<a href="/reference/cli/#${valueId(target)}">${name}</a>`);
     cursor = match.index + name.length;
   }
   output.push(escapeHtml(value.slice(cursor)));
@@ -879,28 +883,94 @@ function detailDescription(value = '') {
   ].filter(Boolean).join('');
 }
 
-function parameterGroup(label, entries) {
+// Supply context for placeholders that have no help text in the binary.
+function parameterHint(command, syntax) {
+  const action = command.parts.at(-1);
+  const name = syntax.match(/[A-Z][A-Z_]*/)?.[0];
+  const values = {
+    'set-animate': 'Use `true` to animate window changes or `false` to turn animations off.',
+    'set-animation-duration': 'Duration in seconds, such as `0.2`.',
+    'set-animation-fps': 'Frame rate limit. Use `0` to follow the display.',
+    'set-animation-easing': 'Motion curve, such as `spring` or `linear`.',
+    'set-stack-offset': 'Distance between successive windows in points.',
+    'set-stack-default-orientation': 'Use `same`, `perpendicular`, `horizontal`, or `vertical`.',
+  };
+  if (syntax === '--backwards') return 'Step through the choices in reverse order.';
+  if (name === 'WINDOW_ID' && action === 'move-window') return 'Numeric window index (`idx`). Omit it to move the focused window.';
+  if (name === 'VALUE') return values[action];
+  if (name === 'MODE' && action === 'binding-mode') return 'A configured keyboard mode name or `default` to restore the main shortcuts.';
+  if (name === 'DELTA') return ({
+    'adjust-master-count': 'Number of windows to add to or remove from the main area.',
+    'adjust-master-ratio': 'Change in the main area’s share. Use `0.05` to add five percentage points.',
+    'scroll-strip': 'Amount to scroll as a fraction of the strip viewport.',
+  })[action];
+  if (action === 'set-outer-gaps') return `Distance from the ${name.toLowerCase()} edge in points.`;
+  if (action === 'set-inner-gaps') return `${name === 'HORIZONTAL' ? 'Horizontal' : 'Vertical'} distance between windows in points.`;
+  return ({
+    A: 'First window ID from `rift-cli query windows`.',
+    B: 'Second window ID from `rift-cli query windows`.',
+    AMOUNT: 'Change as a fraction of the current size. Use `0.05` to grow by 5%.',
+    NAMES: 'Workspace names in order, separated by spaces. Quote names that contain spaces.',
+    WINDOW_ID: 'Use the window ID from `rift-cli query windows`.',
+  })[name] ?? valueReference[name];
+}
+
+function parameterGroup(command, label, entries) {
   if (!entries.length) return '';
   const rows = entries.map(({ label: syntax, description }) => {
-    return `<div><dt><code>${linkedSyntax(syntax)}</code></dt><dd>${detailDescription(description)}</dd></div>`;
+    return `<div><dt><code>${linkedSyntax(syntax, command)}</code></dt><dd>${detailDescription(description || parameterHint(command, syntax))}</dd></div>`;
   }).join('\n');
   return `<p class="apple-label">${label}</p>\n<dl class="apple-parameters">\n${rows}\n</dl>`;
 }
 
 function details(command) {
   return [
-    parameterGroup('Arguments', command.arguments_),
-    parameterGroup('Options', command.options),
+    parameterGroup(command, 'Arguments', command.arguments_),
+    parameterGroup(command, 'Options', command.options),
   ].filter(Boolean).join('\n');
 }
+
+// Clarify terse help text without changing the verified command syntax.
+const commandSummaries = {
+  'service install': 'Install the background service for your account.',
+  'service start': 'Start Rift in the background.',
+  'service stop': 'Stop Rift and leave the service installed.',
+  'service restart': 'Restart Rift after an update or a change to Accessibility access.',
+  'service uninstall': 'Remove the stopped service from your account.',
+  'execute config set-animate': 'Turn animations on or off.',
+  'execute config set-mouse-follows-focus': 'Choose whether the pointer moves to the newly focused window.',
+  'execute config set-stack-offset': 'Set the distance between overlapping windows in Stack.',
+  'execute config set-workspace-names': 'Name workspaces in the order they appear.',
+  'execute config set': 'Change one setting by its path. For example, `rift-cli execute config set settings.animate true` turns on animations.',
+  'execute config get': 'Show the current settings as JSON.',
+  'execute config save': 'Write the current settings to the active configuration file.',
+  'execute config reload': 'Read and validate the file. If validation fails, Rift keeps the previous settings.',
+  'execute layout ascend': 'Select the group that contains the current selection.',
+  'execute layout descend': 'Select a child of the current group.',
+  'execute layout join-window': 'Group the selected window with its neighbor in the chosen direction.',
+  'execute layout toggle-focus-float': 'Switch focus between tiled and floating windows.',
+  'execute layout toggle-orientation': 'Switch between horizontal and vertical arrangements.',
+  'execute layout adjust-master-count': 'Change how many windows share the main area in Master-stack.',
+  'execute layout adjust-master-ratio': 'Change how much space the main area occupies in Master-stack.',
+  'execute space toggle-activated': 'Turn window management on or off for the current macOS Space.',
+  'execute space switch': 'Switch to an adjacent macOS desktop.',
+  'execute workspace last': 'Return to the previously active workspace.',
+  'execute window toggle-float': 'Float the focused window or return it to the tiled layout.',
+  'execute window toggle-fullscreen-within-gaps': 'Fill the available area inside the outer gaps. Run again to restore the window.',
+  'execute window resize-by': 'Use a positive fraction to grow the selection or a negative fraction to shrink it.',
+  'execute window close': 'Close a window as you would with Command–W.',
+  'execute mission-control show-current': 'Open the same Overview as show-all. Press F to fit the selected workspace.',
+  'execute mission-control show-all': 'Show all workspaces in Overview.',
+  'execute mission-control dismiss': 'Close Overview.',
+};
 
 // Each command is a theme reference entry: name, abstract, declaration, then parameters.
 function entry(command, headingLevel = 2) {
   const displayName = command.parts.at(-1);
-  const description = readableDescription(command.description);
+  const description = commandSummaries[command.parts.join(' ')] ?? readableDescription(command.description);
   const body = [
     description ? `<p>${inlineCode(sentence(description))}</p>` : '',
-    `<pre class="apple-declaration"><code>${linkedSyntax(command.usage)}</code></pre>`,
+    `<pre class="apple-declaration"><code>${linkedSyntax(command.usage, command)}</code></pre>`,
     details(command),
   ].filter(Boolean).join('\n');
   return `<section class="apple-entry">\n\n${'#'.repeat(headingLevel)} \`${displayName}\`\n\n${body}\n\n</section>`;
@@ -1000,7 +1070,7 @@ for (const directory of [executeRoot, queryRoot, subscribeRoot, serviceRoot]) fs
 const oldSinglePage = path.join(docsRoot, 'src/content/docs/reference/cli.md');
 if (fs.existsSync(oldSinglePage)) fs.rmSync(oldSinglePage);
 
-const overview = page('CLI reference', 'Inspect and control Rift from Terminal or a script.', 'Use `rift-cli` to inspect Rift, control windows and workspaces, change runtime settings, and subscribe to events. Every command, description, argument, and option in this reference comes directly from the checked-out CLI.', `:::tip[Explore from Terminal]
+const overview = page('CLI reference', 'Inspect and control Rift from Terminal or a script.', 'With Rift running, open Terminal and enter `rift-cli query displays`. If you see a list of displays, you can run the examples below. If the command fails, [check the service](/guides/troubleshooting/).', `:::tip[Explore from Terminal]
 Add \`--help\` at any level to see what comes next. For example, \`rift-cli execute window --help\` lists every window action.
 :::
 
@@ -1029,7 +1099,7 @@ rift-cli execute workspace next
 rift-cli execute config reload
 \`\`\`
 
-Queries print JSON; set \`RIFT_CLI_PRETTY=1\` for readable output. Commands under \`execute\` act on the running Rift instance. Virtual workspace indexes are zero-based, so \`0\` means the first workspace.
+Queries print JSON. Set \`RIFT_CLI_PRETTY=1\` for readable output. Commands under \`execute\` act on the running Rift instance. Virtual workspace indexes are zero-based, so \`0\` means the first workspace.
 
 ## Reading command values
 
@@ -1059,19 +1129,35 @@ function generateArea(area, directory, title, description, intro, related = []) 
 
 generateArea(
   'query', queryRoot, 'Query commands', 'Inspect Rift state as JSON.',
-  'Queries read state without changing it. Set `RIFT_CLI_PRETTY=1` to format returned JSON for reading.',
-  [['Execute commands', '/reference/cli/execute/'], ['Subscriptions', '/reference/cli/subscribe/']],
+  'Run `RIFT_CLI_PRETTY=1 rift-cli query windows` to list windows in readable JSON. Use the IDs in the result to inspect a specific window.',
+  [['Focus a particular window', '/ecosystem/integrations/#focus-a-particular-window'], ['Execute commands', '/reference/cli/execute/'], ['Subscriptions', '/reference/cli/subscribe/']],
 );
 generateArea(
   'subscribe', subscribeRoot, 'Subscriptions', 'Stream Rift events or run commands when state changes.',
-  'Subscribe to events over Mach IPC, or ask Rift to run another command when an event occurs.',
+  'Run `rift-cli subscribe mach workspace_changed`, then switch workspaces to see an event. Press Control–C to stop. Use `subscribe cli` to run a command for each event.',
   [['Queries', '/reference/cli/query/'], ['Integrations', '/ecosystem/integrations/']],
 );
-generateArea(
-  'service', serviceRoot, 'Service commands', 'Manage Rift’s per-user launchd service.',
-  ':::note[Use the `rift` binary]\nThese legacy `rift-cli service` names redirect you to the `rift` binary. Use `rift service install`, `start`, `restart`, `stop`, or `uninstall`.\n:::',
-  [['Installation', '/installation/'], ['CLI overview', '/reference/cli/']],
-);
+// Legacy rift-cli service commands only print a migration message.
+const serviceActions = direct('service').map((command) => ({
+  ...command,
+  usage: command.usage.replace(/^rift-cli /, 'rift '),
+}));
+fs.writeFileSync(path.join(serviceRoot, 'index.md'), commandPage(
+  'Service commands', 'Start and stop Rift for your macOS account.',
+  'Run these commands with `rift`. The old `rift-cli service` commands only print a reminder. The first start installs the service automatically. Use `rift service install` to install it without starting it. Stop the service before you uninstall it.',
+  serviceActions,
+  [['Installation', '/installation/'], ['Troubleshooting', '/guides/troubleshooting/']],
+));
+
+const groupGuides = {
+  workspace: 'Switch workspaces, move a window, or try a layout. Run `rift-cli query workspaces` first. Index `0` selects the first workspace.',
+  display: 'Move focus, a window, or a workspace to another display. Run `rift-cli query displays` to find its index or UUID, or choose a direction such as `--direction right`.',
+  layout: 'Arrange the selected window or group. In Traditional and BSP, use `rift-cli execute layout balance` to even out the splits.',
+  window: 'Focus, resize, or close a window. To move focus to the window on the left, run `rift-cli execute window focus left`.',
+  space: 'Control macOS desktops. Run `rift-cli execute space toggle-activated` to turn tiling on or off for the current Space. For Rift workspaces, use [workspace commands](/reference/cli/execute/workspace/).',
+  'mission-control': 'Open or dismiss Rift’s Overview. Enable it in **Rift Settings > Overview**, then restart Rift. See [Find a window in Overview](/guides/overview/) for navigation shortcuts.',
+  config: 'Inspect or change the running configuration. Use `rift-cli execute config save` to write changes to the active file or `rift-cli execute config reload` to read that file again. See [Configuration](/configuration/) for examples.',
+};
 
 const executeGroups = direct('execute').filter((command) => command.children.length);
 const executeOther = direct('execute').filter((command) => !command.children.length);
@@ -1079,7 +1165,7 @@ const executeTopics = [
   ...executeGroups.map((command) => ({
     label: command.parts.at(-1),
     href: `/reference/cli/execute/${command.parts.at(-1)}/`,
-    description: readableDescription(command.description),
+    description: groupGuides[command.parts.at(-1)]?.split('. ')[0] ?? readableDescription(command.description),
     code: true,
   })),
   { label: 'Other actions', href: '/reference/cli/execute/other/', description: 'Save or restore layouts, inspect debug state, and exit Rift' },
@@ -1100,8 +1186,8 @@ for (const group of executeGroups) {
   const title = ({ workspace: 'Workspace commands', config: 'Configuration commands', display: 'Display commands', space: 'macOS Space commands', layout: 'Layout commands', window: 'Window commands', 'mission-control': 'Mission Control commands' })[name] || `${name} commands`;
   fs.writeFileSync(path.join(executeRoot, `${name}.md`), commandPage(
     title,
-    readableDescription(group.description),
-    `${sentence(group.description)} All commands act on the running Rift instance.${name === 'config' ? '\n\nChanges apply immediately. Run `rift-cli execute config save` to persist them to the active config path. Saving preserves unrelated TOML comments, formatting, ordering, and source keybindings, and replaces the file atomically. `get` displays normalized runtime values; `reload` reads the file again. See [Configuration](/configuration/) for the save and reload workflow.' : ''}`,
+    groupGuides[name]?.split('. ')[0] ?? readableDescription(group.description),
+    groupGuides[name] ?? sentence(group.description),
     children,
     [['Execute overview', '/reference/cli/execute/'], ['CLI overview', '/reference/cli/']],
   ));
@@ -1109,9 +1195,9 @@ for (const group of executeGroups) {
 fs.writeFileSync(path.join(executeRoot, 'other.md'), commandPage(
   'Other actions',
   'Save layouts, inspect Rift, or exit.',
-  'These commands work with Rift’s complete runtime or saved layout state rather than one command group.',
+  'Switch keyboard modes, save or restore an arrangement, and inspect Rift. To leave a custom keyboard mode, run `rift-cli execute binding-mode default`.',
   executeOther,
-  [['Execute overview', '/reference/cli/execute/'], ['Configuration commands', '/reference/cli/execute/config/']],
+  [['Save and restore a layout', '/guides/saved-layouts/'], ['Execute overview', '/reference/cli/execute/'], ['Configuration commands', '/reference/cli/execute/config/']],
 ));
 
 const pageCount = 6 + executeGroups.length;

@@ -3,28 +3,44 @@ title: Workspaces and displays
 description: Organize windows into workspaces and use Rift across displays.
 ---
 
-Rift workspaces let you keep groups of windows separate. For example, you might put an editor and terminal in one workspace and a browser in another. Switching workspaces shows the group you want to work with.
+Keep your editor and Terminal together and give your browser a workspace of its own. When you switch workspaces, Rift shows one group of windows and moves the others out of view. Your macOS desktop stays the same.
 
-A Rift workspace is different from a macOS Space: it groups windows managed by Rift and does not create another Mission Control desktop.
+## Switch and move windows
 
-If the current Space is inactive, press Option + Z with the bundled keymap, or run `rift-cli execute space toggle-activated` in Terminal.
+Try this with the bundled shortcuts on a [Space where Rift is active](/quick-start/#arrange-two-windows).
+
+1. Press **Option–0** to go to the first workspace. Open a browser window.
+2. Press **Option–Shift–1** to send the window to the second workspace. You stay on the first.
+3. Press **Option–1** to see the browser again.
+4. Press **Option–Tab** to return to the previous workspace.
+
+The bundled number keys run from **0** to **3**. Rift counts from zero in configuration files and Terminal commands, so `1` means the second workspace even when the menu bar shows **2**.
+
+To move the focused window and follow it in one step, run `rift-cli execute workspace move-window 1 --follow`. When you run this from Terminal, Terminal itself may be the focused window.
+
+## Find a window across workspaces
+
+[Open Overview](/guides/overview/) when you can’t remember where a window is. Use Up Arrow and Down Arrow to choose a workspace, then Left Arrow and Right Arrow to select a window. Press Return to switch to it.
 
 ## Name your workspaces
 
-You can name workspaces in Rift’s [Settings window](/configuration/#open-settings), or add these settings to your config:
+In [Rift Settings](/configuration/#open-settings), choose **Workspaces** and open a workspace to edit its name or layout. To make names visible in the menu bar, choose **Menu Bar** and use a name label.
+
+To set the names in your file, edit the existing table. Keep your preferred `mode`.
 
 ```toml
 [virtual_workspaces]
+mode = "per_display"
 default_workspace_count = 4
 workspace_names = ["Main", "Code", "Web", "Chat"]
 default_workspace = 0
 ```
 
-The names follow the order of the workspaces. Configuration indexes start at `0`, so `Main` is workspace `0` and `Code` is workspace `1`. The name list cannot be longer than the workspace count, and `default_workspace` must be less than that count.
+Names follow the order of the workspaces. Here `Main` is the first workspace and `Code` is the second. Run `rift-cli query workspaces` to check the list.
 
-## Switch and move windows
+## Start your shortcuts at 1
 
-Add these bindings to your existing `[keys]` table:
+If you prefer **Option–1** for the first workspace, replace the corresponding entries in `[keys]`. Update the remaining number shortcuts to match. Keep your activation shortcut.
 
 ```toml
 [keys]
@@ -34,32 +50,17 @@ Add these bindings to your existing `[keys]` table:
 "Alt + Shift + 2" = { move_window_to_workspace = 1 }
 ```
 
-`Alt` means Option. Option + 1 selects the first workspace, whose config index is `0`. The menu bar labels start at 1. The move shortcuts leave you on the current workspace.
-
-To move the focused window to the second workspace and follow it from the terminal:
-
-```sh
-rift-cli execute workspace move-window 1 --follow
-```
-
-To see the current workspaces, run:
-
-```sh
-rift-cli query workspaces
-```
-
 ## Give a workspace its own layout
 
-With the names above, add:
+To keep your editor large and browse the web in columns, set these rules under the names above. Replace `workspace_rules = []` if present. If you already have rules, add the two entries to the list.
 
 ```toml
-[[virtual_workspaces.workspace_rules]]
-workspace = "Code"
-layout = "master_stack"
-
-[[virtual_workspaces.workspace_rules]]
-workspace = "Web"
-layout = "scrolling"
+[virtual_workspaces]
+workspace_names = ["Main", "Code", "Web", "Chat"]
+workspace_rules = [
+  { workspace = "Code", layout = "master_stack" },
+  { workspace = "Web", layout = "scrolling" },
+]
 ```
 
 Workspaces without a rule use the default layout in `[settings.layout].mode`. To send new app windows to a workspace, add an [app rule](/guides/app-rules/).
@@ -73,6 +74,55 @@ For trackpad navigation, see [Trackpad gestures](/guides/window-management/#trac
 ## Multiple displays
 
 Rift can manage windows on each connected display. Before starting Rift, turn on **Displays have separate Spaces** in macOS System Settings → Desktop & Dock → Mission Control. This macOS setting is separate from Rift’s workspace mode.
+
+### Choose a workspace mode
+
+In **Settings > Workspaces**, use **Displays have separate workspaces** to choose what happens when you switch workspaces.
+
+| Setting | What happens |
+| --- | --- |
+| On (`per_display`) | Each display has its own list for each macOS Space. Switching workspaces on your MacBook leaves the external display as it was. |
+| Off (`global`) | Your displays share one list. Selecting a workspace on another display moves focus to that display. |
+
+The bundled configuration sets `per_display`. You also get separate lists if you omit the entire `[virtual_workspaces]` table. If you supply a `[virtual_workspaces]` table and omit `mode`, Rift uses `global`.
+
+In global mode, each workspace appears on one display at a time. When you connect a display with no assigned workspace, Rift can create an empty one. Reconnecting a display can restore earlier placements. Rift keeps existing workspace numbers when you rearrange displays.
+
+### Choose displays for workspaces
+
+In global mode, you can give a workspace an ordered list of preferred displays. Rift uses the first available display that can host it. Edit the existing `Code` rule if you have one. You can keep its `layout` and add `display` to the same entry. The example below includes the layout and display in one rule.
+
+```toml
+[virtual_workspaces]
+mode = "global"
+default_workspace_count = 4
+workspace_names = ["Main", "Code", "Web", "Chat"]
+
+workspace_rules = [
+  { workspace = "Code", layout = "master_stack", display = ["right", "builtin"] },
+]
+```
+
+This prefers the rightmost display for `Code`, falling back to the built-in display. Preferences can use display UUIDs, display names, `builtin`, `left`, `right`, `top`, or `bottom`. Directional preferences refer to the display arrangement. Use a UUID when displays have the same name; find display information with `rift-cli query displays`. Display preferences in workspace rules apply only in global mode. A rule may also set a workspace's layout.
+
+If a display disconnects, Rift can move its workspaces to an available display and restore their placement when the display returns. A display rule can provide a preferred fallback.
+
+### Move between displays
+
+Choose one command. Each uses the display to the right of the current one.
+
+```sh
+# Move focus
+rift-cli execute display focus --direction right
+# Move one window
+rift-cli execute display move-window --direction right
+# Move the workspace
+rift-cli execute display move-workspace --direction right
+```
+
+In per-display mode, moving a workspace moves its windows into the destination display's workspace at the same position and activates it. In global mode, the workspace itself moves to the destination display. Display commands also accept an index or UUID; see the [display command reference](/reference/cli/execute/display/).
+
+For trackpad gestures, place the pointer over the workspace you want to use. See [Trackpad gestures](/guides/window-management/#trackpad-gestures) for setup.
 
 ### Arrange displays in macOS
 
@@ -95,50 +145,3 @@ The shaded rectangles below illustrate possible window positions at the bottom c
 These examples are inspired by the [AeroSpace monitor arrangement diagrams](https://nikitabobko.github.io/AeroSpace/guide.html#_proper_monitor_arrangement). Rift also considers side placements, so a blocked bottom corner does not necessarily mean a window will appear on another display.
 
 For the scrolling layout, a vertical stack is recommended; see [multiple displays with scrolling](/layouts/scrolling/#how-scrolling-works). The macOS arrangement can differ from your physical setup.
-
-### Choose a workspace mode
-
-By default, `global` mode uses one numbered list across your displays. For example, workspaces 1 and 2 might be on your laptop while 3 and 4 are on an external monitor. Each workspace lives on one display at a time. Selecting one on another display moves focus there; next and previous navigation can cross displays too.
-
-Rift initially groups consecutive workspace numbers on each display where display rules allow it. Every active, managed display has an active workspace: connecting a display or moving its last workspace away creates one empty workspace when needed. Existing workspaces keep their identities and order. Reconnecting or rearranging displays does not rebalance existing workspace blocks; departure fallback, remembered placement, and explicit display rules still apply. Automatic seeds for otherwise empty displays can exceed the workspace creation limit to keep displays usable. Moving a display’s last workspace is refused at that limit because it would require another replacement.
-
-For separate workspace lists, use `per_display` mode instead. Each macOS desktop then has its own set of Rift workspaces, numbered independently, and switching workspaces changes the current display. To enable it, merge this into your config:
-
-```toml
-[virtual_workspaces]
-mode = "per_display"
-```
-
-You can also turn on **Displays have separate workspaces** in Rift's settings. This is different from the macOS **Displays have separate Spaces** setting, which must remain enabled for multiple displays.
-
-### Choose displays for workspaces
-
-In global mode, you can give a workspace an ordered list of preferred displays. Rift uses the first available display that can host it. Add this example to your config, changing the workspace name to match your own:
-
-```toml
-[virtual_workspaces]
-default_workspace_count = 4
-workspace_names = ["Main", "Code", "Web", "Chat"]
-
-[[virtual_workspaces.workspace_rules]]
-workspace = "Code"
-display = ["right", "builtin"]
-```
-
-This prefers the rightmost display for `Code`, falling back to the built-in display. Preferences can use display UUIDs, display names, `builtin`, `left`, `right`, `top`, or `bottom`. Directional preferences refer to the display arrangement. Use a UUID when displays have the same name; find display information with `rift-cli query displays`. Display preferences in workspace rules apply only in global mode. A rule may also set a workspace's layout.
-
-If a display disconnects, Rift can move its workspaces to an available display and restore their placement when the display returns. A display rule can provide a preferred fallback.
-
-### Move between displays
-
-Use these commands to focus the display to the right, move the focused window there, or move the active workspace there:
-
-```sh
-rift-cli execute display focus --direction right
-rift-cli execute display move-window --direction right
-rift-cli execute display move-workspace --direction right
-```
-
-In per-display mode, moving a workspace moves its windows into the destination display's workspace at the same position and activates it. In global mode, the workspace itself moves to the destination display. Display commands also accept an index or UUID; see the [display command reference](/reference/cli/execute/display/).
-
-For trackpad gestures, place the pointer over the workspace you want to use. See [Trackpad gestures](/guides/window-management/#trackpad-gestures) for setup.

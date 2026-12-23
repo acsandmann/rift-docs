@@ -6,6 +6,10 @@ tableOfContents: false
 
 See how other Rift users arrange their desktops, from tiled terminals to custom workspace indicators.
 
+## Try a setup
+
+Start with one change, such as a layout or a shortcut. [Merge the setting](/configuration/#add-examples-to-an-existing-file) into your own file and keep your activation shortcut. Review `run_on_start` and `exec` entries before using someone else’s configuration. They can launch programs on your Mac.
+
 ## Community posts
 
 <figure class="apple-figure" data-frame>

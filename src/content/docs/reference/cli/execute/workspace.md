@@ -1,6 +1,6 @@
 ---
 title: "Workspace commands"
-description: "Virtual workspace commands"
+description: "Switch workspaces, move a window, or try a layout"
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- GENERATED FILE. Do not edit directly. -->
 
-Virtual workspace commands. All commands act on the running Rift instance.
+Switch workspaces, move a window, or try a layout. Run `rift-cli query workspaces` first. Index `0` selects the first workspace.
 
 Generated from `rift-cli` at `v0.9.4-dirty`.
 
@@ -47,7 +47,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 <pre class="apple-declaration"><code>rift-cli execute workspace switch &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>A zero-based Rift virtual-workspace index. <code>0</code> identifies the first workspace.</p></dd></div>
 </dl>
 
 </section>
@@ -57,11 +57,11 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 ## `move-window`
 
 <p>Move current window to workspace.</p>
-<pre class="apple-declaration"><code>rift-cli execute workspace move-window [OPTIONS] &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt; [<a href="/reference/cli/#value-window-id">WINDOW_ID</a>]</code></pre>
+<pre class="apple-declaration"><code>rift-cli execute workspace move-window [OPTIONS] &lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt; [WINDOW_ID]</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
-<div><dt><code>&lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd></dd></div>
-<div><dt><code>[<a href="/reference/cli/#value-window-id">WINDOW_ID</a>]</code></dt><dd></dd></div>
+<div><dt><code>&lt;<a href="/reference/cli/#value-workspace-id">WORKSPACE_ID</a>&gt;</code></dt><dd><p>A zero-based Rift virtual-workspace index. <code>0</code> identifies the first workspace.</p></dd></div>
+<div><dt><code>[WINDOW_ID]</code></dt><dd><p>Numeric window index (<code>idx</code>). Omit it to move the focused window.</p></dd></div>
 </dl>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">
@@ -83,7 +83,7 @@ Generated from `rift-cli` at `v0.9.4-dirty`.
 
 ## `last`
 
-<p>Switch to the last workspace.</p>
+<p>Return to the previously active workspace.</p>
 <pre class="apple-declaration"><code>rift-cli execute workspace last</code></pre>
 
 </section>

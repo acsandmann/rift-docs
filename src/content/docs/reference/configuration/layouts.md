@@ -1,6 +1,6 @@
 ---
 title: Layouts
-description: "Choose a default layout and tune spacing, insertion, and layout-specific behavior."
+description: "Choose how Rift places windows and adjust spacing for each display."
 editUrl: false
 tableOfContents:
   minHeadingLevel: 2
@@ -12,12 +12,12 @@ GENERATED FILE. Do not edit directly.
 Generated from Rift v0.9.4-dirty.
 -->
 
-Choose a default layout and tune spacing, insertion, and layout-specific behavior.
+Choose how Rift places windows and adjust spacing for each display.
 
 Compare [layouts](/layouts/) before choosing a mode.
 
-:::note[Examples are config fragments]
-Edit matching tables in your existing config; do not repeat their headers. Keep your `[keys]` shortcuts. For a complete file, start with [Quick start](/quick-start/).
+:::note[Add this to your configuration]
+Edit the matching section once and keep your other shortcuts. See [how to merge examples](/configuration/#add-examples-to-an-existing-file) or [start with a complete file](/configuration/#create-a-configuration-file).
 :::
 
 <p class="apple-label">Example</p>

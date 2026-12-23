@@ -4,47 +4,50 @@
   ],
   "groups": {
     "General": {
-      "description": "Animation, focus behavior, Space activation, and hot reload.",
+      "description": "Control how Rift starts, moves focus, animates windows, and reloads your changes.",
       "next": ""
     },
     "Drag and drop": {
-      "description": "Configure modifier-assisted window movement and tiled-window drop behavior.",
+      "description": "Choose a modifier key and decide what happens when you drop a window on another tile.",
       "next": "Native title-bar dragging and modifier-assisted dragging use the same tiled-window drop targets."
     },
     "Layouts": {
-      "description": "Choose a default layout and tune spacing, insertion, and layout-specific behavior.",
+      "description": "Choose how Rift places windows and adjust spacing for each display.",
       "next": "Compare [layouts](/layouts/) before choosing a mode."
     },
     "Scrolling layout": {
-      "description": "Settings for the scrolling-column layout and its optional trackpad gestures.",
+      "description": "Choose a column width, follow the focused window, and swipe between columns.",
       "next": "See [Scrolling](/layouts/scrolling/) for column navigation and multiple-display limitations."
     },
     "Gestures": {
-      "description": "Trackpad swipes between virtual workspaces. Disabled by default.",
-      "next": "On Scrolling workspaces, Rift uses the separate [column gesture settings](/reference/configuration/scrolling/)."
+      "description": "Swipe between workspaces on a trackpad. Turn on gestures to use these settings.",
+      "next": "On a Scrolling workspace, [column gestures](/reference/configuration/scrolling/) take priority when both gestures use the same number of fingers."
     },
     "User interface": {
-      "description": "Optional indicators for the menu bar, stack line, and Mission Control.",
+      "description": "Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview.",
       "next": "The bundled config enables the stack line and disables the menu bar indicator and Mission Control."
     },
     "App rules": {
       "description": "Match windows and control their placement, size, focus, or management.",
-      "next": "The [App rules guide](/guides/app-rules/) explains matching and which rule wins."
+      "next": "See how [matching rules work together](/guides/app-rules/#when-more-than-one-rule-matches). If this is your first rule, check your [workspace mode](/guides/workspaces/#choose-a-workspace-mode)."
     },
     "Virtual workspaces": {
-      "description": "Workspace count, names, focus behavior, and rules for assigning windows to workspaces.",
+      "description": "Name workspaces, choose how to move between them, and assign layouts and displays.",
       "next": "See [Virtual workspaces](/guides/workspaces/) for the difference from macOS Spaces and how to navigate them."
     },
     "Keybindings": {
       "description": "Assign keyboard shortcuts to Rift commands in the `[keys]` table.",
       "next": "Your `[keys]` table replaces the bundled keymap. An empty table registers no shortcuts. Add named keymaps with [binding modes](/reference/configuration/binding-modes/).",
       "details": [
-        "## Command names",
+        "## Common commands",
         "",
         "Use the quoted TOML values in `[keys]` or in a binding mode. The CLI column links to the corresponding `rift-cli execute` commands.",
         "",
         "| TOML value | Action | CLI command |",
         "| --- | --- | --- |",
+        "| `\"toggle_space_activated\"` | Turn tiling on or off on this Space | [`space toggle-activated`](/reference/cli/execute/space/#toggle-activated) |",
+        "| `\"toggle_window_floating\"` | Float a window or return it to the layout | [`window toggle-float`](/reference/cli/execute/window/#toggle-float) |",
+        "| `\"promote_to_master\"` | Move the selection into the main area | [`layout promote-to-master`](/reference/cli/execute/layout/#promote-to-master) |",
         "| `\"toggle_focus_floating\"` | Switch focus between floating and tiled windows | [`layout toggle-focus-float`](/reference/cli/execute/layout/#toggle-focus-float) |",
         "| `\"toggle_fullscreen_within_gaps\"` | Toggle fullscreen while respecting the configured outer gaps | [`window toggle-fullscreen-within-gaps`](/reference/cli/execute/window/#toggle-fullscreen-within-gaps) |",
         "| `\"switch_to_last_workspace\"` | Switch to the previously active workspace | [`workspace last`](/reference/cli/execute/workspace/#last) |",
@@ -289,10 +292,10 @@
       "description": "Label a workspace with its one-based workspace number or its configured name."
     },
     "settings.ui.menu_bar.display_style": {
-      "description": "Draw a miniature representation of each workspace\u2019s windows (`layout`) or show a number or name (`label`)."
+      "description": "Draw a miniature representation of each workspace’s windows (`layout`) or show a number or name (`label`)."
     },
     "settings.ui.menu_bar.layout_folder": {
-      "description": "Folder containing saved `.ron` layouts shown in the menu bar\u2019s restore menus. `~` expands to your home directory."
+      "description": "Folder containing saved `.ron` layouts shown in the menu bar’s restore menus. `~` expands to your home directory."
     },
     "settings.ui.stack_line": {
       "description": "Show a small edge indicator for stacked windows."
@@ -414,25 +417,25 @@
       "description": "Distance from the window edge to the indicator, in macOS points."
     },
     "settings.ui.mission_control": {
-      "description": "Rift\u2019s own Mission Control-style workspace overview."
+      "description": "Rift’s own Mission Control-style workspace overview."
     },
     "settings.ui.mission_control.window_previews": {
-      "description": "Show window previews in Rift’s Mission Control overview.",
+      "description": "Show window contents in Overview. Previews require Screen Recording permission. Turn this off to use Overview without previews.",
       "note": "Omitting the entire containing table gives `false` instead."
     },
     "settings.ui.mission_control.enabled": {
-      "description": "Enable Rift\u2019s Mission Control helper.",
+      "description": "Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.",
       "example": "[settings.ui.mission_control]\nenabled = true"
     },
     "settings.ui.mission_control.fade_enabled": {
-      "description": "Fade managed windows during Mission Control transitions."
+      "description": "Fade labels and decorations in and out when you open or close Overview."
     },
     "settings.ui.mission_control.fade_duration_ms": {
-      "description": "Fade duration in milliseconds.",
+      "description": "Time in milliseconds for opening Overview and moving between views.",
       "note": "Omitting the entire containing table gives `0` instead."
     },
     "virtual_workspaces": {
-      "description": "Rift\u2019s named or numbered work areas. A workspace is a logical layer on top of a macOS Space."
+      "description": "Rift’s named or numbered work areas. A workspace is a logical layer on top of a macOS Space."
     },
     "virtual_workspaces.enabled": {
       "description": "Currently has no effect.",
@@ -469,7 +472,7 @@
       "description": "Re-check title-based app rules when a window title changes. Useful for apps that finish naming a window after launch, but it can move a window again later."
     },
     "virtual_workspaces.app_rules": {
-      "description": "One rule per `[[virtual_workspaces.app_rules]]` entry. Match fields are combined with AND; the most specific matching rule wins."
+      "description": "Every condition in a rule must match. Rules can contribute different actions to the same window. More specific rules take priority for placement."
     },
     "virtual_workspaces.app_rules.position": {
       "description": "Initial normalized position for a floating window. Both `x` and `y` are between `0.0` and `1.0`; position is only valid when `floating = true`.",
@@ -490,14 +493,14 @@
       }
     },
     "virtual_workspaces.app_rules.size": {
-      "description": "Width and height in logical points. Numbers resize once. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified.",
+      "description": "Set width or height once with a number above `1` in points or a percentage such as `\"50%\"`. Numbers greater than `0` and at most `1` are fractions of the display dimension. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified.",
       "example": "[[virtual_workspaces.app_rules]]\napp_id = \"com.apple.Safari\"\nfloating = true\nsize = { w = \"<400\", h = 500 }"
     },
     "virtual_workspaces.app_rules.size.w": {
-      "description": "Resize width or compare the initial width. Use a positive number in either form."
+      "description": "Resize width or compare the initial width. Use points, a percentage, or a comparison such as `\"<400\"`."
     },
     "virtual_workspaces.app_rules.size.h": {
-      "description": "Resize height or compare the initial height. Use a positive number in either form."
+      "description": "Resize height or compare the initial height. Use points, a percentage, or a comparison such as `\"<400\"`."
     },
     "virtual_workspaces.app_rules.app_name": {
       "description": "Case-insensitive containment match against the app name. Rift matches when the rule contains the app name or the app name contains the rule. Prefer `app_id` for an exact application match."
@@ -577,16 +580,16 @@
       "description": "Full application bundle ID, such as `com.apple.Terminal`. The match ignores ASCII letter case."
     },
     "virtual_workspaces.app_rules.workspace": {
-      "description": "Destination workspace name or zero-based index. Omit it to use the active workspace. Use a name from `workspace_names`."
+      "description": "Use a name from `workspace_names` or a zero-based index. If you omit this field, another matching rule can supply the destination."
     },
     "virtual_workspaces.app_rules.floating": {
-      "description": "Keep matching windows outside the tiled layout. A winning rule with this field omitted uses `false`; actions are not inherited from other rules."
+      "description": "Set `true` to float a window or `false` to tile it. Omit this field to let another matching rule supply it or leave the floating state unchanged."
     },
     "virtual_workspaces.app_rules.manage": {
       "description": "Set `false` to exclude matching windows from Rift. Set `true` to override the normal manageability checks for visible windows. Omit it to keep the normal checks. With `false`, omit placement and focus actions because they are ignored."
     },
     "settings.layout.traditional.equalize_nodes": {
-      "description": "Give a new window the average share of its siblings when inserting it. When false, split the selected window\u2019s share instead. Manual resizing remains available."
+      "description": "Give a new window the average share of its siblings when inserting it. When false, split the selected window’s share instead. Manual resizing remains available."
     },
     "settings.layout.scrolling.focus_navigation_style": {
       "description": "Choose how horizontal focus reveals a column. `niri` scrolls only as needed in the navigation direction; `anchored` always places the focused column at the chosen `alignment`."
@@ -637,7 +640,12 @@
       "description": "Vertical gap between windows"
     },
     "virtual_workspaces.mode": {
-      "description": "`per_display`: each display has its own workspaces, numbered from 1. Like macOS Spaces, each desktop on a display has its own set. `global`: workspaces are numbered across all displays. Each one stays on a single display and is never mirrored; selecting it focuses that display."
+      "description": "Use `per_display` for separate lists on each macOS desktop. Use `global` to share one list across displays and focus the display that owns the selected workspace.",
+      "note": "The bundled file sets `per_display`. Omitting the entire `[virtual_workspaces]` table also gives `per_display`. Supplying the table without `mode` gives `global`."
+    },
+    "settings.ui.mission_control.keys": {
+      "description": "Assign zoom and fit shortcuts that work only in Overview. Supplying this table replaces the built-in zoom and fit shortcuts. Leave it out to keep them.",
+      "example": "[settings.ui.mission_control.keys]\nEqual = \"zoom_in\"\nMinus = \"zoom_out\"\n\"0\" = \"actual_size\"\nF = \"fit_workspace\"\n\"Shift + F\" = \"fit_all_workspaces\""
     }
   }
 }
