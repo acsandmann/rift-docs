@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Rift configuration",
-  "description": "Generated from Rift v0.9.4-dirty.",
+  "description": "Generated from Rift v0.9.4-3-g9c873a4f-dirty.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -612,6 +612,15 @@
                   ],
                   "description": "Show the current workspace label or symbol plain or inside a rounded badge in Text style.",
                   "default": "plain"
+                },
+                "binding_mode_style": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "highlight"
+                  ],
+                  "description": "In Text style, show the binding mode name or swap the plain and badge appearance.",
+                  "default": "text"
                 },
                 "workspace_symbols": {
                   "type": "object",

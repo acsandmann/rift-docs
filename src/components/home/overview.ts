@@ -71,7 +71,7 @@ export function setupOverview(root: HTMLElement, state: () => Workspace[],
           stage.animate([
             {transformOrigin:"top left",transform:`translate(${frame.left-bounds.left}px,${frame.top-bounds.top}px) scale(${frame.width/bounds.width},${frame.height/bounds.height})`},
             {transformOrigin:"top left",transform:"none"},
-          ],{duration:560,easing:"cubic-bezier(.19,1,.22,1)"});
+          ],{duration:280,easing:"cubic-bezier(.19,1,.22,1)"});
         }
       };
       badge.onclick = () => focusRow(index);
@@ -150,12 +150,12 @@ export function setupOverview(root: HTMLElement, state: () => Workspace[],
     setZoom(1);
     draw();
     if (!reduced.matches) {
-      view.animate([{opacity:0},{opacity:1}],{duration:380,easing:"cubic-bezier(.19,1,.22,1)"});
+      view.animate([{opacity:0},{opacity:1}],{duration:280,easing:"cubic-bezier(.19,1,.22,1)"});
       const index = state().indexOf(active());
       rows.forEach(row => row.animate([
         { transform:`translateY(${(1-index)*100}%) scale(2.85)`, transformOrigin:`50% ${(index-rows.indexOf(row)+.5)*100}%` },
         { transform:"none" },
-      ], {duration:640,easing:"cubic-bezier(.19,1,.22,1)"}));
+      ], {duration:280,easing:"cubic-bezier(.19,1,.22,1)"}));
     }
     if (!guided) {
       opened();

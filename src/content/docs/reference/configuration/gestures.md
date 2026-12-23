@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-dirty.
+Generated from Rift v0.9.4-3-g9c873a4f-dirty.
 -->
 
 Swipe between workspaces on a trackpad. Turn on gestures to use these settings.

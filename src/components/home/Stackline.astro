@@ -277,6 +277,7 @@ const tabs = [
   @media (hover: none) {
     .slot:not(:focus-within) .close { opacity: 0; pointer-events: none; }
   }
+  .close::before { content: ""; position: absolute; inset: -7px -12px -7px -2px; }
   .close:hover { background: #8884; }
   .slot.dragging { z-index: 2; background: var(--thumb); box-shadow: 0 4px 10px #0003; }
   .slot.dragging button { cursor: grabbing; }

@@ -321,7 +321,7 @@ export function setupTour(
             { opacity: 0, transform: `translateY(${direction * 24}px)`, filter: "blur(5px)" },
             { opacity: 1, transform: "none", filter: "blur(0px)" },
           ],
-          { duration: 500, easing: "cubic-bezier(0.19, 1, 0.22, 1)" },
+          { duration: 280, easing: "cubic-bezier(0.19, 1, 0.22, 1)" },
         );
       }
     } else {

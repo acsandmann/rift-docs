@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-dirty.
+Generated from Rift v0.9.4-3-g9c873a4f-dirty.
 -->
 
 Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview.
@@ -114,6 +114,15 @@ The bundled config sets this to <code>false</code>, and omitting the whole <a hr
 
 <p>Show the current workspace label or symbol plain or inside a rounded badge in Text style.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>plain</code> or <code>badge</code></dd></div><div><dt>Default</dt><dd><code>&quot;plain&quot;</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-menu_bar-binding_mode_style">
+
+### `binding_mode_style`
+
+<p>In Text style, show the binding mode name or swap the plain and badge appearance.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd><code>text</code> or <code>highlight</code></dd></div><div><dt>Default</dt><dd><code>&quot;text&quot;</code></dd></div></dl>
 
 </section>
 

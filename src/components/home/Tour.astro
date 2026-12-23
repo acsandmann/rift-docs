@@ -27,7 +27,7 @@ const chapters = [
     <div class="chapter" data-chapter={label} inert={i !== 0}>
       <h2>{title}</h2>
       {i === 1 ? <slot name="layout-description" /> : <p>{body}</p>}
-      <div class="actions">
+      <div class="actions apple-controls">
         {i === 0 && <button class="try" type="button">Open Music</button>}
         {i === 1 && <slot name="layouts" />}
         {i === 2 && <slot name="workspaces" />}
@@ -36,7 +36,7 @@ const chapters = [
     </div>
   ))}
 </aside>
-<nav class="features" aria-label="Explore features">
+<nav class="features apple-controls" aria-label="Explore features">
   {chapters.map(([label], i) => (
     <button class="step" type="button" aria-current={String(i === 0)}>{label}</button>
   ))}
@@ -149,8 +149,8 @@ const chapters = [
   @media (prefers-reduced-motion: no-preference) {
     .features.ready::before {
       transition:
-        transform 0.56s cubic-bezier(0.19, 1, 0.22, 1),
-        width 0.44s cubic-bezier(0.19, 1, 0.22, 1);
+        transform 0.28s cubic-bezier(0.19, 1, 0.22, 1),
+        width 0.28s cubic-bezier(0.19, 1, 0.22, 1);
     }
     .step {
       transition: color 0.26s ease;

@@ -128,7 +128,7 @@ class RiftDesktop extends HTMLElement {
         old.style.pointerEvents = "none";
         stage.after(old);
         outgoing = old;
-        const timing = {duration:580,easing:"cubic-bezier(.19,1,.22,1)"};
+        const timing = {duration:280,easing:"cubic-bezier(.19,1,.22,1)"};
         old.animate([
           {transform:"none",opacity:1},
           {transform:`translateX(${-direction*104}%) scale(.965)`,opacity:.7},
@@ -633,11 +633,11 @@ class RiftDesktop extends HTMLElement {
       if (chapter === 3) overview.show(true,!explicit);
       else if (wasOverview && !reduced.matches) {
         stage.animate([{transform:"scale(.36)",opacity:.5},{transform:"none",opacity:1}],
-          {duration:540,easing:"cubic-bezier(.19,1,.22,1)"});
+          {duration:280,easing:"cubic-bezier(.19,1,.22,1)"});
       } else if (initial && !reduced.matches) {
         [...space.order,line].filter(node => !node.hidden && !node.inert).forEach((node,i) => {
           node.animate([{transform:"translateY(24px) scale(.965)",opacity:0},{transform:"none",opacity:1}],
-            {duration:640,delay:75*i,fill:"backwards",easing:"cubic-bezier(.19,1,.22,1)"});
+            {duration:220,delay:Math.min(60,20*i),fill:"backwards",easing:"cubic-bezier(.19,1,.22,1)"});
         });
       }
       initial = false;
@@ -656,7 +656,7 @@ class RiftDesktop extends HTMLElement {
       if (!reduced.matches) music.animate([
         {opacity:0, transform:"translateY(16%) scale(.86)"},
         {opacity:1, transform:"none"},
-      ],{duration:520,easing:"cubic-bezier(.19,1,.22,1)"});
+      ],{duration:280,easing:"cubic-bezier(.19,1,.22,1)"});
     }, () => {
       const owner = spaces.find(other => other.order.includes(apps[3]));
       return owner === space ? "Close Music" : owner ? "Go to Music" : "Open Music";

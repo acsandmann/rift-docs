@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-dirty.
+Generated from Rift v0.9.4-3-g9c873a4f-dirty.
 -->
 
 Control how Rift starts, moves focus, animates windows, and reloads your changes.

@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-dirty.
+Generated from Rift v0.9.4-3-g9c873a4f-dirty.
 -->
 
 Choose a column width, follow the focused window, and swipe between columns.

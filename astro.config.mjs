@@ -148,7 +148,7 @@ export default defineConfig({
               link: 'https://github.com/acsandmann',
               icon: 'heart',
               attrs: {
-                'data-credit': '',
+                'data-credit': 'made with',
                 'aria-label': 'made with love by acsandmann',
               },
             },
