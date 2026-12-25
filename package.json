@@ -20,12 +20,9 @@
     "@astrojs/starlight": "^0.41.7",
     "astro": "^7.0.2",
     "starlight-blog": "0.29.0",
-    "starlight-theme-apple": "0.14.0"
+    "starlight-theme-apple": "0.14.1"
   },
   "devDependencies": {
     "smol-toml": "^1.8.0"
-  },
-  "patchedDependencies": {
-    "starlight-theme-apple@0.13.0": "patches/starlight-theme-apple@0.13.0.patch"
   }
 }

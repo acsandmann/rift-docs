@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-3-g9c873a4f-dirty.
+Generated from Rift v0.9.4-6-gf743c394.
 -->
 
 Match windows and control their placement, size, focus, or management.

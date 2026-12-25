@@ -11,7 +11,7 @@ tableOfContents:
 
 Open or dismiss Rift’s Overview. Enable it in **Rift Settings > Overview**, then restart Rift. See [Find a window in Overview](/guides/overview/) for navigation shortcuts.
 
-Generated from `rift-cli` at `v0.9.4-3-g9c873a4f-dirty`.
+Generated from `rift-cli` at `v0.9.4-6-gf743c394`.
 
 <section class="apple-entry">
 

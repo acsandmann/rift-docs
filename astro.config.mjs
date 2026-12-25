@@ -47,8 +47,6 @@ export default defineConfig({
     description: 'rift, a tiling window manager for macOS',
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/acsandmann/rift' },
-      { icon: 'matrix', label: 'Matrix', href: 'https://matrix.to/#/%23rift:matrix.org' },
-      { icon: 'heart', label: 'Sponsor Rift', href: 'https://github.com/sponsors/acsandmann' },
     ],
     sidebar: [
       { label: 'Start here', items: ['index', 'quick-start', 'guides/shortcuts', 'installation', 'configuration', 'changelog'] },
@@ -152,10 +150,10 @@ export default defineConfig({
                 'aria-label': 'made with love by acsandmann',
               },
             },
+            { label: 'Matrix', link: 'https://matrix.to/#/%23rift:matrix.org' },
             {
-              label: 'support rift’s development',
+              label: 'Sponsor Rift',
               link: 'https://github.com/sponsors/acsandmann',
-              icon: 'heart',
             },
           ],
         },

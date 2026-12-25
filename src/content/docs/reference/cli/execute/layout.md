@@ -11,7 +11,7 @@ tableOfContents:
 
 Arrange the selected window or group. In Traditional and BSP, use `rift-cli execute layout balance` to even out the splits.
 
-Generated from `rift-cli` at `v0.9.4-3-g9c873a4f-dirty`.
+Generated from `rift-cli` at `v0.9.4-6-gf743c394`.
 
 <section class="apple-entry">
 

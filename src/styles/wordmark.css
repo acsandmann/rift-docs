@@ -29,3 +29,31 @@
   line-height: 1.4;
   padding: 0 0.3em 0.2em;
 }
+
+/* Keep the signature and credit together, with the community links opposite. */
+.apple-site-footer__bottom:has([data-credit]) {
+  grid-template-columns: auto 1fr auto auto;
+  column-gap: 1.25rem;
+}
+
+.apple-site-footer__bottom li:has([data-credit]) {
+  justify-self: start;
+}
+
+@media (max-width: 40rem) {
+  .apple-site-footer__bottom:has([data-credit]) {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    row-gap: 0.625rem;
+  }
+
+  .apple-site-footer__bottom:has([data-credit]) > p,
+  .apple-site-footer__bottom li:has([data-credit]) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .apple-site-footer__bottom li:has([data-credit]) {
+    grid-row: 3;
+  }
+}
