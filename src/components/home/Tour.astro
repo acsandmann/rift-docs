@@ -3,7 +3,7 @@ const chapters = [
   [
     "Tiling",
     "Automatic tiling",
-    "Open a window and Rift makes room for it. Close it and the others expand to fill the space.",
+    "Open a window and Rift makes room for it. Close it and the others fill the space. Drag the gap between two windows to resize both.",
   ],
   [
     "Layouts",
@@ -13,12 +13,7 @@ const chapters = [
   [
     "Workspaces",
     "Workspaces",
-    "Switch to Inbox to reply to a message. When you return to Studio, your windows are just where you left them.",
-  ],
-  [
-    "Overview",
-    "Overview",
-    "See all your workspaces at once. Select a window to go straight to it, or drag it to another workspace.",
+    "Keep each project in a workspace of its own. Switch, and its windows come back the way you left them.",
   ],
 ];
 ---
@@ -28,10 +23,9 @@ const chapters = [
       <h2>{title}</h2>
       {i === 1 ? <slot name="layout-description" /> : <p>{body}</p>}
       <div class="actions apple-controls">
-        {i === 0 && <button class="try" type="button">Open Music</button>}
+        {i === 0 && <button class="try pill" type="button">Open Music</button>}
         {i === 1 && <slot name="layouts" />}
         {i === 2 && <slot name="workspaces" />}
-        {i === 3 && <slot name="overview" />}
       </div>
     </div>
   ))}
@@ -40,6 +34,9 @@ const chapters = [
   {chapters.map(([label], i) => (
     <button class="step" type="button" aria-current={String(i === 0)}>{label}</button>
   ))}
+  <span class="ink" aria-hidden="true">
+    {chapters.map(([label]) => <span class="step">{label}</span>)}
+  </span>
 </nav>
 <style>
   .tour {
@@ -51,13 +48,7 @@ const chapters = [
   .chapter {
     grid-area: 1 / 1;
     min-width: 0;
-    will-change: transform, opacity, filter;
-  }
-  .chapter[inert] {
-    visibility: hidden;
-  }
-  .tour.moving .chapter {
-    visibility: visible;
+    will-change: transform, opacity;
   }
   .chapter[inert] .actions {
     pointer-events: none;
@@ -79,7 +70,7 @@ const chapters = [
     margin: 0;
     text-wrap: pretty;
   }
-  button {
+  .step {
     cursor: pointer;
     background: none;
     border: 0;
@@ -90,24 +81,8 @@ const chapters = [
   .actions {
     margin-top: 20px;
   }
-  .try {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--apple-link);
-    font-size: 16px;
-    font-weight: 560;
-    padding: 7px 0;
-    letter-spacing: -0.014em;
-  }
-  .try::after {
-    content: "›";
-    font: 21px / 1 system-ui;
-  }
-  .try:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+  /* The label changes in place. */
+  .try { min-width: 8.6em; }
 
   .features {
     grid-column: 2;
@@ -121,16 +96,17 @@ const chapters = [
     border: 1px solid var(--apple-hairline);
     isolation: isolate;
   }
-  .features::before {
-    content: "";
+  /* A second, inverted row of labels. tour.ts clips it to the selected tab and carries it to the next. */
+  .ink {
     position: absolute;
-    inset: 4px auto 4px 0;
-    z-index: -1;
-    border-radius: 999px;
+    inset: 4px 0;
+    padding-inline: 4px;
+    display: flex;
+    pointer-events: none;
     background: var(--apple-foreground);
-    transform: translateX(calc(var(--offset, 4px) + var(--pull, 0) * 5px));
-    width: var(--width, 0);
+    clip-path: inset(0 100% 0 0);
   }
+  .ink .step { color: var(--sl-color-bg); }
   .step {
     padding: 9px 17px;
     font-size: 13.5px;
@@ -139,22 +115,8 @@ const chapters = [
     line-height: 1.3;
     color: var(--apple-secondary-foreground);
   }
-  .step:hover {
+  button.step:hover {
     color: var(--apple-foreground);
-  }
-  .step[aria-current="true"] {
-    color: var(--sl-color-bg);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .features.ready::before {
-      transition:
-        transform 0.28s cubic-bezier(0.19, 1, 0.22, 1),
-        width 0.28s cubic-bezier(0.19, 1, 0.22, 1);
-    }
-    .step {
-      transition: color 0.26s ease;
-    }
   }
   @media (max-width: 60rem) {
     .tour {
@@ -179,8 +141,7 @@ const chapters = [
       width: min(100%, 380px);
       min-height: 58px;
     }
-    .actions :global(.chooser),
-    .actions :global(.destinations) {
+    .actions > :global(.chooser) {
       width: 100%;
     }
     .actions :global(button) {

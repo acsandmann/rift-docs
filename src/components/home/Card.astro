@@ -1,0 +1,40 @@
+---
+interface Props { name: string; title: string; text: string; i?: number }
+const { name, title, text, i = 0 } = Astro.props;
+---
+<article class:list={["card", name]} data-reveal data-showcase={name} style={`--i: ${i}`}>
+  <h2>{title}</h2>
+  <p>{text}</p>
+  <slot />
+</article>
+
+<style>
+  .card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--apple-secondary-background);
+    padding: clamp(24px, 2.7vw, 38px) 0 0 clamp(24px, 2.7vw, 38px);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(25px, 2.3vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    font-weight: 650;
+  }
+  p {
+    margin: 10px clamp(24px, 2.7vw, 38px) clamp(24px, 2.8vw, 38px) 0;
+    max-width: 44ch;
+    font-size: 17px;
+    line-height: 1.45;
+    letter-spacing: -.014em;
+    color: var(--apple-secondary-foreground);
+    text-wrap: pretty;
+  }
+  @media (max-width: 50rem) {
+    .card { border-radius: 22px; }
+  }
+</style>

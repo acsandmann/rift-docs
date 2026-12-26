@@ -1,6 +1,7 @@
 ---
 import { Code, LinkButton } from "@astrojs/starlight/components";
 import Highlights from "./Highlights.astro";
+import Questions from "./Questions.astro";
 import Layouts from "./Layouts.astro";
 import GlassWordmark from "./GlassWordmark.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -9,7 +10,6 @@ const href = (path: string) => `${base}/${path}/`;
 
 <div class="rift-home apple-landing">
   <section class="intro not-content" aria-labelledby="_top">
-    <div class="hero-glow" aria-hidden="true"></div>
     <h1 id="_top"><GlassWordmark /></h1>
     <p class="lead">a tiling window manager for Mac</p>
     <div class="hero-actions apple-controls">
@@ -24,7 +24,7 @@ const href = (path: string) => `${base}/${path}/`;
 
   <Highlights />
 
-  <section class="install" data-showcase="install" aria-labelledby="install-title" data-scrub>
+  <section class="install" data-showcase="install" aria-labelledby="install-title" data-reveal>
     <div class="install-head not-content">
       <h2 id="install-title">Install Rift</h2>
       <p>Run this command in Terminal with Homebrew installed.</p>
@@ -39,33 +39,39 @@ const href = (path: string) => `${base}/${path}/`;
       <a href={href("installation")} data-cta="installation_options">Other ways to install ›</a>
     </nav>
   </section>
+
+  <Questions />
 </div>
 
 <style>
   .rift-home {
     color: var(--apple-foreground);
     isolation: isolate;
+    --screen-light: .34;
+    --travel-ease: cubic-bezier(.45, 0, .1, 1);
+    --settle: cubic-bezier(.22, 1, .36, 1);
+    /* Space Black. */
+    --lid-edge: linear-gradient(112deg, #343438, #85868d 7%, #333337 24%, #1c1c1f 66%, #6c6d74 95%, #28282b);
+    --deck: linear-gradient(#ffffff38, #ffffff08 8% 36%, #0004 60%, #000a 88%, #000d),
+      linear-gradient(90deg, #0e0e10, #6f7076 .8%, #1d1d1f 2.4%, #2a2a2d 7%, #343438 50%, #2a2a2d 93%, #1d1d1f 97.6%, #6f7076 99.2%, #0e0e10);
+    --deck-notch: linear-gradient(90deg, #0c0c0d, #1a1a1c 7% 93%, #0c0c0d);
   }
+
+  /* A critically damped spring. */
+  @supports (transition-timing-function: linear(0, 1)) {
+    .rift-home { --settle: linear(0, 0.0064 1.4%, 0.0371 3.5%, 0.0962 6.0%, 0.1792 8.9%, 0.2775 12.0%, 0.3821 15.4%, 0.4855 18.9%, 0.5818 22.7%, 0.6675 26.6%, 0.7411 30.7%, 0.8022 34.9%, 0.8517 39.2%, 0.8906 43.7%, 0.9207 48.3%, 0.9435 53.0%, 0.9604 57.8%, 0.9728 62.8%, 0.9817 67.8%, 0.988 73.0%, 0.9925 78.2%, 0.9955 83.5%, 0.9976 88.9%, 0.9991 94.4%, 1); }
+  }
+
+  :global([data-theme="light"]) .rift-home { --screen-light: .3; }
+
+  /* The part of a paragraph to read first. */
+  .rift-home :global(p[data-reveal] b) { font-weight: 600; color: var(--apple-foreground); }
 
   /* Hero */
   .intro {
     position: relative;
     text-align: center;
     padding-top: clamp(32px, 5svh, 68px);
-  }
-  .hero-glow {
-    position: absolute;
-    inset: -100px min(0px, calc((100% - 100vw) / 2 + 12px)) auto;
-    height: 460px;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 42% 50% at 50% 34%, rgb(96 155 255 / 11%), transparent 72%);
-    mask-image: linear-gradient(90deg, transparent, #000 20% 80%, transparent);
-  }
-  :global([data-theme="light"]) .hero-glow {
-    background:
-      radial-gradient(ellipse 42% 50% at 50% 34%, rgb(0 113 227 / 6%), transparent 72%);
   }
   h1 {
     line-height: 0;
@@ -130,13 +136,17 @@ const href = (path: string) => `${base}/${path}/`;
     margin-top: clamp(32px, 5svh, 64px);
     scroll-margin-top: 5rem;
     position: relative;
+    /* As wide as the window, so the light around the laptop ends at its edges. */
+    margin-inline: calc(-1 * var(--bleed, 0px));
+    padding-inline: var(--bleed, 0px);
+    overflow-x: clip;
   }
 
   /* Install Section */
   .install {
     max-width: 52rem;
-    margin: clamp(88px, 11vw, 148px) auto 0;
-    padding: clamp(56px, 7vw, 96px) 0 clamp(48px, 6vw, 84px);
+    margin: clamp(80px, 9vw, 130px) auto 0;
+    padding: clamp(56px, 6vw, 80px) 0 0;
     border-top: 1px solid var(--apple-hairline);
   }
   .install-head {
@@ -229,38 +239,63 @@ const href = (path: string) => `${base}/${path}/`;
     text-decoration: underline;
   }
 
-  /* Scroll-driven staging and damped choreography shared across homepage sections */
-  .rift-home :global(.scroll-stage) {
-    position: relative;
-  }
-  .rift-home :global(.scroll-stage.is-staged) {
-    padding-bottom: var(--stage-travel, 0px);
-  }
-  .rift-home :global(.scroll-stage.is-staged > *) {
-    position: sticky;
-    top: var(--stage-pin, 0px);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .rift-home.scroll-ready .intro {
-      transform-origin: center top;
-      will-change: transform, opacity;
-      opacity: calc(1 - var(--hero-exit, 0) * 0.72);
-      transform:
-        translate3d(0, calc(var(--hero-exit, 0) * 26px), 0)
-        scale(calc(1 - var(--hero-exit, 0) * 0.032));
-    }
-    .rift-home.scroll-ready .install {
-      will-change: transform, opacity;
-      opacity: clamp(0.12, calc(0.12 + var(--enter, 1) * 0.88), 1);
-      transform:
-        translate3d(0, calc((1 - var(--enter, 1)) * 34px), 0)
-        scale(calc(0.975 + var(--enter, 1) * 0.025));
+  /* The browser ties these to the scroll position itself, off the main thread
+     where it can. Without support, everything is simply in place. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .intro {
+        transform-origin: center top;
+        animation: leave linear both;
+        --timeline: scroll(root);
+        animation-timeline: var(--timeline);
+        animation-range: 0 max(240px, 48svh);
+      }
+      @keyframes leave { to { opacity: .2; transform: translateY(26px) scale(.968); } }
+      .rift-home :global([data-reveal]) {
+        --from: calc(24px + var(--i, 0) * 44px);
+        animation: arrive cubic-bezier(.3, .5, .5, 1) both;
+        --timeline: view(block 0 0);
+        animation-timeline: var(--timeline);
+        animation-range: entry var(--from) entry calc(var(--from) + 26svh);
+      }
+      @keyframes arrive { from { opacity: 0; transform: translateY(40px); } }
     }
   }
 </style>
 
+<style is:global>
+  /* The button for something a demo does. Links go somewhere else. */
+  .rift-home .pill {
+    display: inline-grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--apple-fill);
+    color: var(--apple-foreground);
+    font: 550 15px/1.2 system-ui;
+    letter-spacing: -.014em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .rift-home .pill:hover { background: color-mix(in srgb, var(--apple-foreground) 20%, transparent); }
+  .rift-home .pill:focus-visible { outline: 2px solid var(--apple-link); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rift-home .pill { transition: background .2s, scale .3s var(--settle); }
+    .rift-home .pill:active { scale: .96; transition-duration: .1s; }
+  }
+  /* Scroll positions change every frame. Without inheritance, a change restyles
+     the element that moves and not the hundreds of nodes inside the demo. */
+  @property --reveal { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --fold { syntax: "<number>"; inherits: false; initial-value: 0; }
+</style>
+
 <script>
-  import { setupScroll } from "./scroll";
-  const home = document.querySelector<HTMLElement>(".rift-home");
-  if (home) setupScroll(home);
+  // The space beside the content, for sections that run to the edges of the window.
+  const home = document.querySelector<HTMLElement>(".rift-home")!;
+  new ResizeObserver(() => {
+    const space = (document.documentElement.clientWidth - home.clientWidth) / 2;
+    home.style.setProperty("--bleed", `${Math.max(0, space)}px`);
+  }).observe(document.documentElement);
 </script>

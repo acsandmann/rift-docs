@@ -1,73 +1,51 @@
 ---
-import RulePreview from "./RulePreview.astro";
-import Stackline from "./Stackline.astro";
+import OverviewCard from "./OverviewCard.astro";
 import SavedLayouts from "./SavedLayouts.astro";
+import RulePreview from "./RulePreview.astro";
+import Workspaces from "./Workspaces.astro";
+import Stackline from "./Stackline.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const details = [
   {
-    lead: "Multiple displays",
-    body: "Keep a reference open on one display while you switch workspaces on another.",
+    lead: "Focus",
+    body: "Move the pointer over a window and start typing. You can turn this off if you prefer to click.",
   },
   {
-    lead: "Keyboard shortcuts",
-    body: "Move focus to the next window, swap two windows, or send one to another workspace without reaching for the mouse.",
+    lead: "Scripting",
+    body: "Send commands, query windows, and subscribe to events with rift-cli or over a Mach port.",
+  },
+  {
+    lead: "Animation",
+    body: "Turn on animations and windows glide into place as you open, move, and close them. System Integrity Protection stays on.",
+  },
+  {
+    lead: "Trackpad",
+    body: "Swipe to switch workspaces or move along a scrolling row. Choose how many fingers each one takes.",
+  },
+  {
+    lead: "macOS tabs",
+    body: "Use the tabs built into apps like Finder and Terminal. Each tabbed window takes one place in the layout.",
   },
   {
     lead: "Settings",
-    body: "Change shortcuts and gestures in Settings or edit config.toml. Rift applies your changes as you work.",
-  },
-];
-
-const questions = [
-  {
-    id: "tiling",
-    title: "How is Rift different from window tiling in macOS?",
-    answer: "On a desktop where you enable Rift, new windows fit into your layout automatically. Close a window and its neighbors expand to fill the gap. You can still drag windows to swap their positions.",
-    link: "Try your first layout",
-    path: "quick-start/",
-  },
-  {
-    id: "permissions",
-    title: "What does Rift need to run on my Mac?",
-    answer: "Rift runs on Apple silicon and Intel Macs. Enable “Displays have separate Spaces” in Mission Control and grant Accessibility access so Rift can focus, move, and resize windows. System Integrity Protection can stay on.",
-    link: "Installation and permissions",
-    path: "installation/",
-  },
-  {
-    id: "spaces",
-    title: "Can I keep using macOS Spaces?",
-    answer: "Yes. You choose which Spaces Rift manages. Within a Space, you can switch between groups of windows without adding more desktops to Mission Control.",
-    link: "How workspaces work",
-    path: "guides/workspaces/",
-  },
-  {
-    id: "displays",
-    title: "Can I switch workspaces on just one display?",
-    answer: "Yes. Rift comes with separate workspaces for each display. In Settings, choose Workspaces to use one shared list instead.",
-    link: "Set up multiple displays",
-    path: "guides/workspaces/#multiple-displays",
-  },
-  {
-    id: "floating",
-    title: "Can I keep certain apps out of the layout?",
-    answer: "Yes. Set an app rule to keep a utility like Calculator floating whenever it opens. For a single window, press Option–Shift–Space with the bundled shortcuts.",
-    link: "Set up app rules",
-    path: "guides/app-rules/",
+    body: "Change shortcuts and layouts in Settings or edit config.toml. Rift applies your changes as you work.",
   },
 ];
 ---
 
 <div class="highlights">
+  <Workspaces />
+
   <Stackline />
 
   <!-- Interactive App Rules -->
-  <section data-showcase="rules" class="rules not-content" aria-labelledby="rules-title" data-scrub>
+  <section data-showcase="rules" class="rules not-content" aria-labelledby="rules-title">
     <div class="copy">
-      <h2 id="rules-title">Choose where apps open</h2>
-      <p>
-        Send Safari to Research. Keep Mail in Inbox. Or let Music float above your other windows.
+      <h2 id="rules-title" data-reveal>Choose where apps open</h2>
+      <p data-reveal>
+        <b>Send Safari to Research. Keep Mail in Inbox.</b> Or let Music float above your other windows.
       </p>
-      <div class="examples apple-controls" role="group" aria-label="Preview a rule">
+      <div class="examples apple-controls" data-reveal role="group" aria-label="Preview a rule">
         {["Safari", "Mail", "Music"].map((app, i) => (
           <button type="button" data-example={app} aria-pressed={i === 0}>
             <img src={`${base}/desktop/${app}.webp`} width="44" height="44" alt="" />
@@ -80,37 +58,24 @@ const questions = [
     <RulePreview />
   </section>
 
-  <SavedLayouts />
+  <section class="cards not-content" aria-label="Overview and saved layouts">
+    <OverviewCard />
+    <SavedLayouts />
+  </section>
 
-  <section class="editorial-grid not-content" aria-label="More features" data-scrub>
+  <section class="editorial-grid not-content" aria-label="More features">
     {details.map(({ lead, body }, i) => (
-      <div style={`--i: ${i}`}>
+      <div data-reveal style={`--i: ${i}`}>
         <h2>{lead}</h2>
         <p>{body}</p>
       </div>
     ))}
   </section>
-
-  <!-- FAQ using starlight-theme-apple's native disclosure styling -->
-  <section data-showcase="faq" class="questions" aria-labelledby="questions-title" data-scrub>
-    <div class="not-content">
-      <h2 id="questions-title">Before you install</h2>
-    </div>
-    <div class="q-list sl-markdown-content">
-      {questions.map(({ id, title, answer, link, path }) => (
-        <details data-question={id}>
-          <summary>{title}</summary>
-          <p>{answer}</p>
-          <p><a data-cta={`faq_${id}`} href={`${base}/${path}`}>{link} ›</a></p>
-        </details>
-      ))}
-    </div>
-  </section>
 </div>
 
 <style>
   .highlights {
-    margin: clamp(96px, 12vw, 160px) auto 0;
+    margin: clamp(88px, 10.5vw, 150px) auto 0;
   }
 
   .rules {
@@ -118,7 +83,7 @@ const questions = [
     align-items: center;
     gap: clamp(32px, 6vw, 80px);
 
-    margin: clamp(92px, 12vw, 164px) auto;
+    margin: 0 auto;
     max-width: 1120px;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
@@ -177,104 +142,43 @@ const questions = [
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 1.7vw, 22px);
+    margin-top: clamp(96px, 12vw, 176px);
+  }
   .editorial-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(32px, 4.2vw, 52px) clamp(28px, 4vw, 56px);
-    margin-top: clamp(64px, 9vw, 112px);
+    gap: 32px clamp(24px, 4vw, 56px);
+    margin-top: clamp(56px, 6.5vw, 92px);
   }
   .editorial-grid h2 {
     margin: 0 0 8px;
     font-size: 22px;
     letter-spacing: -0.03em;
-    padding-top: 20px;
-    border-top: 1px solid var(--apple-hairline);
   }
   .editorial-grid p {
     margin: 0;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.54;
     letter-spacing: -0.014em;
     color: var(--apple-secondary-foreground);
     text-wrap: pretty;
   }
 
-  /* FAQ */
-  .questions {
-    display: grid;
-    grid-template-columns: 0.78fr 1.22fr;
-    gap: clamp(28px, 6vw, 72px);
-    align-items: start;
-    margin-top: clamp(96px, 12vw, 156px);
-    padding-top: clamp(56px, 7vw, 88px);
-    border-top: 1px solid var(--apple-hairline);
+  @media (max-width: 62rem) {
+    .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   }
-  .questions h2 {
-    margin: 0;
-    font-size: clamp(30px, 3.2vw, 44px);
-    line-height: 1.08;
-    letter-spacing: -0.046em;
-    font-weight: 660;
-  }
-  .q-list :global(details:first-child) {
-    border-top: 0;
-  }
-  .q-list :global(summary) {
-    font-size: 1.0625rem;
-    padding-block: 1.05rem;
-  }
-  .q-list :global(details p) {
-    color: var(--apple-secondary-foreground);
-    font-size: 0.96875rem;
-    line-height: 1.56;
-  }
-  .q-list :global(details p + p) {
-    margin-top: 0.65rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.rift-home.scroll-ready) .rules :global(#rule-preview) {
-      will-change: transform, opacity;
-      opacity: clamp(0.15, calc(0.15 + var(--enter, 1) * 0.85), 1);
-      transform:
-        translate3d(0, calc((1 - var(--enter, 1)) * 34px + var(--drift, 0) * -12px), 0)
-        scale(calc(0.96 + var(--enter, 1) * 0.04));
-    }
-    :global(.rift-home.scroll-ready) .rules .copy {
-      will-change: transform, opacity;
-      opacity: clamp(0.1, calc(0.1 + var(--enter, 1) * 0.9), 1);
-      transform: translate3d(0, calc((1 - var(--enter, 1)) * 46px + var(--drift, 0) * 8px), 0);
-    }
-    :global(.rift-home.scroll-ready) .editorial-grid > div {
-      --step: clamp(0, calc((var(--enter, 1) - var(--i, 0) * 0.14) / 0.72), 1);
-      will-change: transform, opacity;
-      opacity: var(--step);
-      transform: translate3d(0, calc((1 - var(--step)) * 34px), 0);
-    }
-    :global(.rift-home.scroll-ready) .questions > .not-content {
-      opacity: var(--enter, 1);
-      transform: translate3d(0, calc((1 - var(--enter, 1)) * 24px + var(--drift, 0) * -6px), 0);
-    }
-    :global(.rift-home.scroll-ready) .questions .q-list {
-      opacity: clamp(0, calc((var(--enter, 1) - 0.1) / 0.9), 1);
-      transform: translate3d(0, calc((1 - var(--enter, 1)) * 34px), 0);
-    }
-  }
-
   @media (max-width: 50rem) {
-    .editorial-grid,
-    .rules,
-    .questions {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .rules {
       grid-template-columns: minmax(0, 1fr);
       gap: 32px;
     }
     .rules .copy {
       grid-column: 1;
-    }
-    :global(.rift-home.scroll-ready) .rules :global(#rule-preview),
-    :global(.rift-home.scroll-ready) .rules .copy,
-    :global(.rift-home.scroll-ready) .questions > .not-content {
-      transform: translate3d(0, calc((1 - var(--enter, 1)) * 24px), 0);
     }
   }
   @media (max-width: 36rem) {
@@ -284,13 +188,3 @@ const questions = [
     }
   }
 </style>
-
-<script>
-  import { track } from "../../analytics";
-
-  document.querySelectorAll<HTMLDetailsElement>(".questions details").forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (item.open) void track("setup_question", { topic: item.dataset.question! });
-    });
-  });
-</script>

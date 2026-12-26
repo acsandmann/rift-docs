@@ -1,32 +1,22 @@
 ---
+import Card from "./Card.astro";
 import MacWindow from "./MacWindow.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const apps = ["Photos", "Notes", "Safari"];
+const apps = ["Zed", "Terminal", "Safari"];
 ---
-<div class="scroll-stage saved-stage" data-stage="compact">
-<section data-showcase="saved_layouts" class="snapshots not-content" aria-labelledby="snapshot-title">
-  <div class="copy">
-    <h2 id="snapshot-title">Saved layouts</h2>
-    <p>Arrange your windows once. Save the layout, then bring it back from the menu bar whenever you need it.</p>
+<Card name="snapshots" title="Saved layouts" text="Drag a window onto another to swap them, then save the layout. Bring it back from the menu bar whenever you need it." i={1}>
+  <div class="shelf">
+    <div class="saved" role="group" aria-label="Restore a saved layout"></div>
+    <button type="button" class="save-as pill">Save Layout As…</button>
   </div>
-  <div class="saved" role="group" aria-label="Restore a saved layout"></div>
-  <div class="scene">
-    <div class="desktop" style={{backgroundImage: `url("${base}/desktop/1464822759023-fed622ff2c3b-full.webp")`}}>
+    <div class="desktop" data-lights="zoom" style={{backgroundImage: `url("${base}/desktop/1464822759023-fed622ff2c3b-full.webp")`}}>
       {apps.map((app, i) => (
         <button type="button" data-app={app} data-slot={i} aria-label={`Make ${app} the main window`}>
-          <MacWindow app={app} story />
+          <MacWindow app={app} />
         </button>
       ))}
     </div>
-    <div class="controls">
-      <p role="status">Select a window to swap it with the main one.</p>
-      <button type="button" class="shuffle">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2c2 0 3-1 4-2.5M15 7q1-1 3-1h3m-4-4 4 4-4 4"/></svg>
-        Rearrange
-      </button>
-      <button type="button" class="save">Save Layout As…</button>
-    </div>
-  </div>
+  <p class="sr-only" role="status"></p>
   <template>
     <button type="button" class="snapshot" aria-pressed="false">
       <span class="mini" aria-hidden="true">
@@ -46,8 +36,7 @@ const apps = ["Photos", "Notes", "Safari"];
       </div>
     </form>
   </dialog>
-</section>
-</div>
+</Card>
 
 <script>
   import { track } from "../../analytics";
@@ -72,6 +61,7 @@ const apps = ["Photos", "Notes", "Safari"];
 
   function show(next: number[], nextShape: number, selected?: HTMLButtonElement) {
     order = [...next];
+    windows.forEach(other => other.classList.remove("zoomed"));
     shape = nextShape;
     desktop.dataset.shape = shapes[shape];
     arrange(windows, order);
@@ -101,25 +91,63 @@ const apps = ["Photos", "Notes", "Safari"];
     library.append(button);
     return button;
   }
-  const editing = save("Editing", order, 0);
-  save("Writing", [1, 2, 0], 1);
-  save("Research", [2, 0, 1], 2);
-  show(order, 0, editing);
-  status.textContent = "Select any window to swap its position.";
+  const coding = save("Coding", order, 0);
+  save("Reviewing", [1, 0, 2], 1);
+  save("Reading", [2, 0, 1], 2);
+  show(order, 0, coding);
+  status.textContent = "";
   windows.forEach((win, i) => {
-    win.onclick = () => {
-      const next = [...order];
-      const slot = order.indexOf(i) || 1;
-      [next[0], next[slot]] = [next[slot], next[0]];
-      show(next, shape);
-      void track("saved_layout", { action: "swap" });
+    win.onclick = event => {
+      const target = event.target as Element;
+      if (target.closest("[data-light]")) return win.classList.toggle("zoomed");
+      // The rest of the window works as the app does.
+      if (event.detail && target.closest("[data-do]")) return;
+      swap(i, order[order[0] === i ? 1 : 0]);
+    };
+    win.onpointerdown = event => {
+      if (event.button || event.pointerType === "touch" || win.classList.contains("zoomed")) return;
+      const { clientX, clientY } = event;
+      const over = (x: number, y: number) => windows.findIndex(other => {
+        const box = other.getBoundingClientRect();
+        return other !== win && x > box.left && x < box.right && y > box.top && y < box.bottom;
+      });
+      let target = -1, dragging = false;
+      win.onpointermove = move => {
+        const x = move.clientX - clientX, y = move.clientY - clientY;
+        if (!dragging && Math.hypot(x, y) < 6) return;
+        if (!dragging) win.setPointerCapture(event.pointerId);
+        dragging = true;
+        win.classList.add("dragging");
+        win.style.translate = `${x}px ${y}px`;
+        target = over(move.clientX, move.clientY);
+        windows.forEach((other, j) => other.classList.toggle("target", j === target));
+      };
+      const finish = (end: PointerEvent) => {
+        removeEventListener("pointerup", finish);
+        removeEventListener("pointercancel", finish);
+        win.onpointermove = null;
+        if (!dragging) return;
+        win.classList.remove("dragging");
+        win.style.translate = "";
+        windows.forEach(other => other.classList.remove("target"));
+        // The click that ends a drag is not a press.
+        const swallow = (click: Event) => click.stopPropagation();
+        win.addEventListener("click", swallow, { capture: true, once: true });
+        setTimeout(() => win.removeEventListener("click", swallow, true));
+        if (end.type === "pointerup" && target >= 0) swap(i, target);
+      };
+      addEventListener("pointerup", finish);
+      addEventListener("pointercancel", finish);
     };
   });
-  section.querySelector<HTMLButtonElement>(".shuffle")!.onclick = () => {
-    void track("saved_layout", { action: "rearrange" });
-    show([order[2], order[0], order[1]], (shape + 1) % shapes.length);
-  };
-  section.querySelector<HTMLButtonElement>(".scene .save")!.onclick = () => {
+  function swap(one: number, other: number) {
+    show(order.map(i => i === one ? other : i === other ? one : i), shape);
+    void track("saved_layout", { action: "swap" });
+  }
+  desktop.addEventListener("rift-windows", event => {
+    (event as CustomEvent).detail.names = windows.map(win => win.dataset.app!);
+  });
+  section.querySelector<HTMLButtonElement>(".save-as")!.onclick = () => {
     input.setCustomValidity("");
     input.value = `My layout ${library.childElementCount - 2}`;
     dialog.showModal();
@@ -147,34 +175,20 @@ const apps = ["Photos", "Notes", "Safari"];
 </script>
 
 <style>
-  .saved-stage {
-    margin: 0 auto clamp(88px, 11vw, 148px);
-  }
-  .snapshots {
-    max-width: 920px;
-    margin: 0 auto;
-  }
-  .copy { text-align: center; }
-  h2 {
-    margin: 0;
-    font-size: clamp(34px, 4.6vw, 60px);
-    font-weight: 660;
-    line-height: 1.06;
-    letter-spacing: -.048em;
-  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   h3 { font-size: 17px; font-weight: 600; margin: 0 0 10px; }
   p { margin: 12px 0 0; color: var(--apple-secondary-foreground); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
-  .copy p { margin: 18px auto 0; max-width: 59ch; font-size: clamp(17px, 1.5vw, 21px); letter-spacing: -.015em; text-wrap: balance; }
   .desktop {
     position: relative;
     container-type: inline-size;
-    aspect-ratio: 1.95;
+    height: 58cqw;
+    margin-top: auto;
     background-size: cover;
     background-position: center;
-    border-radius: 24px;
+    border-radius: 16px 0 0;
     overflow: hidden;
     isolation: isolate;
-    box-shadow: inset 0 0 0 1px #8882, 0 18px 40px -24px #10172755;
+    box-shadow: 0 0 0 1px #0003;
   }
   button {
     padding: 0;
@@ -191,10 +205,10 @@ const apps = ["Photos", "Notes", "Safari"];
     overflow: hidden;
     text-align: left;
   }
-  [data-app] :global(.surface) { pointer-events: none; }
-  [data-app=Photos]:not([data-slot="0"]) :global(.capsule),
-  [data-shape=columns] [data-app=Photos] :global(.capsule),
-  [data-shape=columns] [data-app=Notes] :global(.capsule:last-child) { display: none; }
+  [data-app].dragging { z-index: 3; cursor: grabbing; scale: 1.025; box-shadow: 0 2cqw 6cqw #000a; }
+  .target::after { content: ""; position: absolute; inset: 0; background: #158bff2e; }
+  .zoomed { inset: 4% 2.5% !important; z-index: 2; }
+  [data-app] :global(.surface) { font-size: 1.6cqw; }
   [data-app]:focus-visible { outline: 3px solid #148aff; outline-offset: 1px; }
   [data-slot="0"] { inset: 4% 41% 4% 2.5%; z-index: 1; }
   [data-slot="1"] { inset: 4% 2.5% 45% 61%; }
@@ -222,23 +236,20 @@ const apps = ["Photos", "Notes", "Safari"];
   svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
   .controls .save { color: white; background: #0071e3; }
   .controls button:hover { filter: brightness(1.1); }
-  .saved {
-    display: flex;
-    width: fit-content;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 5px;
-    gap: clamp(10px, 3vw, 38px);
-    margin: 20px auto 18px;
-    scroll-snap-type: x proximity;
+  .shelf { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: -8px clamp(24px, 2.7vw, 38px) 22px 0; }
+  .saved { display: flex; min-width: 0; overflow-x: auto; gap: 16px; margin: -5px; padding: 5px; scroll-snap-type: x proximity; }
+  .save-as { flex: none; }
+  @container (max-width: 430px) {
+    .shelf { flex-wrap: wrap; }
+    .saved { flex-basis: 100%; }
   }
   .snapshot {
     flex: none;
     display: grid;
     justify-items: center;
-    gap: 8px;
+    gap: 6px;
     color: var(--apple-secondary-foreground);
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: -.015em;
     font-weight: 510;
     scroll-snap-align: center;
@@ -247,7 +258,7 @@ const apps = ["Photos", "Notes", "Safari"];
   .name { max-width: 13ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .mini {
     position: relative;
-    width: clamp(76px, 10vw, 110px);
+    width: 74px;
     aspect-ratio: 1.68;
     border-radius: 8px;
     background: linear-gradient(135deg,#5291af,#bed5d8 58%,#4a8282);
@@ -289,32 +300,11 @@ const apps = ["Photos", "Notes", "Safari"];
   label { font-size: 14px; display: grid; gap: 6px; }
   input { border-radius: 8px; border: 1px solid var(--apple-hairline); padding: 8px; font: inherit; font-size: 16px; background: var(--apple-fill-secondary); color: inherit; }
   @media (prefers-reduced-motion: no-preference) {
-    [data-app] { transition: inset .28s cubic-bezier(.2,.84,.25,1); }
+    [data-app] { transition: inset .52s var(--settle), translate .52s var(--settle), scale .3s var(--settle), box-shadow .3s; }
+    [data-app].dragging { transition: scale .3s var(--settle), box-shadow .3s; }
+    .target::after { animation: tint .18s; }
+    @keyframes tint { from { opacity: 0; } }
     .controls button { transition: transform .2s; }
     .controls button:active { transform: scale(.96); }
-    :global(.rift-home.scroll-ready) .snapshots .copy {
-      opacity: var(--enter, 1);
-      transform: translate3d(0, calc((1 - var(--enter, 1)) * 22px + var(--drift, 0) * -5px), 0);
-    }
-    :global(.rift-home.scroll-ready) .snapshots .saved {
-      opacity: clamp(0, calc((var(--enter, 1) - 0.08) / 0.92), 1);
-      transform: translate3d(0, calc((1 - var(--enter, 1)) * 26px + var(--drift, 0) * -7px), 0);
-    }
-    :global(.rift-home.scroll-ready) .snapshots .scene {
-      will-change: transform, opacity;
-      opacity: clamp(0.18, calc(0.18 + var(--enter, 1) * 0.82), 1);
-      transform:
-        translate3d(0, calc((1 - var(--enter, 1)) * 30px + var(--drift, 0) * -10px), 0)
-        scale(calc(0.955 + var(--enter, 1) * 0.045));
-    }
-  }
-  @media (max-width: 42rem) {
-    .desktop { border-radius: 16px; aspect-ratio: 1.5; }
-    .scene .controls { flex-wrap: wrap; justify-content: center; }
-    .controls p { flex-basis: 100%; text-align: center; min-height: 2.9em; display: grid; place-items: center; }
-    .controls { gap: 8px; }
-    .controls button { padding: 11px 12px; font-size: 13px; }
-    .saved { margin: 18px auto; }
-    .snapshot { font-size: 13px; }
   }
 </style>

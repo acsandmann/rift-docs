@@ -1,0 +1,19 @@
+---
+// A workspace drawn as Rift's menu bar item draws it. desktop.ts fills in the windows.
+interface Props { id: string; windows: number }
+const { id, windows } = Astro.props;
+---
+<svg class="miniature" viewBox="0 0 20 15" aria-hidden="true">
+  <defs>
+    <mask id={id}>
+      <rect width="20" height="15" fill="white" />
+      <g fill="white" stroke="black" stroke-width="1.5">
+        {Array.from({ length: windows }, () => <rect rx="1.5" />)}
+      </g>
+    </mask>
+  </defs>
+  <g mask={`url(#${id})`}>
+    <rect class="cell" x=".5" y=".5" width="19" height="14" rx="3" stroke="currentColor" fill="currentColor" />
+    <g class="tiles" fill="currentColor">{Array.from({ length: windows }, () => <rect rx="1.5" />)}</g>
+  </g>
+</svg>

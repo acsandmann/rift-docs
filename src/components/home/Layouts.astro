@@ -1,27 +1,28 @@
 ---
 import Tour from "./Tour.astro";
 import MacWindow from "./MacWindow.astro";
+import Miniature from "./Miniature.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const layouts = [
   ["traditional", "Traditional", "Keep one window on the left and share the other half between the rest.", "Drag onto another window to swap places, or onto a workspace below the desktop to move it.", "M13 3v18m0-9h12"],
-  ["scrolling", "Scrolling", "Move through a row of windows. Select one at the edge to bring it into view.", "Select the window at the edge to slide it into view.", "M7 3v18M21 3v18"],
+  ["scrolling", "Scrolling", "Windows keep their size in a row that runs past the edges of the screen. Select one to bring it into view.", "Select the window at the edge to slide it into view.", "M7 3v18M21 3v18"],
   ["bsp", "BSP", "Split a pane in two for each new window. Close one and its neighbor takes the space.", "Close a window to see its neighbor fill the gap.", "M14 3v18M3 14h11m0-5h11"],
   ["master-stack", "Master Stack", "Give the main window more room and stack the others in a column beside it.", "Drag a window to the left to make it the main one.", "M17 3v18m0-12h8m-8 6h8"],
   ["stack", "Stack", "Keep windows together in one tile. Select a tab to bring its window forward.", "Drag a tab to reorder the stack.", "M9 3v18M6 3v18"],
   ["floating", "Floating", "Drag windows anywhere on the desktop, even on top of one another.", "Drag a window anywhere on the desktop.", "M10 15H3V3h15v6M10 9h15v12H10z"],
 ] as const;
-const spaces = ["Studio", "Research", "Inbox"];
-const titles = ["Library", "zsh", "Photo studio", "In Focus", "The photo studio", "Rift Shortcuts", "Cover picks", "Nina"];
-const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail", "Messages"];
+const spaces = ["Code", "Research", "Inbox"];
+const titles = ["scrolling.rs", "zsh", "Suite bergamasque", "Scrolling layout", "Release checklist", "Inbox", "Nina Park"];
+const apps = ["Zed", "Terminal", "Music", "Safari", "Notes", "Mail", "Messages"];
+const folders = [
+  { Rift: ["Assets", "Icons"], Pictures: ["Coast", "Family"], Projects: ["Rift", "Website"] },
+  { Design: ["Drafts", "Final"], Research: ["Interviews", "Papers"], Writing: ["Drafts", "Published"] },
+  { Archives: ["2024", "2025"], Exports: ["Icons", "Screens"] },
+  {},
+];
 ---
 <div class="journey">
 <rift-desktop>
-  <div class="atmosphere" aria-hidden="true">
-    <i class="aura aura-tiling"></i>
-    <i class="aura aura-layouts"></i>
-    <i class="aura aura-workspaces"></i>
-    <i class="aura aura-overview"></i>
-  </div>
   <Tour>
     <div slot="layout-description" class="layout-description" aria-live="polite">
       {layouts.map(([, , detail], i) => <p aria-hidden={i !== 0}>{detail}</p>)}
@@ -39,75 +40,32 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
         ))}
       </div>
     </div>
-    <div slot="workspaces" class="destinations apple-controls" role="group" aria-label="Switch workspaces or drop a window">
-      {spaces.map((name, i) => (
-        <button data-workspace={i} data-name={name} aria-pressed={i === 0} title={`Switch to ${name} (⌥${i + 1})`}>
-          {name}
-        </button>
-      ))}
-    </div>
-    <button slot="overview" class="overview-toggle" aria-expanded="false" aria-controls="overview">Open Overview</button>
-  </Tour>
-  <div class="playground">
-  <div class="macbook">
-  <div class="desktop-frame">
-  <div class="desktop" style={{ backgroundImage: `url("${base}/desktop/sonoma.webp")` }}>
-    <div id="overview" role="group" aria-label="Overview" hidden>
-      <div class="camera">
-      {spaces.map((name, i) => (
-        <div class="world" data-world={i}>
-          <button class="world-name">{name}</button>
-          <div class="mini"></div>
-        </div>
-      ))}
-      </div>
-      <div class="zoom-controls apple-controls">
-        <button aria-label="Zoom out">−</button>
-        <button aria-label="Reset zoom">34%</button>
-        <button aria-label="Zoom in">+</button>
-        {[
-          ["Fit workspace", "M3 9V3h6M3 3l6 6M21 15v6h-6m6 0-6-6"],
-          ["Fit all workspaces", "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
-          ["Focus selected window", "M3 4h18v16H3zM3 9h18M6 6.5h.5m2 0H9"],
-          ["Close Overview", "M3 4h18v16H3zM6 6.5h.5m2 0H9m2 0h.5"],
-        ].map(([label, path]) => (
-          <button aria-label={label} title={label}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
+    <div slot="workspaces" class="chooser">
+      <div class="choices spaces apple-controls" role="radiogroup" aria-label="Workspace">
+        {spaces.map((name, i) => (
+          <button type="button" role="radio" data-workspace={i} aria-checked={i === 0} tabindex={i === 0 ? 0 : -1}>
+            <Miniature id={`choice-${i}`} windows={apps.length} />{name}<span class="inside" aria-hidden="true"></span>
           </button>
         ))}
       </div>
     </div>
+
+  </Tour>
+  <div class="playground">
+  <div class="macbook" style={{ "--blurred": `url("${base}/desktop/sonoma-blur.webp")` }}>
+  <div class="desktop-frame">
+  <div class="desktop" style={{ backgroundImage: `url("${base}/desktop/sonoma.webp")`}}>
     <div class="bar">
-      <svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M10 5C10 2 12 1 14 0Q14 4 10 5M10 6C7 6 6 4 3 6C-2 10 3 21 6 21Q10 19 13 21Q16 22 19 15Q13 12 18 7Q16 4 10 6" /></svg>
-      <strong class="current">Photos</strong>
-      <span class="app-menu">File　 Edit　 View　 <span class="extra-menu"></span>Window　 Help</span>
+      <button class="menu-title apple" data-menu="apple" aria-label="Apple menu" aria-expanded="false"><svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M10 5C10 2 12 1 14 0Q14 4 10 5M10 6C7 6 6 4 3 6C-2 10 3 21 6 21Q10 19 13 21Q16 22 19 15Q13 12 18 7Q16 4 10 6" /></svg></button>
+      <button class="menu-title current" data-menu="app" aria-expanded="false">Zed</button>
+      <button class="menu-title" data-menu="file" aria-expanded="false">File</button>
+      <button class="menu-title" data-menu="window" aria-expanded="false">Window</button>
       <button class="rift-status" aria-label="Rift menu" aria-expanded="false" title="Rift">
-        {spaces.map((_, i) => (
-          <svg viewBox="0 0 20 15" aria-hidden="true">
-            <defs>
-              <mask id={`workspace-${i}`}>
-                <rect width="20" height="15" fill="white" />
-                <g fill="white" stroke="black" stroke-width="1.5">
-                  {apps.map(() => <rect rx="1.5" />)}
-                </g>
-              </mask>
-            </defs>
-            <g mask={`url(#workspace-${i})`}>
-              <rect class="cell" x=".5" y=".5" width="19" height="14" rx="3" stroke="currentColor" fill="currentColor" />
-              <g class="tiles" fill="currentColor">{apps.map(() => <rect rx="1.5" />)}</g>
-            </g>
-          </svg>
-        ))}
+        {spaces.map((_, i) => <Miniature id={`workspace-${i}`} windows={apps.length} />)}
       </button>
-      <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <rect x="1" y="1" width="18" height="12" rx="2" /><path d="M6 15h8M10 13v2M21 5h2v10H13" />
-      </svg>
-      <svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3" stroke="currentColor" stroke-opacity=".65" fill="none" /><rect x="3" y="3" width="16" height="8" rx="1.5" fill="currentColor" /><path d="M24 5v4" stroke="currentColor" stroke-width="2" /></svg>
-      <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><path d="M1 5Q10-2 19 5M4 9Q10 4 16 9M7 13Q10 10 13 13M10 13v2" /></svg>
-      <svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6" /><path d="m12 12 5 5" /></svg>
-      <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1h10a3.5 3.5 0 0 1 0 7H4a3.5 3.5 0 0 1 0-7m0 1.3a2.2 2.2 0 1 0 .01 0M4 10h10a3.5 3.5 0 0 1 0 7H4a3.5 3.5 0 0 1 0-7m10 1.3a2.2 2.2 0 1 0 .01 0" /></svg>
       <span><span class="menu-date">Mon Jun 16 </span>9:41 AM</span>
     </div>
+    <div class="app-menu" hidden></div>
     <div class="popover" hidden>
       <button data-toggle="tiling">Tiling <span>⌥Z</span></button>
       <hr />
@@ -174,10 +132,12 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     <span class="notice" role="status" hidden></span>
     <div class="stage">
       {apps.map((app, i) => (
-        <button class="window" hidden={i >= 4} data-app={app} aria-label={app} aria-pressed={i === 0}>
-          <MacWindow app={app} />
+        <button class="window" hidden={i >= 2} data-app={app} aria-label={app} aria-pressed={i === 0}>
+          <MacWindow app={app} hosted />
         </button>
       ))}
+      <div class="divider" data-axis="x" role="separator" aria-orientation="vertical" aria-label="Resize columns" tabindex="0" hidden></div>
+      <div class="divider" data-axis="y" role="separator" aria-orientation="horizontal" aria-label="Resize rows" tabindex="0" hidden></div>
       <div class="empty-space" hidden>This workspace is empty. Move a window here from another workspace.</div>
       <span class="drag-hint" aria-hidden="true" hidden>
         <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -208,12 +168,15 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       </div>
       <div class="files">
         <strong></strong>
-        {[["Rift", "Pictures", "Projects"], ["Design", "Research", "Writing"], ["Archives", "Exports"], []].map((items) => (
-          <div hidden>
-            {items.map((name) => <span><img src={`${base}/desktop/GenericFolder.webp`} draggable="false" alt="" />{name}</span>)}
-            {!items.length && <small>Trash is empty</small>}
+        {folders.map(items => (
+          <div class="folder" hidden>
+            {Object.entries(items).map(([name, inside]) => (
+              <button data-inside={inside.join()}><img src={`${base}/desktop/GenericFolder.webp`} draggable="false" alt="" /><span>{name}</span></button>
+            ))}
+            {!Object.keys(items).length && <small>Trash is empty</small>}
           </div>
         ))}
+        <div class="folder opened" hidden></div>
       </div>
     </div>
     <div class="dock" role="group" aria-label="Dock">
@@ -222,13 +185,15 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       <button class="open-settings" title="Rift Settings" aria-label="Rift Settings"><img class="icon" src={`${base}/desktop/Settings.webp`} alt="" /></button>
       <button class="trash" aria-label="Trash" title="Trash"><img class="icon" src={`${base}/desktop/Trash.webp`} alt="" /></button>
     </div>
+    <button class="asleep" aria-label="Wake the display" hidden></button>
+    <svg class="guide-cursor" viewBox="0 0 20 28" aria-hidden="true"><path d="M2 2v20.2l4.7-4.5 3 7.1 3.6-1.5-3-7h6.6Z" /></svg>
   </div>
   </div>
   <div class="base" aria-hidden="true"></div>
   </div>
   </div>
   <div class="drop-strip" aria-hidden="true">
-    {spaces.map((name) => <button tabindex="-1">{name}</button>)}
+    {spaces.map((name) => <button tabindex="-1" data-name={name}>{name}</button>)}
   </div>
   <button class="keys" popovertarget="demo-keys" aria-label="Demo options and shortcuts" title="Demo options">
     <svg width="20" height="6" viewBox="0 0 20 6" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.7" /><circle cx="10" cy="3" r="1.7" /><circle cx="17" cy="3" r="1.7" /></svg>
@@ -236,7 +201,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     <div popover id="demo-keys">
       <div class="options-title"><strong>Demo options</strong><button class="reset">Reset demo</button></div>
     <label class="send">
-      <span>Move <strong>Photos</strong> to</span>
+      <span>Move <strong>Zed</strong> to</span>
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
       <select aria-label="Move focused window to workspace">
         <option value="" disabled selected>Choose workspace</option>
@@ -252,7 +217,6 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       <div class="untiled" hidden>Choose a layout to arrange your windows.</div>
       <p>Click a window first. Use Option (⌥) on Mac or Alt on Windows.</p>
       <dl>
-        <dt>Toggle Overview</dt><dd>O</dd>
         <dt>Switch workspace</dt><dd>⌥ 1 / 2 / 3</dd>
         <dt>Send focused window</dt><dd>⌥ ⇧ 1 / 2 / 3</dd>
         <dt>Focus left, down, up, right</dt><dd>⌥ H J K L</dd>
@@ -260,7 +224,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
         <dt>Cycle windows</dt><dd>← / →</dd>
         <dt>Swap windows</dt><dd>⇧ ← / →</dd>
       </dl>
-      <p>Swipe horizontally on your trackpad to switch workspaces. Shift-click a workspace to send the focused window there.</p>
+      <p>Swipe horizontally on your trackpad to switch workspaces.</p>
       <a data-cta="workspaces" href={`${base}/guides/workspaces/`}>Set up workspace shortcuts ›</a>
     </div>
   <span class="sr-only" role="status"></span>
@@ -276,69 +240,6 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   }
 
   /* Restrained, Sonoma-inspired ambient reflection behind the desktop */
-  .atmosphere {
-    position: absolute;
-    inset: -120px min(0px, calc((100% - 100vw) / 2 + 12px)) -100px;
-    z-index: -1;
-    pointer-events: none;
-    mask-image: linear-gradient(90deg, transparent, #000 18% 82%, transparent);
-  }
-  .aura {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .aura { transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1); }
-  }
-  .aura-tiling {
-    background:
-      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(72 132 246 / 16%), transparent 70%),
-      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(110 180 255 / 9%), transparent 70%);
-  }
-  .aura-layouts {
-    background:
-      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(118 106 245 / 16%), transparent 70%),
-      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(154 134 255 / 9%), transparent 70%);
-  }
-  .aura-workspaces {
-    background:
-      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(56 178 214 / 15%), transparent 70%),
-      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(72 152 246 / 9%), transparent 70%);
-  }
-  .aura-overview {
-    background:
-      radial-gradient(ellipse 48% 58% at 66% 48%, rgb(99 102 241 / 18%), transparent 70%),
-      radial-gradient(ellipse 36% 46% at 38% 54%, rgb(180 110 210 / 9%), transparent 70%);
-  }
-  :global([data-theme="light"]) .aura-tiling {
-    background:
-      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(0 113 227 / 8%), transparent 70%),
-      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(72 184 255 / 5%), transparent 70%);
-  }
-  :global([data-theme="light"]) .aura-layouts {
-    background:
-      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(104 82 240 / 8%), transparent 70%),
-      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(168 128 255 / 5%), transparent 70%);
-  }
-  :global([data-theme="light"]) .aura-workspaces {
-    background:
-      radial-gradient(ellipse 46% 56% at 66% 48%, rgb(14 165 233 / 8%), transparent 70%),
-      radial-gradient(ellipse 34% 44% at 36% 54%, rgb(45 212 191 / 5%), transparent 70%);
-  }
-  :global([data-theme="light"]) .aura-overview {
-    background:
-      radial-gradient(ellipse 48% 58% at 66% 48%, rgb(99 102 241 / 8%), transparent 70%),
-      radial-gradient(ellipse 36% 46% at 38% 54%, rgb(180 110 210 / 5%), transparent 70%);
-  }
-  rift-desktop:not([data-feature]) .aura-tiling,
-  rift-desktop[data-feature="Tiling"] .aura-tiling,
-  rift-desktop[data-feature="Layouts"] .aura-layouts,
-  rift-desktop[data-feature="Workspaces"] .aura-workspaces,
-  rift-desktop[data-feature="Overview"] .aura-overview {
-    opacity: 1;
-  }
-
   [hidden] {
     display: none;
   }
@@ -350,15 +251,6 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     font: inherit;
     cursor: pointer;
     padding: 0;
-  }
-  .destinations {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    container-type: inline-size;
-  }
-  .overview-toggle {
-    display: inline-flex;
   }
   /* Overlap the descriptions so the picker stays put as the line count changes. */
   .layout-description { display: grid; }
@@ -374,8 +266,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
   }
-  .choices button,
-  .destinations button {
+  .choices button {
     display: flex;
     align-items: center;
     min-height: 44px;
@@ -391,24 +282,21 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     gap: clamp(5px, 2.8cqw, 12px);
     padding-inline: clamp(5px, 3cqw, 14px);
   }
-  .destinations button {
-    flex: 1;
-    justify-content: center;
-    padding-inline: clamp(6px, 3cqw, 14px);
-  }
-  .choices button:hover,
-  .destinations button:hover {
+  .choices.spaces { grid-template-columns: minmax(0, 1fr); }
+  .choices .inside { display: flex; margin-left: auto; padding-left: 4px; }
+  .choices .inside :global(img) { width: 22px; height: 22px; margin-left: -5px; }
+  .choices :global(.miniature) { flex: none; width: 26px; }
+  .choices :global(.miniature .cell) { fill-opacity: .4; }
+  .choices button:hover {
     background: var(--apple-fill-secondary);
     color: var(--apple-foreground);
   }
-  .choices [aria-checked="true"],
-  .destinations [aria-pressed="true"] {
+  .choices [aria-checked="true"] {
     color: var(--apple-link);
     background: color-mix(in srgb, currentColor 11%, transparent);
     font-weight: 620;
   }
-  .choices button:focus-visible,
-  .destinations button:focus-visible {
+  .choices button:focus-visible {
     outline: 2px solid var(--apple-link);
     outline-offset: 1px;
   }
@@ -422,29 +310,10 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     stroke-linejoin: round;
   }
   .choices [aria-checked="true"] svg { fill: color-mix(in srgb, currentColor 12%, transparent); }
-  .destinations button.drop {
-    box-shadow: inset 0 0 0 2px var(--apple-link);
-    color: var(--apple-link);
-  }
-  .overview-toggle,
   .reset,
   .send {
     color: var(--apple-link);
     font-weight: 560;
-  }
-  .overview-toggle {
-    padding: 7px 0;
-    align-items: center;
-    gap: 6px;
-    font-size: 16px;
-  }
-  .overview-toggle::after {
-    content: "›";
-    font: 21px / 1 system-ui;
-  }
-  .overview-toggle:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .reset:hover {
     text-decoration: underline;
@@ -515,7 +384,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     transform-origin: center bottom;
     padding: 1.55% 1.55% 2.25%;
     background: linear-gradient(#09090a, #09090a) padding-box,
-      linear-gradient(112deg, #5e6168, #e0e5ed 8%, #70737a 26%, #35373f 68%, #babdc6 95%, #67696f) border-box;
+      var(--lid-edge) border-box;
     border: max(1px, .23cqw) solid transparent;
     border-radius: 2.6cqw 2.6cqw .6cqw .6cqw;
     box-shadow: inset 0 0 0 1px #141518, 0 0 0 .5px #17181b,
@@ -525,6 +394,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
 
   /* Light across the glass fades as the display rises. */
   .desktop-frame::after {
+    --fold: inherit;
     content: "";
     position: absolute;
     inset: 2px;
@@ -534,8 +404,8 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       linear-gradient(119deg, #ecf3ff55, #ffffff12 28%, transparent 38%) no-repeat,
       radial-gradient(ellipse at 90% 115%, #03071c55, transparent 57%);
     background-size: 165% 100%, cover;
-    background-position: calc(100% - var(--fold, 0) * 80%) 0, center;
-    opacity: var(--fold, 0);
+    background-position: calc(100% - var(--fold) * 80%) 0, center;
+    opacity: var(--fold);
   }
   .base {
     position: absolute;
@@ -543,9 +413,8 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     height: 3.15cqw;
     border-radius: .25cqw .25cqw 3.6cqw 3.6cqw / .2cqw .2cqw 1.6cqw 1.6cqw;
     background:
-      linear-gradient(#fff9, transparent 9% 36%, #0002 61%, #0008 89%, #000c),
-      linear-gradient(98deg, transparent 20%, #ffffff87 45%, transparent 70%) calc(var(--fold, 0) * 100%) 0 / 180% 100%,
-      linear-gradient(90deg, #48494e, #d9dadd 1%, #87878c 2%, #bcbec3 5%, #dedfe2 50%, #bcbec3 95%, #87878c 98%, #d9dadd 99%, #48494e);
+      linear-gradient(98deg, transparent 20%, #ffffff1f 45%, transparent 70%) calc(var(--fold) * 100%) 0 / 180% 100%,
+      var(--deck);
     box-shadow: 0 .35cqw .4cqw -.25cqw #000c, 0 .45cqw 1.5cqw -.2cqw #0003;
   }
   .base::after {
@@ -562,8 +431,8 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     width: 15%;
     height: 34%;
     border-radius: 0 0 1cqw 1cqw;
-    background: linear-gradient(90deg, #54555a, #abaeb3 7% 93%, #54555a);
-    box-shadow: 0 1px 1px #fff9;
+    background: var(--deck-notch);
+    box-shadow: 0 1px 1px #ffffff2e;
   }
   .macbook::before {
     content: "";
@@ -574,16 +443,15 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     filter: blur(.6cqw);
   }
   .macbook::after {
+    /* Light from the screen. */
     content: "";
     position: absolute;
     pointer-events: none;
     z-index: -1;
-    inset: -10% -12% -14%;
-    opacity: var(--fold, 0);
-    background:
-      radial-gradient(ellipse 48% 22% at 50% 88%, #5079c455, transparent),
-      radial-gradient(ellipse 64% 40% at 54% 72%, #8ab6ff35, transparent);
-    filter: blur(2cqw);
+    inset: -14% -30% -6%;
+    opacity: var(--screen-light);
+    background: var(--blurred) center / 100% 100%;
+    mask-image: radial-gradient(closest-side, #000 25%, transparent);
   }
   @container (min-width: 561px) {
     .bar::before {
@@ -595,178 +463,8 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     }
   }
 
-  #overview {
-    position: absolute;
-    inset: 0;
-    z-index: 60;
-    backdrop-filter: blur(22px) saturate(1.3);
-    -webkit-backdrop-filter: blur(22px) saturate(1.3);
-    color: white;
-    background: #0c10208c;
-  }
   .desktop > [inert] {
     visibility: hidden;
-  }
-  .camera {
-    height: 100%;
-    overflow: auto;
-    scrollbar-width: none;
-    --zoom: 1;
-  }
-  .zoom-controls,
-  .world-name {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    z-index: 2;
-    background: rgba(24, 26, 31, 0.8);
-    border: 1px solid #ffffff2e;
-    border-radius: 999px;
-    backdrop-filter: blur(22px) saturate(1.5);
-    -webkit-backdrop-filter: blur(22px) saturate(1.5);
-    box-shadow: 0 4px 16px #0004, inset 0 1px 0 #ffffff1a;
-    color: white;
-  }
-  .zoom-controls {
-    left: 1.8cqw;
-    bottom: 10cqw;
-    padding: 2px;
-  }
-  .zoom-controls button {
-    display: grid;
-    place-items: center;
-    width: 3.6cqw;
-    height: 3.6cqw;
-    font-size: 2cqw;
-    border-radius: 99px;
-  }
-  .zoom-controls svg {
-    width: 1.8cqw;
-    stroke: currentColor;
-    fill: none;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-    stroke-width: 1.9;
-  }
-  .zoom-controls button:nth-child(2) {
-    font-size: 1.45cqw;
-    width: 4.5cqw;
-  }
-  .zoom-controls button:hover,
-  .world-name:hover {
-    background: #4b4d55ef;
-  }
-  .world {
-    position: relative;
-    overflow: clip;
-    height: calc(33.333% * var(--zoom));
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .world-name {
-    left: calc(50% - 17% * var(--zoom));
-    top: 0.45cqw;
-    padding: 0 1.05cqw;
-    height: 2.85cqw;
-    font-size: 1.37cqw;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .world-name[aria-pressed="true"] {
-    border-color: #60a5fa99;
-    box-shadow: 0 4px 18px #0006, 0 0 0 1px #60a5fa66;
-  }
-  .world-name :global(img) {
-    width: 2cqw;
-    height: 2cqw;
-    margin-left: -0.4cqw;
-  }
-  .world-name :global(img:last-of-type) {
-    margin-right: 0.55cqw;
-  }
-  .mini {
-    position: absolute;
-    width: 100%;
-    height: calc((100% - 4.3cqw) / 0.34 / var(--zoom));
-    transform: translateY(1.65cqw) scale(calc(0.34 * var(--zoom)));
-    border-radius: 2cqw;
-  }
-  .mini:empty {
-    border: 4px dashed #ffffff66;
-    background: #fff1;
-  }
-  .world.target .mini {
-    background: #469fff66;
-    box-shadow: 0 0 0 7px #73bcff;
-  }
-  .mini .window {
-    touch-action: none;
-    transition: none;
-  }
-  .mini .window:is(.selected, :hover, :focus-visible) {
-    outline: 6px solid #1689ff;
-    outline-offset: 2px;
-    z-index: 20 !important;
-  }
-  .desktop .ghost {
-    visibility: visible;
-    pointer-events: none;
-    position: absolute;
-    z-index: 70;
-    opacity: 0.95;
-    transform: translate(-50%, -50%);
-  }
-  @container (max-width: 600px) {
-    .camera {
-      height: calc(100% - 35px);
-    }
-    .zoom-controls {
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 3px;
-    }
-    .zoom-controls button {
-      width: 29px;
-      height: 25px;
-      font-size: 16px;
-    }
-    .zoom-controls button:nth-child(2) {
-      font-size: 11px;
-      width: 36px;
-    }
-    .zoom-controls svg {
-      width: 14px;
-    }
-    .world-name {
-      left: 1.4cqw;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 10px;
-      height: 24px;
-      padding: 0 6px;
-    }
-    .world-name :global(img) {
-      width: 13px;
-      height: 13px;
-    }
-    .world-name :global(img:nth-child(2)),
-    .world-name :global(span) {
-      display: none;
-    }
-    .world-name :global(img:first-child) {
-      margin-right: 2px;
-    }
-    .camera .mini {
-      transform: scale(calc(0.34 * var(--zoom)));
-      height: calc(265% / var(--zoom));
-    }
-    .camera.zoomed .world-name {
-      display: none;
-    }
-  }
-  #overview[hidden] {
-    display: none;
   }
   .journey {
     position: relative;
@@ -861,23 +559,18 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     transform: scale(1.04);
   }
 
-  .guided rift-desktop {
-    --reveal: var(--approach, 1);
-    --shift-x: 0px;
-  }
+  .guided rift-desktop { --shift-x: 0px; }
   .guided .macbook {
-    --fold: clamp(0, var(--reveal) * 1.6 - .6, 1);
-    --angle: calc(-1 * var(--fold) * var(--hero-angle, 31deg));
-    --size: calc(1 + (var(--hero-scale, 1) - 1) * var(--fold));
-    --center: min(1, var(--reveal) * 1.75);
+    --lid: var(--hero-angle, 31deg);
+    --grow: calc(var(--hero-scale, 1) - 1);
     transform:
-      translateX(calc(-1 * var(--shift-x) * var(--center)))
-      translateY(calc((var(--size) * cos(var(--angle)) - 1) * 100% + var(--fold) * 4% - var(--pull, 0) * 3px))
-      scale(var(--size));
+      translateX(calc(-1 * var(--shift-x) * min(1, var(--reveal) * 1.75)))
+      translateY(calc(((1 + var(--grow) * var(--fold)) * cos(var(--fold) * var(--lid)) - 1) * 100% + var(--fold) * 4%))
+      scale(calc(1 + var(--grow) * var(--fold)));
   }
   .playground:has(.desktop-frame[inert]) { cursor: pointer; }
   .guided .desktop-frame {
-    transform: rotateX(var(--angle));
+    transform: rotateX(calc(-1 * var(--fold) * var(--lid)));
   }
   .guided.entering rift-desktop:not(:has(:focus-visible)) :is(:global(.tour), :global(.features), .keys) {
     pointer-events: none;
@@ -888,17 +581,13 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     opacity: clamp(0, 1 - var(--reveal) * 2.4, 1);
     transform: translateY(calc(var(--reveal) * 42px));
   }
-  .guided :global(.tour) {
-    transform: translateY(calc(var(--reveal) * 42px - var(--pull, 0) * 9px));
-  }
   @media (min-width: 60.01rem) {
     .guided rift-desktop {
       --shift-x: var(--shift);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .choices button,
-    .destinations button {
+    .choices button {
       transition:
         color 220ms ease,
         background-color 220ms ease,
@@ -927,11 +616,10 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   }
   @media (max-width: 35rem) {
     .guided .macbook {
-      --angle: calc(var(--fold) * -15deg);
-      --size: 1;
+      --lid: 15deg;
+      --grow: 0;
     }
     .base { height: 2.85cqw; }
-    .macbook::after { opacity: calc(var(--fold, 0) * .6); }
     .keys {
       width: 34px;
       height: 34px;
@@ -974,16 +662,39 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     container-type: inline-size;
     aspect-ratio: 1.55;
     margin: 0 auto;
-    border-radius: 1.35cqw 1.35cqw .25cqw .25cqw;
     overflow: hidden;
+    border-radius: 1.35cqw 1.35cqw .25cqw .25cqw;
     background-size: cover;
     background-position: center;
     user-select: none;
     -webkit-user-select: none;
   }
 
+  .guide-cursor {
+    position: absolute;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0;
+    left: 0;
+    top: 0;
+    width: max(15px, 2.15cqw);
+    fill: #000;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 1px 1.5px #0007);
+    transform-origin: 10% 7%;
+    translate: calc(var(--cx, 50) * 1cqw) calc(var(--cy, 50) * 1cqw / 1.55);
+    transition: opacity .2s ease, translate .6s cubic-bezier(.45, 0, .1, 1);
+  }
+  .guide-cursor.on { opacity: 1; }
+  /* Keep the toolbar out of the way until someone reaches for the desktop. */
+  @media (hover: hover) {
+  }
+
   /* A 1000-point desktop. Rift's preview cells are 20 × 15 with 4pt gaps. */
   .bar {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 1.55cqw;
@@ -994,17 +705,25 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     text-shadow: 0 1px 3px #0006;
     white-space: nowrap;
     background: #0001;
-    backdrop-filter: blur(14px) saturate(1.4);
   }
   .bar svg {
     height: 1.45cqw;
     filter: drop-shadow(0 1px 1px #0003);
   }
-  .bar > svg:first-child {
-    height: 1.65cqw;
+  .menu-title {
+    height: 90%;
+    margin-inline: -.75cqw;
+    padding-inline: .75cqw;
+    border-radius: .6cqw;
+    text-shadow: inherit;
   }
+  .menu-title:is(:hover, [aria-expanded="true"]) { background: #ffffff40; }
+  .menu-title.current { font-weight: 700; }
+  .menu-title svg { display: block; height: 1.65cqw; }
   .app-menu {
-    word-spacing: 0.2cqw;
+    top: 2.7cqw;
+    width: max-content;
+    min-width: 13em;
   }
   .rift-status {
     display: flex;
@@ -1015,13 +734,13 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     padding: 0 0.8cqw;
     border-radius: 2cqw;
   }
-  .rift-status svg {
+  .rift-status :global(svg) {
     height: 1.5cqw;
   }
-  .rift-status .cell {
+  .rift-status :global(.cell) {
     fill-opacity: 0.45;
   }
-  .rift-status .active .cell {
+  .rift-status :global(.active .cell) {
     fill-opacity: 1;
   }
   .rift-status:hover,
@@ -1029,6 +748,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     background: #ffffff40;
   }
   .popover,
+  .app-menu,
   .submenu,
   .dock,
   .stackline,
@@ -1042,12 +762,13 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     backdrop-filter: blur(25px) saturate(1.7);
     -webkit-backdrop-filter: blur(25px) saturate(1.7);
   }
-  :global([data-theme="dark"]) :is(.popover, .submenu, .dock, .stackline, .preferences) {
+  :global([data-theme="dark"]) :is(.popover, .app-menu, .submenu, .dock, .stackline, .preferences) {
     color: #f5f5f5;
     background: #252527eb;
     box-shadow: inset 0 0 0 1px #ffffff35, 0 0.6cqw 2cqw #0005, 0 0 0 0.6px #000a;
   }
   .popover,
+  .app-menu,
   .submenu,
   .preferences {
     font: 400 1.3cqw / 1.25 -apple-system, system-ui;
@@ -1058,10 +779,10 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   }
   .popover {
     top: 2.7cqw;
-    right: 28cqw;
   }
   .submenu {
-    left: calc(100% - 0.25em);
+    /* The menu sits by the right edge, so its submenus open to the left as they do in macOS. */
+    right: calc(100% - 0.25em);
     width: max-content;
     min-width: 10em;
   }
@@ -1071,7 +792,11 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   .submenu[data-list="saved"] {
     max-width: 27cqw;
   }
-  .popover :is(button, a) {
+  .popover :is(button, a), .app-menu :global(button) {
+    appearance: none;
+    border: 0;
+    background: none;
+    cursor: pointer;
     position: relative;
     display: block;
     color: inherit;
@@ -1081,7 +806,8 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     padding: 0.31em 1.9em 0.31em 1.55em;
     border-radius: 0.53em;
   }
-  .popover span {
+  .app-menu :global(button) { padding-right: 3.6em; }
+  .popover span, .app-menu :global(span) {
     position: absolute;
     right: 0.8em;
     opacity: 0.58;
@@ -1102,7 +828,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     border-width: 0.13em 0.13em 0 0;
     transform: rotate(45deg);
   }
-  .popover [aria-pressed="true"]::before {
+  .popover [aria-pressed="true"]::before, .app-menu :global([aria-pressed="true"])::before {
     content: "✓";
     position: absolute;
     left: 0.35em;
@@ -1111,13 +837,13 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   .popover [aria-expanded="true"] {
     background: #80808033;
   }
-  .popover :is(button, a):is(:hover, :focus-visible) {
+  .popover :is(button, a):is(:hover, :focus-visible), .app-menu :global(button:is(:hover, :focus-visible)) {
     background: #097aff;
     color: white;
     text-decoration: none;
     outline: none;
   }
-  .popover hr {
+  .popover hr, .app-menu :global(hr) {
     border: 0;
     border-top: 1px solid #8885;
     margin: 0.35em 0.7em;
@@ -1198,7 +924,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   .desktop [hidden] {
     display: none;
   }
-  .desktop:has(.rift-status[hidden]) .app-menu {
+  .desktop:has(.rift-status[hidden]) [data-menu="window"] {
     margin-right: auto;
   }
   .dock {
@@ -1209,6 +935,10 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     padding: 0.1cqw 0.45cqw 0.62cqw;
     border-radius: 1.9cqw;
     background: #ffffff45;
+  }
+  .dock {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .dock button {
     position: relative;
@@ -1271,16 +1001,18 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   .files strong {
     font-size: 1.2em;
   }
-  .files div {
+  .folder {
     display: flex;
     margin-top: 2em;
     justify-content: space-evenly;
     text-align: center;
   }
-  .files img {
-    display: block;
-    width: 6em;
-  }
+  .files :global(img) { display: block; width: 6em; border-radius: .8em; }
+  .files :global(button) { display: grid; justify-items: center; gap: .3em; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+  .files :global(button span) { padding: .1em .6em; border-radius: .4em; }
+  .files :global([aria-pressed="true"] img) { background: #8883; }
+  .files :global([aria-pressed="true"] span) { background: #0a64d8; color: #fff; }
+  .asleep { position: absolute; inset: 0; z-index: 90; background: #000; }
   .dock .trash {
     border-left: 1px solid #8889;
     margin-left: 0.5cqw;
@@ -1431,7 +1163,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   }
   @media (prefers-reduced-motion: no-preference) {
     .thumb {
-      transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.24, 1.06);
+      transition: transform .42s var(--settle);
     }
   }
   .stage .window[data-stacked] {
@@ -1458,9 +1190,9 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     visibility: hidden;
   }
   @container (max-width: 560px) {
-    .app-menu {
-      display: none;
-    }
+    .menu-title:not(.apple, .current) { display: none; }
+    .menu-title { margin-inline: -1.2cqw; padding-inline: 1.2cqw; }
+    .app-menu { top: 5.4cqw; }
     .bar {
       height: 5.3cqw;
       font-size: 2.1cqw;
@@ -1472,15 +1204,11 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
       border-radius: 0 0 1cqw 1cqw;
       background: radial-gradient(circle at 50% 40%, #28334a .25cqw, #08090a .52cqw);
     }
-    .menu-date,
-    .bar > svg:nth-last-of-type(2),
-    .bar > svg:nth-last-of-type(4),
-    .bar > svg:nth-last-of-type(5) { display: none; }
-    .bar svg,
-    .bar > svg:first-child {
+    .menu-date { display: none; }
+    .bar svg {
       height: 2.8cqw;
     }
-    .rift-status svg {
+    .rift-status :global(svg) {
       height: 3.2cqw;
     }
     .rift-status {
@@ -1496,11 +1224,11 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     .prefs-sidebar { padding: .85em .6em; }
     .popover {
       top: 5.4cqw;
-      left: 3cqw;
     }
     [data-tab] {
       font-size: 1.65cqw;
     }
+    .app-menu { font-size: 2.6cqw; }
     .popover,
     .submenu,
     .preferences {
@@ -1544,11 +1272,11 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     cursor: grab;
     touch-action: pan-y;
   }
-  /* The same two windows settle into their real tiles as the lid rises. */
-  .entering rift-desktop:not([data-interacted]) .stage .window[data-app="Photos"] {
+  /* The same two windows settle into their tiles shortly after the page opens. */
+  .entering:not(.tiled) rift-desktop:not([data-interacted]) .stage .window[data-app="Zed"] {
     left: 5%; top: 12%; width: 59%; height: 81%;
   }
-  .entering rift-desktop:not([data-interacted]) .stage .window[data-app="Notes"] {
+  .entering:not(.tiled) rift-desktop:not([data-interacted]) .stage .window[data-app="Terminal"] {
     left: 49%; top: 5%; width: 46%; height: 74%;
   }
   .window:nth-child(1) {
@@ -1562,15 +1290,12 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     --y: 0;
     --w: 50;
     --h: 50;
-    background: #15151ba8;
-    backdrop-filter: blur(18px);
   }
   .window:nth-child(3) {
     --x: 50;
     --y: 50;
     --w: 27;
     --h: 50;
-    background: #fffdf6;
   }
   .window:nth-child(4) {
     --x: 77;
@@ -1581,16 +1306,51 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   @media (prefers-reduced-motion: no-preference) {
     .window {
       transition:
-        left 0.28s,
-        top 0.28s,
-        width 0.28s,
-        height 0.28s;
-      transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+        left .52s,
+        top .52s,
+        width .52s,
+        height .52s;
+      transition-timing-function: var(--settle);
+    }
+    .divider { transition: left .52s var(--settle), top .52s var(--settle), width .52s var(--settle), height .52s var(--settle); }
+    .divider::after { transition: opacity .2s, scale .3s var(--settle); }
+    .stage.resizing :is(.window, .divider) { transition: none !important; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Previews move slowly enough to follow. */
+    rift-desktop:not([data-interacted]) .stage .window {
+      transition-duration: .5s;
+      transition-timing-function: cubic-bezier(.45, 0, .1, 1);
     }
   }
   .window[aria-pressed="true"] {
     box-shadow: 0 1.2cqw 3.2cqw #060c2072, 0 0 0 1px #ffffffad;
   }
+  /* Sits in the gap between tiles. The grip appears when the pointer finds it. */
+  .divider {
+    --grab: max(1.8cqw, 14px);
+    position: absolute;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    outline: none;
+  }
+  .divider[data-axis="x"] { z-index: 21; left: calc(var(--at) * 1% - var(--grab) / 2); top: 0; width: var(--grab); height: 100%; cursor: col-resize; }
+  .divider[data-axis="y"] { top: calc(var(--at) * 1% - var(--grab) / 2); left: calc(var(--from) * 1%); width: calc(var(--span) * 1%); height: var(--grab); cursor: row-resize; }
+  .divider::after {
+    content: "";
+    width: .5cqw;
+    height: 6cqw;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 0 0 .5px #0005, 0 1px 5px #0006;
+    opacity: 0;
+    scale: .6;
+  }
+  .divider[data-axis="y"]::after { width: 6cqw; height: .5cqw; }
+  .divider:is(:hover, :focus-visible, .held)::after { opacity: 1; scale: 1; }
+  .divider.held::after { scale: 1.18; }
   .drag-hint {
     position: absolute;
     z-index: 12;
@@ -1631,6 +1391,8 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     outline: 3px solid #ffcf43;
     outline-offset: 1px;
   }
+  /* The caret shows where typing goes. */
+  .window:focus-visible:has(:global(.typing)) { outline-color: transparent; }
   .window.target::after {
     content: "";
     position: absolute;
@@ -1640,8 +1402,7 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
     box-shadow: inset 0 0 0 3px #409fff;
     pointer-events: none;
   }
-  .window :global(.toolbar),
-  .window :global(.photo) {
+  .window :global(.bar) {
     touch-action: none;
   }
   .window.moving {

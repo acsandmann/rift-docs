@@ -64,8 +64,6 @@ export function writeGlass(root: HTMLElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fallback();
   gl.useProgram(program);
   const dark = gl.getUniformLocation(program, 'dark');
-  const hero = gl.getUniformLocation(program, 'hero');
-  const glow = root.closest('.intro')?.querySelector('.hero-glow');
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, width, height);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -136,11 +134,6 @@ export function writeGlass(root: HTMLElement) {
     }
     density.addEventListener('change', fit);
     const rect = root.getBoundingClientRect();
-    // Match the existing radial gradient without capturing the page.
-    const bg = glow?.getBoundingClientRect() ?? rect;
-    gl!.uniform4f(hero, (rect.left-bg.left-bg.width*.5)/(bg.width*.42),
-      (rect.top-bg.top-bg.height*.34)/(bg.height*.5),
-      rect.width/(bg.width*.42), rect.height/(bg.height*.5));
     const scale = Math.min(1200 / rect.width, devicePixelRatio * 2);
     const w = Math.round(rect.width * scale), h = Math.round(rect.height * scale);
     if (!w || !h) return;
@@ -153,7 +146,6 @@ export function writeGlass(root: HTMLElement) {
   const resize = new ResizeObserver(fit);
   const theme = new MutationObserver(paint);
   resize.observe(root);
-  if (glow) resize.observe(glow);
   theme.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   canvas.addEventListener('webglcontextlost', () => {
     photo.onload = null;

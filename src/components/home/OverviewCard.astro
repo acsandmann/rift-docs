@@ -1,0 +1,227 @@
+---
+import Card from "./Card.astro";
+import MacWindow from "./MacWindow.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const spaces = { Code: ["Zed", "Terminal", "Music"], Research: ["Safari", "Notes"], Inbox: ["Mail", "Messages"] };
+const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("${base}/desktop/sonoma-blur.webp")`;
+---
+<Card name="overview" title="Overview" text="See every workspace at once. Select a window to go to it, or drag it to another workspace.">
+  <button type="button" class="toggle pill">Close Overview</button>
+  <div class="desk open" aria-hidden="true" data-lights="none" style={wallpaper}>
+    <div class="board">
+      {Object.entries(spaces).map(([name, apps], row) => (
+        <>
+          <span class="label" style={`--row:${row}`} data-name={name}><b>{name}</b><span>{apps.length} windows</span></span>
+          {apps.map((app, i) => (
+            <div class="tile" data-row={row} style={`--row:${row};--at:${i - (apps.length - 1) / 2}`}><MacWindow app={app} /></div>
+          ))}
+        </>
+      ))}
+    </div>
+  </div>
+</Card>
+
+<script>
+  import { track } from "../../analytics";
+  import { stopTyping } from "./apps";
+  const card = document.querySelector<HTMLElement>(".card.overview")!;
+  const desk = card.querySelector<HTMLElement>(".desk")!;
+  const toggle = card.querySelector<HTMLButtonElement>(".toggle")!;
+  const labels = [...card.querySelectorAll<HTMLElement>(".label")];
+  const rows = labels.map((_, row) => [...card.querySelectorAll<HTMLElement>(`.tile[data-row="${row}"]`)]);
+  const tiles = rows.flat();
+  let front = tiles[0], touched = false;
+
+  function draw(held?: HTMLElement) {
+    rows.forEach((row, i) => {
+      row.forEach((tile, j) => {
+        // The window in hand follows the pointer. The rest make room for it.
+        if (tile === held) return;
+        const at = j - (row.length - 1) / 2;
+        tile.style.setProperty("--row", String(i));
+        tile.style.setProperty("--at", String(at));
+        tile.classList.toggle("on", tile === front);
+        if (tile !== front) return;
+        // Where the desk looks when Overview is closed.
+        desk.style.setProperty("--look-row", String(i));
+        desk.style.setProperty("--look-at", String(at));
+      });
+      labels[i].lastElementChild!.textContent = row.length ? `${row.length} window${row.length > 1 ? "s" : ""}` : "Empty";
+    });
+  }
+  function show(open: boolean) {
+    stopTyping();
+    desk.classList.toggle("open", open);
+    toggle.textContent = open ? "Close Overview" : "Open Overview";
+  }
+  toggle.onclick = () => {
+    touched = true;
+    desk.classList.add("direct");
+    show(!desk.classList.contains("open"));
+    void track("demo_open", { panel: "overview" });
+  };
+  desk.addEventListener("pointerdown", () => { touched = true; });
+
+  tiles.forEach(tile => {
+    let dragged = false;
+    // In Overview a window is something to pick. Only an open one works as its app does.
+    tile.addEventListener("click", event => {
+      if (!desk.classList.contains("open")) {
+        front = tile;
+        return draw();
+      }
+      event.stopPropagation();
+      if (dragged) return;
+      desk.classList.add("direct");
+      front = tile;
+      draw();
+      show(false);
+      void track("demo_overview_select", { destination: labels[rows.findIndex(row => row.includes(tile))].dataset.name!, target: "window" });
+    }, true);
+    tile.onpointerdown = start => {
+      dragged = false;
+      if (start.button || start.pointerType === "touch" || !desk.classList.contains("open")) return;
+      const from = rows.findIndex(row => row.includes(tile));
+      let to = from, scale = 1;
+      tile.setPointerCapture(start.pointerId);
+      tile.onpointermove = event => {
+        const x = event.clientX - start.clientX, y = event.clientY - start.clientY;
+        if (!dragged) {
+          if (Math.hypot(x, y) < 5) return;
+          dragged = true;
+          // The board is scaled, so a pixel on screen is more than one on the board.
+          scale = tile.getBoundingClientRect().width / tile.offsetWidth;
+          tile.classList.remove("landing");
+          tile.classList.add("dragging");
+          front.classList.remove("on");
+          front = tile;
+          tile.classList.add("on");
+        }
+        tile.style.setProperty("--drag-x", `${x / scale}px`);
+        tile.style.setProperty("--drag-y", `${y / scale}px`);
+        const box = desk.getBoundingClientRect();
+        const row = Math.max(0, Math.min(rows.length - 1, Math.floor((event.clientY - box.top) / box.height * rows.length)));
+        // Its place among the others, counted from the middle of the row.
+        const others = rows[row].filter(other => other !== tile);
+        const step = tile.offsetWidth * scale * 1.03;
+        const slot = Math.max(0, Math.min(others.length, Math.round((event.clientX - box.left - box.width / 2) / step + others.length / 2)));
+        if (row === to && rows[row].indexOf(tile) === slot) return;
+        rows[to].splice(rows[to].indexOf(tile), 1);
+        rows[row].splice(slot, 0, tile);
+        to = row;
+        draw(tile);
+        labels.forEach((label, i) => label.classList.toggle("target", i === to && to !== from));
+      };
+      tile.onlostpointercapture = () => {
+        tile.onpointermove = tile.onlostpointercapture = null;
+        if (!dragged) return;
+        tile.classList.remove("dragging");
+        // Stay above the others until it lands.
+        tile.classList.add("landing");
+        setTimeout(() => tile.classList.remove("landing"), 520);
+        tile.style.removeProperty("--drag-x");
+        tile.style.removeProperty("--drag-y");
+        labels.forEach(label => label.classList.remove("target"));
+        draw();
+        if (to !== from) void track("demo_window_move", { action: "transfer", method: "overview", from: labels[from].dataset.name!, to: labels[to].dataset.name! });
+      };
+    };
+  });
+  draw();
+
+  // Pull back from one window to all of them, once, when the card is in view.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    show(false);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setTimeout(() => { if (!touched) show(true); }, 600);
+    }, { threshold: .8 });
+    observer.observe(desk);
+  }
+</script>
+
+<style>
+  /* Wide enough for either label, so it holds still when the label changes. */
+  .toggle { align-self: start; margin: auto 0 22px; min-width: 10.4em; }
+  .desk {
+    /* Laid out at full size and scaled down for Overview. Scaling up instead leaves lines of text uneven. */
+    --far: .2667;
+    --tall: 53.2cqw;
+    --step: 81.7cqw;
+    --pitch: 70.1cqw;
+    --look-row: 0;
+    --look-at: -1;
+    position: relative;
+    height: 58cqw;
+    overflow: hidden;
+    border-radius: 16px 0 0;
+    background: var(--sharp) center / cover;
+    box-shadow: 0 0 0 1px #0003;
+    user-select: none;
+  }
+  .desk::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0c10208c, #0c10208c), var(--blurred) center / cover;
+    opacity: 0;
+  }
+  .desk.open::before { opacity: 1; }
+  /* The middle of the board's first row sits at its origin. */
+  .board {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: 0 0;
+    transform: translate(calc(var(--look-at) * -1 * var(--step)), calc(var(--look-row) * -1 * var(--pitch)));
+  }
+  .open .board { transform: translate(0, 1.6cqw) scale(var(--far)) translate(0, calc(-1 * var(--pitch))); }
+  .tile {
+    position: absolute;
+    left: calc(-.5 * var(--step) + 1.1cqw);
+    top: calc(-.5 * var(--tall));
+    width: calc(var(--step) - 2.2cqw);
+    height: var(--tall);
+    translate: calc(var(--at) * var(--step) + var(--drag-x, 0px)) calc(var(--row) * var(--pitch) + var(--drag-y, 0px));
+    border-radius: 1.9cqw;
+    overflow: hidden;
+    background: #29292b;
+    box-shadow: 0 1.4cqw 5cqw #080b1c3d, 0 0 0 1px #0004;
+  }
+  :global([data-theme="light"]) .tile { background: #fff; }
+  .tile :global(.surface) { font-size: 1.87cqw; }
+  .tile:not(.on) :global(.lights i) { background: #8e8e9366; }
+  .open .tile { cursor: pointer; outline: 1.5cqw solid transparent; outline-offset: .7cqw; }
+  .open .tile :global(.surface) { pointer-events: none; }
+  .open .tile:is(.on, :hover) { outline-color: #1689ff; }
+  .tile:is(.dragging, .landing) { z-index: 5; }
+  .tile.dragging { cursor: grabbing; scale: 1.06; box-shadow: 0 6cqw 14cqw #000a, 0 0 0 1px #0004; }
+  .label {
+    position: absolute;
+    top: calc(-.5 * var(--tall) - 13.4cqw + var(--row) * var(--pitch));
+    left: 0;
+    translate: -50%;
+    display: flex;
+    gap: 3.4cqw;
+    padding: .9cqw 4.9cqw;
+    border-radius: 99px;
+    font: 400 max(31px, 7.3cqw)/1.35 system-ui;
+    white-space: nowrap;
+    color: #ffffffb8;
+    opacity: 0;
+  }
+  .label b { font-weight: 600; color: #fff; }
+  .open .label { opacity: 1; }
+  .label.target { background: #1689ff; color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .desk { --move: .95s var(--travel-ease); }
+    .desk.direct { --move: .56s var(--settle); }
+    .board { transition: transform var(--move); }
+    .desk::before { transition: opacity var(--move); }
+    .label { transition: opacity .2s, background .2s; }
+    .open .label { transition: opacity .35s .3s, background .2s; }
+    .tile { transition: translate .52s var(--settle), scale .3s var(--settle), box-shadow .3s, outline-color .2s; }
+    .tile.dragging { transition: scale .3s var(--settle), box-shadow .3s; }
+  }
+</style>

@@ -1,0 +1,380 @@
+---
+import MacWindow from "./MacWindow.astro";
+import { arrange } from "./arrange";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Each step lists the windows in order. Scrolling also names the window in the middle.
+const workspaces = [
+  {
+    name: "Code", layout: "scrolling",
+    lead: "Scrolling for code.", body: "Every window keeps its size, in a row that runs past the edges of the screen.",
+    windows: [{ app: "Terminal", width: .5 }, { app: "Zed", width: .7 }, { app: "Safari", width: .62 }, { app: "Notes", width: .5 }],
+    steps: [{ order: [0, 1, 2, 3], at: 1 }, { order: [0, 1, 2, 3], at: 2 }],
+  },
+  {
+    name: "Research", layout: "master-stack",
+    lead: "Master Stack for research.", body: "Read in the large window and keep the others beside it. Swap one in when you need it.",
+    windows: [{ app: "Safari", width: 1 }, { app: "Notes", width: 1 }, { app: "Messages", width: 1 }],
+    steps: [{ order: [0, 1, 2] }, { order: [1, 0, 2] }],
+  },
+  {
+    name: "Inbox", layout: "bsp",
+    lead: "BSP for mail.", body: "Each new window splits a pane in two. Close it and its neighbor takes the space back.",
+    windows: [{ app: "Mail", width: 1 }, { app: "Messages", width: 1 }, { app: "Music", width: 1 }],
+    steps: [{ order: [0, 1] }, { order: [0, 1, 2] }],
+  },
+];
+---
+<section class="workspaces not-content" data-showcase="workspaces" aria-labelledby="workspaces-title">
+  <div class="copy">
+    <h2 id="workspaces-title" data-reveal>A layout for each workspace</h2>
+    <p data-reveal>Rift has six layouts, and <b>every workspace can use a different one</b>. Pick the one that suits what you do there.</p>
+  </div>
+  <div class="gallery" data-reveal>
+    <div class="track" role="group" aria-roledescription="carousel" aria-label="Workspaces and their layouts" tabindex="0">
+      {workspaces.map(({ name, layout, lead, body, windows, steps }, index) => {
+        const widths = windows.map(({ width }) => width);
+        const rects = arrange(layout, steps[0].order.map(i => widths[i]), steps[0].at);
+        // A window that has not opened yet waits in the place it opens into.
+        const later = arrange(layout, steps[1].order.map(i => widths[i]), steps[1].at);
+        return (
+          <figure class:list={["slide", index === 0 && "active"]} data-scene={JSON.stringify({ layout, widths, steps })}>
+            <div class="desk" style={{ backgroundImage: `url("${base}/desktop/sonoma.webp")` }}>
+              {windows.map(({ app }, i) => {
+                const [x, y, w, h] = rects[steps[0].order.indexOf(i)] ?? later[steps[1].order.indexOf(i)];
+                return (
+                  <div class:list={["tile", !steps[0].order.includes(i) && "closed", i === (steps[0].at ?? 0) && "on"]} data-app={app} style={`--x:${x};--y:${y};--w:${w};--h:${h}`}>
+                    <MacWindow app={app} hosted />
+                  </div>
+                );
+              })}
+            </div>
+            <figcaption><b>{lead}</b> {body}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+    <div class="controls apple-controls">
+      <div class="dots">
+        {workspaces.map(({ name }, i) => (
+          <button type="button" aria-label={name} aria-current={String(i === 0)}><i></i></button>
+        ))}
+      </div>
+      <button type="button" class="play" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="go" d="M8 5.6v12.8q0 1 .9.5l10-6.4q.8-.5 0-1l-10-6.4Q8 4.6 8 5.6Z" />
+          <path class="hold" d="M8 5h2.6v14H8zM13.4 5H16v14h-2.6z" />
+          <path class="again" d="M12 5V1.8L7.3 6 12 10.2V7a5.5 5.5 0 1 1-5.5 5.5h-2A7.5 7.5 0 1 0 12 5Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { track as report } from "../../analytics";
+  import { arrange } from "./arrange";
+  const section = document.querySelector<HTMLElement>(".workspaces")!;
+  const track = section.querySelector<HTMLElement>(".track")!;
+  const dots = [...section.querySelectorAll<HTMLButtonElement>(".dots button")];
+  const control = section.querySelector<HTMLButtonElement>(".play")!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  interface Scene { layout: string; order: number[]; at: number; zoom: boolean }
+  interface Step { order: number[]; at?: number }
+  const slides = [...section.querySelectorAll<HTMLElement>(".slide")].map(node => {
+    const { layout, widths, steps } = JSON.parse(node.dataset.scene!) as { layout: string; widths: number[]; steps: Step[] };
+    return {
+      node, layout, widths, steps,
+      tiles: [...node.querySelectorAll<HTMLElement>(".tile")],
+      now: { layout, order: steps[0].order, at: steps[0].at ?? 0, zoom: false } as Scene,
+    };
+  });
+  // When each slide changes, and when the next one takes over.
+  const beats = [1700];
+  const length = 5000;
+
+  let current = 0;
+  let playing = false;
+  let finished = false;
+  let visible = false;
+  let timers: number[] = [];
+  let progress: Animation | undefined;
+
+  function place({ tiles, widths, now }: typeof slides[number]) {
+    const rects = arrange(now.layout, now.order.map(i => widths[i]), Math.max(0, now.order.indexOf(now.at)));
+    tiles.forEach((tile, i) => {
+      const slot = now.order.indexOf(i);
+      const rect = now.zoom && i === now.at ? [0, 0, 1, 1] : rects[slot];
+      tile.classList.toggle("closed", !rect);
+      tile.classList.toggle("on", i === now.at);
+      tile.style.zIndex = String(i === now.at ? tiles.length : Math.max(0, slot));
+      if (rect) ["--x", "--y", "--w", "--h"].forEach((key, j) => tile.style.setProperty(key, String(rect[j])));
+    });
+  }
+  function show(index: number, step: number) {
+    const slide = slides[index], { order, at } = slide.steps[step];
+    slide.node.classList.remove("direct");
+    slide.now = { layout: slide.layout, order: [...order], at: at ?? order[0], zoom: false };
+    place(slide);
+  }
+  function clear() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function label() {
+    control.dataset.state = playing ? "playing" : finished ? "finished" : "paused";
+    control.setAttribute("aria-label", playing ? "Pause" : finished ? "Replay" : "Play");
+  }
+  // The slide's own motion runs whenever it arrives. Only autoplay moves on to the next.
+  function run(index: number) {
+    clear();
+    progress?.cancel();
+    if (reduce.matches) return show(index, slides[index].steps.length - 1);
+    show(index, 0);
+    beats.forEach((delay, i) => timers.push(window.setTimeout(() => show(index, i + 1), delay)));
+    if (!playing) return;
+    progress = dots[index].firstElementChild!.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: length, fill: "forwards" });
+    timers.push(window.setTimeout(() => {
+      if (index < slides.length - 1) return go(index + 1);
+      playing = false;
+      finished = true;
+      label();
+    }, length));
+  }
+  function mark(index: number) {
+    if (index === current) return;
+    current = index;
+    slides.forEach(({ node }, i) => node.classList.toggle("active", i === index));
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+    run(index);
+  }
+  // Scrolls only the gallery, never the page.
+  function go(index: number) {
+    const { node } = slides[index];
+    track.scrollTo({ left: node.offsetLeft + node.offsetWidth / 2 - track.clientWidth / 2, behavior: reduce.matches ? "instant" : "smooth" });
+  }
+  function pause() {
+    playing = false;
+    clear();
+    progress?.cancel();
+    label();
+  }
+  track.addEventListener("scroll", () => {
+    const middle = track.scrollLeft + track.clientWidth / 2;
+    mark(slides.reduce((best, { node }, i) =>
+      Math.abs(node.offsetLeft + node.offsetWidth / 2 - middle) < Math.abs(slides[best].node.offsetLeft + slides[best].node.offsetWidth / 2 - middle) ? i : best, 0));
+  }, { passive: true });
+
+  let touched = false;
+  function take(action: string) {
+    if (!touched) void report("workspaces_gallery", { action });
+    touched = true;
+  }
+  // Moving the gallery by hand hands it over.
+  const manual = (action: string) => {
+    take(action);
+    if (playing) { playing = false; progress?.cancel(); label(); timers.splice(beats.length).forEach(clearTimeout); }
+  };
+  track.addEventListener("wheel", event => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) manual("swipe"); }, { passive: true });
+  track.addEventListener("touchmove", () => manual("swipe"), { passive: true });
+  track.onkeydown = event => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!by) return;
+    event.preventDefault();
+    manual("keyboard");
+    go(Math.max(0, Math.min(slides.length - 1, current + by)));
+  };
+  slides.forEach((slide, i) => {
+    slide.node.onclick = event => {
+      if (i !== current) {
+        manual("slide");
+        return go(i);
+      }
+      const target = event.target as Element;
+      const index = slide.tiles.findIndex(tile => tile.contains(target));
+      if (index < 0) return;
+      take("window");
+      slide.node.classList.add("direct");
+      if (playing) pause();
+      clear();
+      const { now } = slide, light = target.closest<HTMLElement>("[data-light]")?.dataset.light;
+      if (light === "zoom") now.zoom = !(now.zoom && now.at === index);
+      else if (light) {
+        if (now.order.length < 2) return;
+        const slot = now.order.indexOf(index);
+        now.order = now.order.filter(other => other !== index);
+        now.zoom = false;
+        if (now.at === index) now.at = now.order[Math.min(slot, now.order.length - 1)];
+        return place(slide);
+      } else if (now.layout === "master-stack" && !target.closest("[data-do]")) {
+        // Bring it into the main area, and send the other one back.
+        const slot = now.order.indexOf(index);
+        [now.order[0], now.order[slot]] = [now.order[slot], now.order[0]];
+      }
+      now.at = index;
+      place(slide);
+    };
+    // Commands typed in the Terminal window.
+    slide.node.addEventListener("rift-command", event => {
+      const { verb, argument } = (event as CustomEvent).detail;
+      const layout = argument.replace("_", "-");
+      if (verb === "set-layout") {
+        if (!["traditional", "bsp", "stack", "master-stack", "scrolling", "floating"].includes(layout)) return;
+        clear();
+        if (playing) pause();
+        slide.node.classList.add("direct");
+        Object.assign(slide.now, { layout, zoom: false });
+        place(slide);
+      } else {
+        const next = verb === "switch" ? Number(argument || NaN) : (i + (verb === "next" ? 1 : slides.length - 1)) % slides.length;
+        if (!slides[next]) return;
+        manual("command");
+        go(next);
+      }
+      event.preventDefault();
+    });
+    slide.node.addEventListener("rift-windows", event => {
+      (event as CustomEvent).detail.names = slide.now.order.map(index => slide.tiles[index].dataset.app!);
+    });
+  });
+  dots.forEach((dot, i) => dot.onclick = () => {
+    manual("dot");
+    finished = false;
+    label();
+    if (i === current) run(i);
+    else go(i);
+  });
+  control.onclick = () => {
+    take("control");
+    if (playing) return pause();
+    const restart = finished;
+    playing = true;
+    finished = false;
+    label();
+    if (restart) go(0);
+    else run(current);
+  };
+
+  label();
+  if (reduce.matches) slides.forEach((_, i) => show(i, slides[i].steps.length - 1));
+  else new IntersectionObserver(([entry]) => {
+    const next = entry.intersectionRatio > .6;
+    if (next === visible) return;
+    visible = next;
+    if (visible && !touched && !finished) { playing = true; label(); run(current); }
+    else if (!visible && playing) pause();
+  }, { threshold: [0, .6, .61] }).observe(track);
+</script>
+
+<style>
+  .workspaces {
+    --d: min(84vw, (100svh - 230px) * 1.62, 1180px);
+    --pad: calc(var(--d) * .004);
+    margin: 0 calc(-1 * var(--bleed, 0px));
+    overflow: clip;
+  }
+  .copy { text-align: center; padding-inline: 24px; }
+  h2 {
+    margin: 0;
+    font-size: clamp(34px, 4.8vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.048em;
+    font-weight: 660;
+    text-wrap: balance;
+  }
+  p {
+    margin: 16px auto 0;
+    max-width: 54ch;
+    font-size: clamp(17px, 1.38vw, 20px);
+    line-height: 1.45;
+    letter-spacing: -.015em;
+    color: var(--apple-secondary-foreground);
+    text-wrap: balance;
+  }
+  figcaption b { font-weight: 600; color: var(--apple-foreground); }
+  .gallery { margin-top: clamp(30px, 5svh, 56px); }
+  .track {
+    position: relative;
+    display: flex;
+    gap: clamp(12px, 1.8vw, 26px);
+    padding: 4px calc((100% - var(--d)) / 2) 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible .active .desk { outline: 2px solid var(--apple-link); outline-offset: 2px; }
+  .slide { flex: none; width: var(--d); margin: 0; scroll-snap-align: center; }
+  .slide:not(.active) { cursor: pointer; }
+  .slide:not(.active) .tile { pointer-events: none; }
+  .desk {
+    position: relative;
+    aspect-ratio: 1.62;
+    overflow: hidden;
+    border-radius: clamp(14px, 2vw, 26px);
+    background-size: cover;
+    background-position: center;
+  }
+  .desk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff26; pointer-events: none; }
+  .tile {
+    position: absolute;
+    --edge: calc(var(--d) * .012);
+    left: calc(var(--edge) + var(--pad));
+    top: calc(var(--edge) + var(--pad));
+    translate: calc(var(--x) * (var(--d) - 2 * var(--edge))) calc(var(--y) * (var(--d) / 1.62 - 2 * var(--edge)));
+    width: calc(var(--w) * (var(--d) - 2 * var(--edge)) - 2 * var(--pad));
+    height: calc(var(--h) * (var(--d) / 1.62 - 2 * var(--edge)) - 2 * var(--pad));
+    border-radius: calc(var(--d) * .011);
+    overflow: hidden;
+    contain: layout paint;
+    background: #29292b;
+    box-shadow: 0 8px 26px #080b1c42, 0 0 0 1px #0003;
+  }
+  :global([data-theme="light"]) .tile { background: #fff; }
+  .tile :global(.surface) { font-size: calc(var(--d) * .0108); }
+  .tile.closed { opacity: 0; scale: .9; pointer-events: none; }
+  .tile:not(.on, :hover) :global(.lights i) { background: #8e8e9366; }
+  figcaption {
+    margin: 20px 0 0 4px;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.42;
+    letter-spacing: -.015em;
+    color: var(--apple-secondary-foreground);
+    text-wrap: pretty;
+  }
+  .controls { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+  .dots, .play { height: 48px; border-radius: 99px; background: var(--apple-secondary-background); border: 1px solid var(--apple-hairline); }
+  .dots { display: flex; align-items: center; padding-inline: 12px; }
+  .controls button { cursor: pointer; padding: 0; color: var(--apple-foreground); }
+  .dots button { display: grid; place-items: center; width: 24px; height: 44px; border: 0; background: none; }
+  .dots button::before, .dots i { content: ""; grid-area: 1 / 1; width: 8px; height: 8px; border-radius: 9px; }
+  .dots button::before { background: color-mix(in srgb, var(--apple-foreground) 38%, transparent); }
+  .dots button:hover::before { background: color-mix(in srgb, var(--apple-foreground) 60%, transparent); }
+  .dots i { background: var(--apple-foreground); opacity: 0; transform-origin: left; }
+  .dots [aria-current="true"] { width: 60px; }
+  .dots [aria-current="true"]:is(button)::before, .dots [aria-current="true"] i { width: 48px; }
+  .dots [aria-current="true"] i { opacity: 1; }
+  .play { width: 48px; display: grid; place-items: center; }
+  .play:hover { background: var(--apple-fill); }
+  .play svg { width: 20px; fill: currentColor; }
+  .play path { display: none; }
+  .play[data-state="paused"] .go, .play[data-state="playing"] .hold, .play[data-state="finished"] .again, .play:not([data-state]) .go { display: block; }
+  .controls button:focus-visible { outline: 2px solid var(--apple-link); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .active .tile {
+      --move: .8s var(--travel-ease);
+      transition: translate var(--move), width var(--move), height var(--move), scale .5s .25s cubic-bezier(.25, .8, .25, 1), opacity .3s .25s;
+    }
+    /* Once a visitor takes over, windows answer at their pace. */
+    .direct .tile { --move: .52s var(--settle); }
+    figcaption { transition: opacity .5s; }
+    .slide:not(.active) figcaption { opacity: 0; }
+    .dots button, .dots button::before, .dots i { transition: width .45s var(--settle), background .2s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .play { display: none; } }
+  @media (max-width: 36rem) {
+    .workspaces { --d: 86vw; }
+    .tile :global(.surface) { font-size: calc(var(--d) * .0185); }
+  }
+</style>

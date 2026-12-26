@@ -1,7 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const apps = ["Safari", "Photos", "Notes", "Mail", "Terminal", "Preview", "Music", "Messages", "Any application"];
-const spaces = ["Unchanged", "1 · Studio", "2 · Research", "3 · Inbox"];
+const apps = ["Safari", "Zed", "Notes", "Mail", "Terminal", "Music", "Messages", "Any application"];
+const spaces = ["Unchanged", "1 · Code", "2 · Research", "3 · Inbox"];
 const behavior = [
   ["workspace", "Workspace", spaces],
   ["floating", "Floating", ["Unchanged", "Float", "Tile"]],
@@ -16,27 +16,29 @@ const hints: Record<string, string> = {
   management: "Manage includes a window Rift would normally skip. Ignore leaves it alone.",
 };
 const sidebar = [
-  ["General", "#898992", "M8 3h4l1 3 3-1 2 4-2 2 1 3-3 3-3-1-2 2-4-2 1-3-3-2 1-4 3 0Z M13 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"],
   ["Layouts", "#3898e9", "M3 4h14v12H3zM10 4v12M10 10h7"],
-  ["Workspaces", "#7260c9", "M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"],
   ["Rules", "#dc942a", "M3 6h14M5 10h10M7 14h6"],
-  ["Keyboard", "#85858f", "M2 5h16v10H2zM5 8h1m2 0h1m2 0h1m2 0h1M6 12h8"],
-  ["Mouse", "#8f8f97", "M5 8a5 5 0 1 1 10 0v4a5 5 0 1 1-10 0ZM5 9h10M10 3v6"],
-  ["Menu Bar", "#28a3aa", "M3 4h14v12H3zM3 7h14"],
   ["Overview", "#379e91", "M3 4h6v4H3zM12 4h5v12h-5zM3 11h6v5H3z"],
   ["Stack Tabs", "#29989a", "M3 7l7-4 7 4-7 4zM3 10l7 4 7-4M3 13l7 4 7-4"],
-  ["Advanced", "#85858f", "M3 6h14M3 14h14M7 4v4m6 4v4"],
-  ["About", "#85858f", "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M10 9v5m0-8v.5"],
-];
+] as const;
+// The other panes, with the labels Rift Settings uses. A list of options makes a menu, and true or false a switch.
+const panes: Record<string, [label: string, value: readonly string[] | boolean][]> = {
+  Layouts: [
+    ["Default layout", ["Traditional", "BSP", "Stack", "Master stack", "Scrolling", "Floating"]],
+    ["New window position", ["Next to selection", "End of layout"]],
+  ],
+  Overview: [["Enabled", true], ["Show empty workspaces", false], ["Window previews", true], ["Hide toolbar", false], ["Fade transitions", true]],
+  "Stack Tabs": [["Enabled", true]],
+};
 ---
-<div id="rule-preview" class="preview">
+<div id="rule-preview" class="preview" data-reveal style="--i: 1">
   <div class="settings" inert>
-    <div class="sidebar" aria-hidden="true">
-      <div class="lights"><i></i><i></i><i></i></div>
+    <div class="sidebar">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
       {sidebar.map(([name, color, path]) => (
-        <span class:list={{active: name === "Rules"}}>
-          <svg viewBox="0 0 20 20" style={{background:color}}><path d={path}/></svg>{name}
-        </span>
+        <button type="button" data-pane={name} aria-current={name === "Rules" ? "page" : undefined}>
+          <svg viewBox="0 0 20 20" style={{background:color}} aria-hidden="true"><path d={path}/></svg>{name}
+        </button>
       ))}
     </div>
     <div class="rules-list">
@@ -46,6 +48,19 @@ const sidebar = [
       <div class="rows"></div>
       <p class="empty" hidden>No matching rules</p>
     </div>
+    {Object.entries(panes).map(([name, rows]) => (
+      <div class="pane" data-name={name} hidden>
+        <div class="toolbar"><strong>{name}</strong></div>
+        <div class="group">
+          {rows.map(([label, value]) => (
+            <label><span>{label}</span>
+              {typeof value === "boolean" ? <input type="checkbox" role="switch" checked={value} /> :
+                <select>{value.map(option => <option>{option}</option>)}</select>}
+            </label>
+          ))}
+        </div>
+      </div>
+    ))}
   </div>
   <form aria-labelledby="rule-heading" autocomplete="off">
     <strong id="rule-heading">Add App Rule</strong>
@@ -116,19 +131,33 @@ const sidebar = [
   const heading = form.querySelector("strong")!;
   const app = form.querySelector<HTMLSelectElement>('[name="app"]')!;
   const chosen = form.querySelector<HTMLElement>(".chosen")!;
-  const add = settings.querySelector("button")!;
+  const add = settings.querySelector<HTMLButtonElement>(".toolbar button")!;
   const remove = form.querySelector<HTMLButtonElement>(".remove")!;
-  const search = settings.querySelector("input")!;
+  const search = settings.querySelector<HTMLInputElement>('[type="search"]')!;
+  const panes = [...settings.querySelectorAll<HTMLElement>(".pane, .rules-list")];
+  const sidebar = [...settings.querySelectorAll<HTMLButtonElement>("[data-pane]")];
+  function open(name: string) {
+    sidebar.forEach(button => {
+      if (button.dataset.pane === name) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    panes.forEach(pane => { pane.hidden = (pane.dataset.name ?? "Rules") !== name; });
+  }
+  sidebar.forEach(button => button.onclick = () => open(button.dataset.pane!));
+  // The first switch turns the rest of its pane on and off.
+  settings.querySelectorAll<HTMLElement>(".pane").forEach(pane => {
+    const [enabled, ...rest] = pane.querySelectorAll<HTMLInputElement>("input");
+    if (enabled) enabled.onchange = () => rest.forEach(input => { input.disabled = !enabled.checked; });
+  });
   const rows = settings.querySelector<HTMLElement>(".rows")!;
   const template = preview.querySelector("template")!;
   const rules: Record<string, string>[] = [
-    {app:"Photos", workspace:"1 · Studio", floating:"Tile"},
+    {app:"Zed", workspace:"1 · Code", floating:"Tile"},
     {app:"Mail", workspace:"3 · Inbox", floating:"Unchanged"},
-    {app:"Music", workspace:"1 · Studio", floating:"Float"},
+    {app:"Music", workspace:"1 · Code", floating:"Float"},
     {app:"Terminal", workspace:"2 · Research", floating:"Tile"},
-    {app:"Notes", workspace:"1 · Studio", floating:"Tile"},
+    {app:"Notes", workspace:"1 · Code", floating:"Tile"},
     {app:"Messages", workspace:"3 · Inbox", floating:"Unchanged"},
-    {app:"Preview", workspace:"2 · Research", floating:"Unchanged"},
   ];
   let editing = -1;
   let dragged = -1;
@@ -160,6 +189,7 @@ const sidebar = [
 
   function edit(index: number, sample: Record<string, string> = {}) {
     editing = index;
+    open("Rules");
     form.reset();
     const rule = rules[index] ?? sample;
     for (const [key, value] of Object.entries(rule)) {
@@ -245,6 +275,8 @@ const sidebar = [
     chosen.textContent = app.value;
   };
   add.onclick = () => edit(-1);
+  // The window behind the sheet is inert, so a click on it lands here.
+  preview.onclick = event => { if (event.target === preview && !form.inert) closeEditor(); };
   search.oninput = render;
   form.querySelector<HTMLButtonElement>(".cancel")!.onclick = closeEditor;
   remove.onclick = () => {
@@ -339,10 +371,10 @@ const sidebar = [
     overflow: hidden;
   }
   .lights { display:flex; gap:7px; margin: 8px 4px 28px; }
-  .lights i { width: 11px; height: 11px; border-radius: 50%; background:#ff6058; }
-  .lights i:nth-child(2) { background:#ffbd2e; }
-  .lights i:last-child { background:#28c841; }
-  .sidebar span {
+  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #8e8e9366; }
+  .sidebar button {
+    width: 100%;
+    text-align: left;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -362,10 +394,11 @@ const sidebar = [
     stroke-width: 1.25;
     box-shadow: inset 0 1px 2px #fff3, 0 1px 2px #0001;
   }
-  .sidebar span:nth-child(6), .sidebar span:nth-child(8), .sidebar span:nth-child(11) { margin-top: 12px; }
-  .sidebar .active { background:var(--tint); font-weight:600; }
+  .sidebar button:hover { background: var(--tint); }
+  .sidebar [aria-current] { background:var(--tint); font-weight:600; }
 
-  .rules-list { min-width:0; padding: 12px 18px; overflow:auto; }
+  .settings label:has(:disabled) { opacity: .45; }
+  .rules-list, .pane { min-width:0; padding: 12px 18px; overflow:auto; }
   .toolbar, .buttons, .item, label, .row {
     display:flex;
     align-items:center;
@@ -520,13 +553,16 @@ const sidebar = [
   @container (max-width: 540px) {
     form { width: 93%; margin: 14% auto; }
     .settings { inset: 2%; grid-template-columns: 1fr; }
-    .sidebar { display:none; }
+    .settings { grid-template-rows: auto 1fr; }
+    .sidebar { display: flex; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); }
+    .sidebar button { width: auto; }
+    .lights { display: none; }
     .fields { padding: 0 12px; }
     .row { gap: 6px; }
     .group { padding:0 8px; }
     .any { display:none; }
     .chosen { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-    .rules-list { padding:10px; }
+    .rules-list, .pane { padding:10px; }
   }
   @container (max-width: 390px) {
     form { font-size:12px; width:96%; }

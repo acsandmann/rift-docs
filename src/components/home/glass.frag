@@ -3,7 +3,6 @@ precision highp float;
 uniform sampler2D field;
 uniform sampler2D scene;
 uniform float dark;
-uniform vec4 hero;
 in vec2 uv;
 out vec4 color;
 
@@ -39,10 +38,7 @@ void main() {
   vec3 incident = vec3(0.,0.,-1.);
   vec3 ray = refract(incident,n,1./1.46);
   vec3 reflected = reflect(incident,n);
-  vec2 pos = hero.xy + (uv+ray.xy*.12)*hero.zw;
-  float wash = max(0.,1.-length(pos)/.72);
-  vec3 base = mix(vec3(1.)-vec3(.06,.033,.007)*wash,
-                  vec3(.043,.043,.051)+vec3(.037,.062,.104)*wash,dark);
+  vec3 base = mix(vec3(1.),vec3(.043,.043,.051),dark);
 
   // Slightly separate RGB samples where the ray bends most.
   vec2 q = vec2(.10 + .8*uv.x, .025 + .75*uv.y - .08*uv.x);

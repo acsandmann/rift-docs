@@ -2,10 +2,42 @@ import { track } from "../../analytics";
 
 // Quintic smootherstep: zero 1st & 2nd derivatives at endpoints for weighty Apple ramps.
 const smootherstep = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
+const ramp = (t: number, from: number, to: number) =>
+  smootherstep(Math.max(0, Math.min(1, (t - from) / (to - from))));
+
+// Critically damped, so the lid and descriptions settle without overshoot.
+function spring(k: number, c: number, precision = 0.0012) {
+  return {
+    at: 0,
+    velocity: 0,
+    to: 0,
+    set(value: number) {
+      this.at = this.to = value;
+      this.velocity = 0;
+    },
+    step(dt: number) {
+      // Short substeps keep a stiff spring stable when a frame runs long.
+      const steps = Math.ceil(dt / .004), h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        this.velocity += ((this.to - this.at) * k - this.velocity * c) * h;
+        this.at += this.velocity * h;
+      }
+      const done = Math.abs(this.to - this.at) < precision && Math.abs(this.velocity) < precision * 1.7;
+      if (done) this.set(this.to);
+      return done;
+    },
+  };
+}
+
+// Scroll past a boundary by this much of a chapter before it changes, so momentum cannot flip it back.
+const hysteresis = .12;
+// The opening: the windows tile, then Music joins them.
+const tileAt = 900;
+const musicAt = 2300;
 
 export function setupTour(
   root: HTMLElement,
-  present: (chapter: number, explicit: boolean, previewMusic: boolean) => void,
+  present: (chapter: number, explicit: boolean, music: boolean) => void,
   tryFeature: () => void,
   actionLabel: () => string,
 ) {
@@ -17,6 +49,9 @@ export function setupTour(
   const chapters = [...panel.querySelectorAll<HTMLElement>("[data-chapter]")];
   const nav = root.querySelector<HTMLElement>(".features")!;
   const steps = [...nav.querySelectorAll<HTMLButtonElement>(".step")];
+  const ink = nav.querySelector<HTMLElement>(".ink")!;
+  const base = root.querySelector<HTMLElement>(".base")!;
+  const macbook = root.querySelector<HTMLElement>(".macbook")!;
   const action = panel.querySelector<HTMLButtonElement>(".try")!;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 60rem)");
@@ -39,18 +74,12 @@ export function setupTour(
   }
   document.addEventListener("visibilitychange", observeChapter);
 
-  // Give each feature a deliberate scroll detent. A generous buffer around each
-  // boundary keeps trackpad momentum from switching chapters prematurely.
+  // Each feature holds still for its share of the scroll distance, then changes all at once.
   const count = chapters.length;
-  const hysteresis = 0.14;
-  function progressToChapter(progress: number) {
-    const cursor = progress * count;
-    if (cursor >= targetPos - hysteresis && cursor < targetPos + 1 + hysteresis) return targetPos;
-    return Math.max(0, Math.min(count - 1, Math.floor(cursor)));
-  }
-
-  function chapterToProgress(index: number) {
-    return (index + .5) / count;
+  const last = count - 1;
+  function chapterAt(cursor: number) {
+    if (cursor > chapter - hysteresis && cursor < chapter + 1 + hysteresis) return Math.max(0, chapter);
+    return Math.max(0, Math.min(last, Math.floor(cursor)));
   }
 
   let chapter = -1;
@@ -59,81 +88,73 @@ export function setupTour(
   let entranceDistance = 1;
   let frame = 0;
 
-  // Spring positions are independent of the native scroll position.
-  let position = 0;
-  let posVel = 0;
-  let targetPos = 0;
+  // Scrolling chooses the feature. Springs carry the change, at the same pace however fast the page moves.
+  const position = spring(135, 23.2);
+  const approach = spring(900, 60);
+  // Leans toward the next feature as its boundary gets close.
+  const pull = spring(190, 28);
 
-  let approach = 0;
-  let appVel = 0;
-  let targetApproach = 0;
-
-  let pull = 0;
-  let pullVel = 0;
-  let targetPull = 0;
-
-  let rawProgress = 0;
   let previousTime = 0;
   let requested: number | undefined;
+  let leaving = -1;
   let initialized = false;
 
   panel.hidden = false;
   wrapper.classList.add("guided");
 
-  function alignSelection() {
-    const step = steps[chapter];
-    if (!step) return;
-    nav.style.setProperty("--offset", step.offsetLeft + "px");
-    nav.style.setProperty("--width", step.offsetWidth + "px");
+  let tabs: [left: number, right: number][] = [];
+  let musicVisible = false;
+  let played = false;
+  function display(index: number, explicit = false) {
+    const music = index === 0 && (played || (explicit && travel > 0));
+    if (chapter === index && musicVisible === music) return;
+    if (chapter !== index) leaving = chapter;
+    chapter = index;
+    musicVisible = music;
+    root.dataset.feature = chapters[index].dataset.chapter;
+    chapters.forEach((node, i) => (node.inert = i !== index));
+    steps.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
+    present(index, explicit, music);
+    action.textContent = actionLabel();
   }
 
-  let musicVisible = false;
-  function display(index: number, explicit = false) {
-    // Open Music during the first hold, after the initial tiling settles.
-    const previewMusic = index === 0 && travel > 0 && rawProgress > 0.055;
-    if (chapter !== index || previewMusic !== musicVisible) {
-      musicVisible = previewMusic;
-      chapter = index;
-      root.dataset.feature = chapters[index].dataset.chapter;
-      chapters.forEach((node, i) => (node.inert = i !== index));
-      steps.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
-      alignSelection();
-      present(index, explicit, previewMusic);
-      action.textContent = actionLabel();
-    }
+  // Skip writes that would not change anything on screen.
+  const written = new Map<HTMLElement, Record<string, string>>();
+  function write(node: HTMLElement, name: string, value: string) {
+    let values = written.get(node);
+    if (!values) written.set(node, values = {});
+    if (values[name] === value) return;
+    values[name] = value;
+    node.style.setProperty(name, value);
   }
 
   function paint() {
-    const moving = Math.abs(position - chapter) > 0.0015 || Math.abs(posVel) > 0.008;
-    panel.classList.toggle("moving", moving);
-
-    // Crossfade the outgoing and incoming descriptions.
+    // A jump goes straight between two descriptions and passes over the rest.
+    const span = leaving < 0 ? 1 : Math.max(1, Math.abs(chapter - leaving));
     chapters.forEach((node, i) => {
-      const delta = i - position;
-      const distance = Math.abs(delta);
-      const rawOpacity = Math.min(1, Math.max(0, 1 - distance));
-      const opacity = rawOpacity * rawOpacity * (3 - 2 * rawOpacity);
-      const blur = Math.min(3, distance * 4);
-      const y = delta * 24;
-      const scale = 1 - Math.min(0.055, distance * 0.06);
-
-      node.style.opacity = String(opacity);
-      if (opacity > 0.002 && (moving || distance > 0.002)) {
-        node.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-        node.style.filter = blur > 0.12 ? `blur(${blur.toFixed(2)}px)` : "";
-      } else {
-        node.style.transform = "";
-        node.style.filter = "";
-      }
+      const delta = (i - position.at) / span;
+      const opacity = i === chapter || i === leaving ? 1 - ramp(Math.abs(delta), .04, .52) : 0;
+      const y = delta * 34 - pull.at * 10;
+      write(node, "opacity", opacity.toFixed(4));
+      write(node, "visibility", opacity < .01 ? "hidden" : "visible");
+      write(node, "transform", Math.abs(y) > .05 && opacity ? `translate3d(0, ${y.toFixed(2)}px, 0)` : "none");
     });
+    const from = Math.max(0, Math.min(last, Math.floor(position.at)));
+    const [left, right] = [0, 1].map(edge => {
+      const start = tabs[from][edge], end = tabs[Math.min(last, from + 1)][edge];
+      return start + (end - start) * (position.at - from);
+    });
+    const lean = pull.at * 9;
+    write(ink, "clip-path", `inset(0 calc(100% - ${(right + Math.max(0, lean)).toFixed(2)}px) 0 ${(left + Math.min(0, lean)).toFixed(2)}px round 99px)`);
 
-    const entering = !stacked.matches && approach > 0.25;
+    const entering = !stacked.matches && approach.at > 0.25;
     wrapper.classList.toggle("entering", entering);
-    screen.inert = approach > 0.6;
+    screen.inert = approach.at > 0.6;
     panel.inert = nav.inert = options.inert = entering;
-    wrapper.style.setProperty("--approach", approach.toFixed(4));
-    wrapper.style.setProperty("--progress", rawProgress.toFixed(4));
-    wrapper.style.setProperty("--pull", pull.toFixed(4));
+    // These properties do not inherit. Set each one on the elements that use it.
+    const fold = Math.max(0, Math.min(1, approach.at * 1.6 - .6)).toFixed(4);
+    for (const node of [macbook, screen, base]) write(node, "--fold", fold);
+    for (const node of [macbook, panel, nav, options]) write(node, "--reveal", approach.at.toFixed(4));
     observeChapter();
   }
 
@@ -141,51 +162,10 @@ export function setupTour(
     frame = 0;
     const dt = previousTime ? Math.min(0.032, Math.max(0.001, (now - previousTime) / 1000)) : 0.016;
     previousTime = now;
-
-    // Critically-damped springs (ζ ≈ 1.02) give the lid and chapters tactile Apple weight.
-    const posK = 155;
-    const posC = 25.5;
-    const posAccel = (targetPos - position) * posK - posVel * posC;
-    posVel += posAccel * dt;
-    position += posVel * dt;
-
-    const appK = 165;
-    const appC = 26.2;
-    const appAccel = (targetApproach - approach) * appK - appVel * appC;
-    appVel += appAccel * dt;
-    approach += appVel * dt;
-
-    const pullK = 190;
-    const pullC = 28;
-    const pullAccel = (targetPull - pull) * pullK - pullVel * pullC;
-    pullVel += pullAccel * dt;
-    pull += pullVel * dt;
-
-    const posDone = Math.abs(targetPos - position) < 0.0012 && Math.abs(posVel) < 0.002;
-    const appDone = Math.abs(targetApproach - approach) < 0.0012 && Math.abs(appVel) < 0.002;
-    const pullDone = Math.abs(targetPull - pull) < 0.0012 && Math.abs(pullVel) < 0.002;
-
-    if (posDone) {
-      position = targetPos;
-      posVel = 0;
-    }
-    if (appDone) {
-      approach = targetApproach;
-      appVel = 0;
-    }
-    if (pullDone) {
-      pull = targetPull;
-      pullVel = 0;
-    }
-
-    display(Math.max(0, Math.min(count - 1, Math.round(position))));
+    const settled = [position, approach, pull].map(value => value.step(dt)).every(Boolean);
     paint();
-
-    if (!posDone || !appDone || !pullDone) {
-      frame = requestAnimationFrame(stepSpring);
-    } else {
-      previousTime = 0;
-    }
+    if (settled) previousTime = 0;
+    else frame = requestAnimationFrame(stepSpring);
   }
 
   function kick() {
@@ -210,59 +190,37 @@ export function setupTour(
   function update(snap = false) {
     if (!travel) {
       const remaining = Math.max(0, Math.min(1, 1 - scrollY / Math.min(entranceDistance, innerHeight * .32)));
-      approach = targetApproach = reduce.matches ? Number(scrollY <= 0) : smootherstep(remaining);
-      wrapper.style.removeProperty("--progress");
+      approach.set(reduce.matches ? Number(scrollY <= 0) : smootherstep(remaining));
       display(Math.max(0, chapter));
-      return paint();
-    }
-
-    const offset = pin - wrapper.getBoundingClientRect().top;
-    rawProgress = Math.min(1, Math.max(0, offset / travel));
-
-    const rawT = Math.min(1, Math.max(0, -offset / entranceDistance));
-    const nextApproach = smootherstep(rawT);
-    const value = progressToChapter(rawProgress);
-
-    // Build gentle elastic tension past the chapter's calm center dwell zone.
-    const computePull = (target: number) => {
-      if (requested !== undefined || nextApproach > 0.05) return 0;
-      let local = rawProgress * count - (target + 0.5);
-      if (target === 0) local = Math.max(0, local);
-      if (target === count - 1) local = Math.min(0, local);
-      const mag = Math.max(0, Math.min(1, (Math.abs(local) - 0.26) / (0.24 + hysteresis)));
-      return Math.sign(local) * smootherstep(mag);
-    };
-
-    if (snap) {
-      approach = targetApproach = scrollY <= 0 ? 1 : nextApproach;
-      appVel = 0;
-      position = targetPos = value;
-      posVel = 0;
-      pull = targetPull = computePull(value);
-      pullVel = 0;
-      display(Math.max(0, Math.min(count - 1, Math.round(position))));
       paint();
       return;
     }
 
-    targetApproach = nextApproach;
+    const offset = pin - wrapper.getBoundingClientRect().top;
+    const rawProgress = Math.min(1, Math.max(0, offset / travel));
 
-    if (requested !== undefined) {
-      targetPull = 0;
-      if (value !== requested) {
-        kick();
-        return;
-      }
-      requested = undefined;
+    const rawT = Math.min(1, Math.max(0, -offset / entranceDistance));
+    const nextApproach = smootherstep(rawT);
+    const cursor = rawProgress * count;
+    approach.to = nextApproach;
+
+    // A direct selection must not activate the chapters it passes.
+    if (requested !== undefined && chapterAt(cursor) === requested && Math.abs(cursor - requested - .5) < .3) requested = undefined;
+    if (requested === undefined) display(chapterAt(cursor));
+    position.to = chapter;
+    pull.to = 0;
+    const from = cursor - chapter - .5;
+    const ahead = from > 0 ? chapter < last : chapter > 0;
+    if (requested === undefined && nextApproach < .05 && ahead) {
+      pull.to = Math.sign(from) * ramp(Math.abs(from), .22, .5 + hysteresis);
     }
 
-    if (Math.abs(value - position) > 1.1) {
-      // A fast fling can skip chapters. Never play the skipped demos in sequence.
-      position = value;
-      posVel = 0;
+    if (snap) {
+      approach.set(scrollY <= 0 ? 1 : nextApproach);
+      position.set(position.to);
+      pull.set(pull.to);
+      return paint();
     }
-    targetPos = value;
-    targetPull = computePull(value);
     kick();
   }
 
@@ -270,69 +228,54 @@ export function setupTour(
     const playground = root.querySelector<HTMLElement>(".playground")!;
     const shift = (root.offsetWidth - playground.offsetWidth) / 2;
     wrapper.style.setProperty("--shift", shift + "px");
-    // Fit the initial product view below the hero, then return to native demo size.
+    // The hero runs the laptop off the bottom of the window, just below its Dock, so the page visibly continues.
     const top = wrapper.getBoundingClientRect().top + scrollY;
-    const height = (innerHeight - top - 22) / playground.offsetHeight - .04;
-    const scale = Math.min(shift < 1 ? 1 : 1.13, Math.max(.74, height / .86));
-    const angle = Math.acos(Math.max(.64, Math.min(.86, height / scale)));
+    const height = (innerHeight - top) / playground.offsetHeight + .035;
+    const widest = Math.min(1.28, root.offsetWidth / playground.offsetWidth);
+    const scale = Math.min(shift < 1 ? 1 : widest, Math.max(.74, height / .9));
+    const angle = Math.acos(Math.max(.64, Math.min(.9, height / scale)));
     wrapper.style.setProperty("--hero-scale", String(scale));
     wrapper.style.setProperty("--hero-angle", angle + "rad");
     const available = innerHeight - root.offsetHeight;
     pin = Math.max(76, Math.min(innerHeight * .32, (available + 52) / 2));
     // The desktop starts centered and reaches its column when the tour pins.
     entranceDistance = Math.max(1, top - pin);
-    travel =
-      !reduce.matches && available >= 110 && innerWidth > 540
-        ? Math.round(Math.min(3400, Math.max(2200, innerHeight * 3.1)))
-        : 0;
+    const pins = !reduce.matches && available >= 110 && innerWidth > 540;
+    travel = pins ? Math.round(count * Math.max(340, Math.min(460, innerHeight * .46))) : 0;
     wrapper.style.setProperty("--pin", pin + "px");
     wrapper.style.setProperty("--travel", travel + "px");
     wrapper.classList.toggle("pinned", !!travel);
 
+    tabs = steps.map(step => [step.offsetLeft, step.offsetLeft + step.offsetWidth]);
     if (chapter < 0) display(0);
     if (!travel) {
       cancelAnimationFrame(frame);
       frame = 0;
       requested = undefined;
-      position = targetPos = Math.max(0, chapter);
-      posVel = 0;
-      approach = targetApproach = 0;
-      appVel = 0;
-      pull = targetPull = 0;
-      pullVel = 0;
+      position.set(Math.max(0, chapter));
+      approach.set(0);
+      pull.set(0);
     }
-    alignSelection();
     update(!initialized);
     initialized = true;
   }
 
   function go(index: number) {
-    if (index === chapter && Math.abs(targetPos - chapter) < 0.01) return;
-    const direction = Math.sign(index - chapter);
+    if (index === chapter && Math.abs(position.to - chapter) < 0.01) return;
     if (reduce.matches || !travel) {
       if (screen.inert) root.scrollIntoView({ block: "center", behavior: reduce.matches ? "instant" : "smooth" });
-      position = targetPos = index;
-      posVel = 0;
+      if (reduce.matches) position.set(index);
+      else position.to = index;
       display(index, true);
       paint();
-      if (!reduce.matches) {
-        chapters[index].animate(
-          [
-            { opacity: 0, transform: `translateY(${direction * 24}px)`, filter: "blur(5px)" },
-            { opacity: 1, transform: "none", filter: "blur(0px)" },
-          ],
-          { duration: 280, easing: "cubic-bezier(0.19, 1, 0.22, 1)" },
-        );
-      }
+      if (!reduce.matches) kick();
     } else {
       requested = index;
-      // A direct selection must not activate intervening chapters.
-      position = targetPos = index;
-      posVel = 0;
+      position.to = index;
       display(index, true);
-      paint();
+      kick();
       const targetTop =
-        wrapper.getBoundingClientRect().top - pin + chapterToProgress(index) * travel;
+        wrapper.getBoundingClientRect().top - pin + (index + .5) / count * travel;
       scrollBy({ top: targetTop, behavior: "smooth" });
     }
     void track("tour_select", { chapter: root.dataset.feature! });
@@ -363,7 +306,19 @@ export function setupTour(
   new ResizeObserver(measure).observe(root);
   window.addEventListener("resize", measure);
   measure();
-  requestAnimationFrame(() => nav.classList.add("ready"));
+  function open() {
+    if (document.hidden) return;
+    document.removeEventListener("visibilitychange", open);
+    setTimeout(() => wrapper.classList.add("tiled"), tileAt);
+    setTimeout(() => {
+      played = true;
+      if (chapter === 0) display(0);
+    }, musicAt);
+  }
+  if (!reduce.matches) {
+    document.addEventListener("visibilitychange", open);
+    open();
+  }
   return () => {
     action.textContent = actionLabel();
   };

@@ -1,0 +1,105 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const questions = [
+  {
+    id: "tiling",
+    title: "How is Rift different from window tiling in macOS?",
+    answer: "On a desktop where you enable Rift, new windows fit into your layout automatically. Close a window and its neighbors expand to fill the gap. You can still drag windows to swap their positions.",
+    link: "Try your first layout",
+    path: "quick-start/",
+  },
+  {
+    id: "managers",
+    title: "How is Rift different from AeroSpace or yabai?",
+    answer: "AeroSpace arranges windows in a tree like i3, and yabai splits the screen in two for each new window. Rift has six layouts, including a scrolling row, and each workspace can use a different one.",
+    link: "Compare Rift and AeroSpace",
+    path: "blog/rift-vs-aerospace/",
+  },
+  {
+    id: "permissions",
+    title: "What does Rift need to run on my Mac?",
+    answer: "Rift runs on Apple silicon and Intel Macs. Enable “Displays have separate Spaces” in Mission Control and grant Accessibility access so Rift can focus, move, and resize windows. System Integrity Protection can stay on.",
+    link: "Installation and permissions",
+    path: "installation/",
+  },
+  {
+    id: "spaces",
+    title: "Can I keep using macOS Spaces?",
+    answer: "Yes. You choose which Spaces Rift manages. Within a Space, you can switch between groups of windows without adding more desktops to Mission Control.",
+    link: "How workspaces work",
+    path: "guides/workspaces/",
+  },
+  {
+    id: "floating",
+    title: "Can I keep certain apps out of the layout?",
+    answer: "Yes. Set an app rule to keep a utility like Calculator floating whenever it opens. For a single window, press Option–Shift–Space with the bundled shortcuts.",
+    link: "Set up app rules",
+    path: "guides/app-rules/",
+  },
+];
+---
+
+<section data-showcase="faq" class="questions" aria-labelledby="questions-title">
+  <div class="not-content" data-reveal>
+    <h2 id="questions-title">Questions</h2>
+  </div>
+  <div class="q-list sl-markdown-content" data-reveal>
+    {questions.map(({ id, title, answer, link, path }) => (
+      <details data-question={id}>
+        <summary>{title}</summary>
+        <p>{answer}</p>
+        <p><a data-cta={`faq_${id}`} href={`${base}/${path}`}>{link} ›</a></p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .questions {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: clamp(28px, 6vw, 72px);
+    align-items: start;
+    margin-top: clamp(64px, 7vw, 100px);
+    padding-top: clamp(56px, 7vw, 88px);
+    border-top: 1px solid var(--apple-hairline);
+  }
+  .questions h2 {
+    margin: 0;
+    font-size: clamp(30px, 3.2vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.046em;
+    font-weight: 660;
+  }
+  .q-list :global(details:first-child) {
+    border-top: 0;
+  }
+  .q-list :global(summary) {
+    font-size: 1.0625rem;
+    padding-block: 1.05rem;
+  }
+  .q-list :global(details p) {
+    color: var(--apple-secondary-foreground);
+    font-size: 0.96875rem;
+    line-height: 1.56;
+  }
+  .q-list :global(details p + p) {
+    margin-top: 0.65rem;
+  }
+  @media (max-width: 50rem) {
+    .questions {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+</style>
+
+<script>
+  import { track } from "../../analytics";
+
+  document.querySelectorAll<HTMLDetailsElement>(".questions details").forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (item.open) void track("setup_question", { topic: item.dataset.question! });
+    });
+  });
+</script>
