@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-6-gf743c394.
+Generated from Rift v0.9.4-9-gc596e5eb.
 -->
 
 Launch helper programs when Rift starts.

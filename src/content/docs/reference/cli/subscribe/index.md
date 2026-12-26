@@ -11,7 +11,7 @@ tableOfContents:
 
 Run `rift-cli subscribe mach workspace_changed`, then switch workspaces to see an event. Press Control–C to stop. Use `subscribe cli` to run a command for each event.
 
-Generated from `rift-cli` at `v0.9.4-6-gf743c394`.
+Generated from `rift-cli` at `v0.9.4-9-gc596e5eb`.
 
 <section class="apple-entry">
 

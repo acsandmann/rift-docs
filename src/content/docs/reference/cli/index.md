@@ -11,7 +11,7 @@ tableOfContents:
 
 With Rift running, open Terminal and enter `rift-cli query displays`. If you see a list of displays, you can run the examples below. If the command fails, [check the service](/guides/troubleshooting/).
 
-Generated from `rift-cli` at `v0.9.4-6-gf743c394`.
+Generated from `rift-cli` at `v0.9.4-9-gc596e5eb`.
 
 :::tip[Explore from Terminal]
 Add `--help` at any level to see what comes next. For example, `rift-cli execute window --help` lists every window action.

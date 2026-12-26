@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Rift configuration",
-  "description": "Generated from Rift v0.9.4-6-gf743c394.",
+  "description": "Generated from Rift v0.9.4-9-gc596e5eb.",
   "type": "object",
   "additionalProperties": false,
   "properties": {

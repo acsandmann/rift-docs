@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-6-gf743c394.
+Generated from Rift v0.9.4-9-gc596e5eb.
 -->
 
 Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview.

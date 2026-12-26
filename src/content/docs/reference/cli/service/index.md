@@ -11,7 +11,7 @@ tableOfContents:
 
 Run these commands with `rift`. The old `rift-cli service` commands only print a reminder. The first start installs the service automatically. Use `rift service install` to install it without starting it. Stop the service before you uninstall it.
 
-Generated from `rift-cli` at `v0.9.4-6-gf743c394`.
+Generated from `rift-cli` at `v0.9.4-9-gc596e5eb`.
 
 <section class="apple-entry">
 

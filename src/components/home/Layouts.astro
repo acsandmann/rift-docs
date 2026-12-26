@@ -771,6 +771,18 @@ const apps = ["Photos", "Terminal", "Notes", "Music", "Safari", "Preview", "Mail
   .journey {
     position: relative;
   }
+  /* The tour lays out the desktop in a second pass. Keep the unguided
+     server render from flashing in its place before the script runs. */
+  @media (scripting: enabled) {
+    .journey:not(.guided) {
+      opacity: 0;
+    }
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .journey {
+      transition: opacity 0.32s ease;
+    }
+  }
   .pinned::after {
     content: "";
     display: block;
