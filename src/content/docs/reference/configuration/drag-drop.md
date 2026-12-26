@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-13-ge9f84314.
+Generated from Rift v0.9.4-25-ge7739623.
 -->
 
 Choose a modifier key and decide what happens when you drop a window on another tile.

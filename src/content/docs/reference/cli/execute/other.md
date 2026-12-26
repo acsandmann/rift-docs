@@ -11,7 +11,7 @@ tableOfContents:
 
 Switch keyboard modes, save or restore an arrangement, and inspect Rift. To leave a custom keyboard mode, run `rift-cli execute binding-mode default`.
 
-Generated from `rift-cli` at `v0.9.4-13-ge9f84314`.
+Generated from `rift-cli` at `v0.9.4-25-ge7739623`.
 
 <section class="apple-entry">
 

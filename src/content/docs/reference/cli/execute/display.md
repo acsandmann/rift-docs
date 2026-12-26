@@ -11,7 +11,7 @@ tableOfContents:
 
 Move focus, a window, or a workspace to another display. Run `rift-cli query displays` to find its index or UUID, or choose a direction such as `--direction right`.
 
-Generated from `rift-cli` at `v0.9.4-13-ge9f84314`.
+Generated from `rift-cli` at `v0.9.4-25-ge7739623`.
 
 <section class="apple-entry">
 

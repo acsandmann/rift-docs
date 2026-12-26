@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-13-ge9f84314.
+Generated from Rift v0.9.4-25-ge7739623.
 -->
 
 Name workspaces, choose how to move between them, and assign layouts and displays.
