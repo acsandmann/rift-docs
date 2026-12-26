@@ -1,6 +1,7 @@
 ---
 import Tour from "./Tour.astro";
 import MacWindow from "./MacWindow.astro";
+import { apps as kinds } from "./windows";
 import Miniature from "./Miniature.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const layouts = [
@@ -12,8 +13,11 @@ const layouts = [
   ["floating", "Floating", "Drag windows anywhere on the desktop, even on top of one another.", "Drag a window anywhere on the desktop.", "M10 15H3V3h15v6M10 9h15v12H10z"],
 ] as const;
 const spaces = ["Code", "Research", "Inbox"];
-const titles = ["scrolling.rs", "zsh", "Suite bergamasque", "Scrolling layout", "Release checklist", "Inbox", "Nina Park"];
-const apps = ["Zed", "Terminal", "Music", "Safari", "Notes", "Mail", "Messages"];
+// What each window opens with. The first eight start open; the others open from the Dock.
+const windows: [app: string, variant?: string][] = [
+  ["Zed"], ["Ghostty"], ["Music"], ["Safari", "engine"], ["Preview", "1"], ["Notes", "1"], ["Mail"], ["Calendar"], ["Messages"], ["Photos"], ["Weather"],
+];
+const apps = windows.map(([app]) => app);
 const folders = [
   { Rift: ["Assets", "Icons"], Pictures: ["Coast", "Family"], Projects: ["Rift", "Website"] },
   { Design: ["Drafts", "Final"], Research: ["Interviews", "Papers"], Writing: ["Drafts", "Published"] },
@@ -44,7 +48,7 @@ const folders = [
       <div class="choices spaces apple-controls" role="radiogroup" aria-label="Workspace">
         {spaces.map((name, i) => (
           <button type="button" role="radio" data-workspace={i} aria-checked={i === 0} tabindex={i === 0 ? 0 : -1}>
-            <Miniature id={`choice-${i}`} windows={apps.length} />{name}<span class="inside" aria-hidden="true"></span>
+            <Miniature id={`choice-${i}`} windows={apps.length} />{name}<span class="inside" aria-hidden="true"></span><kbd aria-hidden="true">⌥{i + 1}</kbd>
           </button>
         ))}
       </div>
@@ -131,9 +135,9 @@ const folders = [
     </div>
     <span class="notice" role="status" hidden></span>
     <div class="stage">
-      {apps.map((app, i) => (
-        <button class="window" hidden={i >= 2} data-app={app} aria-label={app} aria-pressed={i === 0}>
-          <MacWindow app={app} hosted />
+      {windows.map(([app, variant], i) => (
+        <button class="window" hidden={i >= 3} data-app={app} aria-label={app} aria-pressed={i === 0}>
+          <MacWindow app={app} variant={variant} hosted />
         </button>
       ))}
       <div class="divider" data-axis="x" role="separator" aria-orientation="vertical" aria-label="Resize columns" tabindex="0" hidden></div>
@@ -147,11 +151,11 @@ const folders = [
       </span>
       <div class="stackline" role="group" aria-label="Stackline">
         <span class="thumb"></span>
-        {apps.map((app, i) => (
+        {windows.map(([app, variant], i) => (
           <div class="slot">
             <button data-tab={i}>
               <img class="icon" alt="" draggable="false" src={`${base}/desktop/${app}.webp`} />
-              <span>{titles[i]}</span>
+              <span>{kinds[app].title(kinds[app].state(variant))}</span>
             </button>
             <button class="close-tab" aria-label={`Close ${app}`}>×</button>
           </div>
@@ -284,6 +288,7 @@ const folders = [
   }
   .choices.spaces { grid-template-columns: minmax(0, 1fr); }
   .choices .inside { display: flex; margin-left: auto; padding-left: 4px; }
+  .choices kbd { flex: none; width: 2.1em; color: var(--apple-secondary-foreground); font: 500 13px/1 system-ui; text-align: right; }
   .choices .inside :global(img) { width: 22px; height: 22px; margin-left: -5px; }
   .choices :global(.miniature) { flex: none; width: 26px; }
   .choices :global(.miniature .cell) { fill-opacity: .4; }
@@ -1272,12 +1277,11 @@ const folders = [
     cursor: grab;
     touch-action: pan-y;
   }
-  /* The same two windows settle into their tiles shortly after the page opens. */
-  .entering:not(.tiled) rift-desktop:not([data-interacted]) .stage .window[data-app="Zed"] {
-    left: 5%; top: 12%; width: 59%; height: 81%;
-  }
-  .entering:not(.tiled) rift-desktop:not([data-interacted]) .stage .window[data-app="Terminal"] {
-    left: 49%; top: 5%; width: 46%; height: 74%;
+  /* The page opens on a mess. Shortly after, the same three windows settle into their tiles. */
+  .entering:not(.tiled) rift-desktop:not([data-interacted]) .stage .window {
+    &[data-app="Zed"] { left: 4%; top: 15%; width: 57%; height: 79%; }
+    &[data-app="Ghostty"] { left: 43%; top: 3%; width: 47%; height: 62%; }
+    &[data-app="Music"] { left: 53%; top: 38%; width: 44%; height: 57%; }
   }
   .window:nth-child(1) {
     --x: 0;

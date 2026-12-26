@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-9-gc596e5eb.
+Generated from Rift v0.9.4-13-ge9f84314.
 -->
 
 Choose how Rift places windows and adjust spacing for each display.

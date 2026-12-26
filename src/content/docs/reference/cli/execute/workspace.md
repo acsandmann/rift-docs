@@ -11,7 +11,7 @@ tableOfContents:
 
 Switch workspaces, move a window, or try a layout. Run `rift-cli query workspaces` first. Index `0` selects the first workspace.
 
-Generated from `rift-cli` at `v0.9.4-9-gc596e5eb`.
+Generated from `rift-cli` at `v0.9.4-13-ge9f84314`.
 
 <section class="apple-entry">
 

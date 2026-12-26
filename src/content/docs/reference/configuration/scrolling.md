@@ -9,7 +9,7 @@ tableOfContents:
 
 <!--
 GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-9-gc596e5eb.
+Generated from Rift v0.9.4-13-ge9f84314.
 -->
 
 Choose a column width, follow the focused window, and swipe between columns.
@@ -153,15 +153,6 @@ Optional horizontal gestures for moving between columns in a Scrolling workspace
 
 </section>
 
-<section class="apple-entry" id="setting-settings-layout-scrolling-gestures-animate">
-
-### `animate`
-
-<p>Legacy value accepted for compatibility; scrolling animation controls gesture release.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>boolean (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
-
-</section>
-
 <section class="apple-entry" id="setting-settings-layout-scrolling-gestures-invert_horizontal">
 
 ### `invert_horizontal`
@@ -186,15 +177,6 @@ Optional horizontal gestures for moving between columns in a Scrolling workspace
 
 <p>Number of fingers required for a column swipe.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>whole number</dd></div><div><dt>Default</dt><dd><code>3</code></dd></div></dl>
-
-</section>
-
-<section class="apple-entry" id="setting-settings-layout-scrolling-gestures-distance_pct">
-
-### `distance_pct`
-
-<p>Accumulated horizontal finger travel before Rift sends a scroll update, measured in trackpad coordinates. Smaller values send updates more often. Rift clamps the value from <code>0.01</code> to <code>1.0</code>.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.08</code></dd></div></dl>
 
 </section>
 

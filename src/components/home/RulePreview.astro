@@ -1,6 +1,6 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const apps = ["Safari", "Zed", "Notes", "Mail", "Terminal", "Music", "Messages", "Any application"];
+const apps = ["Safari", "Zed", "Notes", "Mail", "Ghostty", "Calendar", "Music", "Messages", "Photos", "Preview", "Weather", "Any application"];
 const spaces = ["Unchanged", "1 · Code", "2 · Research", "3 · Inbox"];
 const behavior = [
   ["workspace", "Workspace", spaces],
@@ -155,7 +155,7 @@ const panes: Record<string, [label: string, value: readonly string[] | boolean][
     {app:"Zed", workspace:"1 · Code", floating:"Tile"},
     {app:"Mail", workspace:"3 · Inbox", floating:"Unchanged"},
     {app:"Music", workspace:"1 · Code", floating:"Float"},
-    {app:"Terminal", workspace:"2 · Research", floating:"Tile"},
+    {app:"Ghostty", workspace:"2 · Research", floating:"Tile"},
     {app:"Notes", workspace:"1 · Code", floating:"Tile"},
     {app:"Messages", workspace:"3 · Inbox", floating:"Unchanged"},
   ];

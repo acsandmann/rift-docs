@@ -10,7 +10,7 @@ let field: HTMLElement | undefined;
 function open(surface: HTMLElement): Live {
   let entry = live.get(surface);
   if (entry) return entry;
-  const app = apps[surface.dataset.window!], state = app.state();
+  const app = apps[surface.dataset.window!], state = app.state(surface.dataset.variant);
   if ("hosted" in state && surface.dataset.hosted) Object.assign(state, { hosted: true, next: Number(surface.dataset.hosted) });
   entry = {
     app, state,

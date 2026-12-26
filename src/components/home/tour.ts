@@ -31,13 +31,15 @@ function spring(k: number, c: number, precision = 0.0012) {
 
 // Scroll past a boundary by this much of a chapter before it changes, so momentum cannot flip it back.
 const hysteresis = .12;
-// The opening: the windows tile, then Music joins them.
-const tileAt = 900;
-const musicAt = 2300;
+// The page opens on overlapping windows. They tile once there has been time to see them.
+const tileAt = 1300;
+// Once the desktop is in place, a cursor shows what the first description says.
+const showAfter = 550;
 
 export function setupTour(
   root: HTMLElement,
-  present: (chapter: number, explicit: boolean, music: boolean) => void,
+  present: (chapter: number, explicit: boolean) => void,
+  demonstrate: () => void,
   tryFeature: () => void,
   actionLabel: () => string,
 ) {
@@ -103,18 +105,24 @@ export function setupTour(
   wrapper.classList.add("guided");
 
   let tabs: [left: number, right: number][] = [];
-  let musicVisible = false;
   let played = false;
+  let showing = 0;
+  function show(delay: number) {
+    if (played || reduce.matches) return;
+    played = true;
+    showing = window.setTimeout(() => {
+      if (chapter === 0) demonstrate();
+    }, delay);
+  }
   function display(index: number, explicit = false) {
-    const music = index === 0 && (played || (explicit && travel > 0));
-    if (chapter === index && musicVisible === music) return;
-    if (chapter !== index) leaving = chapter;
+    if (chapter === index) return;
+    clearTimeout(showing);
+    leaving = chapter;
     chapter = index;
-    musicVisible = music;
     root.dataset.feature = chapters[index].dataset.chapter;
     chapters.forEach((node, i) => (node.inert = i !== index));
     steps.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
-    present(index, explicit, music);
+    present(index, explicit);
     action.textContent = actionLabel();
   }
 
@@ -207,6 +215,7 @@ export function setupTour(
     // A direct selection must not activate the chapters it passes.
     if (requested !== undefined && chapterAt(cursor) === requested && Math.abs(cursor - requested - .5) < .3) requested = undefined;
     if (requested === undefined) display(chapterAt(cursor));
+    if (nextApproach < .02 && chapter === 0) show(showAfter);
     position.to = chapter;
     pull.to = 0;
     const from = cursor - chapter - .5;
@@ -310,10 +319,8 @@ export function setupTour(
     if (document.hidden) return;
     document.removeEventListener("visibilitychange", open);
     setTimeout(() => wrapper.classList.add("tiled"), tileAt);
-    setTimeout(() => {
-      played = true;
-      if (chapter === 0) display(0);
-    }, musicAt);
+    // Nothing pins here, so the first description is already beside the desktop.
+    if (!travel) show(tileAt + 1500);
   }
   if (!reduce.matches) {
     document.addEventListener("visibilitychange", open);

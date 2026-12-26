@@ -1,11 +1,9 @@
 ---
 import MacWindow from "./MacWindow.astro";
+import { apps } from "./windows";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const tabs = [
-  { app: "Zed", title: "scrolling.rs" },
-  { app: "Terminal", title: "zsh" },
-  { app: "Safari", title: "Scrolling layout" },
-];
+const tabs = [["Ghostty", "config"], ["Safari", "stack"], ["Zed", "stack.rs"]].map(([app, variant]) =>
+  ({ app, variant, title: apps[app].title(apps[app].state(variant)) }));
 ---
 <section class="stack-demo not-content" aria-labelledby="stack-title"
   data-showcase="stackline" style={{ "--wallpaper": `url("${base}/desktop/lake-full.webp")` }}>
@@ -29,9 +27,9 @@ const tabs = [
       </div>
     </div>
     <div class="panels" data-lights="close">
-      {tabs.map(({app}, i) => (
+      {tabs.map(({app, variant}, i) => (
         <div id={`stack-panel-${app}`} data-app={app} role="tabpanel" aria-labelledby={`stack-tab-${app}`} hidden={i !== 0}>
-          <MacWindow app={app} />
+          <MacWindow app={app} variant={variant} />
         </div>
       ))}
     </div>

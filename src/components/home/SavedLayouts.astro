@@ -2,7 +2,8 @@
 import Card from "./Card.astro";
 import MacWindow from "./MacWindow.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const apps = ["Zed", "Terminal", "Safari"];
+const windows = [["Photos", "Mountains/stars"], ["Weather", "1"], ["Notes", "2"]];
+const apps = windows.map(([app]) => app);
 ---
 <Card name="snapshots" title="Saved layouts" text="Drag a window onto another to swap them, then save the layout. Bring it back from the menu bar whenever you need it." i={1}>
   <div class="shelf">
@@ -10,9 +11,9 @@ const apps = ["Zed", "Terminal", "Safari"];
     <button type="button" class="save-as pill">Save Layout As…</button>
   </div>
     <div class="desktop" data-lights="zoom" style={{backgroundImage: `url("${base}/desktop/1464822759023-fed622ff2c3b-full.webp")`}}>
-      {apps.map((app, i) => (
+      {windows.map(([app, variant], i) => (
         <button type="button" data-app={app} data-slot={i} aria-label={`Make ${app} the main window`}>
-          <MacWindow app={app} />
+          <MacWindow app={app} variant={variant} />
         </button>
       ))}
     </div>
@@ -91,10 +92,10 @@ const apps = ["Zed", "Terminal", "Safari"];
     library.append(button);
     return button;
   }
-  const coding = save("Coding", order, 0);
-  save("Reviewing", [1, 0, 2], 1);
-  save("Reading", [2, 0, 1], 2);
-  show(order, 0, coding);
+  const browsing = save("Browsing", order, 0);
+  save("Planning", [1, 0, 2], 1);
+  save("Writing", [2, 0, 1], 2);
+  show(order, 0, browsing);
   status.textContent = "";
   windows.forEach((win, i) => {
     win.onclick = event => {

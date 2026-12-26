@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Rift configuration",
-  "description": "Generated from Rift v0.9.4-9-gc596e5eb.",
+  "description": "Generated from Rift v0.9.4-13-ge9f84314.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -504,10 +504,6 @@
                       "description": "Enable horizontal swipes for moving between columns in a Scrolling workspace.",
                       "default": false
                     },
-                    "animate": {
-                      "type": "boolean",
-                      "description": "Legacy value accepted for compatibility; scrolling animation controls gesture release."
-                    },
                     "invert_horizontal": {
                       "type": "boolean",
                       "description": "Reverse the meaning of left and right column swipes.",
@@ -523,11 +519,6 @@
                       "minimum": 0,
                       "description": "Number of fingers required for a column swipe.",
                       "default": 3
-                    },
-                    "distance_pct": {
-                      "type": "number",
-                      "description": "Accumulated horizontal finger travel before Rift sends a scroll update, measured in trackpad coordinates. Smaller values send updates more often. Rift clamps the value from `0.01` to `1.0`.",
-                      "default": 0.08
                     },
                     "propagate_to_workspace_swipe": {
                       "type": "boolean",

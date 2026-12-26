@@ -1,43 +1,10 @@
 // The apps in the demo's windows. Each one keeps its own state and draws itself from it, so the
 // server render and every later change share one description. `apps.ts` connects them to the page.
+import { caret, escape, icon, icons, lights, photo as art, press, type App, type Env } from "./draw";
+import { calendar, photos, preview, weather } from "./viewers";
+import { home, pages, site } from "./sites";
 import { source } from "./source";
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-/** What an app can ask of the page around it. */
-export interface Env {
-  /** Runs a rift-cli command against the desktop this window is on. False if nothing took it. */
-  rift(verb: string, argument: string): boolean;
-  /** The windows a query lists. */
-  windows(): string[];
-  later(delay: number, change: () => void): void;
-}
-export interface App<State = any> {
-  state(): State;
-  html(state: State): string;
-  title(state: State): string;
-  act?(state: State, name: string, value: string, env: Env): void;
-  /** Handles a key while the window's text field is active. False leaves the key to the page. */
-  type?(state: State, key: string, env: Env): boolean;
-  /** Typed for visitors without a keyboard. */
-  sample?(state: State): string;
-}
-
-const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const lights = (kind = "") => `<span class="lights ${kind}"><i data-light="close"></i><i data-light="minimize"></i><i data-light="zoom"></i></span>`;
-const icon = (path: string) => `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;
-/** Something to press. The window is already a button, so its parts are plain elements. */
-const press = (action: string, content: string, kind = "") => `<span data-do="${action}" class="${kind}">${content}</span>`;
-const caret = `<u class="caret"></u>`;
-const icons = {
-  sidebar: "M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M9 4v16",
-  back: "M14.5 5l-7 7 7 7",
-  forward: "M9.5 5l7 7-7 7",
-  compose: "M12 4H6Q4 4 4 6v12q0 2 2 2h12q2 0 2-2v-6M9.5 14.5l.7-3.2L18.5 3l2.6 2.6-8.4 8.3-3.2.6Z",
-  trash: "M4 6.5h16M9 6V4h6v2M6 6.5l1 14h10l1-14M10 10.5v6m4-6v6",
-  archive: "M3 4h18v4H3zM4.5 8v12h15V8M9.5 12h5",
-  branch: "M6 5v14M6 13c8 0 11-1 11-6M6 3.5a1.5 1.5 0 1 0 .01 0M17 4a1.5 1.5 0 1 0 .01 0M6 18.5a1.5 1.5 0 1 0 .01 0",
-};
+export type { App, Env };
 
 // Zed, with a few patterns standing in for a highlighter.
 const highlight = (line: string) => escape(line).replace(
@@ -49,7 +16,7 @@ const tree = [
   ["floating.rs", 1, "layout_engine"],
 ] as const;
 const zed: App<{ file: string; open: string[]; closed: string[]; line: number; side?: boolean }> = {
-  state: () => ({ file: "scrolling.rs", open: ["scrolling.rs", "bsp.rs"], closed: [], line: 21 }),
+  state: (file = "scrolling.rs") => ({ file, open: [file, file === "bsp.rs" ? "floating.rs" : "bsp.rs"], closed: [], line: file === "scrolling.rs" ? 21 : 8 }),
   title: state => state.file,
   html(state) {
     const { path, start, text } = source[state.file];
@@ -90,7 +57,7 @@ const zed: App<{ file: string; open: string[]; closed: string[]; line: number; s
   },
 };
 
-// The commands Rift's own Terminal examples use, and enough of a shell to look around.
+// Ghostty, with the commands Rift's own examples use and enough of a shell to look around.
 const names = "rift-cli query windows | jq -r '.[].app_name'";
 const suggestions = [
   "rift-cli execute workspace set-layout bsp",
@@ -99,14 +66,41 @@ const suggestions = [
   "rift-cli execute workspace set-layout scrolling",
   "rift-cli execute workspace set-layout traditional",
 ];
-const terminal: App<{ log: [string, string][]; line: string; next: number; hosted: boolean }> = {
-  state: () => ({
-    log: [["cargo build --release", "<b>   Compiling</b> rift-wm v0.9.4\n<b>    Finished</b> `release` profile [optimized] in 41.27s"]],
-    line: "", next: 0, hosted: false,
-  }),
-  title: () => "zsh",
-  html: state => `<span class="bar">${lights()}<b class="mid">rift — -zsh</b></span>
-<span class="shell" data-do="prompt">${state.log.map(([command, output]) => `<span><em>rift</em> ❯ ${escape(command)}${output && "\n" + output}</span>`).join("")}<span class="line"><em>rift</em> ❯ ${escape(state.line)}${caret}${press("run", escape(suggest(state).slice(state.line.length)), "ghost")}</span></span>`,
+const changed = (file: string, lines: number, added: number, removed: number) =>
+  ` ${file.padEnd(17)} | ${String(lines).padStart(3)} <b>${"+".repeat(added)}</b><s>${"-".repeat(removed)}</s>`;
+const sessions: Record<string, { at: string; log: [string, string][] }> = {
+  build: { at: "~/Projects/rift", log: [["cargo build --release", "<b>   Compiling</b> slotmap v1.1.1\n<b>   Compiling</b> tokio v1.49.0\n<b>   Compiling</b> objc2-app-kit v0.3.2\n<b>   Compiling</b> clap v4.5.58\n<b>   Compiling</b> rift-wm v0.9.4\n<b>    Finished</b> `release` profile [optimized] in 41.27s"]] },
+  log: { at: "~/Projects/rift", log: [
+    ["git log --oneline -6", [
+      ["9700fff3", "refactor(sys): simplify platform utilities"], ["bd7c234b", "refactor(sys): clean up core FFI"],
+      ["c596e5eb", "chore: purge redundant tests"], ["6588e17a", "perf: ci"],
+      ["838d6bb1", "feat!: close the whole window"], ["f743c394", "feat: emit displays_changed"],
+    ].map(([hash, subject]) => `<q>${hash}</q> ${subject}`).join("\n")],
+    ["git status -sb", "## <b>main</b>...<s>origin/main</s>"],
+  ] },
+  diff: { at: "~/Projects/rift", log: [
+    ["cd src/sys && git show --stat", [
+      changed("axuielement.rs", 75, 1, 4), changed("carbon.rs", 136, 1, 6), changed("mach.rs", 637, 4, 20),
+      changed("skylight.rs", 63, 1, 3), changed("timer.rs", 132, 1, 6), changed("window_notify.rs", 121, 1, 5),
+      changed("window_server.rs", 179, 2, 7),
+    ].join("\n") + "\n 8 files changed, <b>189 insertions(+)</b>, <s>1156 deletions(-)</s>"],
+  ] },
+  config: { at: "~/.config/rift", log: [
+    ["cat config.toml", [
+      "<q>[settings.layout]</q>", 'mode = <b>"stack"</b>', "", "<q>[settings.layout.gaps.inner]</q>", "horizontal = <s>8</s>", "vertical = <s>8</s>", "",
+      "<q>[settings.ui.stack_line]</q>", "enabled = <s>true</s>", 'horiz_placement = <b>"top"</b>', "thickness = <s>28.0</s>", "",
+      "<q>[keys]</q>", '"Alt + H" = { <u>move_focus</u> = <b>"left"</b> }', '"Alt + L" = { <u>move_focus</u> = <b>"right"</b> }',
+    ].join("\n")],
+  ] },
+};
+const ghostty: App<{ at: string; log: [string, string][]; line: string; next: number; hosted: boolean }> = {
+  state: (session = "build") => ({ at: sessions[session].at, log: sessions[session].log.map(([command, output]) => [command, output]), line: "", next: 0, hosted: false }),
+  title: state => state.at,
+  html(state) {
+    const prompt = `<em>${state.at.split("/").at(-1)}</em>${state.at.includes("Projects") ? " <i>main</i>" : ""} ❯ `;
+    return `<span class="bar">${lights()}<b class="mid">${state.at}</b></span>
+<span class="shell" data-do="prompt">${state.log.map(([command, output]) => `<span>${prompt}${escape(command)}${output && "\n" + output}</span>`).join("")}<span class="line">${prompt}${escape(state.line)}${caret}${press("run", escape(suggest(state).slice(state.line.length)), "ghost")}</span></span>`;
+  },
   sample: () => "",
   act(state, name, _, env) {
     if (name !== "run") return;
@@ -122,7 +116,7 @@ const terminal: App<{ log: [string, string][]; line: string; next: number; hoste
     return true;
   },
 };
-type Shell = ReturnType<typeof terminal.state>;
+type Shell = ReturnType<typeof ghostty.state>;
 function suggest({ line, next, hosted }: Shell) {
   const list = hosted ? suggestions : [names];
   return line ? [...list, "rift-cli execute workspace next", "rift-cli execute workspace prev", "clear", "help"].find(command => command.startsWith(line)) ?? "" : list[next % list.length];
@@ -142,8 +136,8 @@ function enter(state: Shell, env: Env) {
   const execute = command.match(/^rift-cli execute workspace (set-layout|next|prev|switch)(?: (\S+))?$/);
   if (!command) return;
   if (command === "help") reply("Try rift-cli execute workspace set-layout bsp\n    rift-cli execute workspace next\n    rift-cli query windows");
-  else if (command === "ls") reply("Cargo.toml  README.md  crates  src");
-  else if (command === "pwd") reply("~/Projects/rift");
+  else if (command === "ls") reply(state.at.includes("Projects") ? "Cargo.toml  README.md  crates  src" : "config.toml");
+  else if (command === "pwd") reply(state.at);
   else if (command === names) reply(env.windows().join("\n"));
   else if (command === "rift-cli query windows") reply(JSON.stringify(env.windows().map(app_name => ({ app_name }))));
   else if (execute) {
@@ -158,32 +152,16 @@ function enter(state: Shell, env: Env) {
   else reply(`zsh: command not found: ${command.split(" ")[0]}`);
 }
 
-// Safari shows the layout guides on this site.
-const pages: Record<string, { title: string; name: string; text: string[] }> = {
-  traditional: { title: "Traditional layout", name: "traditional", text: ["Traditional is Rift’s default layout. It arranges windows in horizontal and vertical groups.", "Groups can contain other groups, giving you control over how the screen is divided."] },
-  bsp: { title: "BSP layout", name: "bsp", text: ["BSP divides the screen into two regions, then divides those regions again as you add windows.", "It works well when several windows should share the screen."] },
-  "master-stack": { title: "Master-stack layout", name: "master_stack", text: ["Master-stack divides the tiled area into two parts. One window occupies the left 60% and the others share the right side.", "For example, keep an editor in the main area and terminals beside it."] },
-  stack: { title: "Stack layout", name: "stack", text: ["Stack overlaps windows, leaving an edge of each visible. Focus a window to bring it forward.", "It is useful for a few related documents when you only need to read one at a time."] },
-  scrolling: { title: "Scrolling layout", name: "scrolling", text: ["Scrolling arranges windows in a horizontal row of columns. The row can extend beyond the display.", "Move focus left or right to bring another column into view."] },
-  floating: { title: "Floating layout", name: "floating", text: ["Choose Floating for a workspace where you want to position every window yourself.", "Rift leaves each window where you put it."] },
-};
-const order = Object.keys(pages);
 const safari: App<{ history: string[]; at: number }> = {
-  state: () => ({ history: ["scrolling"], at: 0 }),
+  state: (page = "scrolling") => ({ history: [page], at: 0 }),
   title: state => pages[state.history[state.at]].title,
   html(state) {
-    const now = state.history[state.at], page = pages[now], next = order[(order.indexOf(now) + 1) % order.length];
+    const now = state.history[state.at];
     return `<span class="bar">${lights()}
   <span class="glass">${press("back", icon(icons.back), state.at ? "" : "off")}${press("forward", icon(icons.forward), state.at < state.history.length - 1 ? "" : "off")}</span>
-  <span class="glass address">rift.software</span>
+  <span class="glass address">${home[pages[now].site]}</span>
 </span>
-<span class="split page">
-  <span class="side"><span class="logo">rift</span><b>Layouts</b>${order.map(id => press(`go:${id}`, pages[id].title.replace(" layout", ""), id === now ? "link on" : "link")).join("")}</span>
-  <span class="main"><span class="article"><strong>${page.title}</strong>${page.text.map(text => `<span>${text}</span>`).join("")}
-    <b>Try it</b><code>rift-cli execute workspace set-layout ${page.name}</code>
-    <b>Set it up</b><code>[settings.layout]\nmode = <i>"${page.name}"</i></code>
-    ${press(`go:${next}`, `${pages[next].title} ›`, "next")}</span></span>
-</span>`;
+<span class="split page ${pages[now].site}">${site(now)}</span>`;
   },
   act(state, name, value) {
     if (name === "go" && value !== state.history[state.at]) {
@@ -195,13 +173,17 @@ const safari: App<{ history: string[]; at: number }> = {
 };
 
 const notes: App<{ notes: { time: string; title: string; lines: { text: string; done?: boolean }[] }[]; at: number }> = {
-  state: () => ({
-    at: 0,
-    notes: [
-      { time: "9:38 AM", title: "Release checklist", lines: [["Test on two displays", true], ["Update the changelog", true], ["Record Overview for the site", false], ["Tag the release", false]].map(([text, done]) => ({ text, done } as { text: string; done: boolean })) },
-      { time: "Yesterday", title: "Layout ideas", lines: [{ text: "Wider first column on the big display" }, { text: "Stack the reference windows" }, { text: "One workspace for each project" }] },
-      { time: "Friday", title: "Groceries", lines: ["Coffee", "Lemons", "Rice"].map(text => ({ text, done: false })) },
-    ],
+  // Lines starting with a box are tasks, done if it is ticked.
+  state: (at = "0") => ({
+    at: Number(at),
+    notes: ([
+      ["9:38 AM", "Release checklist", "☑Test on two displays", "☑Update the changelog", "☐Record Overview for the site", "☐Tag the release"],
+      ["Yesterday", "Analytical Engine", "Note A compares it to the Jacquard loom", "Note G has the table for the Bernoulli numbers", "Find the 1843 printing", "Compare with Menabrea’s French original"],
+      ["Friday", "Dumplings", "☑Napa cabbage", "☑Ginger", "☐Chives", "☐Wrappers, two packs", "☐Black vinegar"],
+      ["June 9", "Layout ideas", "Wider first column on the big display", "Stack the reference windows", "One workspace for each project"],
+    ] as string[][]).map(([time, title, ...lines]) => ({
+      time, title, lines: lines.map(line => /^[☑☐]/.test(line) ? { text: line.slice(1), done: line[0] === "☑" } : { text: line }),
+    })),
   }),
   title: state => state.notes[state.at].title || "New Note",
   html(state) {
@@ -245,14 +227,15 @@ const notes: App<{ notes: { time: string; title: string; lines: { text: string; 
   },
 };
 
-const face = (name: string) => `<i class="face">${name.split(" ").map(word => word[0]).join("")}</i>`;
+const face = (name: string) => `<i class="face" style="--hue:${[...name].reduce((sum, letter) => sum + letter.charCodeAt(0) * 7, 0) % 360}">${name.split(" ").map(word => word[0]).join("").slice(0, 2)}</i>`;
 const mail: App<{ letters: { from: string; time: string; subject: string; body: string[] }[]; at: number }> = {
-  state: () => ({
-    at: 0,
+  state: (at = "0") => ({
+    at: Number(at),
     letters: [
       { from: "Nina Park", time: "9:32 AM", subject: "Friday’s build", body: ["Hi Alex,", "I’ve had it running since yesterday and the new scrolling row is great.", "Can I give my mail workspace a different layout from the rest?", "Nina"] },
-      { from: "Sam Ortiz", time: "8:47 AM", subject: "Lunch on Thursday?", body: ["The place on Franklin finally has a table at noon.", "Want to walk over together?", "Sam"] },
-      { from: "Leo Marsh", time: "Yesterday", subject: "Photos from the coast", body: ["Here are the ones from Sunday.", "The last morning was the best of them.", "Leo"] },
+      { from: "Franklin Library", time: "8:47 AM", subject: "Your hold is ready", body: ["Hello Alex,", "“Passages from the Life of a Philosopher” by Charles Babbage is waiting for you at the front desk.", "We’ll keep it there until Saturday, June 21."] },
+      { from: "Leo Marsh", time: "Yesterday", subject: "Photos from the coast", body: ["Here are the ones from Sunday.", "The last morning was the best of them. I’ll bring prints on Thursday.", "Leo"] },
+      { from: "Tomás Rivera", time: "Yesterday", subject: "Kitchen table", body: ["Hi Alex,", "The oak came in, so I can start this week. Do you still want the corners rounded?", "Tomás"] },
     ],
   }),
   title: () => "Inbox",
@@ -279,11 +262,12 @@ const mail: App<{ letters: { from: string; time: string; subject: string; body: 
 
 const answers = ["That was quick", "It works!", "OK, I’m keeping this one", "Talk later"];
 const messages: App<{ chats: { name: string; log: [string, string][] }[]; at: number; line: string; sent: number; busy: number }> = {
-  state: () => ({
-    at: 0, line: "", sent: 0, busy: -1,
+  state: (at = "0") => ({
+    at: Number(at), line: "", sent: 0, busy: -1,
     chats: [
-      { name: "Nina Park", log: [["in", "Did you see my email?"], ["out", "Just did. Yes, every workspace can have its own layout"], ["in", "Trying it now"]] },
-      { name: "Sam Ortiz", log: [["in", "Thursday at noon?"], ["out", "See you there"]] },
+      { name: "Sam Ortiz", log: [["in", "The place on Franklin finally has a table"], ["in", "Thursday at noon?"], ["out", "See you there"]] },
+      { name: "Priya Shah", log: [["in", "Lisbon is booked!"], ["out", "Amazing. What’s the weather like in July?"], ["in", "Hot, but there’s always a breeze by the river"], ["out", "I’ll look for somewhere near the water"]] },
+      { name: "Mom", log: [["in", "Are you coming on Sunday?"], ["out", "Yes, I’ll bring the dumplings"], ["in", "❤️"]] },
       { name: "Leo Marsh", log: [["out", "Great photos"], ["in", "Thanks!"]] },
     ],
   }),
@@ -330,10 +314,12 @@ const albums = [
   { title: "Gymnopédies", by: "Erik Satie", year: 1888, art: "album-mountain", tracks: [["No. 1", 185], ["No. 2", 168], ["No. 3", 150]] },
   { title: "Nocturnes, Op. 9", by: "Frédéric Chopin", year: 1832, art: "album-lake", tracks: [["No. 1", 338], ["No. 2", 270], ["No. 3", 402]] },
 ] as { title: string; by: string; year: number; art: string; tracks: [string, number][] }[];
-const art = (name: string) => `<img src="${base}/desktop/${name}.webp" alt="" draggable="false">`;
 export const length = ({ from, track }: { from: number; track: number }) => albums[from].tracks[track][1];
 const music: App<{ album: number; from: number; track: number; playing: boolean; at: number }> = {
-  state: () => ({ album: 0, from: 0, track: 2, playing: false, at: 116 }),
+  state: (album = "0") => {
+    const from = Number(album);
+    return { album: from, from, track: [2, 0, 1][from], playing: false, at: [116, 48, 171][from] };
+  },
   title: state => albums[state.album].title,
   html(state) {
     const { title, by, year, art: cover, tracks } = albums[state.album];
@@ -347,7 +333,7 @@ const music: App<{ album: number; from: number; track: number; playing: boolean;
       const on = state.from === state.album && state.track === i;
       return press(`track:${i}`, `<small>${on && state.playing ? `<i class="beat"><i></i><i></i><i></i></i>` : i + 1}</small>${name}<small>${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}</small>`, on ? "on" : "");
     }).join("")}</span>
-    <span class="player">${press("skip:-1", `<svg viewBox="0 0 24 24"><path d="M21 5v14l-9-7zM12 5v14l-9-7z"/></svg>`)}${press("play", `<svg viewBox="0 0 24 24"><path d="${state.playing ? "M7 4h4v16H7zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"}"/></svg>`)}${press("skip:1", `<svg viewBox="0 0 24 24"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg>`)}${art(now.art)}<span><b>${now.tracks[state.track][0]}</b>${press("seek", `<i style="--at:${state.at / length(state)}"></i>`, "seek")}</span></span>
+    <span class="player">${press("skip:-1", icon(icons.rewind))}${press("play", icon(state.playing ? icons.pause : icons.play))}${press("skip:1", icon(icons.skip))}${art(now.art)}<span><b>${now.tracks[state.track][0]}</b>${press("seek", `<i style="--at:${state.at / length(state)}"></i>`, "seek")}</span></span>
   </span>
 </span>`;
   },
@@ -366,4 +352,7 @@ const music: App<{ album: number; from: number; track: number; playing: boolean;
   },
 };
 
-export const apps: Record<string, App> = { Zed: zed, Terminal: terminal, Safari: safari, Notes: notes, Mail: mail, Messages: messages, Music: music };
+export const apps: Record<string, App> = {
+  Zed: zed, Ghostty: ghostty, Safari: safari, Notes: notes, Mail: mail, Messages: messages, Music: music,
+  Calendar: calendar, Photos: photos, Preview: preview, Weather: weather,
+};

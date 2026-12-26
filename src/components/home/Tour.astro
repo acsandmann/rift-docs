@@ -2,18 +2,18 @@
 const chapters = [
   [
     "Tiling",
-    "Automatic tiling",
-    "Open a window and Rift makes room for it. Close it and the others fill the space. Drag the gap between two windows to resize both.",
+    "Windows arrange themselves",
+    "Close one and the others fill the space. Open one and they make room. Drag the gap between two windows to resize both.",
   ],
   [
     "Layouts",
-    "Six layouts",
+    "Six ways to arrange them",
     "",
   ],
   [
     "Workspaces",
-    "Workspaces",
-    "Keep each project in a workspace of its own. Switch, and its windows come back the way you left them.",
+    "A workspace for each project",
+    "Press Option and its number to switch. Every window is where you left it.",
   ],
 ];
 ---
@@ -23,7 +23,7 @@ const chapters = [
       <h2>{title}</h2>
       {i === 1 ? <slot name="layout-description" /> : <p>{body}</p>}
       <div class="actions apple-controls">
-        {i === 0 && <button class="try pill" type="button">Open Music</button>}
+        {i === 0 && <button class="try pill" type="button">Close Music</button>}
         {i === 1 && <slot name="layouts" />}
         {i === 2 && <slot name="workspaces" />}
       </div>

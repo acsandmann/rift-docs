@@ -11,7 +11,7 @@ tableOfContents:
 
 Control macOS desktops. Run `rift-cli execute space toggle-activated` to turn tiling on or off for the current Space. For Rift workspaces, use [workspace commands](/reference/cli/execute/workspace/).
 
-Generated from `rift-cli` at `v0.9.4-9-gc596e5eb`.
+Generated from `rift-cli` at `v0.9.4-13-ge9f84314`.
 
 <section class="apple-entry">
 

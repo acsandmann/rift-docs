@@ -68,14 +68,15 @@ class RiftDesktop extends HTMLElement {
     const launchers = [...dock.querySelectorAll<HTMLButtonElement>("[data-launch]")];
     // Each app represents one window. The Dock follows its owner across workspaces.
     const newSpaces = () => [
-      {indices:[0,1], layout:0},
-      {indices:[3,4], layout:3},
-      {indices:[5,6], layout:2},
+      {indices:[0,1,2], layout:0},
+      {indices:[3,4,5], layout:3},
+      {indices:[6,7,8], layout:2},
     ].map(({indices,layout},index) => ({
       name: dropTargets[index].dataset.name!,
       order: indices.map(i => apps[i]),
       frames: [[2,4,56,72],[35,8,60,57],[9,40,42,55],[55,36,41,61],
-               [11,9,51,69],[41,19,55,75],[22,30,60,64],[37,7,52,76]],
+               [11,9,51,69],[41,19,55,75],[22,30,60,64],[37,7,52,76],
+               [6,12,54,70],[30,26,62,68],[48,10,46,64]],
       selected: apps[indices[0]], mode: modes[layout], pairIndex: 2, zoom: false,
       // Where the column and the row divide, once someone moves them.
       split: {} as { x?: number; y?: number },
@@ -115,15 +116,17 @@ class RiftDesktop extends HTMLElement {
         // A switch can start before the last one ends, so both desktops leave from wherever they are.
         const from = where(stage);
         const back = outgoing?.space === next ? where(outgoing.node) : undefined;
+        // Read before the page changes, or it costs another pass over every window.
+        const timing = guided ? traveling(680) : settle();
         if (back) outgoing!.node.remove();
         const old = stage.cloneNode(true) as HTMLElement;
         old.inert = true;
+        old.querySelectorAll(".window[hidden]").forEach(window => window.replaceChildren());
         old.style.visibility = "visible";
         old.setAttribute("aria-hidden","true");
         old.style.pointerEvents = "none";
         stage.after(old);
         const leaving = outgoing = {node:old,space};
-        const timing = guided ? traveling(680) : settle();
         // A scrolling row runs past its desktop. Clip both so neither covers the other.
         const clipPath = "inset(-10% -1.2%)";
         old.style.clipPath = clipPath;
@@ -536,7 +539,7 @@ class RiftDesktop extends HTMLElement {
         const here = space === spaces[i], icons = spaces[i].order.map(app => app.dataset.app!);
         button.setAttribute("aria-checked",String(here));
         button.tabIndex = here ? 0 : -1;
-        button.setAttribute("aria-label",[button.textContent!.trim(),...icons].join(", "));
+        button.setAttribute("aria-label",[spaces[i].name,...icons].join(", "));
         const inside = button.querySelector<HTMLElement>(".inside")!;
         if (inside.dataset.apps === icons.join()) return;
         inside.dataset.apps = icons.join();
@@ -771,7 +774,7 @@ class RiftDesktop extends HTMLElement {
         next.click();
       };
     });
-    // Commands typed in the Terminal window.
+    // Commands typed in the Ghostty window.
     this.addEventListener("rift-command",event => {
       const {verb,argument} = (event as CustomEvent).detail;
       const active = spaces.indexOf(space);
@@ -825,24 +828,20 @@ class RiftDesktop extends HTMLElement {
       ],settle());
     }
     let gliding = 0;
-    refreshTour = setupTour(this, (chapter,explicit,playMusic) => {
-      const previous = lastChapter;
+    refreshTour = setupTour(this, (chapter,explicit) => {
       lastChapter = chapter;
       guide.stop();
       clearTimeout(gliding);
-      const opening = playMusic && !started && !explicit && !initial && previous === 0 && !reduced.matches;
       if (!started) {
         // Preserve the same app instances so the visitor’s changes survive.
-        spaces[0].order = (chapter === 0 && (!playMusic || opening) ? [0,1] : [0,1,2]).map(i => apps[i]);
-        if (chapter < 2) spaces[0].selected = playMusic && !opening ? music : apps[0];
-      }
-      if (opening) {
-        return guide.click(launchers[2], () => {
-          spaces[0].order.push(music);
-          openMusic();
-        });
+        spaces[0].order = apps.slice(0,3);
+        if (chapter < 2) spaces[0].selected = apps[0];
       }
       if (!layoutChosen && !workspaceChosen) spaces[0].mode = modes[chapter === 0 ? 0 : 1];
+      // The shortcut that would do it, pressed as the desktop moves.
+      if (chapter === 2 && space !== spaces[1] && !initial && !workspaceChosen && !reduced.matches) {
+        choices[1].querySelector("kbd")!.animate([{scale:1},{scale:.78,color:"var(--apple-link)"},{scale:1}],{duration:420,easing:"ease-out"});
+      }
       transitionTo(workspaceChosen ? space : spaces[chapter === 2 ? 1 : 0],!initial,true);
       if (initial && !reduced.matches) {
         [...space.order,line].filter(node => !node.hidden && !node.inert).forEach((node,i) => {
@@ -859,6 +858,20 @@ class RiftDesktop extends HTMLElement {
           render();
         }, 1300);
       }
+    }, () => {
+      if (started || space !== spaces[0] || !space.order.includes(music)) return;
+      guide.run([
+        { target: music.querySelector<HTMLElement>('[data-light="close"]')!, hold: 1250, result() {
+          removeWindow(space,music);
+          render();
+          refreshTour();
+        } },
+        { target: launchers[2], hold: 900, bounce: true, result() {
+          space.order.push(music);
+          openMusic();
+          refreshTour();
+        } },
+      ]);
     }, () => {
       guide.stop();
       startDemo("tour_action");

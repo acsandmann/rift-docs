@@ -2,25 +2,26 @@
 import MacWindow from "./MacWindow.astro";
 import { arrange } from "./arrange";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// No app appears twice across the gallery, since the edges of the next workspace show beside this one.
 // Each step lists the windows in order. Scrolling also names the window in the middle.
 const workspaces = [
   {
+    name: "Trip", layout: "bsp",
+    lead: "BSP for a trip.", body: "Each new window splits a pane in two. Close it and its neighbor takes the space back.",
+    windows: [{ app: "Photos", variant: "Library//wide", width: 1 }, { app: "Weather", width: 1 }, { app: "Messages", variant: "1", width: 1 }],
+    steps: [{ order: [0, 1] }, { order: [0, 1, 2] }],
+  },
+  {
     name: "Code", layout: "scrolling",
     lead: "Scrolling for code.", body: "Every window keeps its size, in a row that runs past the edges of the screen.",
-    windows: [{ app: "Terminal", width: .5 }, { app: "Zed", width: .7 }, { app: "Safari", width: .62 }, { app: "Notes", width: .5 }],
+    windows: [{ app: "Ghostty", variant: "log", width: .5 }, { app: "Zed", variant: "bsp.rs", width: .7 }, { app: "Safari", variant: "github", width: .62 }, { app: "Notes", width: .5 }],
     steps: [{ order: [0, 1, 2, 3], at: 1 }, { order: [0, 1, 2, 3], at: 2 }],
   },
   {
-    name: "Research", layout: "master-stack",
-    lead: "Master Stack for research.", body: "Read in the large window and keep the others beside it. Swap one in when you need it.",
-    windows: [{ app: "Safari", width: 1 }, { app: "Notes", width: 1 }, { app: "Messages", width: 1 }],
+    name: "Inbox", layout: "master-stack",
+    lead: "Master Stack for mail.", body: "One window gets the most room and the others sit beside it. Swap one in when you need it.",
+    windows: [{ app: "Mail", variant: "1", width: 1 }, { app: "Calendar", variant: "Day", width: 1 }, { app: "Music", variant: "1", width: 1 }],
     steps: [{ order: [0, 1, 2] }, { order: [1, 0, 2] }],
-  },
-  {
-    name: "Inbox", layout: "bsp",
-    lead: "BSP for mail.", body: "Each new window splits a pane in two. Close it and its neighbor takes the space back.",
-    windows: [{ app: "Mail", width: 1 }, { app: "Messages", width: 1 }, { app: "Music", width: 1 }],
-    steps: [{ order: [0, 1] }, { order: [0, 1, 2] }],
   },
 ];
 ---
@@ -39,11 +40,11 @@ const workspaces = [
         return (
           <figure class:list={["slide", index === 0 && "active"]} data-scene={JSON.stringify({ layout, widths, steps })}>
             <div class="desk" style={{ backgroundImage: `url("${base}/desktop/sonoma.webp")` }}>
-              {windows.map(({ app }, i) => {
+              {windows.map(({ app, variant }, i) => {
                 const [x, y, w, h] = rects[steps[0].order.indexOf(i)] ?? later[steps[1].order.indexOf(i)];
                 return (
                   <div class:list={["tile", !steps[0].order.includes(i) && "closed", i === (steps[0].at ?? 0) && "on"]} data-app={app} style={`--x:${x};--y:${y};--w:${w};--h:${h}`}>
-                    <MacWindow app={app} hosted />
+                    <MacWindow app={app} variant={variant} hosted />
                   </div>
                 );
               })}
@@ -213,7 +214,7 @@ const workspaces = [
       now.at = index;
       place(slide);
     };
-    // Commands typed in the Terminal window.
+    // Commands typed in the Ghostty window.
     slide.node.addEventListener("rift-command", event => {
       const { verb, argument } = (event as CustomEvent).detail;
       const layout = argument.replace("_", "-");

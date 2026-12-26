@@ -11,7 +11,7 @@ tableOfContents:
 
 Focus, resize, or close a window. To move focus to the window on the left, run `rift-cli execute window focus left`.
 
-Generated from `rift-cli` at `v0.9.4-9-gc596e5eb`.
+Generated from `rift-cli` at `v0.9.4-13-ge9f84314`.
 
 <section class="apple-entry">
 
