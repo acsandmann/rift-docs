@@ -367,6 +367,25 @@ function parseRustCliSource(source) {
   return items;
 }
 
+// The CLI can borrow clap types from the rift_wm library, such as `use rift_wm::sys::service::ServiceCommands`.
+// Add the ones it imports, so moving a type out of rift-cli.rs doesn't break the reference.
+function addImportedItems(source, items) {
+  for (const [, modulePath, group, single] of source.matchAll(/^use rift_wm::((?:\w+::)*)(?:\{([^{}]*)\}|(\w+));/gm)) {
+    const names = (group ?? single).split(',').map((name) => name.trim()).filter((name) => name && !items.has(name));
+    const parts = modulePath.split('::').filter(Boolean);
+    if (!names.length || !parts.length) continue;
+    const base = path.join(riftRoot, 'src', ...parts);
+    const file = [`${base}.rs`, path.join(base, 'mod.rs')].find((candidate) => fs.existsSync(candidate));
+    if (!file) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    if (!/derive\([^)]*\b(?:Subcommand|Args|ValueEnum)\b/.test(text)) continue;
+    const imported = parseRustCliSource(text);
+    for (const name of names) {
+      if (imported.has(name)) items.set(name, imported.get(name));
+    }
+  }
+}
+
 const KNOWN_ARG_KEYS = new Set([
   'short', 'long', 'value_name', 'value_enum', 'default_value', 'default_value_t',
   'action', 'visible_alias', 'visible_aliases', 'alias', 'aliases',
@@ -668,6 +687,7 @@ function collectFromRustSource(sourcePath) {
   }
   const source = fs.readFileSync(sourcePath, 'utf8');
   const items = parseRustCliSource(source);
+  addImportedItems(source, items);
   const rootStruct = [...items.values()].find((item) => item.kind === 'struct' && item.derives.has('Parser'));
   if (!rootStruct) {
     throw new Error(`Cannot find #[derive(Parser)] struct in ${sourcePath}`);
