@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const windows = [["Photos", "Mountains/stars"], ["Weather", "1"], ["Notes", "2"]];
 const apps = windows.map(([app]) => app);
 ---
-<Card name="snapshots" title="Saved layouts" text="Drag a window onto another to swap them, then save the layout. Bring it back from the menu bar whenever you need it." i={1}>
+<Card name="snapshots" title="Saved layouts" text="Drag windows to swap them until everything is just right, then save it. Your layout is in the menu bar when you want it back." i={1}>
   <div class="shelf">
     <div class="saved" role="group" aria-label="Restore a saved layout"></div>
     <button type="button" class="save-as pill">Save Layout As…</button>

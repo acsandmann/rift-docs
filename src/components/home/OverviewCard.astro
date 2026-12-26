@@ -5,12 +5,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // Nothing here repeats the Saved Layouts card beside it.
 const spaces = {
   Code: [["Zed", "floating.rs"], ["Ghostty", "diff"]],
-  Research: [["Safari", "lovelace"], ["Preview", "3"]],
+  Research: [["Safari", "engine"], ["Preview", "3"]],
   Inbox: [["Mail", "3"], ["Calendar", "Month"], ["Messages", "2"]],
 };
 const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("${base}/desktop/sonoma-blur.webp")`;
 ---
-<Card name="overview" title="Overview" text="See every workspace at once. Select a window to go to it, or drag it to another workspace.">
+<Card name="overview" title="Overview" text="See all your workspaces at once. Select a window to go straight to it, or drag it to another workspace.">
   <button type="button" class="toggle pill">Close Overview</button>
   <div class="desk open" aria-hidden="true" data-lights="none" style={wallpaper}>
     <div class="board">

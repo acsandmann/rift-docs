@@ -3,38 +3,45 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const questions = [
   {
     id: "tiling",
-    title: "How is Rift different from window tiling in macOS?",
-    answer: "On a desktop where you enable Rift, new windows fit into your layout automatically. Close a window and its neighbors expand to fill the gap. You can still drag windows to swap their positions.",
-    link: "Try your first layout",
-    path: "quick-start/",
+    title: "macOS can already tile windows. Why use Rift?",
+    answer: "macOS tiles a window when you ask it to. Rift does it for you. New windows join your layout as they open, and when you close one, its neighbors fill the gap.",
+    links: [["Try your first layout", "quick-start/"]],
   },
   {
     id: "managers",
     title: "How is Rift different from AeroSpace or yabai?",
-    answer: "AeroSpace arranges windows in a tree like i3, and yabai splits the screen in two for each new window. Rift has six layouts, including a scrolling row, and each workspace can use a different one.",
-    link: "Compare Rift and AeroSpace",
-    path: "blog/rift-vs-aerospace/",
+    answer: "All three tile your windows automatically. AeroSpace arranges them in a tree, like i3, and yabai is built around splitting the screen in two. Rift gives you six layouts, and each workspace can use a different one. It also has a Settings window, so you can start without writing a config file.",
+    links: [["Rift and AeroSpace", "blog/rift-vs-aerospace/"], ["Rift and yabai", "blog/rift-vs-yabai/"]],
+  },
+  {
+    id: "linux",
+    title: "I use a tiling window manager on Linux. Will Rift feel familiar?",
+    answer: "It should. Traditional works like i3 and Sway, Scrolling like niri, BSP like bspwm, and Master Stack like dwm. You can keep your setup in one TOML file and script it with rift-cli.",
+    links: [["Compare the layouts", "layouts/"]],
   },
   {
     id: "permissions",
-    title: "What does Rift need to run on my Mac?",
-    answer: "Rift runs on Apple silicon and Intel Macs. Enable “Displays have separate Spaces” in Mission Control and grant Accessibility access so Rift can focus, move, and resize windows. System Integrity Protection can stay on.",
-    link: "Installation and permissions",
-    path: "installation/",
+    title: "Do I have to turn off System Integrity Protection?",
+    answer: "No. Leave it on. Rift runs on Apple silicon and Intel Macs, and needs Accessibility access so it can move and resize windows. Screen Recording is optional, for window previews in Overview.",
+    links: [["Installation and permissions", "installation/"]],
+  },
+  {
+    id: "displays",
+    title: "Does Rift work with more than one display?",
+    answer: "Yes. Each display has its own workspaces, so switching on one leaves the other as it was. If you’d rather share one set across every display, you can. Before you start, turn on “Displays have separate Spaces” in System Settings.",
+    links: [["Set up multiple displays", "guides/workspaces/#multiple-displays"]],
   },
   {
     id: "spaces",
-    title: "Can I keep using macOS Spaces?",
-    answer: "Yes. You choose which Spaces Rift manages. Within a Space, you can switch between groups of windows without adding more desktops to Mission Control.",
-    link: "How workspaces work",
-    path: "guides/workspaces/",
+    title: "Can I still use Spaces and full screen?",
+    answer: "Yes. Rift’s workspaces live inside your Spaces, and you choose which Spaces it tiles. With two displays, you can keep an app in full screen on one and work in Rift on the other.",
+    links: [["How workspaces work", "guides/workspaces/"]],
   },
   {
     id: "floating",
-    title: "Can I keep certain apps out of the layout?",
-    answer: "Yes. Set an app rule to keep a utility like Calculator floating whenever it opens. For a single window, press Option–Shift–Space with the bundled shortcuts.",
-    link: "Set up app rules",
-    path: "guides/app-rules/",
+    title: "Can I keep some windows out of the layout?",
+    answer: "Yes. Press Option–Shift–Space to float a window. Or add a rule, and an app like Calculator floats every time it opens. To stop tiling a whole desktop, press Option–Z.",
+    links: [["Set up app rules", "guides/app-rules/"]],
   },
 ];
 ---
@@ -44,11 +51,11 @@ const questions = [
     <h2 id="questions-title">Questions</h2>
   </div>
   <div class="q-list sl-markdown-content" data-reveal>
-    {questions.map(({ id, title, answer, link, path }) => (
+    {questions.map(({ id, title, answer, links }) => (
       <details data-question={id}>
         <summary>{title}</summary>
         <p>{answer}</p>
-        <p><a data-cta={`faq_${id}`} href={`${base}/${path}`}>{link} ›</a></p>
+        <p class="links">{links.map(([label, path]) => <a data-cta={`faq_${id}`} href={`${base}/${path}`}>{label} ›</a>)}</p>
       </details>
     ))}
   </div>
@@ -86,6 +93,7 @@ const questions = [
   .q-list :global(details p + p) {
     margin-top: 0.65rem;
   }
+  .q-list .links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
   @media (max-width: 50rem) {
     .questions {
       grid-template-columns: minmax(0, 1fr);

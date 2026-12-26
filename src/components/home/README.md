@@ -6,7 +6,7 @@
 
 `Tour.astro` and `tour.ts` present three features beside the live desktop. The laptop starts angled and runs off the bottom of the window just below its Dock, which shows that the page continues without a scroll cue. The page opens on three overlapping windows, which then settle into tiles. Scrolling, clicking the screen or selecting Explore Rift brings it upright. Reduced motion skips the hinge animation.
 
-The desktop then stays pinned for about one and a half screens of scrolling. Each feature holds still for its third of that distance. At a boundary the desktop, the description and the selected tab change together at a fixed pace, whatever the scroll speed. Near a boundary the tab and description lean toward the next feature. Each boundary has some slack so momentum cannot flip the desktop back, and a jump skips the features in between. Each feature shows what its sentence says, with the windows the last one left behind. In Tiling, the cursor in `guide.ts` closes Music and opens it again from the Dock, once, when the desktop has pinned. Layouts switches to Scrolling and moves along the row. Workspaces presses ⌥2 and slides to Research. A result always follows its cause. The preview stops changing windows once the visitor interacts.
+The desktop then stays pinned for about one and a half screens of scrolling. Each feature holds still for its third of that distance. At a boundary the desktop, the description and the selected tab change together at a fixed pace, whatever the scroll speed. Near a boundary the tab and description lean toward the next feature. Each boundary has some slack so momentum cannot flip the desktop back, and a jump skips the features in between. Each feature shows what its sentence says, with the windows the last one left behind. In Tiling, the cursor in `guide.ts` closes Music and opens it again from the Dock, once, when the desktop has pinned. Layouts switches to Scrolling and moves along the row. In Workspaces the description comes in, ⌥2 is pressed, and the desktop slides to Research. A result always follows its cause. The preview stops changing windows once the visitor interacts.
 
 Scroll values such as `--fold` and `--reveal` are registered in `Homepage.astro` with `inherits: false` and written to the elements that use them. Do not set a per-frame variable on an ancestor of the desktop: that restyles hundreds of nodes on every frame. A pseudo-element that needs one must opt in with `--name: inherit`.
 
@@ -32,6 +32,10 @@ Delete closes the focused window and the Dock reopens it. The simulated menu bar
 Links use `import.meta.env.BASE_URL`. Verify the homepage with `SITE_BASE=/` for the release docs and `SITE_BASE=/latest` for the main-branch docs. The two installation actions have homepage-specific analytics attributes.
 
 
+## Copy
+
+Write to one person, about their windows. Lead with what they get, then give one fact they can see in the demo beside it. Section headings are short sentences with a period; card and list headings have none. Use plain verbs and real app names. Leave out superlatives, puns, labels above headings and taglines below them. Use the two-part heading (“One screen. Six layouts.”) once on the page. Check every claim against `rift.default.toml` or the guides, and say when a feature has to be turned on.
+
 ## Desktop artwork
 
 `MacWindow.astro` draws the window interiors, and one component serves every section. Inside a window, 1em is 13 macOS points; each section sets the font size on `.surface` to match its scale. Sidebars hide when a window gets narrow, as they do in the real apps. Only the focused window has colored buttons on the desktop.
@@ -47,6 +51,7 @@ Every app works. `windows.ts` and `viewers.ts` describe each one as a state, the
 - Zed uses the Everforest Dark Blur theme and shows Rift's own layout code from `source.ts`. The colors come from a few patterns, not a highlighter.
 - Ghostty uses the Everforest Dark Hard theme. Its history and the GitHub page in Safari come from the Rift repository.
 - Safari opens the pages in `sites.ts`: short versions of the layout guides, Rift on GitHub, and three encyclopedia articles written for the demo. Preview quotes the 1843 paper on the Analytical Engine. The people, messages and notes in the other apps are made up.
+- The portrait of Ada Lovelace is [Margaret Carpenter’s painting](https://commons.wikimedia.org/wiki/File:Ada_Lovelace_(crop_3-4).jpg), in the public domain.
 - Calendar counts from Monday, June 16, 2025, the date in the menu bar.
 
 The surrounding buttons in `Layouts.astro` handle focus, reordering, and the Dock. Finder is a floating window with sample folders that open.

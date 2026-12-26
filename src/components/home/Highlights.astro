@@ -7,27 +7,27 @@ import Stackline from "./Stackline.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const details = [
   {
-    lead: "Focus",
-    body: "Move the pointer over a window and start typing. You can turn this off if you prefer to click.",
+    lead: "Focus follows the pointer",
+    body: "Point to a window and start typing. If you’d rather click first, you can turn this off.",
   },
   {
-    lead: "Scripting",
-    body: "Send commands, query windows, and subscribe to events with rift-cli or over a Mach port.",
+    lead: "Made for scripts",
+    body: "Send commands, look up windows, and respond to events with rift-cli. Or talk to Rift directly over a Mach port.",
   },
   {
-    lead: "Animation",
+    lead: "Smooth animations",
     body: "Turn on animations and windows glide into place as you open, move, and close them. System Integrity Protection stays on.",
   },
   {
-    lead: "Trackpad",
-    body: "Swipe to switch workspaces or move along a scrolling row. Choose how many fingers each one takes.",
+    lead: "Swipe between workspaces",
+    body: "Swipe on the trackpad to change workspaces or move along a scrolling row. You choose how many fingers each one takes.",
   },
   {
-    lead: "macOS tabs",
-    body: "Use the tabs built into apps like Finder and Ghostty. Each tabbed window takes one place in the layout.",
+    lead: "Works with macOS tabs",
+    body: "Tabs in apps like Finder and Ghostty stay together, and take one place in the layout.",
   },
   {
-    lead: "Settings",
+    lead: "Settings, or a text file",
     body: "Change shortcuts and layouts in Settings or edit config.toml. Rift applies your changes as you work.",
   },
 ];
@@ -41,9 +41,9 @@ const details = [
   <!-- Interactive App Rules -->
   <section data-showcase="rules" class="rules not-content" aria-labelledby="rules-title">
     <div class="copy">
-      <h2 id="rules-title" data-reveal>Choose where apps open</h2>
+      <h2 id="rules-title" data-reveal>Every app opens in its place.</h2>
       <p data-reveal>
-        <b>Send Safari to Research. Keep Mail in Inbox.</b> Or let Music float above your other windows.
+        Send Safari to Research and keep Mail in Inbox. Or let Music float above everything else. <b>Set a rule once, and Rift follows it every time the app opens a window.</b>
       </p>
       <div class="examples apple-controls" data-reveal role="group" aria-label="Preview a rule">
         {["Safari", "Mail", "Music"].map((app, i) => (

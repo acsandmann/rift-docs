@@ -838,11 +838,16 @@ class RiftDesktop extends HTMLElement {
         if (chapter < 2) spaces[0].selected = apps[0];
       }
       if (!layoutChosen && !workspaceChosen) spaces[0].mode = modes[chapter === 0 ? 0 : 1];
-      // The shortcut that would do it, pressed as the desktop moves.
-      if (chapter === 2 && space !== spaces[1] && !initial && !workspaceChosen && !reduced.matches) {
-        choices[1].querySelector("kbd")!.animate([{scale:1},{scale:.78,color:"var(--apple-link)"},{scale:1}],{duration:420,easing:"ease-out"});
-      }
-      transitionTo(workspaceChosen ? space : spaces[chapter === 2 ? 1 : 0],!initial,true);
+      const arrive = () => transitionTo(workspaceChosen ? space : spaces[chapter === 2 ? 1 : 0],!initial,true);
+      if (chapter === 2 && !explicit && !initial && !workspaceChosen && space !== spaces[1] && !reduced.matches) {
+        // The description comes in, its shortcut is pressed, and then the desktop moves.
+        choices[1].querySelectorAll("kbd i").forEach((key,i) => key.animate(
+          [{translate:"0 0"},{translate:"0 2px",borderBottomWidth:"0",marginBottom:"2px",color:"var(--apple-link)",offset:.4},{translate:"0 0"}],
+          {duration:520,delay:320 + i * 90,easing:"ease-out"}));
+        gliding = window.setTimeout(() => {
+          if (!workspaceChosen) arrive();
+        }, 600);
+      } else arrive();
       if (initial && !reduced.matches) {
         [...space.order,line].filter(node => !node.hidden && !node.inert).forEach((node,i) => {
           node.animate([{transform:"translateY(24px) scale(.965)",opacity:0},{transform:"none",opacity:1}],

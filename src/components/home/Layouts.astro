@@ -5,17 +5,17 @@ import { apps as kinds } from "./windows";
 import Miniature from "./Miniature.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const layouts = [
-  ["traditional", "Traditional", "Keep one window on the left and share the other half between the rest.", "Drag onto another window to swap places, or onto a workspace below the desktop to move it.", "M13 3v18m0-9h12"],
-  ["scrolling", "Scrolling", "Windows keep their size in a row that runs past the edges of the screen. Select one to bring it into view.", "Select the window at the edge to slide it into view.", "M7 3v18M21 3v18"],
-  ["bsp", "BSP", "Split a pane in two for each new window. Close one and its neighbor takes the space.", "Close a window to see its neighbor fill the gap.", "M14 3v18M3 14h11m0-5h11"],
-  ["master-stack", "Master Stack", "Give the main window more room and stack the others in a column beside it.", "Drag a window to the left to make it the main one.", "M17 3v18m0-12h8m-8 6h8"],
-  ["stack", "Stack", "Keep windows together in one tile. Select a tab to bring its window forward.", "Drag a tab to reorder the stack.", "M9 3v18M6 3v18"],
-  ["floating", "Floating", "Drag windows anywhere on the desktop, even on top of one another.", "Drag a window anywhere on the desktop.", "M10 15H3V3h15v6M10 9h15v12H10z"],
+  ["traditional", "Traditional", "One window takes the left half of the screen. The others share the right.", "Drag onto another window to swap places, or onto a workspace below the desktop to move it.", "M13 3v18m0-9h12"],
+  ["scrolling", "Scrolling", "Every window keeps its size, in a row wider than your screen. Select one and it slides into view.", "Select the window at the edge to slide it into view.", "M7 3v18M21 3v18"],
+  ["bsp", "BSP", "Each new window splits a space in two. Close it and its neighbor takes the space back.", "Close a window to see its neighbor fill the gap.", "M14 3v18M3 14h11m0-5h11"],
+  ["master-stack", "Master Stack", "Your main window gets the most room. The others line up beside it.", "Drag a window to the left to make it the main one.", "M17 3v18m0-12h8m-8 6h8"],
+  ["stack", "Stack", "Your windows share one space, with a tab for each. Select a tab to bring its window forward.", "Drag a tab to reorder the stack.", "M9 3v18M6 3v18"],
+  ["floating", "Floating", "Put windows anywhere you like, even on top of each other.", "Drag a window anywhere on the desktop.", "M10 15H3V3h15v6M10 9h15v12H10z"],
 ] as const;
 const spaces = ["Code", "Research", "Inbox"];
 // What each window opens with. The first eight start open; the others open from the Dock.
 const windows: [app: string, variant?: string][] = [
-  ["Zed"], ["Ghostty"], ["Music"], ["Safari", "engine"], ["Preview", "1"], ["Notes", "1"], ["Mail"], ["Calendar"], ["Messages"], ["Photos"], ["Weather"],
+  ["Zed"], ["Ghostty"], ["Music"], ["Safari", "lovelace"], ["Preview", "1"], ["Notes", "1"], ["Mail"], ["Calendar"], ["Messages"], ["Photos"], ["Weather"],
 ];
 const apps = windows.map(([app]) => app);
 const folders = [
@@ -48,7 +48,7 @@ const folders = [
       <div class="choices spaces apple-controls" role="radiogroup" aria-label="Workspace">
         {spaces.map((name, i) => (
           <button type="button" role="radio" data-workspace={i} aria-checked={i === 0} tabindex={i === 0 ? 0 : -1}>
-            <Miniature id={`choice-${i}`} windows={apps.length} />{name}<span class="inside" aria-hidden="true"></span><kbd aria-hidden="true">⌥{i + 1}</kbd>
+            <Miniature id={`choice-${i}`} windows={apps.length} />{name}<span class="inside" aria-hidden="true"></span><kbd aria-hidden="true"><i>⌥</i><i>{i + 1}</i></kbd>
           </button>
         ))}
       </div>
@@ -288,7 +288,8 @@ const folders = [
   }
   .choices.spaces { grid-template-columns: minmax(0, 1fr); }
   .choices .inside { display: flex; margin-left: auto; padding-left: 4px; }
-  .choices kbd { flex: none; width: 2.1em; color: var(--apple-secondary-foreground); font: 500 13px/1 system-ui; text-align: right; }
+  .choices kbd { display: flex; flex: none; gap: 3px; padding: 0; border: 0; background: none; color: var(--apple-secondary-foreground); font: 500 12px/1 system-ui; }
+  .choices kbd i { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); border-bottom-width: 2px; border-radius: 6px; background: var(--apple-background); font-style: normal; }
   .choices .inside :global(img) { width: 22px; height: 22px; margin-left: -5px; }
   .choices :global(.miniature) { flex: none; width: 26px; }
   .choices :global(.miniature .cell) { fill-opacity: .4; }

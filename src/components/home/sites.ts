@@ -1,11 +1,11 @@
 // The pages Safari can open in the demo: the layout guides on this site, Rift on GitHub, and a few
 // short encyclopedia articles written for the demo.
-import { icon, icons, press } from "./draw";
+import { icon, icons, photo, press } from "./draw";
 
 type Page = { title: string } & (
   | { site: "docs"; name: string; text: string[] }
   | { site: "github"; folder: string; files: [name: string, subject: string][] }
-  | { site: "wiki"; intro: string; sections: [heading: string, text: string][] }
+  | { site: "wiki"; portrait?: [file: string, caption: string]; intro: string; sections: [heading: string, text: string][] }
 );
 export const home = { docs: "rift.software", github: "github.com", wiki: "en.wikipedia.org" };
 
@@ -41,7 +41,7 @@ export const pages: Record<string, Page> = {
       ["Design", "The store held numbers and the mill worked on them, much as memory and a processor do today. Programs arrived on punched cards, an idea taken from the Jacquard loom, and could loop and branch."],
       ["Programs", `${link("lovelace", "Ada Lovelace")} published a method for computing the Bernoulli numbers with it in 1843.`],
     ] },
-  lovelace: { site: "wiki", title: "Ada Lovelace",
+  lovelace: { site: "wiki", title: "Ada Lovelace", portrait: ["lovelace", "Portrait by Margaret Carpenter, 1836"],
     intro: `<b>Ada Lovelace</b> (1815–1852) was an English mathematician known for her work on the ${link("engine", "Analytical Engine")}. She saw that it could be used for more than calculation.`,
     sections: [["Notes", "In 1843 she translated Luigi Menabrea’s article on the engine and added seven notes, lettered A to G. Together they are about three times as long as the article."],
       ["Music", "She suggested that if the rules of harmony could be written down, the engine might compose pieces of any length or complexity."]] },
@@ -66,7 +66,7 @@ export function site(now: string): string {
   }
   if (page.site === "wiki") return `
   <span class="side"><b>History of computing</b>${articles.map(id => press(`go:${id}`, pages[id].title, id === now ? "link on" : "link")).join("")}</span>
-  <span class="main"><span class="article"><strong>${page.title}</strong><span>${page.intro}</span>${page.sections.map(([heading, text]) => `<b>${heading}</b><span>${text}</span>`).join("")}</span></span>`;
+  <span class="main"><span class="article"><strong>${page.title}</strong>${page.portrait ? `<span class="portrait">${photo(page.portrait[0])}<small>${page.portrait[1]}</small></span>` : ""}<span>${page.intro}</span>${page.sections.map(([heading, text]) => `<b>${heading}</b><span>${text}</span>`).join("")}</span></span>`;
   const folder = `<i class="folder">${icon(icons.folder)}</i>`, file = icon(icons.file);
   return `
   <span class="main"><span class="repo">${page.folder ? `<b>${link("github", "rift")} / ${page.folder}</b>` : `<b>acsandmann / rift</b><span class="about">A tiling window manager for macOS. ${link("scrolling", "rift.software")}</span>`}

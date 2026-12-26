@@ -156,7 +156,12 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .a, & .link { cursor: pointer; }
 
     & .wiki .side b { padding-top: .8em; font-size: .92em; }
-    & .wiki .article { gap: .6em; max-width: 52em; }
+    & .wiki .article { display: block; max-width: 52em; }
+    & .wiki .article > * { display: block; margin-bottom: .6em; }
+    & .wiki .article > b { margin-top: .9em; }
+    & .wiki .portrait { float: right; width: min(15em, 42%); margin: .3em 0 .8em 1.4em; padding: .35em; border: 1px solid var(--line); }
+    & .wiki .portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    & .wiki .portrait small { display: block; padding: .5em .2em .2em; line-height: 1.35; }
     & .wiki .article > span { line-height: 1.6; }
     & .wiki strong { padding-bottom: .22em; border-bottom: 1px solid var(--line); font: 400 2.1em/1.2 "Linux Libertine", Georgia, serif; letter-spacing: -.01em; }
     & .wiki .article > b { font: 400 1.6em/1.2 "Linux Libertine", Georgia, serif; letter-spacing: 0; }

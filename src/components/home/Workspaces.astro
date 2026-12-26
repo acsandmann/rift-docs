@@ -7,19 +7,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const workspaces = [
   {
     name: "Trip", layout: "bsp",
-    lead: "BSP for a trip.", body: "Each new window splits a pane in two. Close it and its neighbor takes the space back.",
+    lead: "BSP for a trip.", body: "A new window takes half the space of the one you’re using, so you can see both.",
     windows: [{ app: "Photos", variant: "Library//wide", width: 1 }, { app: "Weather", width: 1 }, { app: "Messages", variant: "1", width: 1 }],
     steps: [{ order: [0, 1] }, { order: [0, 1, 2] }],
   },
   {
     name: "Code", layout: "scrolling",
-    lead: "Scrolling for code.", body: "Every window keeps its size, in a row that runs past the edges of the screen.",
+    lead: "Scrolling for code.", body: "Your editor stays as wide as you need it. Everything else is a step to the left or right.",
     windows: [{ app: "Ghostty", variant: "log", width: .5 }, { app: "Zed", variant: "bsp.rs", width: .7 }, { app: "Safari", variant: "github", width: .62 }, { app: "Notes", width: .5 }],
     steps: [{ order: [0, 1, 2, 3], at: 1 }, { order: [0, 1, 2, 3], at: 2 }],
   },
   {
     name: "Inbox", layout: "master-stack",
-    lead: "Master Stack for mail.", body: "One window gets the most room and the others sit beside it. Swap one in when you need it.",
+    lead: "Master Stack for mail.", body: "Your inbox gets the most room, with your calendar beside it. Swap them when it’s time to plan.",
     windows: [{ app: "Mail", variant: "1", width: 1 }, { app: "Calendar", variant: "Day", width: 1 }, { app: "Music", variant: "1", width: 1 }],
     steps: [{ order: [0, 1, 2] }, { order: [1, 0, 2] }],
   },
@@ -27,8 +27,8 @@ const workspaces = [
 ---
 <section class="workspaces not-content" data-showcase="workspaces" aria-labelledby="workspaces-title">
   <div class="copy">
-    <h2 id="workspaces-title" data-reveal>A layout for each workspace</h2>
-    <p data-reveal>Rift has six layouts, and <b>every workspace can use a different one</b>. Pick the one that suits what you do there.</p>
+    <h2 id="workspaces-title" data-reveal>Give every workspace its own layout.</h2>
+    <p data-reveal>Write code in one and plan a trip in the next. <b>Each workspace keeps the layout you choose for it.</b></p>
   </div>
   <div class="gallery" data-reveal>
     <div class="track" role="group" aria-roledescription="carousel" aria-label="Workspaces and their layouts" tabindex="0">
