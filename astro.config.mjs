@@ -165,6 +165,9 @@ export default defineConfig({
       tag: 'script',
       content: 'try{let t=JSON.parse(sessionStorage.getItem("rift:tiles"));t&&(document.documentElement.dataset.tiled="",document.documentElement.style.cssText+=t.css)}catch{}',
     }, {
+      tag: 'link',
+      attrs: { rel: 'apple-touch-icon', href: `${base}/apple-touch-icon.png` },
+    }, {
       tag: 'meta',
       attrs: { property: 'og:image', content: 'https://rift.software/og.jpg' },
     }, {
