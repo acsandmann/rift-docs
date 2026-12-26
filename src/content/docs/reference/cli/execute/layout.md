@@ -117,7 +117,7 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 ## `adjust-master-ratio`
 
-<p>Change how much space the main area occupies in Master-stack.</p>
+<p>Change how much space the main area occupies in Master Stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout adjust-master-ratio &lt;DELTA&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
@@ -130,7 +130,7 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 ## `adjust-master-count`
 
-<p>Change how many windows share the main area in Master-stack.</p>
+<p>Change how many windows share the main area in Master Stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout adjust-master-count &lt;DELTA&gt;</code></pre>
 <p class="apple-label">Arguments</p>
 <dl class="apple-parameters">
@@ -143,7 +143,7 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 ## `promote-to-master`
 
-<p>Promote the selected window into the master area (master/stack layout only).</p>
+<p>Move the selected window into the main area in Master Stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout promote-to-master</code></pre>
 
 </section>
@@ -152,7 +152,7 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 ## `swap-master-stack`
 
-<p>Swap the first master with the first stack window (master/stack layout only).</p>
+<p>Swap the first main window with the first supporting window in Master Stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout swap-master-stack</code></pre>
 
 </section>
@@ -161,7 +161,7 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 ## `rotate-master-stack-next`
 
-<p>Rotate windows toward the first master slot (master/stack layout only).</p>
+<p>Rotate windows toward the first main position in Master Stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout rotate-master-stack-next</code></pre>
 
 </section>
@@ -170,7 +170,7 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 ## `rotate-master-stack-prev`
 
-<p>Rotate windows away from the first master slot (master/stack layout only).</p>
+<p>Rotate windows away from the first main position in Master Stack.</p>
 <pre class="apple-declaration"><code>rift-cli execute layout rotate-master-stack-prev</code></pre>
 
 </section>

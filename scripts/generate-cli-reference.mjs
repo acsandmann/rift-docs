@@ -952,43 +952,10 @@ function details(command) {
 }
 
 // Clarify terse help text without changing the verified command syntax.
-const commandSummaries = {
-  'service install': 'Install the background service for your account.',
-  'service start': 'Start Rift in the background.',
-  'service stop': 'Stop Rift and leave the service installed.',
-  'service restart': 'Restart Rift after an update or a change to Accessibility access.',
-  'service uninstall': 'Remove the stopped service from your account.',
-  'execute config set-animate': 'Turn animations on or off.',
-  'execute config set-mouse-follows-focus': 'Choose whether the pointer moves to the newly focused window.',
-  'execute config set-stack-offset': 'Set the distance between overlapping windows in Stack.',
-  'execute config set-workspace-names': 'Name workspaces in the order they appear.',
-  'execute config set': 'Change one setting by its path. For example, `rift-cli execute config set settings.animate true` turns on animations.',
-  'execute config get': 'Show the current settings as JSON.',
-  'execute config save': 'Write the current settings to the active configuration file.',
-  'execute config reload': 'Read and validate the file. If validation fails, Rift keeps the previous settings.',
-  'execute layout ascend': 'Select the group that contains the current selection.',
-  'execute layout descend': 'Select a child of the current group.',
-  'execute layout join-window': 'Group the selected window with its neighbor in the chosen direction.',
-  'execute layout toggle-focus-float': 'Switch focus between tiled and floating windows.',
-  'execute layout toggle-orientation': 'Switch between horizontal and vertical arrangements.',
-  'execute layout adjust-master-count': 'Change how many windows share the main area in Master-stack.',
-  'execute layout adjust-master-ratio': 'Change how much space the main area occupies in Master-stack.',
-  'execute space toggle-activated': 'Turn window management on or off for the current macOS Space.',
-  'execute space switch': 'Switch to an adjacent macOS desktop.',
-  'execute workspace last': 'Return to the previously active workspace.',
-  'execute window toggle-float': 'Float the focused window or return it to the tiled layout.',
-  'execute window toggle-fullscreen-within-gaps': 'Fill the available area inside the outer gaps. Run again to restore the window.',
-  'execute window resize-by': 'Use a positive fraction to grow the selection or a negative fraction to shrink it.',
-  'execute window close': 'Close a window as you would with Command–W.',
-  'execute mission-control show-current': 'Open the same Overview as show-all. Press F to fit the selected workspace.',
-  'execute mission-control show-all': 'Show all workspaces in Overview.',
-  'execute mission-control dismiss': 'Close Overview.',
-};
-
 // Each command is a theme reference entry: name, abstract, declaration, then parameters.
 function entry(command, headingLevel = 2) {
   const displayName = command.parts.at(-1);
-  const description = commandSummaries[command.parts.join(' ')] ?? readableDescription(command.description);
+  const description = readableDescription(command.description);
   const body = [
     description ? `<p>${inlineCode(sentence(description))}</p>` : '',
     `<pre class="apple-declaration"><code>${linkedSyntax(command.usage, command)}</code></pre>`,

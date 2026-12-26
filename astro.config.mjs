@@ -40,7 +40,7 @@ export default defineConfig({
   },
   integrations: [starlight({
     title: 'rift',
-    customCss: ['./src/styles/wordmark.css', './src/styles/blog.css'],
+    customCss: ['./src/styles/wordmark.css'],
     components: {
       Hero: './src/components/home/HomeHero.astro',
       // The Apple theme leaves this footer slot empty.
@@ -51,7 +51,7 @@ export default defineConfig({
       { icon: 'github', label: 'GitHub', href: 'https://github.com/acsandmann/rift' },
     ],
     sidebar: [
-      { label: 'Start here', items: ['index', 'quick-start', 'guides/shortcuts', 'installation', 'configuration', 'changelog'] },
+      { label: 'Start here', items: ['quick-start', 'installation', 'guides/shortcuts', 'configuration', 'changelog'] },
       {
         label: 'Guides',
         collapsed: true,
@@ -72,7 +72,7 @@ export default defineConfig({
           { label: 'Overview', slug: 'layouts' },
           { label: 'Traditional', slug: 'layouts/traditional' },
           { label: 'BSP', slug: 'layouts/bsp' },
-          { label: 'Master-stack', slug: 'layouts/master-stack' },
+          { label: 'Master Stack', slug: 'layouts/master-stack' },
           { label: 'Stack', slug: 'layouts/stack' },
           { label: 'Scrolling', slug: 'layouts/scrolling' },
           { label: 'Floating', slug: 'layouts/floating' },
@@ -91,15 +91,13 @@ export default defineConfig({
         collapsed: true,
         items: [
           { label: 'Overview', slug: 'reference/configuration' },
-          { label: 'General settings', slug: 'reference/configuration/general' },
-          { label: 'Window dragging', slug: 'reference/configuration/drag-drop' },
-          { label: 'Layout settings', slug: 'reference/configuration/layouts' },
-          { label: 'Scrolling settings', slug: 'reference/configuration/scrolling' },
-          { label: 'Gesture settings', slug: 'reference/configuration/gestures' },
-          { label: 'UI settings', slug: 'reference/configuration/ui' },
+          { label: 'General', slug: 'reference/configuration/general' },
+          { label: 'Drag and drop', slug: 'reference/configuration/drag-drop' },
+          { label: 'Layouts', slug: 'reference/configuration/layouts' },
+          { label: 'Scrolling', slug: 'reference/configuration/scrolling' },
+          { label: 'Gestures', slug: 'reference/configuration/gestures' },
+          { label: 'User interface', slug: 'reference/configuration/ui' },
           { label: 'Virtual workspaces', slug: 'reference/configuration/virtual-workspaces' },
-          { label: 'Find a window in Overview', slug: 'guides/overview' },
-          { label: 'Save and restore a layout', slug: 'guides/saved-layouts' },
           { label: 'App rules', slug: 'reference/configuration/app-rules' },
           { label: 'Keybindings', slug: 'reference/configuration/keybindings' },
           { label: 'Binding modes', slug: 'reference/configuration/binding-modes' },
@@ -162,6 +160,12 @@ export default defineConfig({
       }),
     ],
     head: [{
+      tag: 'meta',
+      attrs: { property: 'og:image', content: 'https://rift.software/og.jpg' },
+    }, {
+      tag: 'meta',
+      attrs: { property: 'og:image:alt', content: 'A Mac with its windows tiled by Rift' },
+    }, {
       tag: 'script',
       attrs: {
         defer: true,

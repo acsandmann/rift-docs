@@ -1,0 +1,22 @@
+---
+title: Layouts
+description: Choose how windows share a workspace and try a layout without editing your file.
+---
+
+import LayoutGallery from '../../../components/LayoutGallery.astro';
+
+Choose a layout for the way you work. Each workspace keeps its own, so your editor and Terminal can sit side by side on one while you read full-width documents on another.
+
+<LayoutGallery />
+
+## Try a layout
+
+Open three windows on a Space with tiling turned on, then run this in Terminal.
+
+```sh
+rift-cli execute workspace set-layout scrolling
+```
+
+Press **Option–H** or **Option–L** to move between columns. Only this workspace changes. For the others, use `traditional`, `bsp`, `master_stack`, `stack`, or `floating`.
+
+Rift starts with Traditional. Once you’ve chosen a layout, [set it as the default or assign it to a workspace](/guides/layouts/).

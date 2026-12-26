@@ -166,13 +166,13 @@ Options specific to the Stack layout.
 
 ## `[settings.layout.master_stack]`
 
-Options specific to the Master-stack layout.
+Options specific to the Master Stack layout.
 
 <section class="apple-entry" id="setting-settings-layout-master_stack-window_insertion_point">
 
 ### `window_insertion_point`
 
-<p>Override the layout-wide insertion point for Master-stack. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
+<p>Override the layout-wide insertion point for Master Stack. Leave it unset to inherit <a href="/reference/configuration/layouts/#setting-settings-layout-window_insertion_point"><code>[settings.layout].window_insertion_point</code></a>.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>next_to_selection</code> or <code>end_of_tree</code> (optional)</dd></div><div><dt>Default</dt><dd>Not set</dd></div></dl>
 
 </section>
@@ -181,7 +181,7 @@ Options specific to the Master-stack layout.
 
 ### `master_ratio`
 
-<p>Fraction of the tiling area reserved for the master side. Valid range: <code>0.05</code> through <code>0.95</code>.</p>
+<p>Fraction of the tiling area reserved for the master side, from 0.05 through 0.95.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.6</code></dd></div></dl>
 
 </section>
@@ -190,7 +190,7 @@ Options specific to the Master-stack layout.
 
 ### `master_count`
 
-<p>Number of windows kept on the master side. Must be at least <code>1</code>.</p>
+<p>Number of windows kept on the master side. Must be at least 1.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>whole number</dd></div><div><dt>Default</dt><dd><code>1</code></dd></div></dl>
 
 </section>

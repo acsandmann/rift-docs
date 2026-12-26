@@ -7,7 +7,7 @@ When you remember what a window looks like but forget where you left it, open Ov
 
 ## Turn on Overview
 
-1. Choose **Settings…** from the Rift menu, select **Overview**, and turn on **Enabled**.
+1. Open [Rift Settings](/configuration/#open-settings), choose **Overview**, and turn on **Enabled**.
 2. Choose **Keyboard**, click Add (+), select **Show all workspaces**, and record a shortcut. You can also open it from Terminal without a shortcut.
 3. Restart Rift. If you use the background service, run `rift service restart`.
 

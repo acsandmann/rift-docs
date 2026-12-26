@@ -117,7 +117,7 @@ Focus, resize, or close a window. To move focus to the window on the left, run `
 
 ## `resize-by`
 
-<p>Use a positive fraction to grow the selection or a negative fraction to shrink it.</p>
+<p>Grow the selection with a positive fraction or shrink it with a negative one. For example, <code>--amount -0.10</code> shrinks it by 10%.</p>
 <pre class="apple-declaration"><code>rift-cli execute window resize-by --amount &lt;AMOUNT&gt;</code></pre>
 <p class="apple-label">Options</p>
 <dl class="apple-parameters">

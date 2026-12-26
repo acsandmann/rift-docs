@@ -3,7 +3,11 @@ title: Traditional layout
 description: Arrange windows in horizontal and vertical groups.
 ---
 
-Traditional is Rift’s default layout. It arranges windows in horizontal and vertical groups. For example, you can keep an editor on the left and a terminal above a browser on the right.
+import LayoutDiagram from '../../../components/LayoutDiagram.astro';
+
+Traditional is Rift’s default layout. It arranges windows in horizontal and vertical groups. For example, you can keep an editor on the left and a browser above a terminal on the right.
+
+<LayoutDiagram layout="traditional" />
 
 Groups can contain other groups, giving you control over how the screen is divided. This structure will feel familiar if you have used i3 or Sway.
 
@@ -29,18 +33,14 @@ New windows appear next to the current selection by default. `equalize_nodes = t
 
 A group lets you change part of the screen while the other windows stay in place. Try this with three tiles in a row. In this example, the editor stays on the left while you arrange the browser and Terminal on the right.
 
-```text
-Before joining                  After joining and changing orientation
-┌────────┬─────────┬──────────┐    ┌────────┬────────────────────┐
-│        │         │          │    │        │ Browser            │
-│ Editor │ Browser │ Terminal │    │ Editor ├────────────────────┤
-│        │         │          │    │        │ Terminal           │
-└────────┴─────────┴──────────┘    └────────┴────────────────────┘
-```
+<LayoutDiagram layout="row" />
 
 1. Focus the rightmost window. With the bundled shortcuts, press **Option–Shift–Left Arrow** to join it with the middle window. Rift selects the pair.
 2. Press **Option–Slash** to turn the pair into a column. The editor stays beside the group.
-3. Press **Option–Slash** again to put the pair side by side. To separate the windows, press **Control–Option–E**.
+
+<LayoutDiagram layout="group" />
+
+Press **Option–Slash** again to put the pair side by side. To separate the windows, press **Control–Option–E**.
 
 ### Select a group from inside it
 
@@ -67,4 +67,4 @@ window_insertion_point = "end_of_tree"
 
 This overrides the layout-wide insertion setting only for Traditional. See the [layout reference](/reference/configuration/layouts/) for gaps and other shared options.
 
-For a fixed primary area with supporting windows, try [Master-stack](/layouts/master-stack/).
+For a fixed primary area with supporting windows, try [Master Stack](/layouts/master-stack/).

@@ -7,11 +7,13 @@ Use Settings to change a shortcut or try a new layout. Use the configuration fil
 
 ## Open Settings
 
-Choose **Settings…** from the Rift menu in the menu bar. If you don’t see the icon, run this command in Terminal while Rift is running.
+Run this command in Terminal while Rift is running.
 
 ```sh
 rift --settings
 ```
+
+To open Settings from the menu bar instead, choose **Menu Bar** and turn on **Show menu bar indicator**. Click the indicator to open the Rift menu, then choose **Settings…**. The same menu turns tiling on and off, changes layouts, and restores saved ones.
 
 Choose **Keyboard** to record a shortcut, **Mouse & Trackpad** to change how you move windows, or **Rules** to choose where apps open. Use the search field to find a setting by name.
 

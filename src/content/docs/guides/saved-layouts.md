@@ -10,7 +10,7 @@ A saved layout records window placement. Save your documents separately. Rift ma
 ## Save a workspace arrangement
 
 1. On the workspace you want to save, open two windows and adjust their sizes.
-2. Open the Rift menu and choose **Saved Layouts > Save Layout As…**.
+2. Open the [Rift menu](/configuration/#open-settings) and choose **Saved Layouts > Save Layout As…**.
 3. Give the layout a name you’ll recognize, such as **Writing**. Use the [layouts folder](/reference/configuration/ui/#setting-settings-ui-menu_bar-layout_folder) so the file appears in the restore menus.
 4. Resize one of the windows. Choose **Saved Layouts > Restore Workspace**, then choose **Writing** to bring back the arrangement.
 

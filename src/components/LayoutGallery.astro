@@ -1,0 +1,45 @@
+---
+// The six layouts at a glance. Each one links to its page.
+import LayoutDiagram from "./LayoutDiagram.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const layouts = [
+  ["traditional", "Traditional", "Arrange rows, columns, and groups yourself."],
+  ["bsp", "BSP", "Split one window at a time and leave the rest in place."],
+  ["master_stack", "Master Stack", "Keep one window large with the others beside it."],
+  ["scrolling", "Scrolling", "Move along a row of wide windows."],
+  ["stack", "Stack", "Overlap windows and bring one forward."],
+  ["floating", "Floating", "Place and size every window by hand."],
+] as const;
+---
+<ul class="not-content">
+  {layouts.map(([layout, name, body]) => (
+    <li>
+      <a href={`${base}/layouts/${layout.replace("_", "-")}/`}>
+        <LayoutDiagram layout={layout} decorative />
+        <strong>{name}</strong>
+      </a>
+      <p>{body}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: 1.75rem 1.25rem;
+    margin-block: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  a { color: var(--sl-color-white); text-decoration: none; }
+  a:hover strong { color: var(--sl-color-text-accent); }
+  a :global(.layout-diagram) { margin-block: 0 0.75rem; }
+  strong { font-weight: 600; }
+  p {
+    margin: 0.125rem 0 0;
+    color: var(--sl-color-gray-3);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+</style>

@@ -16,7 +16,7 @@ Run `rift-cli query displays` again before testing shortcuts.
 ## Windows are not being managed
 
 1. Check that [Rift has permission to move windows](/installation/#give-rift-accessibility-access).
-2. Open two ordinary, resizable windows on the same macOS desktop. Open the Rift menu and check **Tiling**. If it’s off, click it or press **Option–Z** with the bundled shortcuts.
+2. Open two ordinary, resizable windows on the same macOS desktop. Press **Option–Z** with the bundled shortcuts. If the windows still don’t move, press it again, since tiling may already have been on.
 3. Run `rift-cli query workspace-layout`. If you’re using Floating, [try Traditional](/guides/layouts/).
 4. If only one window stays in place, check **Settings > Rules** for a rule that floats it or excludes it from management.
 

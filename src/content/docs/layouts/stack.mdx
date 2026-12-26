@@ -3,7 +3,11 @@ title: Stack layout
 description: Keep a group of overlapping windows large.
 ---
 
+import LayoutDiagram from '../../../components/LayoutDiagram.astro';
+
 Stack overlaps windows, leaving an edge of each visible. Focus a window to bring it forward. Unlike tiled panes, each window can use most of the available space.
+
+<LayoutDiagram layout="stack" />
 
 It is useful for a few related documents or terminals when you only need to read one at a time.
 
@@ -37,4 +41,4 @@ default_orientation = "perpendicular"
 
 Rift shows tabs beside stacked windows by default. To adjust or turn off the tabs, see the [UI reference](/reference/configuration/ui/).
 
-The supporting area in [Master-stack](/layouts/master-stack/) is a different arrangement: its windows are tiled rather than overlapped.
+The supporting area in [Master Stack](/layouts/master-stack/) is a different arrangement: its windows are tiled rather than overlapped.

@@ -3,7 +3,11 @@ title: Scrolling layout
 description: Move between columns and choose how much of the display each one uses.
 ---
 
+import LayoutDiagram from '../../../components/LayoutDiagram.astro';
+
 Scrolling arranges windows in a horizontal row of columns. The row can extend beyond the display, so you can keep many windows open without squeezing them all onto the screen.
+
+<LayoutDiagram layout="scrolling" />
 
 Run `rift-cli execute workspace set-layout scrolling`. Open three windows and use **Option–H** and **Option–L** with the bundled shortcuts to move between columns.
 

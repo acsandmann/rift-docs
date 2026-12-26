@@ -55,7 +55,7 @@ The bundled config sets this to <code>false</code>, and omitting the whole <a hr
 
 ### `show_empty`
 
-<p>Include workspaces that currently have no windows.</p>
+<p>Include workspaces without windows in the menu bar.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
@@ -82,7 +82,7 @@ The bundled config sets this to <code>false</code>, and omitting the whole <a hr
 
 ### `mode`
 
-<p>Show every workspace or only the active one.</p>
+<p>Choose whether to show all workspaces or only the active one.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd><code>all</code> or <code>active</code></dd></div><div><dt>Default</dt><dd><code>&quot;all&quot;</code></dd></div></dl>
 
 </section>
@@ -145,7 +145,7 @@ The bundled config sets this to <code>false</code>, and omitting the whole <a hr
 
 ### `layout_folder`
 
-<p>Folder containing saved <code>.ron</code> layouts shown in the menu bar’s restore menus. <code>~</code> expands to your home directory.</p>
+<p>Folder containing saved .ron layouts shown in the menu bar’s restore menus. ~ expands to your home directory.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>path</dd></div><div><dt>Default</dt><dd><code>&quot;~/.config/rift/layouts&quot;</code></dd></div></dl>
 
 </section>
@@ -275,7 +275,7 @@ F = "fit_workspace"
 
 ### `window_previews`
 
-<p>Show window contents in Overview. Previews require Screen Recording permission. Turn this off to use Overview without previews.</p>
+<p>Show a preview of each window in Overview. Requires Screen Recording permission.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
 
 :::note
@@ -313,7 +313,7 @@ enabled = true
 
 ### `fade_enabled`
 
-<p>Fade labels and decorations in and out when you open or close Overview.</p>
+<p>Fade Overview labels and decorations in and out.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
@@ -322,7 +322,7 @@ enabled = true
 
 ### `fade_duration_ms`
 
-<p>Time in milliseconds for opening Overview and moving between views.</p>
+<p>Duration of Overview entry and camera navigation, in milliseconds.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>180</code></dd></div></dl>
 
 :::note

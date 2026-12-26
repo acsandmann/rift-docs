@@ -12,8 +12,7 @@ Use a rule when you find yourself moving the same app each time it opens. For ex
 3. Under **Window behavior**, set **Floating** to **Float** and confirm the rule.
 4. Open a new Calculator window on a tiled workspace. You should be able to move it without rearranging the other windows.
 
-To make the same change in your file, add this entry to `app_rules` under `[virtual_workspaces]`. Replace the empty list if you see `mode = "per_display"
-app_rules = []`. Keep any existing entries. If this is your first `[virtual_workspaces]` table, include `mode = "per_display"` to keep separate workspace lists on each display.
+To make the same change in your file, add this entry to `app_rules` under `[virtual_workspaces]`. If you see an empty `app_rules = []`, replace it. Keep any existing entries. If this is your first `[virtual_workspaces]` table, include `mode = "per_display"` to keep separate workspace lists on each display.
 
 ```toml
 [virtual_workspaces]

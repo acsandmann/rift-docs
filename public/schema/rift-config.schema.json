@@ -223,11 +223,11 @@
                     "next_to_selection",
                     "end_of_tree"
                   ],
-                  "description": "Override the layout-wide insertion point for Master-stack. Leave it unset to inherit `[settings.layout].window_insertion_point`."
+                  "description": "Override the layout-wide insertion point for Master Stack. Leave it unset to inherit `[settings.layout].window_insertion_point`."
                 },
                 "master_ratio": {
                   "type": "number",
-                  "description": "Fraction of the tiling area reserved for the master side. Valid range: `0.05` through `0.95`.",
+                  "description": "Fraction of the tiling area reserved for the master side, from 0.05 through 0.95.",
                   "minimum": 0.05,
                   "maximum": 0.95,
                   "default": 0.6
@@ -235,7 +235,7 @@
                 "master_count": {
                   "type": "integer",
                   "minimum": 1,
-                  "description": "Number of windows kept on the master side. Must be at least `1`.",
+                  "description": "Number of windows kept on the master side. Must be at least 1.",
                   "default": 1
                 },
                 "master_side": {
@@ -276,7 +276,7 @@
                   "description": "Optional direction used to divide windows inside the stack side. When omitted, Rift uses the direction perpendicular to the master/stack split."
                 }
               },
-              "description": "Options specific to the Master-stack layout."
+              "description": "Options specific to the Master Stack layout."
             },
             "gaps": {
               "type": "object",
@@ -554,7 +554,7 @@
                 },
                 "show_empty": {
                   "type": "boolean",
-                  "description": "Include workspaces that currently have no windows.",
+                  "description": "Include workspaces without windows in the menu bar.",
                   "default": false
                 },
                 "show_binding_mode": {
@@ -573,7 +573,7 @@
                     "all",
                     "active"
                   ],
-                  "description": "Show every workspace or only the active one.",
+                  "description": "Choose whether to show all workspaces or only the active one.",
                   "default": "all"
                 },
                 "active_label": {
@@ -626,7 +626,7 @@
                 },
                 "layout_folder": {
                   "type": "string",
-                  "description": "Folder containing saved `.ron` layouts shown in the menu bar’s restore menus. `~` expands to your home directory.",
+                  "description": "Folder containing saved .ron layouts shown in the menu bar’s restore menus. ~ expands to your home directory.",
                   "default": "~/.config/rift/layouts"
                 }
               },
@@ -718,7 +718,7 @@
                 },
                 "window_previews": {
                   "type": "boolean",
-                  "description": "Show window contents in Overview. Previews require Screen Recording permission. Turn this off to use Overview without previews.",
+                  "description": "Show a preview of each window in Overview. Requires Screen Recording permission.",
                   "default": true
                 },
                 "hide_toolbar": {
@@ -733,12 +733,12 @@
                 },
                 "fade_enabled": {
                   "type": "boolean",
-                  "description": "Fade labels and decorations in and out when you open or close Overview.",
+                  "description": "Fade Overview labels and decorations in and out.",
                   "default": false
                 },
                 "fade_duration_ms": {
                   "type": "number",
-                  "description": "Time in milliseconds for opening Overview and moving between views.",
+                  "description": "Duration of Overview entry and camera navigation, in milliseconds.",
                   "default": 180
                 }
               },
@@ -866,7 +866,7 @@
               "default": true
             }
           },
-          "description": "Modifier-assisted window movement and tiled-window drops with previews."
+          "description": "Modifier-assisted dragging and tiled-window drop settings."
         },
         "run_on_start": {
           "type": "array",
@@ -947,7 +947,7 @@
         },
         "prevent_wrapping": {
           "type": "boolean",
-          "description": "Stop at the first and last workspace instead of wrapping around.",
+          "description": "Stop workspace navigation at the first and last workspace.",
           "default": false
         },
         "workspace_names": {

@@ -35,7 +35,7 @@ Choose **Open System Settings** when prompted, then allow Rift. If you missed th
 The two windows should fill the desktop side by side.
 
 :::tip[Nothing moved?]
-Check that **Tiling** is selected in the Rift menu. Run `rift-cli query displays` in Terminal. If it lists your displays, [check window access](/guides/troubleshooting/#windows-are-not-being-managed). If it can’t connect, [check the service](/guides/troubleshooting/#the-terminal-tool-cannot-connect).
+Press **Option–Z** once more, in case tiling was already on. If that doesn’t help, run `rift-cli query displays` in Terminal. If it lists your displays, [check window access](/guides/troubleshooting/#windows-are-not-being-managed). If it can’t connect, [check the service](/guides/troubleshooting/#the-terminal-tool-cannot-connect).
 :::
 
 ## Switch windows, then move one

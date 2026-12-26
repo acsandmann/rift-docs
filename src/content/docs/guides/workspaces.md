@@ -73,7 +73,7 @@ For trackpad navigation, see [Trackpad gestures](/guides/window-management/#trac
 
 ## Multiple displays
 
-Rift can manage windows on each connected display. Before starting Rift, turn on **Displays have separate Spaces** in macOS System Settings → Desktop & Dock → Mission Control. This macOS setting is separate from Rift’s workspace mode.
+Rift can manage windows on each connected display. Before starting Rift, turn on **Displays have separate Spaces** in macOS **System Settings > Desktop & Dock > Mission Control**. This macOS setting is separate from Rift’s workspace mode.
 
 ### Choose a workspace mode
 
@@ -126,7 +126,7 @@ For trackpad gestures, place the pointer over the workspace you want to use. See
 
 ### Arrange displays in macOS
 
-Open **System Settings → Displays → Arrange** to adjust the macOS arrangement. Rift moves windows from inactive workspaces just outside their display. It tries both bottom corners and side edges, choosing the position with the least overlap with other displays. When displays surround those positions, a parked window can still appear on another display. Leaving clear space around a display gives Rift more room to hide windows; the space needed depends on the window size.
+Open **System Settings > Displays > Arrange** to adjust the macOS arrangement. Rift moves windows from inactive workspaces just outside their display. It tries both bottom corners and side edges, choosing the position with the least overlap with other displays. When displays surround those positions, a parked window can still appear on another display. Leaving clear space around a display gives Rift more room to hide windows; the space needed depends on the window size.
 
 The shaded rectangles below illustrate possible window positions at the bottom corners. Red positions overlap another display; green positions are clear in these examples. The small overlap at each anchor is exaggerated for visibility; Rift leaves one pixel on the original display. Window size and display alignment affect whether a position stays clear.
 

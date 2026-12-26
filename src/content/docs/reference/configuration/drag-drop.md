@@ -33,7 +33,7 @@ preview = true
 
 ## `[settings.drag_drop]`
 
-Modifier-assisted window movement and tiled-window drops with previews.
+Modifier-assisted dragging and tiled-window drop settings.
 
 <section class="apple-entry" id="setting-settings-drag_drop-haptics_enabled">
 

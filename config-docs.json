@@ -179,10 +179,10 @@
       "description": "Direction of a new stack. `perpendicular` uses the axis across its parent, `same` uses the parent's axis, and `horizontal` or `vertical` forces an axis."
     },
     "settings.layout.master_stack": {
-      "description": "Options specific to the Master-stack layout."
+      "description": "Options specific to the Master Stack layout."
     },
     "settings.layout.master_stack.window_insertion_point": {
-      "description": "Override the layout-wide insertion point for Master-stack. Leave it unset to inherit `[settings.layout].window_insertion_point`."
+      "description": "Override the layout-wide insertion point for Master Stack. Leave it unset to inherit `[settings.layout].window_insertion_point`."
     },
     "settings.layout.gaps": {
       "description": "Space between tiled windows and the screen edges, plus space between neighboring windows."
@@ -199,14 +199,12 @@
       "note": "Run `rift-cli query displays` and replace `YOUR-DISPLAY-UUID` with the display UUID. Set any of `top`, `bottom`, `left`, and `right` in an `outer` table, or `horizontal` and `vertical` in an `inner` table. Omitted values within an overridden group become `0`; omitting the entire group inherits the global group."
     },
     "settings.layout.master_stack.master_ratio": {
-      "description": "Fraction of the tiling area reserved for the master side. Valid range: `0.05` through `0.95`.",
       "schema": {
         "minimum": 0.05,
         "maximum": 0.95
       }
     },
     "settings.layout.master_stack.master_count": {
-      "description": "Number of windows kept on the master side. Must be at least `1`.",
       "schema": {
         "minimum": 1
       }
@@ -259,9 +257,6 @@
     "settings.gestures": {
       "description": "Optional horizontal gestures for switching virtual workspaces. The finger count is configurable."
     },
-    "settings.drag_drop": {
-      "description": "Modifier-assisted window movement and tiled-window drops with previews."
-    },
     "settings.drag_drop.drop_zone_fraction": {
       "schema": {
         "minimum": 0.1,
@@ -282,20 +277,11 @@
       "description": "Enable the menu bar workspace indicator.",
       "note": "The bundled config sets this to `false`, and omitting the whole `[settings.ui.menu_bar]` table also leaves the indicator off. When you include the table without `enabled`, the field defaults to `true`."
     },
-    "settings.ui.menu_bar.show_empty": {
-      "description": "Include workspaces that currently have no windows."
-    },
-    "settings.ui.menu_bar.mode": {
-      "description": "Show every workspace or only the active one."
-    },
     "settings.ui.menu_bar.active_label": {
       "description": "Label a workspace with its one-based workspace number or its configured name."
     },
     "settings.ui.menu_bar.display_style": {
       "description": "Draw a miniature representation of each workspace’s windows (`layout`) or show a number or name (`label`)."
-    },
-    "settings.ui.menu_bar.layout_folder": {
-      "description": "Folder containing saved `.ron` layouts shown in the menu bar’s restore menus. `~` expands to your home directory."
     },
     "settings.ui.stack_line": {
       "description": "Show a small edge indicator for stacked windows."
@@ -420,18 +406,13 @@
       "description": "Rift’s own Mission Control-style workspace overview."
     },
     "settings.ui.mission_control.window_previews": {
-      "description": "Show window contents in Overview. Previews require Screen Recording permission. Turn this off to use Overview without previews.",
       "note": "Omitting the entire containing table gives `false` instead."
     },
     "settings.ui.mission_control.enabled": {
       "description": "Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.",
       "example": "[settings.ui.mission_control]\nenabled = true"
     },
-    "settings.ui.mission_control.fade_enabled": {
-      "description": "Fade labels and decorations in and out when you open or close Overview."
-    },
     "settings.ui.mission_control.fade_duration_ms": {
-      "description": "Time in milliseconds for opening Overview and moving between views.",
       "note": "Omitting the entire containing table gives `0` instead."
     },
     "virtual_workspaces": {
@@ -458,9 +439,6 @@
     },
     "virtual_workspaces.workspace_auto_back_and_forth": {
       "description": "Switching to the workspace you are already on returns to the previously active workspace."
-    },
-    "virtual_workspaces.prevent_wrapping": {
-      "description": "Stop at the first and last workspace instead of wrapping around."
     },
     "virtual_workspaces.workspace_names": {
       "description": "Names for workspaces in index order. Names make app and workspace rules easier to read; the list cannot be longer than `default_workspace_count`."
@@ -533,39 +511,20 @@
     "settings.gestures.consume_dock_swipe": {
       "description": "Prevent macOS or the foreground app from also handling a swipe Rift consumed."
     },
-    "settings.gestures.invert_horizontal_swipe": {
-      "description": "Reverse the meaning of left and right swipes."
-    },
     "settings.gestures.swipe_vertical_tolerance": {
       "description": "Allowed vertical finger travel, measured in trackpad coordinates. `0.4` and `40` both mean 40% of the trackpad height; smaller values require a straighter swipe."
     },
     "settings.gestures.skip_empty": {
-      "description": "Skip workspaces with no windows when swiping.",
       "note": "Omitting the entire `[settings.gestures]` table gives `true`; including the table but omitting this field gives `false`."
-    },
-    "settings.gestures.fingers": {
-      "description": "Number of fingers required for a workspace swipe."
     },
     "settings.gestures.distance_pct": {
       "description": "Horizontal finger travel needed to switch workspaces, measured in trackpad coordinates. `0.08` is roughly 8% of the trackpad width. Rift clamps the value from `0.01` to `1.0`."
     },
-    "settings.gestures.haptics_enabled": {
-      "description": "Provide a tactile pulse when a workspace swipe is recognized."
-    },
-    "settings.gestures.haptic_pattern": {
-      "description": "Pattern of tactile feedback used for workspace swipes."
-    },
     "settings.layout.scrolling.gestures.enabled": {
       "description": "Enable horizontal swipes for moving between columns in a Scrolling workspace."
     },
-    "settings.layout.scrolling.gestures.invert_horizontal": {
-      "description": "Reverse the meaning of left and right column swipes."
-    },
     "settings.layout.scrolling.gestures.vertical_tolerance": {
       "description": "Allowed vertical finger movement while recognizing the start of a column scroll. Measured in trackpad coordinates: `0.4` and `40` both mean 40% of the trackpad height."
-    },
-    "settings.layout.scrolling.gestures.fingers": {
-      "description": "Number of fingers required for a column swipe."
     },
     "settings.layout.scrolling.gestures.distance_pct": {
       "description": "Accumulated horizontal finger travel before Rift sends a scroll update, measured in trackpad coordinates. Smaller values send updates more often. Rift clamps the value from `0.01` to `1.0`."

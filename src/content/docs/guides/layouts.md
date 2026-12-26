@@ -7,7 +7,7 @@ Try a layout on one workspace before you use it everywhere. Open three windows o
 
 ## Try a layout now
 
-Run `rift-cli query workspace-layout` to check the current layout. Then try Master-stack on the active workspace.
+Run `rift-cli query workspace-layout` to check the current layout. Then try Master Stack on the active workspace.
 
 ```sh
 rift-cli execute workspace set-layout master_stack
@@ -66,11 +66,11 @@ Use a workspace name or a zero-based index. A workspace without a matching rule 
 
 ## Return to an arrangement
 
-A layout choice tells Rift how to arrange new windows. To keep a particular arrangement of open windows, choose **Saved Layouts > Save Layout As…** in the Rift menu. See [Save and restore a layout](/guides/saved-layouts/) to bring it back later.
+A layout choice tells Rift how to arrange new windows. To keep a particular arrangement of open windows, choose **Saved Layouts > Save Layout As…** in the [Rift menu](/configuration/#open-settings). See [Save and restore a layout](/guides/saved-layouts/) to bring it back later.
 
 ## Make the layout comfortable
 
-- Windows too small: try Master-stack or Scrolling, or adjust `master_ratio` or `column_width_ratio` for those layouts.
+- Windows too small: try Master Stack or Scrolling, or adjust `master_ratio` or `column_width_ratio` for those layouts.
 - Windows too tightly packed: add inner and outer gaps.
 - New windows appear in an unexpected place: check `window_insertion_point` and the layout-specific insertion setting.
 

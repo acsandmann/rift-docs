@@ -127,7 +127,7 @@ Rift tracks the last focused window for each workspace regardless of this field.
 
 ### `prevent_wrapping`
 
-<p>Stop at the first and last workspace instead of wrapping around.</p>
+<p>Stop workspace navigation at the first and last workspace.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>

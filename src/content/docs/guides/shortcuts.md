@@ -3,7 +3,7 @@ title: Keyboard shortcuts
 description: Look up every shortcut that comes with Rift and create a keyboard mode for resizing.
 ---
 
-These shortcuts come with Rift. If you’ve changed them, choose **Settings… > Keyboard** from the Rift menu to see your own. In the configuration file, `Alt` means Option (⌥), `Ctrl` means Control (⌃), and `Meta` means Command (⌘).
+These shortcuts come with Rift. If you’ve changed them, open [Rift Settings](/configuration/#open-settings) and choose **Keyboard** to see your own. In the configuration file, `Alt` means Option (⌥), `Ctrl` means Control (⌃), and `Meta` means Command (⌘).
 
 ## Get started
 
@@ -65,7 +65,7 @@ The first workspace uses **0**. To start at 1 instead, [change the number shortc
 | Print Rift’s serialized state | Control–Option–S |
 | Save the master layout and exit Rift | Control–Option–Q |
 
-When you run Rift as a service, [check the logs](/guides/troubleshooting/#find-the-logs) for diagnostic output. To stop the service, use `rift service stop`. To [save a layout](/guides/saved-layouts/) and keep working, use the Rift menu.
+When you run Rift as a service, [check the logs](/guides/troubleshooting/#find-the-logs) for diagnostic output. To stop the service, use `rift service stop`. To [save a layout](/guides/saved-layouts/) and keep working, use the [Rift menu](/configuration/#open-settings).
 
 ## Create a resize mode
 
