@@ -1,9 +1,8 @@
 ---
 import DefaultHero from "@astrojs/starlight/components/Hero.astro";
 import Homepage from "./Homepage.astro";
-const isHomepage =
-  Astro.locals.starlightRoute.entry.id === "" ||
-  Astro.locals.starlightRoute.entry.id === "index";
+import NotFound from "../NotFound.astro";
+const { id } = Astro.locals.starlightRoute.entry;
 ---
 
-{isHomepage ? <Homepage /> : <DefaultHero />}
+{id === "" || id === "index" ? <Homepage /> : <>{id === "404" && <NotFound />}<DefaultHero /></>}

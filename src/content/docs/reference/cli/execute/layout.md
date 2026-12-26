@@ -79,6 +79,15 @@ Arrange the selected window or group. In Traditional and BSP, use `rift-cli exec
 
 <section class="apple-entry">
 
+## `toggle-column-accordion`
+
+<p>Switch the selected scrolling column between rows and accordion.</p>
+<pre class="apple-declaration"><code>rift-cli execute layout toggle-column-accordion</code></pre>
+
+</section>
+
+<section class="apple-entry">
+
 ## `toggle-orientation`
 
 <p>Switch between horizontal and vertical arrangements.</p>

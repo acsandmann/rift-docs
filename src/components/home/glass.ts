@@ -1,9 +1,37 @@
 import material from './glass.frag?raw';
+import { surprise } from '../../analytics';
 import environment from '../../assets/glass/shore.webp?url';
 
 // Half a texel per font unit. Store the upper envelope of round pen
 // impressions. Only new samples touch the field as the tip advances.
 const width = 968, height = 618;
+
+// Points about four units apart. getPointAtLength() starts from the beginning on every call, and two
+// thousand of those hold up the page for half a second.
+function sample(path: SVGPathElement) {
+  const [x0, y0, ...rest] = path.getAttribute('d')!.match(/-?[\d.]+/g)!.map(Number);
+  const line = [{x: x0, y: y0, at: 0}];
+  let from = line[0];
+  for (let i = 0; i < rest.length; i += 6) {
+    const [ax, ay, bx, by, x, y] = rest.slice(i, i + 6), {x: sx, y: sy} = from;
+    for (let step = 1; step <= 24; step++) {
+      const t = step / 24, u = 1 - t, a = u*u*u, b = 3*u*u*t, c = 3*u*t*t, d = t*t*t;
+      const point = {x: a*sx + b*ax + c*bx + d*x, y: a*sy + b*ay + c*by + d*y, at: 0};
+      const last = line[line.length - 1];
+      point.at = last.at + Math.hypot(point.x - last.x, point.y - last.y);
+      line.push(point);
+    }
+    from = line[line.length - 1];
+  }
+  const length = from.at, count = Math.ceil(length / 4);
+  let i = 0;
+  return Array.from({length: count + 1}, (_, n) => {
+    const at = length * n / count;
+    while (i < line.length - 2 && line[i + 1].at < at) i++;
+    const a = line[i], b = line[i + 1], t = b.at > a.at ? (at - a.at) / (b.at - a.at) : 0;
+    return {x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t};
+  });
+}
 
 function handwriting(root: HTMLElement) {
   const marks: { x: number; y: number; radius: number; time: number }[] = [];
@@ -12,9 +40,8 @@ function handwriting(root: HTMLElement) {
 
   function stroke(path: SVGPathElement, start: number, duration: number) {
     const radius = Number(path.getAttribute('stroke-width')) / 2;
-    const length = path.getTotalLength();
-    const count = Math.ceil(length / 4);
-    const points = Array.from({length: count + 1}, (_, i) => path.getPointAtLength(length * i / count));
+    const points = sample(path);
+    const count = points.length - 1;
     // Estimate curvature over a pen-width neighbourhood to suppress
     // quantization noise. The cube root slows the hand through turns.
     let time = 0;
@@ -124,6 +151,23 @@ export function writeGlass(root: HTMLElement) {
     }
     if (next < marks.length) frame = requestAnimationFrame(draw);
   }
+
+  // Click the word to see it written again.
+  let clearing = false;
+  root.addEventListener('click', () => {
+    if (motion.matches || clearing || next < marks.length) return;
+    clearing = true;
+    surprise('wordmark');
+    canvas.animate({opacity: [1, 0]}, {duration: 200, easing: 'ease-out'}).onfinish = () => {
+      clearing = false;
+      if (gl!.isContextLost()) return;
+      field.fill(0);
+      gl!.texSubImage2D(gl!.TEXTURE_2D, 0, 0, 0, width, height, gl!.RED, gl!.UNSIGNED_BYTE, field);
+      paint();
+      next = start = 0;
+      frame = requestAnimationFrame(draw);
+    };
+  });
 
   // Oversample the narrow highlights, including on 1x displays.
   let density = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);

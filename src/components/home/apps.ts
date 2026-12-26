@@ -1,10 +1,15 @@
 // Makes the windows drawn by `windows.ts` work: presses, and typing where an app has a text field.
 import { apps, length, type App, type Env } from "./windows";
+import { play } from "./effects";
+import { surprise } from "../../analytics";
 
 interface Live { app: App; state: any; env: Env }
 const live = new WeakMap<HTMLElement, Live>();
 const playing = new Set<HTMLElement>();
 const touch = matchMedia("(pointer: coarse)");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+// Presses whose icon answers with a small pop, and the part of the control that is the icon.
+const pops: Record<string, string> = { love: "svg", play: "svg", skip: "svg", check: "::before", file: "svg" };
 let field: HTMLElement | undefined;
 
 function open(surface: HTMLElement): Live {
@@ -16,6 +21,13 @@ function open(surface: HTMLElement): Live {
     app, state,
     env: {
       rift: (verb, argument) => !surface.dispatchEvent(new CustomEvent("rift-command", { bubbles: true, cancelable: true, detail: { verb, argument } })),
+      open: app => !surface.dispatchEvent(new CustomEvent("rift-open", { bubbles: true, cancelable: true, detail: app })),
+      close: () => surface.querySelector<HTMLElement>('[data-light="close"]')?.click(),
+      effect(name) {
+        surprise(name);
+        play(surface, name);
+      },
+      found: surprise,
       windows() {
         const query = new CustomEvent("rift-windows", { bubbles: true, detail: { names: [surface.dataset.window!] } });
         surface.dispatchEvent(query);
@@ -31,7 +43,10 @@ function open(surface: HTMLElement): Live {
 function draw(surface: HTMLElement) {
   const { app, state } = live.get(surface)!;
   const title = app.title(state);
+  // An effect outlives what it is drawn over.
+  const effect = surface.querySelector(":scope > .effect");
   surface.innerHTML = app.html(state);
+  if (effect) surface.append(effect);
   if (surface.dataset.title !== title) {
     surface.dataset.title = title;
     surface.dispatchEvent(new CustomEvent("window-title", { bubbles: true, detail: title }));
@@ -78,7 +93,13 @@ document.addEventListener("click", event => {
   }
   if (name === "side") value = String(!surface.querySelector<HTMLElement>(".side")!.offsetWidth);
   app.act?.(state, name, value, env);
+  if (name === "city") surprise("weather");
   draw(surface);
+  if (pops[name] && !reduced.matches) {
+    const pressed = surface.querySelector(`[data-do="${CSS.escape(target.dataset.do!)}"]`), mark = pops[name] === "::before";
+    (mark ? pressed : pressed?.querySelector("svg"))?.animate([{ scale: .6 }, { scale: 1.22, offset: .5 }, { scale: 1 }],
+      { duration: 340, easing: "cubic-bezier(.3,.7,.4,1)", ...(mark && { pseudoElement: "::before" }) });
+  }
   if ("playing" in state) state.playing ? playing.add(surface) : playing.delete(surface);
   if (["prompt", "write", "new"].includes(name)) {
     const sample = app.sample?.(state);

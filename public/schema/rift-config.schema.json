@@ -180,6 +180,15 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "style": {
+                  "type": "string",
+                  "enum": [
+                    "cascade",
+                    "accordion"
+                  ],
+                  "description": "Cascade exposes every member. Accordion exposes only the adjacent members.",
+                  "default": "cascade"
+                },
                 "window_insertion_point": {
                   "type": "string",
                   "enum": [

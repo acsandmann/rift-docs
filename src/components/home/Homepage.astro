@@ -9,12 +9,19 @@ const href = (path: string) => `${base}/${path}/`;
 ---
 
 <div class="rift-home apple-landing">
+  {/* Before the first paint, so nothing moves when the script below takes over. */}
+  <script is:inline>
+    {
+      const home = document.currentScript.parentElement;
+      home.style.setProperty("--bleed", `${Math.max(0, (document.documentElement.clientWidth - home.clientWidth) / 2)}px`);
+    }
+  </script>
   <section class="intro not-content" aria-labelledby="_top">
     <h1 id="_top"><GlassWordmark /></h1>
     <p class="lead">a tiling window manager for Mac</p>
     <div class="hero-actions apple-controls">
       <LinkButton href={href("quick-start")} data-cta="get_started">Install Rift</LinkButton>
-      <a href="#layouts" class="open-demo" data-cta="explore">Explore Rift <span aria-hidden="true">↓</span></a>
+      <a href="#layouts" class="open-demo" data-cta="explore">Explore Rift <span class="nudge down" aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -35,8 +42,8 @@ const href = (path: string) => `${base}/${path}/`;
     </div>
 
     <nav class="install-links" aria-label="Installation guides">
-      <a href={href("quick-start")} data-cta="install">Setup guide ›</a>
-      <a href={href("installation")} data-cta="installation_options">Other ways to install ›</a>
+      <a href={href("quick-start")} data-cta="install">Setup guide <span class="nudge" aria-hidden="true">›</span></a>
+      <a href={href("installation")} data-cta="installation_options">Other ways to install <span class="nudge" aria-hidden="true">›</span></a>
     </nav>
   </section>
 
@@ -281,13 +288,20 @@ const href = (path: string) => `${base}/${path}/`;
   }
   .rift-home .pill:hover { background: color-mix(in srgb, var(--apple-foreground) 20%, transparent); }
   .rift-home .pill:focus-visible { outline: 2px solid var(--apple-link); outline-offset: 2px; }
+  /* The arrow at the end of a link leans the way the link goes. */
+  .rift-home .nudge { display: inline-block; }
   @media (prefers-reduced-motion: no-preference) {
+    .rift-home .nudge { transition: translate .3s var(--settle); }
+    .rift-home a:is(:hover, :focus-visible) .nudge { translate: 3px 0; }
+    .rift-home a:is(:hover, :focus-visible) .nudge.down { translate: 0 3px; }
     .rift-home .pill { transition: background .2s, scale .3s var(--settle); }
     .rift-home .pill:active { scale: .96; transition-duration: .1s; }
   }
   /* Scroll positions change every frame. Without inheritance, a change restyles
      the element that moves and not the hundreds of nodes inside the demo. */
   @property --reveal { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --before { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --after { syntax: "<length>"; inherits: false; initial-value: 0px; }
   @property --fold { syntax: "<number>"; inherits: false; initial-value: 0; }
 </style>
 

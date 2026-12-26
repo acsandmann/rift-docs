@@ -27,7 +27,7 @@ try {
     '-L', 'framework=/System/Library/PrivateFrameworks', '-o', binary,
   ], { stdio: 'inherit' });
   const files = fs.readdirSync(path.join(docsRoot, 'src/content/docs'), { recursive: true })
-    .filter((file) => file.endsWith('.md'));
+    .filter((file) => /\.mdx?$/.test(file));
   let count = 0;
   for (const file of files) {
     const source = fs.readFileSync(path.join(docsRoot, 'src/content/docs', file), 'utf8');

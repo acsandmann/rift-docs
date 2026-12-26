@@ -41,6 +41,12 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .lights i:nth-child(2) { background: #febc2e; }
     & .lights i:nth-child(3) { background: #28c840; }
     & .lights i::after { content: ""; position: absolute; inset: -.5em -.3em; }
+    /* The symbols appear when the pointer reaches the buttons. */
+    & .lights i::before { --ink: #0000008c; content: ""; position: absolute; inset: 24%; opacity: 0; }
+    & .lights:hover i::before { opacity: 1; }
+    & .lights i:nth-child(1)::before { background: linear-gradient(45deg, transparent 42%, var(--ink) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--ink) 42% 58%, transparent 58%); }
+    & .lights i:nth-child(2)::before { background: linear-gradient(var(--ink) 0 0) center / 110% 22% no-repeat; }
+    & .lights i:nth-child(3)::before { background: linear-gradient(135deg, var(--ink) 41%, transparent 41% 59%, var(--ink) 59%); }
     & .glass { flex: none; display: flex; align-items: center; justify-content: center; gap: 1.1em; height: 2.75em; min-width: 2.75em; padding: 0 .85em; border-radius: 2em; background: var(--lift); box-shadow: 0 0 0 1px var(--line), 0 2px 8px #00000012; }
     & .glass [data-do] { display: grid; }
     & .glass [data-do]:hover, & .glass[data-do]:hover { color: var(--accent); }
@@ -73,6 +79,8 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
   :is([data-lights="close"] .lights i:not([data-light="close"]), [data-lights="zoom"] .lights i:not([data-light="zoom"]), [data-lights="none"] .lights i) {
     background: color-mix(in srgb, var(--quiet) 45%, transparent) !important; pointer-events: none;
   }
+
+  :is([data-lights="close"] .lights i:not([data-light="close"]), [data-lights="zoom"] .lights i:not([data-light="zoom"]), [data-lights="none"] .lights i)::before { display: none; }
 
   /* The Everforest Dark Blur theme. */
   .surface.zed {
@@ -132,6 +140,7 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .caret { display: inline-block; width: .6em; margin: 0 -.6em 0 0; opacity: .55; }
     &.typing .caret { opacity: 1; }
     /* As zsh-autosuggestions draws it: the rest of a command you could run. */
+    & .train { display: block; width: max-content; white-space: pre; line-height: 1.2; color: #d3c6aa; animation: train 5.2s linear both; }
     & .ghost { color: #d3c6aa59; }
     & .ghost:hover { color: #d3c6aaa8; cursor: pointer; }
   }
@@ -234,6 +243,17 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .field:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--quiet) 60%, transparent); }
     & .hint { color: var(--quiet); }
   }
+  /* What Messages plays over a conversation. effects.ts moves the pieces. */
+  .surface .effect { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+  .effect i { position: absolute; top: 0; left: 0; background: var(--color); will-change: transform; }
+  .effect.confetti i { width: .5em; height: .85em; border-radius: .1em; }
+  .effect.confetti i:nth-child(3n) { width: .6em; height: .6em; border-radius: 50%; }
+  .effect.fireworks i { width: 3em; height: .2em; border-radius: 1em; background: linear-gradient(90deg, transparent, var(--color) 60%, #fff); transform-origin: 0 50%; }
+  .effect.fireworks::before { content: ""; position: absolute; inset: 0; background: #060812e0; animation: night 4.6s both; }
+  @keyframes night { 0%, 100% { opacity: 0; } 9%, 84% { opacity: 1; } }
+  .effect.balloons i { width: 5.6em; height: 6.8em; border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%; background: radial-gradient(circle at 32% 26%, #fffc, transparent 24%), radial-gradient(circle at 40% 34%, transparent 40%, #0003), var(--color); }
+  .effect.balloons i::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 6em; background: color-mix(in srgb, var(--quiet) 55%, transparent); }
+  @keyframes train { from { transform: translateX(100cqw); } to { transform: translateX(-100%); } }
   @keyframes dots { 30% { opacity: .35; } }
   [data-theme=dark] .surface.messages .in { background: #3a3a3d; }
 
@@ -370,6 +390,13 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .cloudy, & .rain { background: linear-gradient(#4c5f75, #7b8ea1); }
     & .clear { background: linear-gradient(#0d1636, #3b4577); }
     & .side { width: 18em; background: #0000001f; }
+    & .main { isolation: isolate; }
+    & .air { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: none; animation: appear .8s both; }
+    & .air i { position: absolute; left: calc(var(--x) * 1%); }
+    & .rain .air i { top: 0; width: max(1px, .09em); height: calc(1.8em + var(--t) * 2em); background: linear-gradient(transparent, #dfeaf6); opacity: calc(.22 + var(--t) * .38); rotate: 5deg; transform: translateY(-5em); animation: rain calc(1.15s - var(--t) * .45s) calc(var(--y) * -.012s) linear infinite; }
+    & .clear .air i { top: calc(var(--y) * .62%); width: calc(.12em + var(--t) * .14em); aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: calc(.3 + var(--t) * .6); }
+    & .clear .air i:nth-child(4n) { animation: twinkle calc(2.4s + var(--t) * 2.6s) calc(var(--y) * -.04s) ease-in-out infinite alternate; }
+    & .sunny .air i { left: auto; right: -16em; top: -18em; width: 44em; height: 44em; border-radius: 50%; background: radial-gradient(closest-side, #fff8d8b0, #ffeeaa4d 24%, #ffeeaa1f 48%, transparent); }
     & .city { display: block; margin-bottom: .6em; padding: .8em 1em; border-radius: 1em; background: linear-gradient(#3b8adb, #64abe6); box-shadow: 0 0 0 1px #ffffff1c; }
     & .city.cloudy, & .city.rain { background: linear-gradient(#5a6d83, #7b8ea1); }
     & .city.clear { background: linear-gradient(#17224a, #3b4577); }
@@ -386,6 +413,9 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .card { display: block; padding: .8em 1.1em; border-radius: 1.1em; background: #0000001f; }
     & .card svg { width: 1.7em; height: 1.7em; }
     & .sun { fill: #ffd426; }
+    & .card svg path { transform-box: fill-box; transform-origin: center; transition: rotate .8s var(--settle), translate .8s var(--settle); }
+    & .card > span:hover .sun { rotate: 90deg; }
+    & .card > span:hover path:not(.sun) { translate: 14px 0; }
     & .hourly { display: flex; justify-content: space-between; overflow: hidden; }
     & .hourly > span { display: grid; justify-items: center; gap: .4em; }
     & .daily > span { display: grid; grid-template-columns: 3.4em 2em 2.4em 1fr 2em; align-items: center; gap: .6em; padding: .32em 0; border-top: 1px solid var(--line); }
@@ -396,7 +426,10 @@ if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: tru
     & .daily i::after { content: ""; position: absolute; inset: 0 calc((1 - var(--to)) * 100%) 0 calc(var(--from) * 100%); border-radius: inherit; background: linear-gradient(90deg, #a8d86c, #ffd426, #ff9f2e); }
     @container (max-width: 26em) { & .now { margin-top: -.6em; } & .hourly > :nth-child(n + 6) { display: none; } }
   }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes rain { from { transform: translateY(-5em); } to { transform: translate(-1.2em, 104cqh); } }
+  @keyframes twinkle { to { opacity: .12; } }
   @keyframes beat { from { transform: scaleY(.25); } }
   [data-theme=dark] .surface.music .player { background: #333336f5; }
-  @media (prefers-reduced-motion: reduce) { .surface :is(.beat, .dots) i, .surface.typing .caret { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .surface :is(.beat, .dots) i, .surface.typing .caret, .surface .train, .surface.weather :is(.air, .air i) { animation: none; } .surface.weather .rain .air { display: none; } .surface.weather .card svg path { transition: none; } }
 </style>

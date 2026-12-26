@@ -1,7 +1,9 @@
 import { settle, travel as traveling } from "./motion";
 import { setupTour } from "./tour";
 import { setupGuide } from "./guide";
-import { track } from "../../analytics";
+import { bounce, magnify, pour } from "./dock";
+import { hang, wallpapers } from "./wallpaper";
+import { surprise, track } from "../../analytics";
 
 class RiftDesktop extends HTMLElement {
   connectedCallback() {
@@ -147,7 +149,15 @@ class RiftDesktop extends HTMLElement {
       space = next;
       render();
     }
+    /** Presses the shortcut drawn beside a workspace. */
+    function tap(index: number, delay = 0) {
+      if (reduced.matches) return;
+      choices[index].querySelectorAll("kbd i").forEach((key,i) => key.animate(
+        [{translate:"0 0"},{translate:"0 2px",borderBottomWidth:"0",marginBottom:"2px",color:"var(--apple-link)",offset:.4},{translate:"0 0"}],
+        {duration:520,delay:delay + i * 90,easing:"ease-out"}));
+    }
     function switchTo(index: number, method: string) {
+      if (method === "keyboard") tap(index);
       if (space !== spaces[index]) {
         report("demo_workspace_switch", { method, from: space.name, to: spaces[index].name });
       }
@@ -259,34 +269,63 @@ class RiftDesktop extends HTMLElement {
     const appMenu = this.querySelector<HTMLElement>(".app-menu")!;
     const titles = [...this.querySelectorAll<HTMLButtonElement>("[data-menu]")];
     const asleep = this.querySelector<HTMLButtonElement>(".asleep")!;
-    asleep.onclick = () => {
-      asleep.hidden = true;
+    const macbook = this.querySelector<HTMLElement>(".macbook")!;
+    const about = this.querySelector<HTMLElement>(".about")!;
+    let starting = 0;
+    function darken(name: "sleeping" | "starting") {
+      clearTimeout(starting);
+      asleep.hidden = false;
+      macbook.classList.add(name);
+      if (!reduced.matches) asleep.animate([{opacity:0},{opacity:1}],400);
+      asleep.focus({preventScroll:true});
+    }
+    function wake() {
+      clearTimeout(starting);
+      if (macbook.classList.contains("starting")) reset.click();
+      macbook.classList.remove("sleeping","starting");
+      const lift = !reduced.matches && asleep.animate([{opacity:1},{opacity:0}],360);
+      if (lift) lift.onfinish = () => { asleep.hidden = !macbook.matches(".sleeping,.starting"); };
+      else asleep.hidden = true;
       titles[0].focus({preventScroll:true});
-    };
+    }
+    asleep.onclick = wake;
+    function closeAbout() {
+      about.hidden = true;
+      titles[0].focus({preventScroll:true});
+    }
+    about.querySelector("button")!.onclick = closeAbout;
     type Item = [label: string, run: () => void, detail?: string, checked?: boolean];
     function menuItems(name: string): (Item | null)[] {
       const app = space.selected, inFinder = !finder.hidden || !app;
       const close: Item = ["Close Window",() => inFinder ? render() : closeWindow(app,"menu"),"⌘W"];
       if (name === "apple") return [
-        ["Sleep",() => {
-          asleep.hidden = false;
-          if (!reduced.matches) asleep.animate([{opacity:0},{opacity:1}],400);
+        ["About This Mac",() => {
+          surprise("about");
+          about.hidden = false;
+          about.querySelector("button")!.focus({preventScroll:true});
         }],
-        ["Restart…",() => reset.click()],
+        null,
+        ["Sleep",() => { surprise("sleep"); darken("sleeping"); }],
+        ["Restart…",() => {
+          surprise("restart");
+          if (reduced.matches) return reset.click();
+          darken("starting");
+          starting = window.setTimeout(wake,2300);
+        }],
       ];
       if (name === "app") return inFinder ? [["Empty Trash",() => notify("The Trash is empty")]]
         : [[`Quit ${app.dataset.app}`,() => closeWindow(app,"menu"),"⌘Q"]];
       if (name === "file") return [["New Finder Window",() => openFinder(lastLocation)],close];
       return [
-        ...(inFinder ? [] : [[space.zoom ? "Exit Zoom" : "Zoom",() => { space.zoom = !space.zoom; render(); }] as Item,
+        ...(inFinder ? [] : [["Minimize",() => minimize(app),"⌘M"] as Item, [space.zoom ? "Exit Zoom" : "Zoom",() => { space.zoom = !space.zoom; render(); }] as Item,
           ...spaces.flatMap((other,i): Item[] => other === space ? [] : [[`Move to ${other.name}`,() => transfer(app,i,"menu"),`⌥⇧${i+1}`]]), null]),
         ...space.order.map((other): Item => [other.dataset.app!,() => { space.selected = other; render(); },"",!inFinder && other === app]),
       ];
     }
-    function openAppMenu(title: HTMLButtonElement) {
+    function showMenu(items: (Item | null)[]) {
       closeMenu();
       preferences.hidden = true;
-      appMenu.replaceChildren(...menuItems(title.dataset.menu!).map(item => {
+      appMenu.replaceChildren(...items.map(item => {
         if (!item) return document.createElement("hr");
         const [label,run,detail,checked] = item;
         const button = document.createElement("button");
@@ -296,10 +335,76 @@ class RiftDesktop extends HTMLElement {
         button.onclick = () => { closeMenu(); run(); };
         return button;
       }));
-      appMenu.style.left = title.offsetLeft + "px";
+      appMenu.style.top = "";
       appMenu.hidden = false;
+    }
+    function openAppMenu(title: HTMLButtonElement) {
+      showMenu(menuItems(title.dataset.menu!));
+      appMenu.style.left = title.offsetLeft + "px";
       title.setAttribute("aria-expanded","true");
     }
+    // The menus behind a right click, on the Dock and on the wallpaper.
+    const desktop = this.querySelector<HTMLElement>(".desktop")!;
+    function dockItems(button: HTMLButtonElement): (Item | null)[] {
+      const app = apps[Number(button.dataset.launch ?? NaN)];
+      if (button.matches(".trash")) return [["Open",() => openFinder(3)],["Empty Trash",() => notify("The Trash is empty")]];
+      if (!app) return [["Open",() => button.click()]];
+      const index = apps.indexOf(app), owner = spaces.find(other => other.order.includes(app));
+      if (!owner) return [["Open",() => openApp(index,"dock_menu")]];
+      return [
+        [tabs[index].querySelector("span")!.textContent!,() => openApp(index,"dock_menu"),"",owner === space && space.selected === app],
+        null,
+        ...spaces.map((other,i): Item => [other.name,() => transfer(app,i,"dock_menu",owner),"",other === owner]),
+        null,
+        ["Quit",() => {
+          if (owner === space) return closeWindow(app,"dock_menu");
+          report("demo_window", { action: "close", method: "dock_menu" });
+          removeWindow(owner,app);
+          render();
+        }],
+      ];
+    }
+    const bare = (target: EventTarget | null) => target === desktop || target === stage || target === empty;
+    desktop.addEventListener("contextmenu",event => {
+      const target = event.target as HTMLElement, button = target.closest<HTMLButtonElement>(".dock button");
+      if (!button && !bare(target) && !target.matches(".divider")) return;
+      event.preventDefault();
+      startDemo("context_menu");
+      const frame = desktop.getBoundingClientRect(), ratio = desktop.offsetWidth/frame.width;
+      if (button) showMenu(dockItems(button));
+      else showMenu([
+        ...(space.order.length ? [[stage.matches(".revealed") ? "Show Windows" : "Show Desktop",reveal] as Item,null] : []),
+        ...wallpapers.map(({name},i): Item => [name,() => { wallpaper = i; surprise("wallpaper"); void hang(desktop,macbook,i); },"",i === wallpaper]),
+      ]);
+      const box = button?.getBoundingClientRect(), width = appMenu.offsetWidth, height = appMenu.offsetHeight;
+      const x = (box ? box.left+box.width/2-frame.left : event.clientX-frame.left)*ratio - (box ? width/2 : 0);
+      const y = box ? dock.offsetTop-height-desktop.offsetWidth*.028 : (event.clientY-frame.top)*ratio;
+      appMenu.style.left = Math.max(6,Math.min(x,desktop.clientWidth-width-6)) + "px";
+      appMenu.style.top = Math.max(6,Math.min(y,desktop.clientHeight-height-6)) + "px";
+    });
+    let wallpaper = 0;
+    // Clicking the wallpaper moves the windows aside, as it does in Sonoma. Any change brings them back.
+    function reveal() {
+      if (stage.matches(".revealed")) return render();
+      stage.classList.add("revealed");
+      surprise("show_desktop");
+      space.order.forEach((app,i) => {
+        const [x,,w] = rectangle(i), middle = x+w/2;
+        // In hundredths of the desktop, which leaves an edge of each window showing.
+        const left = -(x+w)*.988+1.1, right = 97.75-x*.988;
+        app.style.translate = `${middle < 50 || (middle === 50 && i%2) ? Math.min(0,left) : Math.max(0,right)}cqw`;
+      });
+    }
+    let pressed = false;
+    this.addEventListener("pointerdown",event => {
+      // The first click outside a menu or a panel only closes it.
+      pressed = event.button === 0 && !event.ctrlKey && bare(event.target) && [menu,appMenu,preferences,about,finder].every(panel => panel.hidden);
+    },{capture:true});
+    desktop.addEventListener("click",event => {
+      if (!pressed || !bare(event.target) || !space.order.length) return;
+      startDemo("desktop");
+      reveal();
+    });
     titles.forEach(title => {
       title.onclick = event => {
         if (title.getAttribute("aria-expanded") === "true") return closeMenu();
@@ -309,7 +414,7 @@ class RiftDesktop extends HTMLElement {
       };
       // Once one menu is open, moving along the bar opens the others.
       title.onpointerenter = event => {
-        if (event.pointerType === "mouse" && !appMenu.hidden) openAppMenu(title);
+        if (event.pointerType === "mouse" && titles.some(other => other.getAttribute("aria-expanded") === "true")) openAppMenu(title);
       };
     });
     const menuKeys = (event: KeyboardEvent) => {
@@ -328,7 +433,7 @@ class RiftDesktop extends HTMLElement {
     };
     for (const part of [appMenu, ...titles]) part.onkeydown = menuKeys;
     function closeMenu() {
-      appMenu.hidden = true;
+      about.hidden = appMenu.hidden = true;
       titles.forEach(title => title.setAttribute("aria-expanded","false"));
       menu.hidden = true;
       opener.setAttribute("aria-expanded", "false");
@@ -365,7 +470,7 @@ class RiftDesktop extends HTMLElement {
     });
     document.addEventListener("pointerdown", event => {
       const target = event.target as Element;
-      if (!target.closest(".popover,.rift-status,.app-menu,[data-menu]")) closeMenu();
+      if (!target.closest(".popover,.rift-status,.app-menu,.about,[data-menu]")) closeMenu();
       if (!target.closest(".preferences")) preferences.hidden = true;
     });
     const snapshot = (state: typeof space) => ({...state, split:{...state.split}, order:[...state.order], frames:state.frames.map(frame => [...frame])});
@@ -431,21 +536,41 @@ class RiftDesktop extends HTMLElement {
       };
     });
     this.querySelectorAll<HTMLButtonElement>("[data-launch],[data-tab]").forEach(button => {
-      button.onclick = () => {
-        const app = apps[Number(button.dataset.launch ?? button.dataset.tab)];
+      button.onclick = event => openApp(Number(button.dataset.launch ?? button.dataset.tab),button.dataset.launch ? "dock" : "stackline",event.shiftKey);
+    });
+    magnify(dock);
+    function openApp(index: number, method: string, slow = false) {
+        const app = apps[index];
         const owner = spaces.find(other => other.order.includes(app));
         if (owner && owner !== space) {
           owner.selected = app;
-          return switchTo(spaces.indexOf(owner),"dock");
+          return switchTo(spaces.indexOf(owner),method);
         }
         space.selected = app;
         if (!owner) {
-          report("demo_window", { action: "reopen", method: "dock" });
+          report("demo_window", { action: "reopen", method });
           space.order.push(app);
         }
         render();
-      };
-    });
+        if (!owner && !dock.hidden) {
+          bounce(launchers[index]);
+          pour(app,launchers[index],{out:true,slow});
+        }
+    }
+    // Hold Shift to see it in slow motion, as you can on a Mac.
+    function minimize(app: HTMLButtonElement, slow = false) {
+      const icon = launchers[apps.indexOf(app)];
+      const leaving = app.cloneNode(true) as HTMLElement;
+      leaving.setAttribute("aria-hidden","true");
+      leaving.inert = true;
+      leaving.classList.add("leaving");
+      leaving.style.zIndex = String(apps.length + 1);
+      if (!dock.hidden) stage.append(leaving);
+      const animation = pour(leaving,icon,{slow});
+      if (animation) animation.onfinish = () => leaving.remove();
+      else leaving.remove();
+      closeWindow(app,"minimize");
+    }
 
     function closeWindow(app: HTMLButtonElement, method = "window") {
       if (!space.order.includes(app)) return;
@@ -524,7 +649,7 @@ class RiftDesktop extends HTMLElement {
       launchers.forEach((button,i) => {
         const owner = spaces.find(other => other.order.includes(apps[i]));
         button.classList.toggle("closed", !owner);
-        button.title = [apps[i].dataset.app,owner?.name].filter(Boolean).join(" · ");
+        button.dataset.label = [apps[i].dataset.app,owner !== space && owner?.name].filter(Boolean).join(" · ");
       });
       empty.hidden = order.length !== 0;
       send.parentElement!.hidden = !order.length;
@@ -669,6 +794,8 @@ class RiftDesktop extends HTMLElement {
     function render() {
       refreshTour();
       finder.hidden = true;
+      stage.classList.remove("revealed");
+      apps.forEach(app => app.style.translate = "");
       closeMenu();
       renderChrome();
       const mode = tiling ? space.mode : modes[5];
@@ -790,6 +917,14 @@ class RiftDesktop extends HTMLElement {
       }
       event.preventDefault();
     });
+    this.addEventListener("rift-open",event => {
+      const name = String((event as CustomEvent).detail).toLowerCase();
+      const index = apps.findIndex(app => app.dataset.app!.toLowerCase() === name);
+      if (index < 0 && name !== "finder") return;
+      event.preventDefault();
+      if (index < 0) openFinder(lastLocation);
+      else openApp(index,"terminal");
+    });
     this.addEventListener("rift-windows",event => {
       (event as CustomEvent).detail.names = spaces.flatMap(other => other.order.map(app => app.dataset.app!));
     });
@@ -811,6 +946,7 @@ class RiftDesktop extends HTMLElement {
       preferences.hidden = notice.hidden = true;
       running = tiling = showTabs = true;
       dock.hidden = false;
+      if (wallpaper) void hang(desktop,macbook,wallpaper = 0);
       render();
     };
     render();
@@ -841,9 +977,7 @@ class RiftDesktop extends HTMLElement {
       const arrive = () => transitionTo(workspaceChosen ? space : spaces[chapter === 2 ? 1 : 0],!initial,true);
       if (chapter === 2 && !explicit && !initial && !workspaceChosen && space !== spaces[1] && !reduced.matches) {
         // The description comes in, its shortcut is pressed, and then the desktop moves.
-        choices[1].querySelectorAll("kbd i").forEach((key,i) => key.animate(
-          [{translate:"0 0"},{translate:"0 2px",borderBottomWidth:"0",marginBottom:"2px",color:"var(--apple-link)",offset:.4},{translate:"0 0"}],
-          {duration:520,delay:320 + i * 90,easing:"ease-out"}));
+        tap(1,320);
         gliding = window.setTimeout(() => {
           if (!workspaceChosen) arrive();
         }, 600);
@@ -919,6 +1053,7 @@ class RiftDesktop extends HTMLElement {
         opener.focus();
         return;
       }
+      if (event.key === "Escape" && !about.hidden) return closeAbout();
       if (event.key === "Escape" && !menu.hidden) {
         closeMenu();
         opener.focus();
@@ -979,6 +1114,7 @@ class RiftDesktop extends HTMLElement {
           space.zoom = !space.zoom;
           report("demo_window", { action: space.zoom ? "zoom" : "unzoom", method: "window" });
         }
+        else if (target.dataset.light === "minimize") return minimize(app,event.shiftKey);
         else if (target.dataset.light) return closeWindow(app);
         space.selected = app;
         render();
@@ -990,7 +1126,8 @@ class RiftDesktop extends HTMLElement {
         let drop = -1;
         const trackDestination = (event:PointerEvent) => {
           this.classList.add("transferring");
-          const hit = document.elementFromPoint(event.clientX,event.clientY);
+          // Beneath the window being dragged.
+          const hit = document.elementsFromPoint(event.clientX,event.clientY).find(element => !app.contains(element)) ?? null;
           drop = dropTargets.findIndex((button,i) => spaces[i] !== space && button.contains(hit));
           dropTargets.forEach((button,i) => button.classList.toggle("drop",i === drop));
           return hit;
@@ -1034,19 +1171,33 @@ class RiftDesktop extends HTMLElement {
         const bounds = stage.getBoundingClientRect();
         app.onpointermove = event => {
           if (Math.hypot(event.clientX-start.clientX, event.clientY-start.clientY) < 5) return;
-          app.classList.add("dragging");
-          target?.classList.remove("target");
-          const hit = trackDestination(event);
-          target = apps.find(other => other !== app && other.contains(hit));
-          target?.classList.add("target");
-          hint.classList.add("tracking");
-          hintText.textContent = drop >= 0 ? `Move to ${spaces[drop].name}` : target ? `Swap with ${target.dataset.app}` : app.dataset.app!;
-          hint.hidden = false;
+          if (!app.classList.contains("dragging")) {
+            startDemo("drag");
+            app.classList.add("dragging");
+            hint.classList.add("tracking");
+            hint.hidden = false;
+          }
+          app.style.translate = `${event.clientX-start.clientX}px ${event.clientY-start.clientY}px`;
+          const hit = trackDestination(event), over = apps.find(other => other !== app && other.contains(hit));
+          // Touch the page only when something changes: a class here restyles every window.
+          if (over !== target) {
+            target?.classList.remove("target");
+            over?.classList.add("target");
+            target = over;
+          }
+          const says = drop >= 0 ? `Move to ${spaces[drop].name}` : target ? `Swap with ${target.dataset.app}` : app.dataset.app!;
+          if (hintText.textContent !== says) hintText.textContent = says;
           const half = hint.offsetWidth / 2;
           hint.style.left = Math.max(half,Math.min(bounds.width-half,event.clientX-bounds.left)) + "px";
           hint.style.top = Math.max(hint.offsetHeight+18,event.clientY-bounds.top) + "px";
         };
+        // Its new place and this offset ease together, so it travels from under the pointer.
+        const release = () => {
+          app.classList.remove("dragging");
+          app.style.translate = "";
+        };
         app.onpointerup = () => {
+          release();
           if (drop >= 0) return transfer(app,drop,"drag");
           if (target) {
             space.selected = app;
@@ -1056,7 +1207,7 @@ class RiftDesktop extends HTMLElement {
         app.onlostpointercapture = () => {
           clearDrop();
           hint.hidden = true;
-          app.classList.remove("dragging");
+          release();
           target?.classList.remove("target");
           app.onpointermove = app.onpointerup = null;
         };

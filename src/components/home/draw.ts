@@ -1,4 +1,5 @@
 // What every app in the demo's windows is made of: its contract with the page, and its shared parts.
+import type { Effect } from "./effects";
 export { icons } from "./icons";
 
 export const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -9,6 +10,14 @@ export interface Env {
   rift(verb: string, argument: string): boolean;
   /** The windows a query lists. */
   windows(): string[];
+  /** Opens an app on the desktop this window is on. False if there is no such app. */
+  open(app: string): boolean;
+  /** Presses the window's own close button. */
+  close(): void;
+  /** Plays a Messages effect over the window. */
+  effect(name: Effect): void;
+  /** Notes that someone came across something hidden. */
+  found(name: string): void;
   later(delay: number, change: () => void): void;
 }
 export interface App<State = any> {

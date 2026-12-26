@@ -26,6 +26,9 @@ let updated = 0;
 let entry = area;
 let cta = "none";
 
+// What a visitor did before one of these is worth knowing. On anything else it only repeats itself.
+const outcomes = new Set(["homepage_cta", "install_copy", "service_copy", "config_copy", "outbound_click", "docs_feedback", "docs_feedback_reason"]);
+
 // Only coarse milestones survive navigation. Never store a visitor ID or search text.
 function journey(name: string, properties: Properties) {
   const now = Date.now();
@@ -58,7 +61,7 @@ function journey(name: string, properties: Properties) {
   try {
     sessionStorage.setItem(key, JSON.stringify({ entry, cta, updated, steps: [...progress] }));
   } catch { /* Keep page-local context. */ }
-  return data;
+  return outcomes.has(name) ? data : {};
 }
 
 export async function track(name: string, data: Properties) {
@@ -68,6 +71,14 @@ export async function track(name: string, data: Properties) {
   } catch {
     // Analytics must never interrupt copying or navigation.
   }
+}
+
+/** Something hidden that someone found. Counted once per page load, and never with anything they typed. */
+const found = new Set<string>();
+export function surprise(name: string) {
+  if (found.has(name)) return;
+  found.add(name);
+  void track("surprise_found", { name });
 }
 
 function placement(link: Element) {
@@ -120,7 +131,19 @@ function trackLink(event: MouseEvent) {
   }
 }
 
+function codeContext(node: Node) {
+  const heading = Array.from(document.querySelectorAll(".sl-markdown-content :is(h2,h3,h4)[id]"))
+    .reverse().find(h => h.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING);
+  return { source: page.replace(/^\/|\/$/g, "") || "homepage", heading: heading?.id ?? "overview" };
+}
+
 function observeCopies() {
+  // Some people select the command instead of using its button.
+  document.addEventListener("copy", () => {
+    const selection = getSelection();
+    if (selection?.anchorNode && selection.toString().includes("brew install acsandmann/tap/rift"))
+      void track("install_copy", { method: "homebrew", via: "selection", ...codeContext(selection.anchorNode) });
+  });
   // Expressive Code adds .feedback to the live region only after a successful copy.
   const observer = new MutationObserver((records) => {
     for (const { target, addedNodes } of records) {
@@ -130,20 +153,17 @@ function observeCopies() {
       const block = target.closest(".expressive-code");
       const code = block?.querySelector<HTMLButtonElement>("button[data-code]")?.dataset.code;
       if (!block || !code) continue;
-      const source = page.replace(/^\/|\/$/g, "") || "homepage";
-      const heading = Array.from(document.querySelectorAll(".sl-markdown-content :is(h2,h3,h4)[id]"))
-        .reverse().find(h => h.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING);
-      const context = { source, heading: heading?.id ?? "overview" };
+      const context = codeContext(block);
       if (code === "brew install acsandmann/tap/rift") {
-        void track("install_copy", { method: "homebrew", ...context });
+        void track("install_copy", { method: "homebrew", via: "button", ...context });
       } else if (code.startsWith("tar -xzf rift-universal-macos-")) {
-        void track("install_copy", { method: "archive", ...context });
+        void track("install_copy", { method: "archive", via: "button", ...context });
       } else if (code.startsWith("rift service install")) {
         void track("service_copy", context);
       } else if (block.querySelector('pre[data-language="toml"]')) {
         const examples = document.querySelectorAll('.expressive-code pre[data-language="toml"]');
         const index = Array.from(examples).indexOf(block.querySelector("pre")!) + 1;
-        void track("config_copy", { section: source, example: heading?.id ?? "overview", index });
+        void track("config_copy", { section: context.source, example: context.heading, index });
       } else if (code) {
         void track("example_copy", context);
       }
@@ -272,8 +292,12 @@ export function initAnalytics() {
     if (document.readyState !== "complete") window.addEventListener("load", initAnalytics, { once: true });
     return;
   }
-  void track("page_entry", { origin: !document.referrer ? "direct" :
-    new URL(document.referrer).origin === location.origin ? "internal" : "external" });
+  const origin = !document.referrer ? "direct" : new URL(document.referrer).origin === location.origin ? "internal" : "external";
+  const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  // Umami counts page views itself. This marks the page a visit starts on.
+  if (origin !== "internal" && visit?.type === "navigate") void track("page_entry", { origin });
+  // An internal origin is a broken link of ours.
+  if (document.querySelector(".lost")) void track("not_found", { origin, path: route(location.pathname) });
   observeReading();
   document.addEventListener("click", trackLink, true);
   document.addEventListener("auxclick", trackLink, true);

@@ -6,7 +6,7 @@ const tabs = [["Ghostty", "config"], ["Safari", "stack"], ["Zed", "stack.rs"]].m
   ({ app, variant, title: apps[app].title(apps[app].state(variant)) }));
 ---
 <section class="stack-demo not-content" aria-labelledby="stack-title"
-  data-showcase="stackline" style={{ "--wallpaper": `url("${base}/desktop/lake-full.webp")` }}>
+  data-showcase="stackline" style={{ "--wallpaper": `url("${base}/desktop/lake-blur.webp")` }}>
   <div class="intro">
     <h2 id="stack-title" data-reveal>Tabs for any window.</h2>
     <p data-reveal>Stackline puts a group of windows behind <b>one tab bar, even when they come from different apps</b>. Select a tab to switch, or drag it to change the order.</p>
@@ -199,7 +199,6 @@ const tabs = [["Ghostty", "config"], ["Safari", "stack"], ["Zed", "stack.rs"]].m
     z-index: -1;
     background: linear-gradient(#081326ed, #11243876 52%, #06162738),
       var(--wallpaper) 50% 44% / cover;
-    filter: blur(8px);
   }
   .intro { text-align: center; color: white; }
   h2 {

@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightThemeApple from 'starlight-theme-apple';
 import starlightBlog from 'starlight-blog';
 import { riftVersion } from './scripts/rift-version.mjs';
+import { keycaps } from './src/keycaps.mjs';
 
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
 
@@ -31,7 +32,7 @@ export default defineConfig({
   site: 'https://rift.software',
   base: base || '/',
   vite: { define: { __RIFT_VERSION__: JSON.stringify(riftVersion()) } },
-  markdown: { processor: satteri({ hastPlugins: base ? [prefixContentUrls] : [] }) },
+  markdown: { processor: satteri({ hastPlugins: base ? [keycaps, prefixContentUrls] : [keycaps] }) },
   redirects: {
     '/ecosystem/plugins/': `${base}/ecosystem/integrations/`,
     '/guides/keybindings/': `${base}/guides/window-management/#customize-keyboard-shortcuts`,
@@ -40,7 +41,7 @@ export default defineConfig({
   },
   integrations: [starlight({
     title: 'rift',
-    customCss: ['./src/styles/wordmark.css'],
+    customCss: ['./src/styles/wordmark.css', './src/styles/keycaps.css', './src/styles/tiling.css'],
     components: {
       Hero: './src/components/home/HomeHero.astro',
       // The Apple theme leaves this footer slot empty.
@@ -160,6 +161,10 @@ export default defineConfig({
       }),
     ],
     head: [{
+      // Pages that were tiled stay tiled. See `src/components/docs/tiling.ts`.
+      tag: 'script',
+      content: 'try{let t=JSON.parse(sessionStorage.getItem("rift:tiles"));t&&(document.documentElement.dataset.tiled="",document.documentElement.style.cssText+=t.css)}catch{}',
+    }, {
       tag: 'meta',
       attrs: { property: 'og:image', content: 'https://rift.software/og.jpg' },
     }, {

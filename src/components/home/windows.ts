@@ -93,30 +93,72 @@ const sessions: Record<string, { at: string; log: [string, string][] }> = {
     ].join("\n")],
   ] },
 };
-const ghostty: App<{ at: string; log: [string, string][]; line: string; next: number; hosted: boolean }> = {
-  state: (session = "build") => ({ at: sessions[session].at, log: sessions[session].log.map(([command, output]) => [command, output]), line: "", next: 0, hosted: false }),
+const ghostty: App<{ at: string; log: [string, string][]; line: string; next: number; hosted: boolean; train?: number; past: string[]; back: number }> = {
+  state: (session = "build") => ({ at: sessions[session].at, log: sessions[session].log.map(([command, output]) => [command, output]), line: "", next: 0, hosted: false, past: sessions[session].log.map(([command]) => command), back: 0 }),
   title: state => state.at,
   html(state) {
     const prompt = `<em>${state.at.split("/").at(-1)}</em>${state.at.includes("Projects") ? " <i>main</i>" : ""} ❯ `;
     return `<span class="bar">${lights()}<b class="mid">${state.at}</b></span>
-<span class="shell" data-do="prompt">${state.log.map(([command, output]) => `<span>${prompt}${escape(command)}${output && "\n" + output}</span>`).join("")}<span class="line">${prompt}${escape(state.line)}${caret}${press("run", escape(suggest(state).slice(state.line.length)), "ghost")}</span></span>`;
+<span class="shell" data-do="prompt">${state.log.map(([command, output]) => `<span>${prompt}${escape(command)}${output && "\n" + output}</span>`).join("")}${state.train ? `<span class="train" style="animation-delay:${Math.round(state.train - performance.now())}ms">${escape(train)}</span>` : ""}<span class="line">${prompt}${escape(state.line)}${caret}${press("run", escape(suggest(state).slice(state.line.length)), "ghost")}</span></span>`;
   },
   sample: () => "",
   act(state, name, _, env) {
-    if (name !== "run") return;
+    if (name !== "run" || state.train) return;
     state.line = suggest(state);
     enter(state, env);
   },
   type(state, key, env) {
+    // The real one ignores Control-C, too.
+    if (state.train) return true;
     if (key === "Enter") enter(state, env);
     else if (key === "Backspace") state.line = state.line.slice(0, -1);
-    else if (key === "ArrowRight" || key === "Tab") state.line = suggest(state) || state.line;
+    else if (key === "ArrowUp" || key === "ArrowDown") {
+      state.back = Math.max(0, Math.min(state.past.length, state.back + (key === "ArrowUp" ? 1 : -1)));
+      state.line = state.back ? state.past.at(-state.back)! : "";
+    } else if (key === "ArrowRight" || key === "Tab") state.line = suggest(state) || state.line;
     else if (key.length === 1) state.line += key;
     else return false;
     return true;
   },
 };
 type Shell = ReturnType<typeof ghostty.state>;
+
+// Commands nobody is told about.
+const secrets: Record<string, string> = {
+  whoami: "alex",
+  date: "Mon Jun 16 09:41:00 PDT 2025",
+  uptime: " 9:41  up 31 days, 4:15, 1 user, load averages: 1.62 1.80 2.02",
+  "make me a sandwich": "What? Make it yourself.",
+  "sudo make me a sandwich": "Okay.",
+  "rm -rf /": 'rm: "/" may not be removed',
+  "cat README.md": "# rift\nrift is a tiling window manager for macOS that focuses on\nperformance and usability.",
+  "brew install acsandmann/tap/rift": "Warning: acsandmann/tap/rift 0.9.4 is already installed\nand up-to-date.",
+};
+const train = String.raw`      ====        ________                ___________
+  _D _|  |_______/        \__I_I_____===__|_________|
+   |(_)---  |   H\________/ |   |        =|___ ___|
+   /     |  |   H  |  |     |   |         ||_| |_||
+  |      |  |   H  |__--------------------| [___] |
+  | ________|___H__/__|_____/[][]~\_______|       |
+  |/ |   |-----------I_____I [][] []  D   |=======|
+__/ =| o |=-~~\  /~~\  /~~\  /~~\ ____Y___________|
+ |/-=|___|=    ||    ||    ||    |_____/~\___/
+  \_/      \O=====O=====O=====O_/      \_/`;
+function cow(text: string) {
+  const words = text.replace(/^["']|["']$/g, "").slice(0, 34), edge = "-".repeat(words.length + 2);
+  return ` ${edge.replace(/-/g, "_")}\n< ${words} >\n ${edge}${String.raw`
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||`}`;
+}
+// Three tiles beside the facts, in place of a logo.
+const about = (windows: number) => [
+  ["┌───────┐┌───────┐", "<em>alex</em>@<em>macbook</em>"], ["│       ││       │", "<q>OS</q>: macOS Sonoma"],
+  ["│       │└───────┘", "<q>WM</q>: Rift"], ["│       │┌───────┐", `<q>Windows</q>: ${windows}`],
+  ["│       ││       │", "<q>Terminal</q>: Ghostty"], ["└───────┘└───────┘", "<q>Theme</q>: Everforest"],
+].map(([art, fact]) => `<b>${art}</b>  ${fact}`).join("\n");
 function suggest({ line, next, hosted }: Shell) {
   const list = hosted ? suggestions : [names];
   return line ? [...list, "rift-cli execute workspace next", "rift-cli execute workspace prev", "clear", "help"].find(command => command.startsWith(line)) ?? "" : list[next % list.length];
@@ -124,6 +166,9 @@ function suggest({ line, next, hosted }: Shell) {
 function enter(state: Shell, env: Env) {
   const command = state.line.trim();
   state.line = "";
+  state.back = 0;
+  if (command && state.past.at(-1) !== command) state.past.push(command);
+  if (command === "exit") return env.later(120, env.close);
   if (command === "clear") {
     state.log = [];
     return;
@@ -133,6 +178,8 @@ function enter(state: Shell, env: Env) {
   if (suggestions[state.next % suggestions.length] === command || !state.hosted) state.next++;
   const entry = state.log.at(-1)!;
   const reply = (text: string) => { entry[1] = escape(text); };
+  const known = command.match(/^(sl|(?:fast|neo)fetch|cowsay|say|nvim|vim?|nano|emacs|sudo)\b/)?.[1] ?? (Object.hasOwn(secrets, command) && command.split(" ")[0]);
+  if (known) env.found(`shell_${known}`);
   const execute = command.match(/^rift-cli execute workspace (set-layout|next|prev|switch)(?: (\S+))?$/);
   if (!command) return;
   if (command === "help") reply("Try rift-cli execute workspace set-layout bsp\n    rift-cli execute workspace next\n    rift-cli query windows");
@@ -148,6 +195,23 @@ function enter(state: Shell, env: Env) {
       else reply(verb === "set-layout" && argument ? `error: invalid value '${argument}'` : "error: no workspace here to change");
     });
   } else if (command.startsWith("rift-cli")) reply("error: unrecognized subcommand");
+  else if (command === "sl") {
+    // What you get for mistyping ls.
+    state.train = performance.now();
+    env.later(5200, () => { state.train = undefined; });
+  } else if (Object.hasOwn(secrets, command)) reply(secrets[command]);
+  else if (/^(fast|neo)fetch$/.test(command)) entry[1] = about(env.windows().length);
+  else if (/^cowsay\b/.test(command)) reply(cow(command.slice(7).trim() || "Moo."));
+  else if (command.startsWith("say ")) {
+    if (typeof speechSynthesis !== "undefined") {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(command.slice(4, 160).replace(/^["']|["']$/g, "")));
+    }
+  } else if (command.startsWith("open -a ")) {
+    const app = command.slice(8).replace(/^["']|["']$|\.app$/g, "");
+    env.later(120, () => { if (!env.open(app)) reply(`Unable to find application named '${app}'`); });
+  } else if (/^(vim?|nvim|nano|emacs)\b/.test(command) && env.windows().includes("Zed")) reply("Zed is right there.");
+  else if (command.startsWith("sudo ")) reply("alex is not in the sudoers file.\nThis incident will be reported.");
   else if (command.startsWith("echo ")) reply(command.slice(5));
   else reply(`zsh: command not found: ${command.split(" ")[0]}`);
 }
@@ -295,8 +359,12 @@ const messages: App<{ chats: { name: string; log: [string, string][] }[]; at: nu
     else if (key === "Enter") {
       if (!state.line.trim()) return true;
       const at = state.at, { log } = state.chats[at];
-      log.push(["out", state.line.trim()]);
+      const said = state.line.trim();
+      log.push(["out", said]);
       state.line = "";
+      if (/congrat/i.test(said)) env.effect("confetti");
+      else if (/happy new year/i.test(said)) env.effect("fireworks");
+      else if (/happy birthday/i.test(said)) env.effect("balloons");
       env.later(700, () => { state.busy = at; });
       env.later(2100, () => {
         state.busy = -1;

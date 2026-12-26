@@ -3,11 +3,11 @@ title: BSP layout
 description: Divide the screen into a tree of two-way splits.
 ---
 
-import LayoutDiagram from '../../../components/LayoutDiagram.astro';
+import LayoutPlayground from '../../../components/docs/LayoutPlayground.astro';
 
 BSP divides the screen into two regions, then divides those regions again as you add windows. Each region holds either a window or another split. There is no fixed primary window.
 
-<LayoutDiagram layout="bsp" />
+<LayoutPlayground layout="bsp" alt="An editor fills the left half. A browser fills the top right quarter. Notes and a terminal split the bottom right quarter." />
 
 It works well when several windows should share the screen. They will not necessarily be the same size: their place in the split tree and any resizing both matter. BSP stands for binary space partitioning.
 

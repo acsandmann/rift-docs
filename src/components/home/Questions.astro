@@ -55,7 +55,7 @@ const questions = [
       <details data-question={id}>
         <summary>{title}</summary>
         <p>{answer}</p>
-        <p class="links">{links.map(([label, path]) => <a data-cta={`faq_${id}`} href={`${base}/${path}`}>{label} ›</a>)}</p>
+        <p class="links">{links.map(([label, path]) => <a data-cta={`faq_${id}`} href={`${base}/${path}`}>{label} <span class="nudge" aria-hidden="true">›</span></a>)}</p>
       </details>
     ))}
   </div>

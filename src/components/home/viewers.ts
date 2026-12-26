@@ -173,15 +173,21 @@ const cities: { name: string; time: string; now: number; sky: string; days: [str
     hours: [["Now", "Rain", 59], ["10AM", "Rain", 60], ["11AM", "Cloudy", 61], ["12PM", "Cloudy", 63], ["1PM", "Partly Cloudy", 65], ["2PM", "Partly Cloudy", 67], ["3PM", "Sunny", 68]],
     days: [["Today", "Rain", 53, 68], ["Tue", "Cloudy", 54, 70], ["Wed", "Partly Cloudy", 55, 75], ["Thu", "Sunny", 56, 80], ["Fri", "Rain", 54, 66], ["Sat", "Rain", 52, 63], ["Sun", "Cloudy", 52, 67], ["Mon", "Sunny", 54, 74]] },
 ];
-export const weather: App<{ city: number; side?: boolean }> = {
+// What falls or shines behind a city, once someone has chosen it. The places are the same on every draw.
+const chance = (n: number) => Math.abs(Math.sin(n * 12.9898) * 43758.5453) % 1;
+const air = (kind: string) => {
+  const count = { Rain: 26, Clear: 34, Sunny: 1 }[kind] ?? 0;
+  return `<span class="air">${Array.from({ length: count }, (_, i) => `<i style="--x:${(chance(i + 1) * 100).toFixed(1)};--y:${(chance(i + 71) * 100).toFixed(1)};--t:${chance(i + 31).toFixed(2)}"></i>`).join("")}</span>`;
+};
+export const weather: App<{ city: number; side?: boolean; live?: boolean }> = {
   state: (city = "0") => ({ city: Number(city) }),
   title: state => cities[state.city].name,
-  html({ city, side }) {
+  html({ city, side, live }) {
     const { name, now, sky: kind, hours, days } = cities[city];
     const low = Math.min(...days.map(day => day[2])), span = Math.max(...days.map(day => day[3])) - low;
     return `<span class="split ${sides(side)} ${kind.toLowerCase()}">
   <span class="side">${lights()}${cities.map((place, i) => press(`city:${i}`, `<b>${place.name}<span>${place.now}°</span></b><small>${place.time}<span>${place.sky}</span></small>`, `city ${place.sky.toLowerCase()} ${i === city ? "on" : ""}`)).join("")}</span>
-  <span class="main">
+  <span class="main">${live ? air(kind) : ""}
     <span class="bar">${lights("lone")}${sidebar}</span>
     <span class="now"><b>${name}</b><strong>${now}°</strong><span>${kind}</span><small>H:${days[0][3]}°  L:${days[0][2]}°</small></span>
     <span class="panels"><span class="card hourly">${hours.map(([hour, kind, degrees]) => `<span><small>${hour}</small>${sky(kind)}<b>${degrees}°</b></span>`).join("")}</span>
@@ -190,7 +196,7 @@ export const weather: App<{ city: number; side?: boolean }> = {
 </span>`;
   },
   act(state, name, value) {
-    if (name === "city") state.city = Number(value);
+    if (name === "city") Object.assign(state, { city: Number(value), live: true });
     else if (name === "side") state.side = value === "true";
   },
 };

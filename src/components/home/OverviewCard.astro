@@ -62,8 +62,9 @@ const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("
   toggle.onclick = () => {
     touched = true;
     desk.classList.add("direct");
-    show(!desk.classList.contains("open"));
-    void track("demo_open", { panel: "overview" });
+    const open = !desk.classList.contains("open");
+    show(open);
+    if (open) void track("demo_open", { panel: "overview" });
   };
   desk.addEventListener("pointerdown", () => { touched = true; });
 

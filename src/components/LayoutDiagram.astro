@@ -1,49 +1,58 @@
 ---
+// `moves` is where each window goes, once, while the pointer is over the diagram or the link around it.
 // A display with one of Rift's layouts on it, for articles. What’s selected is tinted: the last window, or the last `focused` of them.
 type Window = [name: string, x: number, y: number, width: number, height: number];
 const layouts = {
   traditional: {
     alt: "An editor on the left, with a browser above a terminal on the right.",
     windows: [["Browser", 81, 4, 75, 45], ["Terminal", 81, 51, 75, 45], ["Editor", 4, 4, 75, 92]],
+    moves: [[0, 47], [0, -47]],
   },
   bsp: {
     alt: "An editor fills the left half. A browser fills the top right quarter. Notes and a terminal split the bottom right quarter.",
     windows: [["Editor", 4, 4, 75, 92], ["Browser", 81, 4, 75, 45], ["Notes", 81, 51, 36.5, 45], ["Terminal", 119.5, 51, 36.5, 45]],
+    moves: [[0, 0], [0, 0], [38.5, 0], [-38.5, 0]],
   },
   master_stack: {
     alt: "An editor takes the left 60 percent. A browser, a terminal and notes share the right side.",
     windows: [["Browser", 97, 4, 59, 29.3], ["Terminal", 97, 35.3, 59, 29.3], ["Notes", 97, 66.7, 59, 29.3], ["Editor", 4, 4, 91, 92]],
+    moves: [[0, 62.7], [0, -31.35], [0, -31.35]],
   },
   row: {
     alt: "An editor, a browser, and a terminal side by side.",
     windows: [["Editor", 4, 4, 49.3, 92], ["Browser", 55.3, 4, 49.3, 92], ["Terminal", 106.7, 4, 49.3, 92]],
+    moves: [[51.35, 0], [51.35, 0], [-102.7, 0]],
   },
   group: {
     alt: "The editor stays on the left. The browser and terminal are selected together, one above the other.",
     windows: [["Editor", 4, 4, 49.3, 92], ["Browser", 55.3, 4, 100.7, 45], ["Terminal", 55.3, 51, 100.7, 45]],
+    moves: [[106.7, 0], [-51.3, 0], [-51.3, 0]],
     focused: 2,
   },
   scrolling: {
     alt: "A browser fills the middle of the display. The editor before it and the notes after it continue past the edges.",
     windows: [["", -72, 4, 96, 92], ["", 136, 4, 96, 92], ["Browser", 26, 4, 108, 92]],
+    moves: [[-104, 0], [-104, 0], [-104, 0]],
   },
   stack: {
     alt: "Three overlapping documents, with the front one covering most of the other two.",
     windows: [["", 4, 4, 122, 92], ["", 19, 4, 122, 92], ["Draft", 34, 4, 122, 92]],
+    moves: [[0, 0], [0, 0], [130, 0]],
   },
   floating: {
     alt: "Three windows of different sizes, placed freely and partly overlapping.",
     windows: [["Browser", 10, 8, 80, 50], ["Notes", 108, 14, 42, 42], ["Preview", 66, 46, 60, 46]],
+    moves: [[58, 6], [-86, 30], [-44, -30]],
   },
-} satisfies Record<string, { alt: string; windows: Window[]; focused?: number }>;
+} satisfies Record<string, { alt: string; windows: Window[]; moves: [x: number, y: number][]; focused?: number }>;
 
 interface Props { layout: keyof typeof layouts; decorative?: boolean }
 const { layout, decorative } = Astro.props;
-const { alt, windows, focused = 1 }: { alt: string; windows: Window[]; focused?: number } = layouts[layout];
+const { alt, windows, moves, focused = 1 }: { alt: string; windows: Window[]; moves: [number, number][]; focused?: number } = layouts[layout];
 ---
 <svg class="layout-diagram not-content" viewBox="0 0 160 100" role={decorative ? undefined : "img"} aria-label={decorative ? undefined : alt} aria-hidden={decorative}>
   {windows.map(([name, x, y, width, height], i) => (
-    <g class:list={{ focused: i >= windows.length - focused }}>
+    <g class:list={{ focused: i >= windows.length - focused }} style={moves[i] && `--move: ${moves[i][0]}px ${moves[i][1]}px`}>
       <rect x={x} y={y} width={width} height={height} rx="3" />
       {name && <text x={x + width / 2} y={y + height / 2}>{name}</text>}
     </g>
@@ -74,4 +83,10 @@ const { alt, windows, focused = 1 }: { alt: string; windows: Window[]; focused?:
     stroke: var(--sl-color-accent);
   }
   .focused text { fill: var(--sl-color-white); }
+  @media (prefers-reduced-motion: no-preference) {
+    .layout-diagram:hover g, :global(a:is(:hover, :focus-visible)) .layout-diagram g {
+      animation: rearrange 2.4s cubic-bezier(.45, 0, .1, 1);
+    }
+    @keyframes rearrange { 28%, 62% { translate: var(--move, 0 0); } 90% { translate: 0 0; } }
+  }
 </style>
