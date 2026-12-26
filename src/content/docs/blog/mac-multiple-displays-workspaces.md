@@ -1,21 +1,48 @@
 ---
-title: "Organizing Windows Across Multiple Mac Displays"
-description: Use macOS Spaces and Rift virtual workspaces to organize windows across displays.
+title: Two displays, one Mac
+description: Set up Rift workspaces on more than one Mac display, and choose whether displays switch together or separately.
 date: 2026-11-27
-excerpt: Learn the difference between macOS Spaces and Rift workspaces, and set up a more organized multi-display workflow.
-tags: [Guides, Workspaces]
+excerpt: Switch what’s on one display and leave the other exactly as it was.
+tags: [Guides]
 ---
 
-A second display adds room, but it can also add places to lose a window. A simple workspace plan helps: group the windows for one task, decide which display you use for primary work, and keep navigation consistent.
+Keep a call open on your MacBook while you move between projects on the big display. With Rift, each display has its own workspaces. Switch one and the other stays where it is.
 
-## Spaces and workspaces
+## Turn on one setting first
 
-A macOS Space is a desktop shown in Mission Control. Rift can manage windows within Spaces and also provides virtual workspaces for grouping windows. Its [workspace guide](/guides/workspaces/) explains how to configure and navigate them.
+Open **System Settings > Desktop & Dock**. Under **Mission Control**, turn on **Displays have separate Spaces**, then log out if macOS asks you to. Rift needs this to work with each display.
 
-Before starting Rift, enable **Displays have separate Spaces** in System Settings → Desktop & Dock → Mission Control. This setting is required by Rift. Follow the [installation guide](/installation/) for permissions and service setup.
+It also means an app can go full screen on one display while you keep working on the other.
 
-## Build a simple routine
+## What’s the difference between a Space and a workspace?
 
-Start with a workspace for your main task and another for communication or reference material. Use the same navigation shortcuts on both displays, and try trackpad gestures if you prefer swiping between workspaces. Use [app rules](/guides/app-rules/) only when a window repeatedly belongs in the same place; too many rules can make a setup harder to understand.
+A Space is a macOS desktop, the kind you see in Mission Control. A workspace is a group of windows that Rift shows or hides inside a Space.
 
-Fullscreen apps and external displays change the shape of your desktop, so test your own setup after connecting or disconnecting a monitor. Rift’s [workspace and display guide](/guides/workspaces/#multiple-displays) is the next place to look for details.
+Switching workspaces doesn’t slide the whole desktop across. Your windows change and everything else stays put. You start with four on each display.
+
+## Move things across
+
+These commands go to the display on the right. Use `left`, `up`, or `down` for the others.
+
+```sh
+# Go there
+rift-cli execute display focus --direction right
+# Take this window with you
+rift-cli execute display move-window --direction right
+# Take the whole workspace
+rift-cli execute display move-workspace --direction right
+```
+
+They have no shortcuts until you choose some. Run `rift --settings` and add them under **Keyboard**.
+
+## Or share one set
+
+You can have both displays draw from a single list instead. Go to workspace 2 and Rift takes you to whichever display is showing it.
+
+Run `rift --settings`, choose **Workspaces**, and turn off **Displays have separate workspaces**. In this mode a workspace can also prefer a display, so Code goes to the big one whenever it’s connected.
+
+## If you see a sliver of a window
+
+macOS doesn’t let an app hide a window completely, so Rift tucks the ones you’re not using just past the edge of the display. If another display sits right there, a hidden window can show up on it.
+
+Open **System Settings > Displays > Arrange** and leave a corner of each display clear. [See which arrangements work](/guides/workspaces/#arrange-displays-in-macos).

@@ -11,8 +11,6 @@ tableOfContents:
 
 Commands under `execute` change windows, workspaces, layouts, and runtime state.
 
-Generated from `rift-cli` at `v0.9.4-25-ge7739623`.
-
 ## Choose a command group
 
 <ul class="apple-topics">

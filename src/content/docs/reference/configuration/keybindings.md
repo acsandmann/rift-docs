@@ -7,10 +7,7 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-<!--
-GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-25-ge7739623.
--->
+<!-- GENERATED FILE. Do not edit directly. -->
 
 Assign keyboard shortcuts to Rift commands in the `[keys]` table.
 

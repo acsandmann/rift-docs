@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
+import { riftVersion } from './rift-version.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -1048,11 +1049,6 @@ ${description}
 ${names.map((name) => `<div id="${valueId(name)}"><dt><code>&lt;${name}&gt;</code></dt><dd>${inlineCode(valueReference[name])}</dd></div>`).join('\n')}
 </dl>`).join('\n\n');
 
-let version = process.env.RIFT_REF || 'the checked-out Rift source';
-try {
-  version = process.env.RIFT_REF || execFileSync('git', ['-C', riftRoot, 'describe', '--tags', '--always', '--dirty'], { encoding: 'utf8' }).trim();
-} catch {}
-
 function page(title, description, intro, content, maxHeadingLevel = 2) {
   return `---
 title: ${JSON.stringify(title)}
@@ -1066,8 +1062,6 @@ tableOfContents:
 <!-- GENERATED FILE. Do not edit directly. -->
 
 ${intro}
-
-Generated from \`rift-cli\` at \`${version}\`.
 
 ${content}
 `;
@@ -1221,4 +1215,4 @@ fs.writeFileSync(path.join(executeRoot, 'other.md'), commandPage(
 ));
 
 const pageCount = 6 + executeGroups.length;
-console.log(`Generated ${pageCount} CLI reference pages with ${commands.length - 1} commands from ${sourceLabel} (${version}).`);
+console.log(`Generated ${pageCount} CLI reference pages with ${commands.length - 1} commands from ${sourceLabel} (${riftVersion()}).`);

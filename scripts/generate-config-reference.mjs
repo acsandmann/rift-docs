@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { riftVersion } from './rift-version.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(here, '..');
@@ -293,7 +294,7 @@ function topicList(topics) {
     `<li><a href="${href}">${escapeHtml(label)}</a>${description ? `<p>${escapeHtml(description)}</p>` : ''}</li>`).join('\n')}\n</ul>`;
 }
 
-function markdownGroup(title, prefix, version) {
+function markdownGroup(title, prefix) {
   const rows = [];
   const group = overrides.groups?.[title] || {};
   const excludedPrefixes = {
@@ -406,15 +407,13 @@ function markdownGroup(title, prefix, version) {
     return { label, href };
   }))}` : '';
   const details = group.details?.join('\n');
-  return `<!--\nGENERATED FILE. Do not edit directly.\nGenerated from Rift ${version}.\n-->\n\n${[intro, appRuleIntro, commandNotes, content.join('\n\n'), details, related].filter(Boolean).join('\n\n')}`;
+  return `<!-- GENERATED FILE. Do not edit directly. -->\n\n${[intro, appRuleIntro, commandNotes, content.join('\n\n'), details, related].filter(Boolean).join('\n\n')}`;
 }
-let version = process.env.RIFT_REF || 'the checked-out Rift source';
-try { version = process.env.RIFT_REF || execFileSync('git', ['-C', riftRoot, 'describe', '--tags', '--always', '--dirty'], { encoding: 'utf8' }).trim(); } catch {}
 const schemaDir = path.join(docsRoot, 'public/schema'); fs.mkdirSync(schemaDir, { recursive: true });
-fs.writeFileSync(path.join(schemaDir, 'rift-config.schema.json'), JSON.stringify({ $schema: 'https://json-schema.org/draft/2020-12/schema', title: 'Rift configuration', description: `Generated from Rift ${version}.`, ...root }, null, 2) + '\n');
+fs.writeFileSync(path.join(schemaDir, 'rift-config.schema.json'), JSON.stringify({ $schema: 'https://json-schema.org/draft/2020-12/schema', title: 'Rift configuration', description: 'Settings for Rift’s config.toml.', ...root }, null, 2) + '\n');
 const refDir = path.join(docsRoot, 'src/content/docs/reference/configuration'); fs.mkdirSync(refDir, { recursive: true });
 const groups = [['general', 'General', 'settings'], ['drag-drop', 'Drag and drop', 'settings.drag_drop'], ['layouts', 'Layouts', 'settings.layout'], ['scrolling', 'Scrolling layout', 'settings.layout.scrolling'], ['gestures', 'Gestures', 'settings.gestures'], ['ui', 'User interface', 'settings.ui'], ['app-rules', 'App rules', 'virtual_workspaces.app_rules'], ['virtual-workspaces', 'Virtual workspaces', 'virtual_workspaces'], ['keybindings', 'Keybindings', 'keys'], ['binding-modes', 'Binding modes', 'binding_modes'], ['modifiers', 'Modifier combinations', 'modifier_combinations'], ['commands', 'Commands and startup', 'settings.run_on_start']];
-for (const [file, title, prefix] of groups) fs.writeFileSync(path.join(refDir, `${file}.md`), `---\ntitle: ${title}\ndescription: ${JSON.stringify(overrides.groups[title].description)}\neditUrl: false\ntableOfContents:\n  minHeadingLevel: 2\n  maxHeadingLevel: 3\n---\n\n${markdownGroup(title, prefix, version)}\n`);
+for (const [file, title, prefix] of groups) fs.writeFileSync(path.join(refDir, `${file}.md`), `---\ntitle: ${title}\ndescription: ${JSON.stringify(overrides.groups[title].description)}\neditUrl: false\ntableOfContents:\n  minHeadingLevel: 2\n  maxHeadingLevel: 3\n---\n\n${markdownGroup(title, prefix)}\n`);
 const categories = [
   ['General', 'general', 'Animation, focus behavior, activation, hot reload'],
   ['Drag and drop', 'drag-drop', 'Modifier-assisted movement and tiled-window drops'],
@@ -439,8 +438,6 @@ editUrl: false
 
 Look up setting names, accepted values, and defaults. To get started, [create a configuration file](/configuration/#create-a-configuration-file).
 
-Source version: \`${version}\`. Newer settings may not exist in older releases.
-
 :::caution[Keep your shortcuts]
 A custom config must contain \`[settings]\` and \`[keys]\`. Omitted settings use defaults, but \`[keys]\` replaces the bundled keymap. An empty table registers no keyboard shortcuts.
 :::
@@ -464,4 +461,4 @@ ${topicList(categories)}
 
 The [JSON Schema](/schema/rift-config.schema.json) supports editor autocomplete and checks names, types, and some bounds. Use config reload to also check shortcuts, commands, and relationships between settings.
 `);
-console.log(`Generated schema and ${groups.length + 1} reference pages from ${sourcePath} (${version}).`);
+console.log(`Generated schema and ${groups.length + 1} reference pages from ${sourcePath} (${riftVersion()}).`);

@@ -3,6 +3,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import starlightThemeApple from 'starlight-theme-apple';
 import starlightBlog from 'starlight-blog';
+import { riftVersion } from './scripts/rift-version.mjs';
 
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
 
@@ -29,6 +30,7 @@ const prefixContentUrls = {
 export default defineConfig({
   site: 'https://rift.software',
   base: base || '/',
+  vite: { define: { __RIFT_VERSION__: JSON.stringify(riftVersion()) } },
   markdown: { processor: satteri({ hastPlugins: base ? [prefixContentUrls] : [] }) },
   redirects: {
     '/ecosystem/plugins/': `${base}/ecosystem/integrations/`,
@@ -38,7 +40,7 @@ export default defineConfig({
   },
   integrations: [starlight({
     title: 'rift',
-    customCss: ['./src/styles/wordmark.css'],
+    customCss: ['./src/styles/wordmark.css', './src/styles/blog.css'],
     components: {
       Hero: './src/components/home/HomeHero.astro',
       // The Apple theme leaves this footer slot empty.
@@ -123,7 +125,7 @@ export default defineConfig({
     ],
     editLink: { baseUrl: 'https://github.com/acsandmann/rift-docs/edit/main/' },
     plugins: [
-      starlightBlog({ navigation: 'none', metrics: { readingTime: true } }),
+      starlightBlog({ navigation: 'none', postCount: 10, metrics: { readingTime: true } }),
       {
         name: 'rift-hide-rss-social-link',
         hooks: {

@@ -8,8 +8,6 @@ editUrl: false
 
 Look up setting names, accepted values, and defaults. To get started, [create a configuration file](/configuration/#create-a-configuration-file).
 
-Source version: `v0.9.4-25-ge7739623`. Newer settings may not exist in older releases.
-
 :::caution[Keep your shortcuts]
 A custom config must contain `[settings]` and `[keys]`. Omitted settings use defaults, but `[keys]` replaces the bundled keymap. An empty table registers no keyboard shortcuts.
 :::

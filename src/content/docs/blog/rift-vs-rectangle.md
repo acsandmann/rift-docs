@@ -1,25 +1,41 @@
 ---
-title: "Rift vs. Rectangle: Automatic Tiling or Window Snapping?"
-description: Understand the difference between Rift’s automatic tiling and Rectangle’s Mac window snapping.
+title: Rift vs. Rectangle
+description: Rectangle snaps a Mac window into place when you ask. Rift keeps all of them arranged. See which suits the way you work.
 date: 2026-11-27
-excerpt: Rectangle moves and resizes windows on command; Rift can keep a workspace tiled. Here is how to choose the approach that fits your Mac.
-tags: [Comparisons, macOS]
+excerpt: One places a window when you ask. The other keeps them all in place.
+tags: [Comparisons]
 ---
 
-[Rift](https://github.com/acsandmann/rift) and [Rectangle](https://github.com/rxhanson/Rectangle) both help organize windows on macOS, but they start from different ideas. Rectangle moves and resizes windows using shortcuts and snap areas. Rift is a tiling window manager that can arrange windows together in a chosen layout.
+Press a shortcut in Rectangle and a window fills the left half of your screen. Press another and it’s in the corner. It stays there until you move it.
 
-## Manual placement or a managed layout
+Rift does the arranging. Turn it on, and your windows share the screen from then on.
 
-With Rectangle, you can explicitly send a window to a half, corner, or other area and keep direct control over its placement. That is a good fit if you like your existing desktop and only need a faster way to size individual windows.
+## Open a third window
 
-With Rift, activate tiling on a Space and choose a layout. Windows share the available area and can be navigated, moved, or resized using keyboard controls. Rift also supports floating windows for cases where you want to position a window freely.
+This is where you feel the difference.
 
-## Workspaces and configuration
+With two windows side by side in Rectangle, a third opens on top of them. You choose where it goes, then make room for it. Rectangle can tile everything into rows or columns with one shortcut, and you press it again when something changes.
 
-Rift adds virtual workspaces, several layout styles, app rules, Settings, and a TOML configuration. Rectangle focuses on moving and resizing windows with keyboard shortcuts and snap areas; see its [project page](https://github.com/rxhanson/Rectangle) for the current feature list.
+In Rift, the first two move over. Close the third and they fill the space again.
 
-## Which one fits?
+## Put a window exactly where you want it
 
-Choose based on how much of the arrangement you want the tool to manage. If you want to place occasional windows yourself, try Rectangle. If you want an ongoing tiled workspace and keyboard navigation among windows, try Rift. Avoid assigning the same shortcuts to both tools if you experiment with them.
+This is what Rectangle is for. Halves, thirds, quarters, almost full, centered. Drag a window to an edge and it shows you where it will land.
 
-Read the [Rift quick start](/quick-start/) to try automatic tiling, or browse the [Rectangle project](https://github.com/rxhanson/Rectangle) to learn about snapping.
+Rift thinks about the whole layout. You can resize any tile, and its neighbors adjust. When one window needs its own size and place, press **Option–Shift–Space** and it floats.
+
+## More than one task
+
+Rectangle arranges the windows in front of you. Rift also gives you workspaces. Keep a project in one and your messages in another, and press **Option–1** to switch. App rules can send each app to the right one when it opens.
+
+## Which one?
+
+**Choose Rectangle** if you’re happy with your desktop and want a quicker way to size a window now and then.
+
+**Choose Rift** if you keep moving the same windows back into the same places.
+
+You can go back and forth. Press **Option–Z** and Rift leaves that desktop alone. If you run both, check that they don’t use the same shortcuts.
+
+[Try Rift with two windows](/quick-start/).
+
+*Rectangle details are from its [README](https://github.com/rxhanson/Rectangle), checked in December 2026.*

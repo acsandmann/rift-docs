@@ -1,29 +1,43 @@
 ---
-title: "What Is a Tiling Window Manager for macOS?"
-description: Learn how tiling window managers arrange Mac windows and how to start using one.
+title: What is a tiling window manager?
+description: A tiling window manager arranges your Mac windows for you, so they never overlap. Here’s how it works and how to try one.
 date: 2026-11-27
-excerpt: Learn how automatic tiling, layouts, floating windows, and keyboard navigation fit together on a Mac.
-tags: [Guides, macOS]
-featured: true
+excerpt: Open a window and the others make room. Close it and they fill the space.
+tags: [Guides]
 ---
 
-A tiling window manager arranges windows in a shared area of your screen. Instead of repeatedly dragging a browser and editor into place, you can let the manager tile them and use shortcuts to move between them. It is especially useful when you switch between several apps throughout the day.
+Open a browser next to your editor, and you usually have some tidying to do. Drag one window left. Drag the other right. Open a third and start again.
 
-## How tiling works
+A tiling window manager does that part for you. Your windows sit side by side and fill the screen. Open another and the rest make room. Close it and they take the space back.
 
-A layout determines how windows share the available space. A split layout divides an area horizontally or vertically. A master-stack layout gives one window a larger area and places others alongside it. A scrolling layout puts windows in columns that move into view as focus changes.
+## Doesn’t macOS already do this?
 
-A tiling manager is not an all-or-nothing commitment. Dialogs or other awkward windows can often be floated, giving you ordinary control over their position. In Rift, tiling is activated per macOS Space by default.
+Partly. Since macOS Sequoia, you can drag a window to the edge of the screen and it snaps into place. That tiles one window, once, when you ask.
 
-## Tiling vs. snapping
+A tiling window manager looks after all of them. You choose a layout, and every window you open or close from then on follows it.
 
-Snapping is usually an action you request for an individual window, such as moving it to the left half of the screen. Tiling manages the relationship among windows in a layout. Both can save time; the difference is how much ongoing arrangement you want automated.
+## You choose the shape
 
-## Try it with Rift
+Windows don’t have to be the same size. Keep your editor large with everything else beside it. Split the screen in half, then split a half again. Or line up full-size windows in a row and slide between them.
 
-1. Follow the [installation instructions](/installation/), including the Accessibility permission and display setting.
-2. Open two windows and press Option + Z to activate tiling on the current Space.
-3. Use Option + H, J, K, and L to move focus between windows.
-4. Explore [layouts](/layouts/) and change settings once you know what you need.
+Rift has six layouts, and each workspace can use a different one. [See them side by side](/blog/choose-a-window-layout/).
 
-If you prefer to start with one app at a time or one display, that is fine. Add shortcuts and rules gradually as you encounter repetitive work. The [troubleshooting guide](/guides/troubleshooting/) covers common setup problems.
+## Not everything needs a tile
+
+A calculator doesn’t need half your screen. Press **Option–Shift–Space** and the window floats above the others, at any size you like. Press it again and it goes back.
+
+You can also leave a whole desktop alone. Rift tiles only the Spaces you turn it on for.
+
+## Your hands stay on the keyboard
+
+When windows have a place, you can reach them by direction. **Option–H** goes to the window on the left and **Option–L** to the one on the right. Add **Shift** and the window itself moves.
+
+The trackpad still works. Drag a tile onto another to swap them.
+
+## Try it with two windows
+
+1. [Install Rift](/installation/) and allow Accessibility access, so it can move your windows.
+2. Open two windows and press **Option–Z**. They fill the screen, side by side.
+3. Open a third and watch the first two make room.
+
+To stop, press **Option–Z** again. The [quick start](/quick-start/) takes it from there.

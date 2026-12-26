@@ -1,21 +1,39 @@
 ---
-title: "Keyboard Window Management on macOS: A Practical Starting Point"
-description: Learn a small set of Rift shortcuts for focusing, moving, and floating Mac windows.
+title: Five shortcuts to start with
+description: Learn five keyboard shortcuts for managing windows on a Mac with Rift, then add your own.
 date: 2026-11-27
-excerpt: Start with a few keyboard shortcuts for navigating and arranging windows, then customize them when you know what you need.
-tags: [Guides, Keyboard]
+excerpt: Tile, go left, go right, move, float. That’s enough for a day’s work.
+tags: [Guides]
 ---
 
-You do not need to memorize a huge keymap to benefit from keyboard window management. Start by learning how to activate tiling and move focus, then add the commands you reach for most often.
+Rift comes with more than 30 shortcuts. You need five to get through the day, and they all start with **Option**.
 
-## Start with focus
+| Press | What happens |
+| --- | --- |
+| **Option–Z** | Rift tiles this desktop. Press it again to stop. |
+| **Option–H** | You move to the window on the left. |
+| **Option–L** | You move to the window on the right. |
+| **Option–Shift–H** | The window you’re using moves left. |
+| **Option–Shift–Space** | The window floats above the others. Press it again to put it back. |
 
-After [installing Rift](/installation/), open two windows and press **Option + Z** to toggle tiling for the current Space. The default shortcuts **Option + H**, **J**, **K**, and **L** move focus left, down, up, and right. Keep the [quick start](/quick-start/) nearby while you practice.
+## One pattern covers the rest
 
-Focus changes which window receives your keyboard input. Moving a window is a separate action. Rift supports both, along with resizing, switching workspaces, and toggling floating windows.
+**H**, **J**, **K**, and **L** sit in a row under your right hand. They mean left, down, up, and right. If you’ve used Vim, your fingers already know.
 
-## Change shortcuts deliberately
+Hold **Option** and you move. Hold **Option–Shift** and the window comes with you.
 
-Open Rift’s Settings from its menu bar icon, or edit a TOML configuration. If you define a `[keys]` table in your config, it replaces the bundled keymap: include every shortcut you want to keep. The [window controls guide](/guides/window-management/#customize-keyboard-shortcuts) and [keybinding reference](/reference/configuration/keybindings/) explain the available options.
+Workspaces follow the same rule. **Option–1** goes to a workspace, and **Option–Shift–1** sends a window there. Rift counts from zero, so your first workspace is **Option–0**.
 
-Pick shortcuts that do not conflict with macOS or your most-used apps. Add one or two at a time, use them for a few days, and adjust what feels awkward. If a shortcut does not work, the [troubleshooting guide](/guides/troubleshooting/) covers permission and shortcut issues.
+## Two more for tomorrow
+
+Press **Option–F** to fill the screen with one window, then press it again to bring the others back.
+
+Press **Option–Tab** to return to the workspace you just left. It’s the quickest way to check something and get back to work.
+
+## Make them yours
+
+Run `rift --settings` in Terminal and choose **Keyboard**. Click a shortcut and press the keys you’d rather use.
+
+If you keep your setup in a file, list every shortcut you want under `[keys]`. Your list replaces the one that comes with Rift.
+
+The full set is in [Keyboard shortcuts](/guides/shortcuts/).

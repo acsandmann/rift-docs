@@ -1,25 +1,45 @@
 ---
-title: "Rift vs. Amethyst: Automatic Tiling on macOS"
-description: Compare Rift and Amethyst window layouts, configuration, and workflow on a Mac.
+title: Rift vs. Amethyst
+description: Rift and Amethyst both tile Mac windows automatically. Compare their layouts, workspaces, and settings.
 date: 2026-11-27
-excerpt: Both Rift and Amethyst arrange Mac windows automatically. Compare their layouts, configuration, and approach to everyday window management.
-tags: [Comparisons, macOS]
+excerpt: Pick a layout and let it run, or shape it yourself.
+tags: [Comparisons]
 ---
 
-[Rift](https://github.com/acsandmann/rift) and [Amethyst](https://github.com/ianyh/Amethyst) are open-source macOS window managers with automatic tiling and multiple layouts. The best fit is less about a universal winner and more about which layout and controls suit your day.
+Amethyst and Rift are both easy to start with. Install either one, allow Accessibility access, and your windows line up. Both have a settings window, so you can go a long way without opening a text file.
+
+What sets them apart is how much of the arrangement is yours.
 
 ## Layouts
 
-Amethyst is inspired by xmonad and documents a wide selection of layouts, including tall, wide, column, and BSP. Rift includes traditional splits, BSP, master-stack, stack, and scrolling columns. Both provide ways to keep a window floating when automatic placement is not useful.
+Amethyst follows xmonad. You pick a layout and it decides where every window goes. There are more than a dozen, including three columns, and layouts made for very wide displays. You can write your own in JavaScript.
 
-If a scrolling column layout or Rift’s traditional split tree interests you, explore the [Rift layout overview](/layouts/). If you prefer Amethyst’s selection of automatic layouts, its [project documentation](https://github.com/ianyh/Amethyst) explains them in detail.
+Rift has six. Master Stack works most like Amethyst’s default, Tall, with one large window and the rest beside it. In Traditional, you make the arrangement yourself: put two windows in a group, turn the group on its side, and move it as one. Scrolling keeps windows wide and lets the row run off the screen.
 
-## Settings and navigation
+If you know Amethyst’s layouts by name, you may miss a few. [See Rift’s six](/blog/choose-a-window-layout/).
 
-Both projects offer graphical configuration as well as a configuration file. Rift’s file uses TOML; Amethyst documents YAML configuration. Rift also provides a CLI and virtual workspaces, with optional trackpad gestures for moving between workspaces. Check each project’s documentation for its current shortcuts and features.
+## Getting around
 
-## A practical way to decide
+Amethyst’s main shortcuts move you through windows in order, clockwise or counterclockwise.
 
-Open the same browser, editor, and terminal in each tool. Try switching focus, changing layouts, floating a dialog, and working across your displays. Take note of how often you need to intervene and whether the defaults feel predictable. Enable one window manager at a time to avoid overlapping controls.
+Rift goes by direction. **Option–H** is always the window on the left, however many are open.
 
-To try Rift, follow the [quick start](/quick-start/). For Amethyst, start with its [README and installation instructions](https://github.com/ianyh/Amethyst).
+## Workspaces
+
+Amethyst uses macOS Spaces, and it can throw a window from one to another with a shortcut.
+
+Rift adds workspaces inside each Space. Your windows change and the desktop doesn’t slide. Each workspace remembers its layout, so Code can be Master Stack while Reading scrolls.
+
+## Settings
+
+Both save to a file, YAML for Amethyst and TOML for Rift. If you want to script your windows, Rift also has a command-line tool, `rift-cli`, that can move them, list them, and report changes as they happen.
+
+## Which one?
+
+**Choose Amethyst** if you want to pick a layout and forget about it, or have a very wide display to fill.
+
+**Choose Rift** if you want to arrange windows yourself, move by direction, or keep several workspaces on one desktop.
+
+The [quick start](/quick-start/) needs only two windows. Quit Amethyst first so the two don’t move the same ones.
+
+*Amethyst details are from its [README](https://github.com/ianyh/Amethyst), checked in December 2026.*

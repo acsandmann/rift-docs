@@ -1,0 +1,69 @@
+---
+title: Which window layout should you use?
+description: See Rift’s six window layouts for Mac (Traditional, BSP, Master Stack, Scrolling, Stack, and Floating) and what each one is good at.
+date: 2026-11-27
+excerpt: Six layouts, and what each one is good at.
+tags: [Guides]
+---
+
+import LayoutDiagram from '../../../components/LayoutDiagram.astro';
+
+Writing code and reading the news don’t need the same screen. Rift has six layouts, and each workspace keeps its own, so you don’t have to settle on one.
+
+## Traditional
+
+<LayoutDiagram layout="traditional" />
+
+You decide how the screen is divided. Put a browser above a terminal, group them, and move the pair as if it were one window. This is where Rift starts, and if you’ve used i3 or Sway, you already know it.
+
+**Good for** a setup you build once and keep. [Use Traditional](/layouts/traditional/)
+
+## BSP
+
+<LayoutDiagram layout="bsp" />
+
+Every new window splits the selected one in two. Click a window, open another, and you know where it will land. The rest of the screen doesn’t move.
+
+**Good for** opening windows as you go. [Use BSP](/layouts/bsp/)
+
+## Master Stack
+
+<LayoutDiagram layout="master_stack" />
+
+One window gets most of the screen, 60 percent to begin with. The others share what’s left. If one of them needs your attention, promote it to the large spot.
+
+**Good for** one main app and a few you glance at. [Use Master Stack](/layouts/master-stack/)
+
+## Scrolling
+
+<LayoutDiagram layout="scrolling" />
+
+Windows stand in a row that runs past the edges of the display. Open ten and none of them shrinks. Move left or right, and the next one slides into view.
+
+**Good for** a small display, or a lot of windows. [Use Scrolling](/layouts/scrolling/)
+
+## Stack
+
+<LayoutDiagram layout="stack" />
+
+Windows overlap, with an edge of each one showing. Click an edge or a tab to bring that window forward at nearly full size.
+
+**Good for** several documents you read one at a time. [Use Stack](/layouts/stack/)
+
+## Floating
+
+<LayoutDiagram layout="floating" />
+
+Nothing moves unless you move it. You still get Rift’s workspaces and shortcuts.
+
+**Good for** design tools, and apps that want to be a certain size. [Use Floating](/layouts/floating/)
+
+## Try one now
+
+Open three windows, then run this in Terminal.
+
+```sh
+rift-cli execute workspace set-layout scrolling
+```
+
+Only the workspace you’re on changes. Swap `scrolling` for `bsp`, `master_stack`, `stack`, `floating`, or `traditional` to try the rest. When you find one you like, [make it the default](/guides/layouts/#set-the-default-layout) or [give it to a single workspace](/guides/layouts/#set-a-layout-per-workspace).

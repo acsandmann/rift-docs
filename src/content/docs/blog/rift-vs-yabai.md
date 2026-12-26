@@ -1,27 +1,47 @@
 ---
-title: "Rift vs. yabai: macOS Window Managers Compared"
-description: Compare Rift and yabai on layouts, shortcuts, macOS integration, and setup.
+title: Rift vs. yabai
+description: Rift and yabai are both tiling window managers for Mac. Compare their layouts, shortcuts, and what each needs from System Integrity Protection.
 date: 2026-11-27
-excerpt: Compare Rift’s choice of layouts and settings with yabai’s scriptable, BSP-based approach to managing windows on macOS.
-tags: [Comparisons, macOS]
+excerpt: What each one can do with System Integrity Protection on, and how you set it up.
+tags: [Comparisons]
 ---
 
-[Rift](https://github.com/acsandmann/rift) and [yabai](https://github.com/asmvik/yabai) both automate window placement on macOS. Rift offers a selection of layout styles and a Settings interface; yabai is a scriptable manager built around binary space partitioning. The right choice depends on the workflow you want to maintain.
+yabai showed a lot of people that a Mac could tile its windows, and many of the apps that followed learned from it. Rift works with the same Spaces and needs the same Accessibility access. Where they differ is what you have to set up, and what you have to turn off.
+
+## System Integrity Protection
+
+Both apps tile windows with System Integrity Protection on.
+
+yabai can do more if you partly turn it off. Its [wiki](https://github.com/asmvik/yabai/wiki/Disabling-System-Integrity-Protection) lists what that adds: creating, moving, and removing Spaces, window animations, transparency, windows that stay on top, and windows that follow you to every Space.
+
+Rift never asks you to turn it off. Animations work with it on. Rift doesn’t create or rearrange Spaces, though. It gives you workspaces inside them.
+
+## Workspaces
+
+yabai organizes windows with macOS Spaces. Rift adds its own workspaces to each Space, four to begin with. You can name them, give each one a layout, and send windows between them from the keyboard.
 
 ## Layouts
 
-Rift offers traditional splits, BSP, master-stack, stack, and scrolling columns. Its [layout guide](/layouts/) shows what each one does. Yabai’s central tiling model is BSP: windows are arranged by recursively splitting available space. Its [manual](https://github.com/asmvik/yabai/blob/master/doc/yabai.asciidoc) describes its commands and configuration.
+yabai splits the screen in two, then splits a half in two, and so on. That’s BSP, and it’s very good at it. A Space can also be a stack or left floating.
 
-If you already like BSP, both are worth trying. If you want to switch between substantially different layout styles, Rift provides several built in.
+Rift has BSP, Stack, and Floating as well. It adds Traditional, which works like i3, Master Stack, which keeps one window large, and Scrolling, which lines windows up in a row. [See all six](/blog/choose-a-window-layout/).
 
-## Setup and customization
+## Shortcuts and settings
 
-Rift has a graphical Settings interface, a TOML config, and a CLI. Its installation guide requires Accessibility access and the macOS **Displays have separate Spaces** setting. Rift does not require disabling System Integrity Protection (SIP).
+yabai is a set of commands. Its settings file is a shell script, and shortcuts come from a second app, usually skhd. If you like to build your own tools, that’s the appeal.
 
-Yabai is configured through commands and scripts. Its documentation distinguishes ordinary use from features that require additional setup, including SIP changes for certain capabilities. Check the [yabai installation instructions](https://github.com/asmvik/yabai/wiki/Installing-yabai) for the current requirements of the features you need; it would be misleading to say every yabai feature requires disabling SIP.
+Rift includes its shortcuts, and you can record new ones in Settings. There’s a TOML file if you’d rather write it down, and `rift-cli` for scripts.
 
-## Which should you choose?
+## Tabs
 
-Try Rift if you want multiple layout models, trackpad workspace gestures, or an interface for changing settings. Try yabai if its scripting model and BSP workflow fit your setup. For either tool, check compatibility with your macOS version and your most important apps before investing in a large configuration.
+In Rift, a Finder or Terminal window with several tabs takes one place in the layout. yabai’s [README](https://github.com/asmvik/yabai#requirements-and-caveats) says these windows don’t behave correctly when you create tabs, and suggests floating them.
 
-[Install Rift](/installation/) or read the [yabai documentation](https://github.com/asmvik/yabai/wiki) to compare the current setup steps.
+## Which one?
+
+**Choose yabai** if you want to script macOS Spaces themselves, and you’re comfortable changing System Integrity Protection to do it.
+
+**Choose Rift** if you want to leave it on, set up shortcuts in one place, or try layouts other than BSP.
+
+Rift takes [one command to install](/installation/). Stop yabai first so the two don’t move the same windows.
+
+*yabai details are from its README and wiki, checked in December 2026.*

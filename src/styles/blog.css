@@ -1,0 +1,4 @@
+/* The post list. Tags are in the sidebar and at the end of each post. */
+.sl-blog-posts .sl-blog-preview { gap: 0.75rem; }
+.sl-blog-posts .sl-blog-preview-link { margin-bottom: 0.25rem; }
+.sl-blog-posts .sl-blog-preview-footer { display: none; }

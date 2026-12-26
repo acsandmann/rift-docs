@@ -11,8 +11,6 @@ tableOfContents:
 
 Inspect or change the running configuration. Use `rift-cli execute config save` to write changes to the active file or `rift-cli execute config reload` to read that file again. See [Configuration](/configuration/) for examples.
 
-Generated from `rift-cli` at `v0.9.4-25-ge7739623`.
-
 <section class="apple-entry">
 
 ## `set-animate`

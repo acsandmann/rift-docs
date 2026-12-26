@@ -1,0 +1,67 @@
+---
+// A display with one of Rift's layouts on it, for articles. The focused window is tinted.
+type Window = [name: string, x: number, y: number, width: number, height: number];
+const layouts = {
+  traditional: {
+    alt: "An editor on the left, with a browser above a terminal on the right.",
+    windows: [["Browser", 81, 4, 75, 45], ["Terminal", 81, 51, 75, 45], ["Editor", 4, 4, 75, 92]],
+  },
+  bsp: {
+    alt: "An editor fills the left half. A browser fills the top right quarter. Notes and a terminal split the bottom right quarter.",
+    windows: [["Editor", 4, 4, 75, 92], ["Browser", 81, 4, 75, 45], ["Notes", 81, 51, 36.5, 45], ["Terminal", 119.5, 51, 36.5, 45]],
+  },
+  master_stack: {
+    alt: "An editor takes the left 60 percent. A browser, a terminal and notes share the right side.",
+    windows: [["Browser", 97, 4, 59, 29.3], ["Terminal", 97, 35.3, 59, 29.3], ["Notes", 97, 66.7, 59, 29.3], ["Editor", 4, 4, 91, 92]],
+  },
+  scrolling: {
+    alt: "A browser fills the middle of the display. The editor before it and the notes after it continue past the edges.",
+    windows: [["", -72, 4, 96, 92], ["", 136, 4, 96, 92], ["Browser", 26, 4, 108, 92]],
+  },
+  stack: {
+    alt: "Three overlapping documents, with the front one covering most of the other two.",
+    windows: [["", 4, 4, 122, 92], ["", 19, 4, 122, 92], ["Draft", 34, 4, 122, 92]],
+  },
+  floating: {
+    alt: "Three windows of different sizes, placed freely and partly overlapping.",
+    windows: [["Browser", 12, 10, 84, 56], ["Notes", 110, 18, 38, 44], ["Preview", 58, 38, 72, 52]],
+  },
+} satisfies Record<string, { alt: string; windows: Window[] }>;
+
+interface Props { layout: keyof typeof layouts }
+const { alt, windows } = layouts[Astro.props.layout];
+---
+<svg class="layout-diagram not-content" viewBox="0 0 160 100" role="img" aria-label={alt}>
+  {windows.map(([name, x, y, width, height], i) => (
+    <g class:list={{ focused: i === windows.length - 1 }}>
+      <rect x={x} y={y} width={width} height={height} rx="3" />
+      {name && <text x={x + width / 2} y={y + height / 2}>{name}</text>}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .layout-diagram {
+    display: block;
+    width: min(100%, 25rem);
+    margin-block: 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-6);
+  }
+  rect {
+    fill: var(--sl-color-bg);
+    stroke: var(--sl-color-gray-5);
+    stroke-width: 0.6;
+  }
+  text {
+    fill: var(--sl-color-gray-2);
+    font-size: 6px;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .focused rect {
+    fill: var(--sl-color-accent-low);
+    stroke: var(--sl-color-accent);
+  }
+  .focused text { fill: var(--sl-color-white); }
+</style>

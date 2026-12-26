@@ -7,10 +7,7 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-<!--
-GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-25-ge7739623.
--->
+<!-- GENERATED FILE. Do not edit directly. -->
 
 Match windows and control their placement, size, focus, or management.
 

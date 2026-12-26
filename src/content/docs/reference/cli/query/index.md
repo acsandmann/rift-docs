@@ -11,8 +11,6 @@ tableOfContents:
 
 Run `RIFT_CLI_PRETTY=1 rift-cli query windows` to list windows in readable JSON. Use the IDs in the result to inspect a specific window.
 
-Generated from `rift-cli` at `v0.9.4-25-ge7739623`.
-
 <section class="apple-entry">
 
 ## `workspaces`

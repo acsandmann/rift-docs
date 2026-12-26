@@ -7,10 +7,7 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-<!--
-GENERATED FILE. Do not edit directly.
-Generated from Rift v0.9.4-25-ge7739623.
--->
+<!-- GENERATED FILE. Do not edit directly. -->
 
 Choose how Rift places windows and adjust spacing for each display.
 

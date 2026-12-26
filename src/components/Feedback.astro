@@ -1,7 +1,11 @@
 ---
 const { id } = Astro.locals.starlightRoute.entry;
+declare const __RIFT_VERSION__: string;
+const version = id.startsWith('reference/') && __RIFT_VERSION__;
 const showFeedback = /^(quick-start|installation|configuration|guides|reference|layouts|ecosystem)(\/|$)/.test(id);
 ---
+
+{version && <p class="rift-version">Generated from Rift {version}</p>}
 
 {showFeedback && (
   <div class="docs-feedback apple-feedback apple-controls" data-pagefind-ignore hidden>
@@ -21,3 +25,11 @@ const showFeedback = /^(quick-start|installation|configuration|guides|reference|
   import { initAnalytics } from "../analytics";
   initAnalytics();
 </script>
+
+<style>
+  .rift-version {
+    margin-top: 2rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+</style>

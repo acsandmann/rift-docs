@@ -1,32 +1,47 @@
 ---
-title: "Rift vs. AeroSpace: Choosing a macOS Tiling Window Manager"
-description: Compare Rift and AeroSpace by layouts, workspaces, macOS integration, and configuration.
+title: Rift vs. AeroSpace
+description: Rift and AeroSpace are both tiling window managers for Mac. Compare their layouts, workspaces, macOS tabs, and settings.
 date: 2026-11-27
-excerpt: Rift and AeroSpace both bring keyboard-driven tiling to macOS. Here is how their approaches differ and which questions to ask before choosing.
-tags: [Comparisons, macOS]
-featured: true
+excerpt: The same shortcuts under your fingers. Different ideas about Spaces, layouts, and settings.
+tags: [Comparisons]
 ---
 
-[Rift](https://github.com/acsandmann/rift) and [AeroSpace](https://github.com/nikitabobko/AeroSpace) are open-source tiling window managers for macOS. Both appeal to people who would rather navigate windows with a keyboard than continually drag them into place. Their choices around layouts and the desktop experience are different.
+Your fingers won’t notice the difference at first. In both apps, **Option–H** goes left, **Option–Shift–H** moves a window left, and **Option–Tab** takes you back to the last workspace. Neither asks you to turn off System Integrity Protection.
 
-## The short answer
+The differences are in what happens around those keys.
 
-Choose Rift if you want to try several layout styles, including scrolling columns and master-stack, while working with macOS Spaces and native tabs. Consider AeroSpace if an i3-like tree and its workspace model are what you want, especially if you already know the i3 way of organizing windows.
+## Spaces
 
-## Layouts and controls
+AeroSpace replaces Spaces with workspaces of its own. Its guide suggests keeping one Space on each display and leaving the rest of Mission Control alone. It also recommends turning off **Displays have separate Spaces**, unless you use full screen with more than one display.
 
-Rift includes traditional horizontal and vertical groups, BSP, master-stack, stack, and scrolling layouts. You can also float windows. Its [layout overview](/layouts/) explains the tradeoffs. AeroSpace describes itself as an i3-like manager; its [guide](https://nikitabobko.github.io/AeroSpace/guide) covers its tree, layouts, and commands.
+Rift’s workspaces live inside your Spaces, so you can keep both. Tile one Space and leave another as it is. **Displays have separate Spaces** has to be on, and that’s also what lets an app fill one display while you work on the other.
 
-Both can be configured for keyboard navigation. Try the default controls first: the important question is whether the way each tool arranges and moves windows feels natural to you.
+## Layouts
 
-## Workspaces and macOS
+AeroSpace arranges windows in a tree, like i3. Any part of the tree can be tiles or an accordion, where windows overlap and you flip through them.
 
-AeroSpace implements its own virtual workspaces; its guide explains how inactive workspace windows are moved outside the visible area. Rift has [virtual workspaces](/guides/workspaces/) too, and is designed to work with macOS Spaces. Rift requires **Displays have separate Spaces** to be enabled. Its author originally built it in part to use fullscreen on one display while working on another.
+Rift’s Traditional layout is a tree too, and it can stack windows the same way. There are five more: BSP, Master Stack, Scrolling, Stack, and Floating. Each workspace picks its own. [See all six](/blog/choose-a-window-layout/).
 
-Rift also documents native window tabs and animated transitions. Test the specific apps, displays, and fullscreen workflows you use: macOS window behavior varies between applications.
+## Tabs
 
-## Configuration and getting started
+In Rift, a Finder window with four tabs takes one place in the layout. AeroSpace doesn’t support macOS tabs yet. It’s on the [list of work](https://github.com/nikitabobko/AeroSpace#project-status) for version 1.0.
 
-Rift offers Settings as well as a TOML configuration file, and supports hot reloading. AeroSpace documents a TOML-based configuration and command interface. Neither choice requires you to recreate an entire setup on day one.
+## Settings
 
-Start with [Rift’s quick start](/quick-start/) or the [AeroSpace guide](https://nikitabobko.github.io/AeroSpace/guide), then compare how each handles your real daily workspace. These projects evolve, so consult their current documentation for details.
+Both apps read a TOML file, and both come with a command-line tool.
+
+AeroSpace stops there on purpose. Its [project values](https://github.com/nikitabobko/AeroSpace#project-values) rule out a settings window, and animations too. Rift has both. Animations are off until you turn them on.
+
+## Private APIs
+
+AeroSpace sticks to Apple’s public APIs, with a single exception, so that macOS updates are less likely to break it. Rift uses more private APIs. That’s how it can work with Spaces, and it’s a fair reason to prefer AeroSpace.
+
+## Which one?
+
+**Choose AeroSpace** if you want i3 on a Mac, don’t use Spaces, and like your whole setup in one text file.
+
+**Choose Rift** if you use Spaces, full screen, or tabs, or want more than one kind of layout.
+
+You can [install Rift](/installation/) without removing AeroSpace. Quit one before you start the other, since they use the same shortcuts.
+
+*AeroSpace details are from its [guide](https://nikitabobko.github.io/AeroSpace/guide) and README, checked in December 2026.*
