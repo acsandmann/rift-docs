@@ -110,44 +110,51 @@ class RiftDesktop extends HTMLElement {
     let outgoing: { node: HTMLElement; space: Workspace } | undefined;
     function transitionTo(next: Workspace, animate: boolean, guided = false) {
       const direction = Math.sign(spaces.indexOf(next)-spaces.indexOf(space));
-      if (animate && direction && !reduced.matches) {
-        const where = (node: HTMLElement) => {
-          const {transform,opacity} = getComputedStyle(node);
-          return {transform,opacity};
-        };
-        // A switch can start before the last one ends, so both desktops leave from wherever they are.
-        const from = where(stage);
-        const back = outgoing?.space === next ? where(outgoing.node) : undefined;
-        // Read before the page changes, or it costs another pass over every window.
-        const timing = guided ? traveling(680) : settle();
-        if (back) outgoing!.node.remove();
-        const old = stage.cloneNode(true) as HTMLElement;
-        old.inert = true;
-        old.querySelectorAll(".window[hidden]").forEach(window => window.replaceChildren());
-        old.style.visibility = "visible";
-        old.setAttribute("aria-hidden","true");
-        old.style.pointerEvents = "none";
-        stage.after(old);
-        const leaving = outgoing = {node:old,space};
-        // A scrolling row runs past its desktop. Clip both so neither covers the other.
-        const clipPath = "inset(-10% -1.2%)";
-        old.style.clipPath = clipPath;
-        old.animate([from,{transform:`translateX(${-direction*104}%) scale(.965)`,opacity:.7}],timing).onfinish = () => {
-          old.remove();
-          if (outgoing === leaving) outgoing = undefined;
-        };
-        stage.getAnimations().forEach(animation => animation.cancel());
-        stage.animate([
-          {clipPath,...(back ?? {transform:`translateX(${direction*104}%) scale(.965)`,opacity:.7})},
-          {clipPath,transform:"none",opacity:1},
-        ],timing);
-      } else if (direction) {
+      if (!direction) {
+        space = next;
+        return render();
+      }
+      const where = (node: HTMLElement) => {
+        const {transform,opacity} = getComputedStyle(node);
+        return {transform,opacity};
+      };
+      // Read everything, then change everything, then animate. Mixing them lays the windows out twice.
+      const running = stage.getAnimations();
+      const moves = animate && !reduced.matches;
+      // A switch can start before the last one ends, so both desktops leave from wherever they are.
+      const from = moves && where(stage);
+      const back = moves && outgoing?.space === next ? where(outgoing.node) : undefined;
+      const timing = moves ? guided ? traveling(680) : settle() : 0;
+      if (back || !moves) {
         outgoing?.node.remove();
         outgoing = undefined;
-        stage.getAnimations().forEach(animation => animation.cancel());
       }
+      running.forEach(animation => animation.cancel());
+      if (!from) {
+        space = next;
+        return render();
+      }
+      const old = stage.cloneNode() as HTMLElement;
+      old.append(...[...stage.children].filter(child => !(child as HTMLElement).hidden).map(child => child.cloneNode(true)));
+      old.inert = true;
+      old.style.visibility = "visible";
+      old.setAttribute("aria-hidden","true");
+      old.style.pointerEvents = "none";
+      // A scrolling row runs past its desktop. Clip both so neither covers the other.
+      const clipPath = "inset(-10% -1.2%)";
+      old.style.clipPath = clipPath;
+      stage.after(old);
+      const leaving = outgoing = {node:old,space};
       space = next;
       render();
+      old.animate([from,{transform:`translateX(${-direction*104}%) scale(.965)`,opacity:.7}],timing).onfinish = () => {
+        old.remove();
+        if (outgoing === leaving) outgoing = undefined;
+      };
+      stage.animate([
+        {clipPath,...(back ?? {transform:`translateX(${direction*104}%) scale(.965)`,opacity:.7})},
+        {clipPath,transform:"none",opacity:1},
+      ],timing);
     }
     /** Presses the shortcut drawn beside a workspace. */
     function tap(index: number, delay = 0) {
@@ -619,19 +626,22 @@ class RiftDesktop extends HTMLElement {
             const [x,y,w,h] = j < state.order.length ? rectangle(j,state) : [0,0,0,0];
             const width = Math.min(100,x+w)-Math.max(0,x);
             const visible = width > 0 && (!state.zoom || state.order[j] === state.selected);
-            tile.setAttribute("x",String(2.25+Math.max(0,x)*.155));
-            tile.setAttribute("y",String(2.25+y*.105));
-            tile.setAttribute("width",String(visible ? Math.max(2,width*.155) : 0));
-            tile.setAttribute("height",String(h*.105));
+            const box = {x:2.25+Math.max(0,x)*.155,y:2.25+y*.105,width:visible ? Math.max(2,width*.155) : 0,height:h*.105};
+            for (const [name,value] of Object.entries(box)) {
+              if (tile.getAttribute(name) !== String(value)) tile.setAttribute(name,String(value));
+            }
           });
         }
       });
     }
+    // Whether a workspace shows tabs for the windows that share a place.
+    const tabbed = ({mode,order,zoom} = space) => tiling && !zoom && showTabs &&
+      (mode === modes[0] ? order.length >= 4 : mode === modes[4] && order.length >= 2);
     function renderChrome() {
-      const {mode, order, selected, zoom} = space;
+      const {mode, order, selected} = space;
       const pair = mode === modes[0];
       if (order.indexOf(selected) >= 2) space.pairIndex = order.indexOf(selected);
-      line.hidden = !tiling || zoom || !showTabs || (pair ? order.length < 4 : mode !== modes[4] || order.length < 2);
+      line.hidden = !tabbed();
       line.classList.toggle("pair", pair);
       const count = Math.max(1,order.length - (pair ? 2 : 0));
       const selectedIndex = pair ? space.pairIndex - 2 : Math.max(0,order.indexOf(selected));
@@ -660,6 +670,8 @@ class RiftDesktop extends HTMLElement {
       });
       untiled.hidden = tiling;
       opener.hidden = !running;
+      desktop.classList.toggle("quit",!running);
+      desktop.classList.toggle("dockless",dock.hidden);
       choices.forEach((button,i) => {
         const here = space === spaces[i], icons = spaces[i].order.map(app => app.dataset.app!);
         button.setAttribute("aria-checked",String(here));
@@ -735,10 +747,29 @@ class RiftDesktop extends HTMLElement {
         divider.style.setProperty("--span",String(bsp ? middle : 100-middle));
       }
     }
-    function placeWindows() {
-      space.order.forEach((app,i) => rectangle(i).forEach((value,j) => app.style.setProperty("--"+"xywh"[j],String(value))));
-      placeDividers();
+    function placeWindows(state = space) {
+      state.order.forEach((app,i) => rectangle(i,state).forEach((value,j) => app.style.setProperty("--"+"xywh"[j],String(value))));
+      if (state === space) placeDividers();
     }
+    // The first layout of a window's contents is the slow part of a switch. While nothing else is
+    // happening, lay out the windows of the other workspaces, one at a time.
+    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run,60));
+    // Not one where something is playing, which would go on unseen.
+    const lively = (app: HTMLElement) => app.querySelector(".beat,.air,.dots");
+    let warming = 0;
+    function warm() {
+      clearTimeout(warming);
+      warming = window.setTimeout(() => idle(() => {
+        const next = spaces.flatMap(state => state.order).find(app => app.hidden && !app.matches(".warm") && !lively(app));
+        if (!next) return;
+        next.classList.add("warm");
+        warm();
+      }),150);
+    }
+    window.addEventListener("resize",() => {
+      apps.forEach(app => app.classList.remove("warm"));
+      warm();
+    });
     dividers.forEach(divider => {
       const axis = divider.dataset.axis as "x" | "y";
       const low = 26, high = 74;
@@ -807,16 +838,23 @@ class RiftDesktop extends HTMLElement {
       layoutDetails.forEach((detail, i) => detail.setAttribute("aria-hidden", String(modes[i] !== mode)));
       descriptions.forEach((description,i) => description.hidden = !tiling || modes[i] !== space.mode);
 
-      apps.forEach(app => app.hidden = !space.order.includes(app));
-      placeWindows();
-      space.order.forEach((app, i) => {
-        const pair = tiling && space.mode === modes[0] && space.order.length >= 4 && i >= 2;
-        app.inert = space.zoom ? app !== space.selected : pair && i !== space.pairIndex;
-        app.toggleAttribute("data-stacked", !line.hidden && (pair || space.mode === modes[4]));
-        app.style.zIndex = String(app === space.selected ? apps.length : i);
-        app.setAttribute("aria-pressed", String(app === space.selected));
-        app.tabIndex = app === space.selected ? 0 : -1;
+      apps.forEach(app => {
+        app.hidden = !space.order.includes(app);
+        if (!spaces.some(state => state.order.includes(app)) || (app.hidden && lively(app))) app.classList.remove("warm");
       });
+      // Every workspace, so the one that comes next is already in place.
+      for (const state of spaces) {
+        placeWindows(state);
+        state.order.forEach((app, i) => {
+          const pair = tiling && state.mode === modes[0] && state.order.length >= 4 && i >= 2;
+          app.inert = state.zoom ? app !== state.selected : pair && i !== state.pairIndex;
+          app.toggleAttribute("data-stacked", tabbed(state) && (pair || state.mode === modes[4]));
+          app.style.zIndex = String(app === state.selected ? apps.length : i);
+          app.setAttribute("aria-pressed", String(app === state.selected));
+          app.tabIndex = app === state.selected ? 0 : -1;
+        });
+      }
+      warm();
       if (!space.order.length) {
         current.textContent = "Finder";
         status.textContent = space.name + " is empty";

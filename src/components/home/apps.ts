@@ -142,7 +142,7 @@ document.addEventListener("rift-reset", event => {
 setInterval(() => {
   for (const surface of playing) {
     const { state, app, env } = live.get(surface)!;
-    if (!surface.isConnected || !surface.offsetWidth) continue;
+    if (!surface.isConnected || surface.closest("[hidden]") || !surface.offsetWidth) continue;
     if (++state.at >= length(state)) {
       app.act!(state, "skip", "1", env);
       draw(surface);

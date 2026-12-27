@@ -53,6 +53,7 @@ export function setupTour(
   const steps = [...nav.querySelectorAll<HTMLButtonElement>(".step")];
   const ink = nav.querySelector<HTMLElement>(".ink")!;
   const base = root.querySelector<HTMLElement>(".base")!;
+  const playground = root.querySelector<HTMLElement>(".playground")!;
   const macbook = root.querySelector<HTMLElement>(".macbook")!;
   const action = panel.querySelector<HTMLButtonElement>(".try")!;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,9 +62,9 @@ export function setupTour(
   let pendingChapter = -1;
   let timer = 0;
 
+  let inView = false;
   function observeChapter() {
-    const bounds = panel.getBoundingClientRect();
-    const visible = !document.hidden && !panel.inert && bounds.top < innerHeight * .85 && bounds.bottom > 80;
+    const visible = inView && !document.hidden && !panel.inert;
     const next = visible && !seen.has(chapter) ? chapter : -1;
     if (next === pendingChapter) return;
     clearTimeout(timer);
@@ -75,6 +76,10 @@ export function setupTour(
     }, 750);
   }
   document.addEventListener("visibilitychange", observeChapter);
+  new IntersectionObserver(entries => {
+    inView = entries.at(-1)!.isIntersecting;
+    observeChapter();
+  }, { rootMargin: "-80px 0px -15% 0px" }).observe(panel);
 
   // Each feature holds still for its share of the scroll distance, then changes all at once.
   const count = chapters.length;
@@ -87,6 +92,8 @@ export function setupTour(
   let chapter = -1;
   let travel = 0;
   let pin = 0;
+  // Where the tour starts on the page. Measuring it while scrolling would force a layout every frame.
+  let top = 0;
   let entranceDistance = 1;
   let frame = 0;
 
@@ -156,9 +163,15 @@ export function setupTour(
     write(ink, "clip-path", `inset(0 calc(100% - ${(right + Math.max(0, lean)).toFixed(2)}px) 0 ${(left + Math.min(0, lean)).toFixed(2)}px round 99px)`);
 
     const entering = !stacked.matches && approach.at > 0.25;
-    wrapper.classList.toggle("entering", entering);
-    screen.inert = approach.at > 0.6;
-    panel.inert = nav.inert = options.inert = entering;
+    const angled = approach.at > 0.6;
+    if (screen.inert !== angled) {
+      screen.inert = angled;
+      playground.classList.toggle("angled", angled);
+    }
+    if (panel.inert !== entering) {
+      wrapper.classList.toggle("entering", entering);
+      panel.inert = nav.inert = options.inert = entering;
+    }
     // These properties do not inherit. Set each one on the elements that use it.
     const fold = Math.max(0, Math.min(1, approach.at * 1.6 - .6)).toFixed(4);
     for (const node of [macbook, screen, base]) write(node, "--fold", fold);
@@ -183,7 +196,7 @@ export function setupTour(
     }
   }
 
-  root.querySelector<HTMLElement>(".playground")!.onclick = () => {
+  playground.onclick = () => {
     if (screen.inert) enterDemo("screen");
   };
   function enterDemo(source: "screen" | "link") {
@@ -204,7 +217,7 @@ export function setupTour(
       return;
     }
 
-    const offset = pin - wrapper.getBoundingClientRect().top;
+    const offset = pin + scrollY - top;
     const rawProgress = Math.min(1, Math.max(0, offset / travel));
 
     const rawT = Math.min(1, Math.max(0, -offset / entranceDistance));
@@ -230,15 +243,15 @@ export function setupTour(
       pull.set(pull.to);
       return paint();
     }
-    kick();
+    // Nothing here moves while the rest of the page scrolls.
+    if ([position, approach, pull].some(value => value.at !== value.to)) kick();
   }
 
   function measure() {
-    const playground = root.querySelector<HTMLElement>(".playground")!;
     const shift = (root.offsetWidth - playground.offsetWidth) / 2;
     wrapper.style.setProperty("--shift", shift + "px");
     // The hero runs the laptop off the bottom of the window, just below its Dock, so the page visibly continues.
-    const top = wrapper.getBoundingClientRect().top + scrollY;
+    top = wrapper.getBoundingClientRect().top + scrollY;
     const height = (innerHeight - top) / playground.offsetHeight + .035;
     const widest = Math.min(1.28, root.offsetWidth / playground.offsetWidth);
     const scale = Math.min(shift < 1 ? 1 : widest, Math.max(.74, height / .9));
@@ -312,7 +325,10 @@ export function setupTour(
   window.addEventListener("scrollend", cancel);
   window.addEventListener("scroll", () => update(false), { passive: true });
   reduce.addEventListener("change", measure);
-  new ResizeObserver(measure).observe(root);
+  const resized = new ResizeObserver(measure);
+  resized.observe(root);
+  // Anything above the tour that changes height moves it.
+  resized.observe(document.body);
   window.addEventListener("resize", measure);
   measure();
   function open() {

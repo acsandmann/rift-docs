@@ -67,12 +67,57 @@ Global behavior shared by the active layout and the rest of Rift.
 
 </section>
 
+<section class="apple-entry" id="setting-settings-respect_reduce_motion">
+
+### `respect_reduce_motion`
+
+<p>Keep layout animations off while macOS Reduce Motion is enabled, even when <a href="/reference/configuration/general/#setting-settings-animate"><code>animate</code></a> is on.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
+
+</section>
+
 <section class="apple-entry" id="setting-settings-default_disable">
 
 ### `default_disable`
 
 <p>Start each newly encountered macOS Space inactive. Press your activation key before Rift manages it.</p>
 <dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>true</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-persist_state_between_restarts">
+
+### `persist_state_between_restarts`
+
+<p>Save the layout when Rift quits and restore it on the next start.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-auto_download_updates">
+
+### `auto_download_updates`
+
+<p>Check for new versions and fetch them with Homebrew. Requires a Homebrew install.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-auto_install_updates">
+
+### `auto_install_updates`
+
+<p>Install downloaded updates in the background, ready for Rift's next start. Requires <a href="/reference/configuration/general/#setting-settings-auto_download_updates"><code>auto_download_updates</code></a>.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-auto_restart_after_updates">
+
+### `auto_restart_after_updates`
+
+<p>Restart Rift after an update is installed, once the Mac is idle. Requires <a href="/reference/configuration/general/#setting-settings-auto_install_updates"><code>auto_install_updates</code></a> and <code>rift service</code>.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
 
 </section>
 

@@ -63,6 +63,7 @@ export default defineConfig({
           { label: 'Find a window in Overview', slug: 'guides/overview' },
           { label: 'Save and restore a layout', slug: 'guides/saved-layouts' },
           { label: 'App rules', slug: 'guides/app-rules' },
+          { label: 'Keep Rift up to date', slug: 'guides/updates' },
           { label: 'Troubleshooting', slug: 'guides/troubleshooting' },
         ],
       },

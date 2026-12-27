@@ -13,6 +13,17 @@ const href = (path: string) => `${base}/${path}/`;
   <script is:inline>
     {
       const home = document.currentScript.parentElement;
+      // The docs’ rules for lists, headings and link cards match nothing here, but while they exist
+      // every change inside the demo makes the browser look at the whole page again.
+      const prune = owner => {
+        const { cssRules } = owner;
+        for (let i = cssRules.length; i--;) {
+          const { selectorText = "", cssRules: nested } = cssRules[i];
+          if (/:has\(> li|sl-heading-wrapper:has|sl-link-card:has|apple-entry/.test(selectorText)) owner.deleteRule(i);
+          else if (nested?.length) prune(cssRules[i]);
+        }
+      };
+      for (const sheet of document.styleSheets) if (!sheet.href || sheet.href.startsWith(location.origin)) prune(sheet);
       home.style.setProperty("--bleed", `${Math.max(0, (document.documentElement.clientWidth - home.clientWidth) / 2)}px`);
     }
   </script>

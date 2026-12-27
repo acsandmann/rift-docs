@@ -126,15 +126,6 @@ Options specific to the BSP layout. Shared layout settings can still be set here
 
 Options specific to the Stack layout.
 
-<section class="apple-entry" id="setting-settings-layout-stack-style">
-
-### `style`
-
-<p>Cascade exposes every member. Accordion exposes only the adjacent members.</p>
-<dl class="apple-meta"><div><dt>Type</dt><dd><code>cascade</code> or <code>accordion</code></dd></div><div><dt>Default</dt><dd><code>&quot;cascade&quot;</code></dd></div></dl>
-
-</section>
-
 <section class="apple-entry" id="setting-settings-layout-stack-window_insertion_point">
 
 ### `window_insertion_point`

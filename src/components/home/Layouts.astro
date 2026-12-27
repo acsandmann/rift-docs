@@ -590,12 +590,9 @@ const folders = [
       translateY(calc(((1 + var(--grow) * var(--fold)) * cos(var(--fold) * var(--lid)) - 1) * 100% + var(--fold) * 4%))
       scale(calc(1 + var(--grow) * var(--fold)));
   }
-  .playground:has(.desktop-frame[inert]) { cursor: pointer; }
+  .playground.angled { cursor: pointer; }
   .guided .desktop-frame {
     transform: rotateX(calc(-1 * var(--fold) * var(--lid)));
-  }
-  .guided.entering rift-desktop:not(:has(:focus-visible)) :is(:global(.tour), :global(.features), .keys) {
-    pointer-events: none;
   }
   .guided :global(.tour),
   .guided :global(.features),
@@ -936,7 +933,7 @@ const folders = [
     isolation: isolate;
     inset: 3.7cqw 0.6cqw 7.5cqw;
   }
-  .desktop:has(.dock[hidden]) .stage {
+  .desktop.dockless .stage {
     bottom: 1cqw;
   }
   .dock,
@@ -947,7 +944,7 @@ const folders = [
   .desktop [hidden] {
     display: none;
   }
-  .desktop:has(.rift-status[hidden]) [data-menu="window"] {
+  .desktop.quit [data-menu="window"] {
     margin-right: auto;
   }
   .dock {
@@ -1306,6 +1303,8 @@ const folders = [
   .window[inert]:not(.leaving) {
     visibility: hidden;
   }
+  /* Laid out ahead of a switch to its workspace. */
+  .stage .window.warm[hidden] { display: flex; visibility: hidden; transition: none; }
   .window.leaving { pointer-events: none; will-change: transform; }
   @container (max-width: 560px) {
     .menu-title:not(.apple, .current) { display: none; }

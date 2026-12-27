@@ -11,7 +11,7 @@ const spaces = {
 const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("${base}/desktop/sonoma-blur.webp")`;
 ---
 <Card name="overview" title="Overview" text="See all your workspaces at once. Select a window to go straight to it, or drag it to another workspace.">
-  <button type="button" class="toggle pill">Close Overview</button>
+  <button type="button" class="toggle pill"><span class="closes">Close Overview</span><span class="opens">Open Overview</span></button>
   <div class="desk open" aria-hidden="true" data-lights="none" style={wallpaper}>
     <div class="board">
       {Object.entries(spaces).map(([name, apps], row) => (
@@ -57,7 +57,7 @@ const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("
   function show(open: boolean) {
     stopTyping();
     desk.classList.toggle("open", open);
-    toggle.textContent = open ? "Close Overview" : "Open Overview";
+    toggle.classList.toggle("closed", !open);
   }
   toggle.onclick = () => {
     touched = true;
@@ -148,8 +148,10 @@ const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("
 </script>
 
 <style>
-  /* Wide enough for either label, so it holds still when the label changes. */
-  .toggle { align-self: start; margin: auto 0 22px; min-width: 10.4em; }
+  /* Both labels are always there, so changing between them does not lay out the windows below again. */
+  .toggle { align-self: start; margin: auto 0 22px; }
+  .toggle span { grid-area: 1 / 1; }
+  .toggle:not(.closed) .opens, .toggle.closed .closes { visibility: hidden; }
   .desk {
     /* Laid out at full size and scaled down for Overview. Scaling up instead leaves lines of text uneven. */
     --far: .2667;
@@ -199,7 +201,8 @@ const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("
   .tile :global(.surface) { font-size: 1.87cqw; }
   .tile:not(.on) :global(.lights i) { background: #8e8e9366; }
   .open .tile { cursor: pointer; outline: 1.5cqw solid transparent; outline-offset: .7cqw; }
-  .open .tile :global(.surface) { pointer-events: none; }
+  /* A cover, since turning off pointer events would restyle everything in every window. */
+  .open .tile::after { content: ""; position: absolute; inset: 0; }
   .open .tile:is(.on, :hover) { outline-color: #1689ff; }
   .tile:is(.dragging, .landing) { z-index: 5; }
   .tile.dragging { cursor: grabbing; scale: 1.06; box-shadow: 0 6cqw 14cqw #000a, 0 0 0 1px #0004; }

@@ -53,7 +53,7 @@ If you see your displays listed in JSON, you’re ready to [arrange two windows]
 
 ## Update Rift
 
-For a Homebrew installation, run `brew upgrade rift`. For a manual installation, replace both tools with the versions from the new archive. Then run `rift service restart` and check Accessibility access again if windows stop moving.
+If you installed Rift with Homebrew, open its settings, choose **About** and click **Check for Updates…**. Rift can also update itself automatically. See [Keep Rift up to date](/guides/updates/), which covers Terminal and release archives too.
 
 ## Stop Rift
 

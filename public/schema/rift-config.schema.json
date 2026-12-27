@@ -57,10 +57,35 @@
           "description": "Curve used to accelerate and decelerate animations.",
           "default": "spring"
         },
+        "respect_reduce_motion": {
+          "type": "boolean",
+          "description": "Keep layout animations off while macOS Reduce Motion is enabled, even when `animate` is on.",
+          "default": true
+        },
         "default_disable": {
           "type": "boolean",
           "description": "Start each newly encountered macOS Space inactive. Press your activation key before Rift manages it.",
           "default": true
+        },
+        "persist_state_between_restarts": {
+          "type": "boolean",
+          "description": "Save the layout when Rift quits and restore it on the next start.",
+          "default": false
+        },
+        "auto_download_updates": {
+          "type": "boolean",
+          "description": "Check for new versions and fetch them with Homebrew. Requires a Homebrew install.",
+          "default": false
+        },
+        "auto_install_updates": {
+          "type": "boolean",
+          "description": "Install downloaded updates in the background, ready for Rift's next start. Requires `auto_download_updates`.",
+          "default": false
+        },
+        "auto_restart_after_updates": {
+          "type": "boolean",
+          "description": "Restart Rift after an update is installed, once the Mac is idle. Requires `auto_install_updates` and `rift service`.",
+          "default": false
         },
         "mouse_follows_focus": {
           "type": "boolean",
@@ -180,15 +205,6 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "style": {
-                  "type": "string",
-                  "enum": [
-                    "cascade",
-                    "accordion"
-                  ],
-                  "description": "Cascade exposes every member. Accordion exposes only the adjacent members.",
-                  "default": "cascade"
-                },
                 "window_insertion_point": {
                   "type": "string",
                   "enum": [
