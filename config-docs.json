@@ -39,21 +39,11 @@
       "description": "Assign keyboard shortcuts to Rift commands in the `[keys]` table.",
       "next": "Your `[keys]` table replaces the bundled keymap. An empty table registers no shortcuts. Add named keymaps with [binding modes](/reference/configuration/binding-modes/).",
       "details": [
-        "## Common commands",
+        "## Run several commands at once",
         "",
-        "Use the quoted TOML values in `[keys]` or in a binding mode. The CLI column links to the corresponding `rift-cli execute` commands.",
+        "Put the commands in an array. Rift runs them in order.",
         "",
-        "| TOML value | Action | CLI command |",
-        "| --- | --- | --- |",
-        "| `\"toggle_space_activated\"` | Turn tiling on or off on this Space | [`space toggle-activated`](/reference/cli/execute/space/#toggle-activated) |",
-        "| `\"toggle_window_floating\"` | Float a window or return it to the layout | [`window toggle-float`](/reference/cli/execute/window/#toggle-float) |",
-        "| `\"promote_to_master\"` | Move the selection into the main area | [`layout promote-to-master`](/reference/cli/execute/layout/#promote-to-master) |",
-        "| `\"toggle_focus_floating\"` | Switch focus between floating and tiled windows | [`layout toggle-focus-float`](/reference/cli/execute/layout/#toggle-focus-float) |",
-        "| `\"toggle_fullscreen_within_gaps\"` | Toggle fullscreen while respecting the configured outer gaps | [`window toggle-fullscreen-within-gaps`](/reference/cli/execute/window/#toggle-fullscreen-within-gaps) |",
-        "| `\"switch_to_last_workspace\"` | Switch to the previously active workspace | [`workspace last`](/reference/cli/execute/workspace/#last) |",
-        "| `\"save_and_exit\"` | Save the current layout to the master file and exit Rift | [`save-and-exit`](/reference/cli/execute/other/#save-and-exit) |",
-        "| `\"serialize\"` | Print Rift's serialized runtime state | [`serialize`](/reference/cli/execute/other/#serialize) |",
-        "| `\"debug\"` | Print the layout tree for debugging | [`debug`](/reference/cli/execute/other/#debug) |",
+        "```toml\n[keys]\n\"Alt + Ctrl + 1\" = [\n  { move_window_to_workspace = 1 },\n  { switch_to_workspace = 1 },\n]\n```",
         "",
         "## Run a program with `exec`",
         "",
@@ -605,6 +595,281 @@
     "settings.ui.mission_control.keys": {
       "description": "Assign zoom and fit shortcuts that work only in Overview. Supplying this table replaces the built-in zoom and fit shortcuts. Leave it out to keep them.",
       "example": "[settings.ui.mission_control.keys]\nEqual = \"zoom_in\"\nMinus = \"zoom_out\"\n\"0\" = \"actual_size\"\nF = \"fit_workspace\"\n\"Shift + F\" = \"fit_all_workspaces\""
+    }
+  },
+  "commands": {
+    "move_node": "Move the selected window or group.",
+    "join_window": "Group the selected window with its neighbor.",
+    "consume_or_expel_window": "Join the selected window with its neighbor, or separate it if it’s already joined.",
+    "toggle_window_floating": "Float a window or return it to the layout.",
+    "toggle_focus_floating": "Switch focus between floating and tiled windows.",
+    "toggle_fullscreen": "Fill the screen with the window, or restore it.",
+    "toggle_fullscreen_within_gaps": "Fill the area inside the outer gaps, or restore the window.",
+    "resize_window_grow": "Grow the window by 5%. Rift grows it horizontally unless you choose an axis. With `smart`, it picks the nearest split.",
+    "resize_window_shrink": "Shrink the window by 5%. Rift shrinks it horizontally unless you choose an axis. With `smart`, it picks the nearest split.",
+    "resize_window_by": "Resize the window horizontally.",
+    "center_selection": "Center the selected column, or undo centering.",
+    "close_window": "Close the focused window.",
+    "swap_windows": "Swap two windows by ID. IDs change, so this suits scripts better than shortcuts.",
+    "move_stack_tab": "Move one stack tab to another’s position, by window ID.",
+    "move_focus": "Focus the neighboring window.",
+    "next_window": "Focus the next window, starting again after the last.",
+    "prev_window": "Focus the previous window, continuing from the last after the first.",
+    "ascend": "Select the group that contains the selection.",
+    "descend": "Select a window or group inside the selected group.",
+    "focus_window": "Focus one window by ID.",
+    "cycle_workspace_windows": "Go through every window by app name, including stacked and floating ones.",
+    "switch_to_workspace": "Go to a workspace by index or name. Indexes start at `0`.",
+    "move_window_to_workspace": "Send the window to a workspace by index or name, or to the next or previous one.",
+    "next_workspace": "Go to the next workspace. With `true`, skip empty ones.",
+    "prev_workspace": "Go to the previous workspace. With `true`, skip empty ones.",
+    "switch_to_last_workspace": "Return to the workspace you used last.",
+    "create_workspace": "Add a workspace.",
+    "switch_space": "Switch to the neighboring macOS Space.",
+    "toggle_space_activated": "Turn tiling on or off for the current macOS Space.",
+    "focus_display": "Focus another display.",
+    "move_window_to_display": "Send the window to another display.",
+    "move_workspace_to_display": "Move the active workspace’s windows to another display.",
+    "move_mouse_to_display": "Move the pointer to another display.",
+    "toggle_stack": "Stack or unstack the selected group.",
+    "toggle_orientation": "Switch the group between horizontal and vertical.",
+    "balance": "Even out split sizes in Traditional, BSP, and Scrolling.",
+    "unjoin_windows": "Separate joined windows.",
+    "set_workspace_layout": "Change the active workspace’s layout.",
+    "scroll_strip": "Scroll the strip.",
+    "snap_strip": "Snap the strip to the nearest column.",
+    "switch_preset_column_width": "Go to the next preset column width.",
+    "adjust_master_ratio": "Grow the main area by a fraction, or shrink it with a negative value.",
+    "adjust_master_count": "Change how many windows share the main area.",
+    "promote_to_master": "Move the selected window into the main area.",
+    "swap_master_stack": "Swap the first main window with the first supporting window.",
+    "rotate_master_stack_next": "Move every window one position toward the first main position.",
+    "rotate_master_stack_prev": "Move every window one position away from the first main position.",
+    "save_layout": "Save the layout to a file.",
+    "restore_layout": "Restore a layout from a file.",
+    "show_mission_control_all": "Open Overview.",
+    "dismiss_mission_control": "Close Overview.",
+    "binding_mode": "Switch to a [binding mode](/reference/configuration/binding-modes/) by name. `default` returns to `[keys]`.",
+    "exec": "[Run a program](#run-a-program-with-exec). The bundled shortcut opens Terminal.",
+    "reload_config": "Reload the configuration file.",
+    "open_settings": "Open Rift Settings.",
+    "debug": "Print the layout tree to the log.",
+    "serialize": "Print Rift’s state to the log.",
+    "save_and_exit": "Save the layout and quit Rift."
+  },
+  "commandExamples": {
+    "scroll_strip": "{ scroll_strip = { delta = 0.5 } }",
+    "set_workspace_layout": "{ set_workspace_layout = { mode = \"scrolling\" } }",
+    "cycle_workspace_windows": "{ cycle_workspace_windows = { backwards = false } }",
+    "switch_preset_column_width": "\"switch_preset_column_width\"",
+    "resize_window_grow": "\"resize_window_grow\"",
+    "resize_window_shrink": "\"resize_window_shrink\""
+  },
+  "commandSections": [
+    {
+      "title": "macOS Spaces",
+      "commands": [
+        "toggle_space_activated",
+        "switch_space"
+      ]
+    },
+    {
+      "title": "Focus",
+      "commands": [
+        "move_focus",
+        "next_window",
+        "prev_window",
+        "cycle_workspace_windows",
+        "ascend",
+        "descend",
+        "focus_window"
+      ]
+    },
+    {
+      "title": "Move windows",
+      "commands": [
+        "move_node",
+        "swap_windows"
+      ]
+    },
+    {
+      "title": "Workspaces",
+      "commands": [
+        "switch_to_workspace",
+        "move_window_to_workspace",
+        "switch_to_last_workspace",
+        "next_workspace",
+        "prev_workspace",
+        "create_workspace",
+        "set_workspace_layout"
+      ]
+    },
+    {
+      "title": "Groups and stacks",
+      "commands": [
+        "join_window",
+        "toggle_stack",
+        "toggle_orientation",
+        "unjoin_windows",
+        "consume_or_expel_window",
+        "move_stack_tab"
+      ]
+    },
+    {
+      "title": "Floating and fullscreen",
+      "commands": [
+        "toggle_window_floating",
+        "toggle_fullscreen",
+        "toggle_fullscreen_within_gaps",
+        "toggle_focus_floating",
+        "close_window"
+      ]
+    },
+    {
+      "title": "Resize",
+      "commands": [
+        "resize_window_grow",
+        "resize_window_shrink",
+        "resize_window_by",
+        "balance"
+      ]
+    },
+    {
+      "title": "Displays",
+      "commands": [
+        "move_mouse_to_display",
+        "focus_display",
+        "move_window_to_display",
+        "move_workspace_to_display"
+      ]
+    },
+    {
+      "title": "Overview",
+      "note": "Overview must be [turned on](/guides/overview/). It also has its own [zoom and fit keys](/reference/configuration/ui/#setting-settings-ui-mission_control-keys), which work only while it’s open.",
+      "commands": [
+        "show_mission_control_all",
+        "dismiss_mission_control"
+      ]
+    },
+    {
+      "title": "Programs and Rift",
+      "commands": [
+        "exec",
+        "debug",
+        "serialize",
+        "save_and_exit",
+        "save_layout",
+        "restore_layout",
+        "reload_config",
+        "open_settings",
+        "binding_mode"
+      ]
+    },
+    {
+      "title": "Master Stack",
+      "note": "For the [Master Stack](/layouts/master-stack/) layout only.",
+      "commands": [
+        "adjust_master_ratio",
+        "adjust_master_count",
+        "promote_to_master",
+        "swap_master_stack",
+        "rotate_master_stack_next",
+        "rotate_master_stack_prev"
+      ]
+    },
+    {
+      "title": "Scrolling",
+      "note": "For the [Scrolling](/layouts/scrolling/) layout only.",
+      "commands": [
+        "scroll_strip",
+        "snap_strip",
+        "center_selection",
+        "switch_preset_column_width"
+      ]
+    }
+  ],
+  "commandForms": {
+    "toggle_window_floating": [
+      "{ toggle_window_floating = { center = true, size = { w = 640, h = 480 } } }"
+    ],
+    "move_window_to_workspace": [
+      "{ move_window_to_workspace = \"next\" }",
+      "{ move_window_to_workspace = { workspace = 0, follow = true } }"
+    ],
+    "next_workspace": [
+      "{ next_workspace = true }"
+    ],
+    "prev_workspace": [
+      "{ prev_workspace = true }"
+    ],
+    "switch_preset_column_width": [
+      "{ switch_preset_column_width = { backwards = true } }"
+    ],
+    "resize_window_grow": [
+      "{ resize_window_grow = \"horizontal\" }"
+    ],
+    "resize_window_shrink": [
+      "{ resize_window_shrink = \"horizontal\" }"
+    ],
+    "close_window": [
+      "{ close_window = { window_server_id = 123 } }"
+    ]
+  },
+  "commandOptions": {
+    "toggle_window_floating": {
+      "center": "Center the window as it floats.",
+      "size": "A width and height in points, or `\"smart\"` to let Rift choose."
+    },
+    "move_window_to_workspace": {
+      "workspace": "A workspace index or name, `\"next\"`, or `\"prev\"`.",
+      "follow": "Go to the workspace with the window.",
+      "window_id": "The window to move. Rift moves the focused window if you leave this out."
+    },
+    "close_window": {
+      "window_server_id": "The macOS window ID to close. Rift closes the focused window if you leave this out."
+    },
+    "switch_preset_column_width": {
+      "backwards": "Go to the previous width."
+    },
+    "cycle_workspace_windows": {
+      "backwards": "Go in reverse order."
+    },
+    "focus_window": {
+      "window_id": "The Rift window ID, from `rift-cli query windows`.",
+      "window_server_id": "The macOS window ID, if you know it."
+    },
+    "move_stack_tab": {
+      "window": "The window whose tab moves.",
+      "target": "The window whose position it takes."
+    },
+    "resize_window_by": {
+      "amount": "A fraction. `0.05` grows the window by 5%, and `-0.05` shrinks it."
+    },
+    "scroll_strip": {
+      "delta": "The number of columns. Negative values scroll back."
+    },
+    "adjust_master_count": {
+      "delta": "The number of windows to add. Negative values remove them."
+    },
+    "set_workspace_layout": {
+      "mode": "The layout to use.",
+      "workspace": "A workspace index. Rift changes the active workspace if you leave this out."
+    },
+    "move_window_to_display": {
+      "selector": "The display to send it to.",
+      "window_id": "The window to move. Rift moves the focused window if you leave this out."
+    },
+    "move_workspace_to_display": {
+      "selector": "The display to move it to.",
+      "wrap_around": "Continue from the opposite edge when there’s no display in that direction."
+    },
+    "save_layout": {
+      "path": "The file to write."
+    },
+    "restore_layout": {
+      "path": "The file to read.",
+      "scope": "How much to restore.",
+      "source": "Where in the file to restore from."
     }
   }
 }

@@ -98,7 +98,7 @@ If reload fails, check the reported command or shortcut. Rift keeps the previous
 
 ### More commands
 
-See the [keybinding reference](/reference/configuration/keybindings/) for TOML commands. The [bundled config](https://github.com/acsandmann/rift/blob/main/rift.default.toml) lists the starter shortcuts and includes more command examples. The [CLI reference](/reference/cli/) covers Terminal commands. Use TOML syntax in your file.
+See [every command](/reference/configuration/keybindings/) you can assign to a shortcut, with the bundled shortcut for each. The [CLI reference](/reference/cli/) covers Terminal commands, which use a different syntax.
 
 ## Trackpad gestures
 

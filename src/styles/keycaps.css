@@ -26,6 +26,9 @@
 .chord [data-key="Shift"]::before { content: "⇧" / ""; }
 .chord [data-key="Meta"]::before { content: "⌘" / ""; }
 .chord [data-key="ArrowLeft"]::before { content: "←" / ""; }
+.chord [data-key="ArrowRight"]::before { content: "→" / ""; }
+.chord [data-key="ArrowUp"]::before { content: "↑" / ""; }
+.chord [data-key="ArrowDown"]::before { content: "↓" / ""; }
 .chord [data-key="Arrow"]::before { content: "← ↓ ↑ →" / ""; }
 .chord [data-key="Equal"]::before { content: "=" / ""; }
 .chord [data-key="Minus"]::before { content: "−" / ""; }

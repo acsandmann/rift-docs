@@ -45,6 +45,20 @@ try {
       catch (error) { throw new Error(`${file}, TOML example ${index}:\n${error.stderr}`, { cause: error }); }
     }
   }
+  // The keybinding reference lists commands as HTML rather than TOML blocks.
+  const reference = fs.readFileSync(path.join(docsRoot, 'src/content/docs/reference/configuration/keybindings.md'), 'utf8');
+  const commands = [...reference.matchAll(/<pre class="apple-declaration"><code>([\s\S]*?)<\/code>/g)].flatMap((match) =>
+    match[1].replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').split('\n'));
+  if (!commands.length) throw new Error('The keybinding reference lists no commands');
+  const rejected = [];
+  for (const command of new Set(commands)) {
+    const fixture = path.join(temporary, 'command.toml');
+    fs.writeFileSync(fixture, `[settings]\n[keys]\n"Alt + Z" = ${command}\n`);
+    try { execFileSync(binary, [fixture], { stdio: ['ignore', 'pipe', 'pipe'] }); }
+    catch (error) { rejected.push(`${command}\n${error.stderr}`); }
+  }
+  if (rejected.length) throw new Error(`Rift rejects these commands from the keybinding reference:\n${rejected.join('\n')}`);
+  console.log(`Validated ${new Set(commands).size} command values from the keybinding reference.`);
   console.log(`Validated ${count} TOML examples with Rift's Rust parser and Config::validate().`);
 } finally {
   fs.rmSync(temporary, { recursive: true, force: true });

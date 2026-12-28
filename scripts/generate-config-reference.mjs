@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { commandReference } from './command-reference.mjs';
 import { riftVersion } from './rift-version.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -25,7 +26,7 @@ function rustTypes(text) {
   }
   return out;
 }
-const protocolSource = ['layout.rs', 'commands.rs'].map((file) =>
+const protocolSource = ['layout.rs', 'commands.rs', 'selectors.rs'].map((file) =>
   fs.readFileSync(path.join(riftRoot, 'crates/rift-protocol/src', file), 'utf8')).join('\n');
 const types = rustTypes(`${protocolSource}\n${source}`);
 types.set('crate::layout_engine::Orientation', types.get('Orientation'));
@@ -375,7 +376,7 @@ function markdownGroup(title, prefix) {
     'Scrolling layout': '```toml\n[settings.layout]\nmode = "scrolling"\n\n[settings.layout.scrolling]\ncolumn_width_ratio = 0.7\npreserve_window_sizes = false\nfocus_navigation_style = "anchored"\nalignment = "center"\n```',
     Gestures: '```toml\n[settings.gestures]\nenabled = true\nfingers = 3\n```',
     'Virtual workspaces': '```toml\n[virtual_workspaces]\ndefault_workspace_count = 3\nworkspace_names = ["Main", "Code", "Chat"]\ndefault_workspace = 0\n```',
-    Keybindings: '```toml\n[keys]\n"Alt + Z" = "toggle_space_activated"\n"Alt + H" = { move_focus = "left" }\n"Alt + Shift + H" = { move_node = "left" }\n"Alt + 1" = { switch_to_workspace = 0 }\n"Alt + Shift + Space" = "toggle_window_floating"\n```\n\nSimple commands are quoted strings. Commands that need a direction, workspace, amount, or other option use an inline table. See [Keybindings](/guides/window-management/#customize-keyboard-shortcuts) for more commands.',
+    Keybindings: '```toml\n[keys]\n"Alt + Z" = "toggle_space_activated"\n"Alt + H" = { move_focus = "left" }\n"Alt + Shift + H" = { move_node = "left" }\n"Alt + 1" = { switch_to_workspace = 0 }\n"Alt + Shift + Space" = "toggle_window_floating"\n```\n\nSimple commands are quoted strings. Commands that need a direction, workspace, amount, or other option use an inline table. [Customize keyboard shortcuts](/guides/window-management/#customize-keyboard-shortcuts) shows how to add one.',
     'Binding modes': '```toml\n[keys]\n"Alt + R" = { binding_mode = "resize" }\n\n[binding_modes.resize]\n"H" = { resize_window_shrink = "horizontal" }\n"L" = { resize_window_grow = "horizontal" }\n"Escape" = { binding_mode = "default" }\n```\n\nMode names can be any TOML key. The default mode is reserved and is defined by `[keys]`.',
     'Modifier combinations': '```toml\n[modifier_combinations]\nmain = "Alt + Shift"\n\n[keys]\n"main + H" = { move_focus = "left" }\n```',
     'Commands and startup': 'To open Terminal when Rift starts:\n\n```toml\n[settings]\nrun_on_start = ["open -a Terminal"]\n```',
@@ -406,8 +407,10 @@ function markdownGroup(title, prefix) {
     const [, label, href] = link.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     return { label, href };
   }))}` : '';
+  const commands = title === 'Keybindings'
+    ? commandReference({ riftRoot, rustTypes, enumValues, copy: overrides }).markdown : '';
   const details = group.details?.join('\n');
-  return `<!-- GENERATED FILE. Do not edit directly. -->\n\n${[intro, appRuleIntro, commandNotes, content.join('\n\n'), details, related].filter(Boolean).join('\n\n')}`;
+  return `<!-- GENERATED FILE. Do not edit directly. -->\n\n${[intro, appRuleIntro, commandNotes, content.join('\n\n'), details, commands, related].filter(Boolean).join('\n\n')}`;
 }
 const schemaDir = path.join(docsRoot, 'public/schema'); fs.mkdirSync(schemaDir, { recursive: true });
 fs.writeFileSync(path.join(schemaDir, 'rift-config.schema.json'), JSON.stringify({ $schema: 'https://json-schema.org/draft/2020-12/schema', title: 'Rift configuration', description: 'Settings for Rift’s config.toml.', ...root }, null, 2) + '\n');

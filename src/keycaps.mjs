@@ -1,8 +1,8 @@
 // Draws shortcuts written in bold or in a table, such as Option–Shift–H, as keys. The words stay in the
 // page for screen readers, search and copying; `styles/keycaps.css` shows the symbols.
-const modifiers = { Control: 'Control', Option: 'Alt', Shift: 'Shift', Command: 'Meta' };
-const named = {
-  'Left Arrow': 'ArrowLeft', Equal: 'Equal', Minus: 'Minus', Slash: 'Slash', Comma: 'Comma',
+export const modifiers = { Control: 'Control', Option: 'Alt', Shift: 'Shift', Command: 'Meta' };
+export const named = {
+  'Left Arrow': 'ArrowLeft', 'Right Arrow': 'ArrowRight', 'Up Arrow': 'ArrowUp', 'Down Arrow': 'ArrowDown', Equal: 'Equal', Minus: 'Minus', Slash: 'Slash', Comma: 'Comma',
   Space: 'Space', Return: 'Enter', Tab: 'Tab', 'Arrow key': 'Arrow',
 };
 const pattern = new RegExp(`((?:(?:${Object.keys(modifiers).join('|')})–)+)(${Object.keys(named).join('|')}|[A-Z0-9](?![\\w’]))(?: \\([^)]\\))?`, 'g');

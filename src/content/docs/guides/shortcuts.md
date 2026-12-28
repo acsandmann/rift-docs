@@ -5,6 +5,8 @@ description: Look up every shortcut that comes with Rift and create a keyboard m
 
 These shortcuts come with Rift. If you’ve changed them, open [Rift Settings](/configuration/#open-settings) and choose **Keyboard** to see your own. In the configuration file, `Alt` means Option (⌥), `Ctrl` means Control (⌃), and `Meta` means Command (⌘).
 
+Many commands don’t come with a shortcut. To add your own, see [every command](/reference/configuration/keybindings/).
+
 ## Get started
 
 | Action | Press |
