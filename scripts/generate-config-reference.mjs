@@ -56,12 +56,24 @@ function dependencyConstant(expression) {
 function snake(name) { return name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`).replace(/^_/, ''); }
 function fields(typeName) {
   const t = types.get(typeName); if (!t || t.kind !== 'struct') return [];
+  // A struct-level serde(default) fills omitted fields from Self::default().
+  let defaults;
+  if (/serde\(default\s*[,)]/.test(t.attrs)) {
+    const impl = source.match(new RegExp(`impl Default for ${typeName}\\s*\\{`));
+    if (!impl) throw new Error(`Cannot locate Default implementation for ${typeName}`);
+    defaults = blockAfter(source, impl.index);
+  }
   // Match the final comma on a field line so generic types such as
   // `HashMap<String, String>` are not truncated at their inner comma.
   return [...t.body.matchAll(/(?:^|\n)([ \t]*(?:(?:#\[[^\]]*\]|\/\/\/[^\n]*)\n[ \t]*)*)(?:pub\s+)?(\w+)\s*:\s*(.+),\s*$/gm)].map((m) => {
     const attrs = m[1]; const rust = m[3].trim().replaceAll('std::collections::', '');
     const description = [...attrs.matchAll(/\/\/\/ ?([^\n]*)/g)].map((x) => x[1].trim()).join(' ').replace(/\s+/g, ' ');
-    return { name: snake(m[2]), rust, description, flatten: /serde\(flatten\)/.test(attrs), skip: /serde\(skip/.test(attrs), hasDefault: /serde\(default(?:\s*(?:=|,|\)))/.test(attrs), default: (attrs.match(/serde\(default\s*=\s*"([^"]+)"/) || [])[1] || null };
+    let inherited;
+    if (defaults && !/serde\(default/.test(attrs)) {
+      inherited = defaults.match(new RegExp(`\\b${m[2]}\\s*:\\s*([^,}]+)`))?.[1].trim();
+      if (!inherited) throw new Error(`Cannot locate default for ${typeName}.${m[2]}`);
+    }
+    return { inherited, name: snake(m[2]), rust, description, flatten: /serde\(flatten\)/.test(attrs), skip: /serde\(skip/.test(attrs), hasDefault: Boolean(inherited) || /serde\(default(?:\s*(?:=|,|\)))/.test(attrs), default: (attrs.match(/serde\(default\s*=\s*"([^"]+)"/) || [])[1] || null };
   }).filter((f) => !f.skip);
 }
 function enumValues(typeName) {
@@ -146,6 +158,12 @@ const root = { type: 'object', additionalProperties: false, properties: {
 }, required: ['settings', 'keys'] };
 function defaultValue(f) {
   if (!f.hasDefault && !f.rust.startsWith('Option<')) return undefined;
+  if (f.inherited) {
+    if (/^(true|false|-?\d+(?:\.\d+)?)$/.test(f.inherited)) return JSON.parse(f.inherited);
+    const call = f.inherited.match(/^(\w+)\(\)$/);
+    if (!call) throw new Error(`Unsupported default for ${f.name}: ${f.inherited}`);
+    return defaultValue({ ...f, inherited: undefined, default: call[1] });
+  }
   if (f.default) {
     const match = source.match(new RegExp(`fn ${f.default}\\(\\)\\s*->[^\\{]+\\{`));
     if (!match) throw new Error(`Cannot locate default function ${f.default}`);

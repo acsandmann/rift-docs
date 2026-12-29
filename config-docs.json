@@ -402,6 +402,34 @@
       "description": "Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.",
       "example": "[settings.ui.mission_control]\nenabled = true"
     },
+    "settings.ui.mission_control.gestures": {
+      "description": "Configure vertical trackpad swipes to open and close Overview. Enable Overview first with `settings.ui.mission_control.enabled = true`."
+    },
+    "settings.ui.mission_control.gestures.enabled": {
+      "example": "[settings.ui.mission_control]\nenabled = true\n\n[settings.ui.mission_control.gestures]\nenabled = true\nfingers = 3"
+    },
+    "settings.ui.mission_control.gestures.fingers": {
+      "schema": {
+        "minimum": 1
+      }
+    },
+    "settings.ui.mission_control.gestures.distance_pct": {
+      "schema": {
+        "exclusiveMinimum": 0,
+        "maximum": 1
+      }
+    },
+    "settings.ui.mission_control.gestures.commit_threshold": {
+      "schema": {
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "settings.ui.mission_control.gestures.horizontal_tolerance": {
+      "schema": {
+        "minimum": 0
+      }
+    },
     "settings.ui.mission_control.fade_duration_ms": {
       "note": "Omitting the entire containing table gives `0` instead."
     },

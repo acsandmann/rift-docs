@@ -711,6 +711,49 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "gestures": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Swipe up to open Overview and down to dismiss it.",
+                      "default": false
+                    },
+                    "fingers": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Number of fingers required for a vertical swipe.",
+                      "default": 3
+                    },
+                    "invert_vertical": {
+                      "type": "boolean",
+                      "description": "Swipe down to open Overview and up to dismiss it.",
+                      "default": false
+                    },
+                    "distance_pct": {
+                      "type": "number",
+                      "description": "Fraction of trackpad height needed to travel all the way into Overview.",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1,
+                      "default": 0.22
+                    },
+                    "commit_threshold": {
+                      "type": "number",
+                      "description": "Fraction of the transition needed to finish a slow swipe on release.",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "default": 0.25
+                    },
+                    "horizontal_tolerance": {
+                      "type": "number",
+                      "description": "Maximum sideways drift as a fraction of trackpad width or a percentage above 1.",
+                      "minimum": 0,
+                      "default": 0.4
+                    }
+                  },
+                  "description": "Configure vertical trackpad swipes to open and close Overview. Enable Overview first with `settings.ui.mission_control.enabled = true`."
+                },
                 "keys": {
                   "type": "object",
                   "additionalProperties": {

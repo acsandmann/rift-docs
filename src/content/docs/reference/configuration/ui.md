@@ -331,6 +331,77 @@ Omitting the entire containing table gives <code>0</code> instead.
 
 </section>
 
+<p class="apple-label">Table</p>
+
+## `[settings.ui.mission_control.gestures]`
+
+Configure vertical trackpad swipes to open and close Overview. Enable Overview first with `settings.ui.mission_control.enabled = true`.
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-gestures-enabled">
+
+### `enabled`
+
+<p>Swipe up to open Overview and down to dismiss it.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+<p class="apple-label">Example</p>
+
+```toml
+[settings.ui.mission_control]
+enabled = true
+
+[settings.ui.mission_control.gestures]
+enabled = true
+fingers = 3
+```
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-gestures-fingers">
+
+### `fingers`
+
+<p>Number of fingers required for a vertical swipe.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>whole number</dd></div><div><dt>Default</dt><dd><code>3</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-gestures-invert_vertical">
+
+### `invert_vertical`
+
+<p>Swipe down to open Overview and up to dismiss it.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-gestures-distance_pct">
+
+### `distance_pct`
+
+<p>Fraction of trackpad height needed to travel all the way into Overview.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.22</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-gestures-commit_threshold">
+
+### `commit_threshold`
+
+<p>Fraction of the transition needed to finish a slow swipe on release.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.25</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-gestures-horizontal_tolerance">
+
+### `horizontal_tolerance`
+
+<p>Maximum sideways drift as a fraction of trackpad width or a percentage above 1.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>number</dd></div><div><dt>Default</dt><dd><code>0.4</code></dd></div></dl>
+
+</section>
+
 ## See also
 
 <ul class="apple-topics">
