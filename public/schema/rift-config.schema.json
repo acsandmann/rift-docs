@@ -57,6 +57,11 @@
           "description": "Curve used to accelerate and decelerate animations.",
           "default": "spring"
         },
+        "animate_window_open": {
+          "type": "boolean",
+          "description": "Animate a window into place when it first opens.",
+          "default": false
+        },
         "respect_reduce_motion": {
           "type": "boolean",
           "description": "Keep layout animations off while macOS Reduce Motion is enabled, even when `animate` is on.",

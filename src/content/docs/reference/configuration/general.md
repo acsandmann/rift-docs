@@ -67,6 +67,15 @@ Global behavior shared by the active layout and the rest of Rift.
 
 </section>
 
+<section class="apple-entry" id="setting-settings-animate_window_open">
+
+### `animate_window_open`
+
+<p>Animate a window into place when it first opens.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>boolean</dd></div><div><dt>Default</dt><dd><code>false</code></dd></div></dl>
+
+</section>
+
 <section class="apple-entry" id="setting-settings-respect_reduce_motion">
 
 ### `respect_reduce_motion`
