@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import starlightThemeApple from 'starlight-theme-apple';
 import starlightBlog from 'starlight-blog';
 import { riftVersion } from './scripts/rift-version.mjs';
+import { beforeSend } from './src/umami.mjs';
 import { keycaps } from './src/keycaps.mjs';
 
 const base = (process.env.SITE_BASE ?? '/').replace(/\/$/, '');
@@ -177,8 +178,16 @@ export default defineConfig({
       attrs: { property: 'og:image:alt', content: 'A Mac with its windows tiled by Rift' },
     }, {
       tag: 'script',
+      content: `window.riftBeforeSend = ${beforeSend.toString()};`,
+    }, {
+      tag: 'script',
       attrs: {
         defer: true,
+        'data-before-send': 'riftBeforeSend',
+        'data-performance': 'true',
+        'data-errors': 'true',
+        'data-release': process.env.GITHUB_SHA?.slice(0, 12) || 'local',
+        'data-environment': base === '/latest' ? 'latest' : 'stable',
         src: 'https://analytics.atticus.pw/rift-tracker.js',
         'data-domains': 'rift.software',
         'data-tag': base === '/latest' ? 'latest' : 'stable',

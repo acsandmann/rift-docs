@@ -1,8 +1,13 @@
+import { acquisition } from "./acquisition";
+
 type Properties = Record<string, string | number | boolean>;
 
 declare global {
   interface Window {
-    umami?: { track(name: string, data: Properties): Promise<unknown> };
+    umami?: {
+      track(name: string, data: Properties): Promise<unknown>;
+      identify?(data: Properties): Promise<unknown>;
+    };
   }
 }
 
@@ -11,7 +16,9 @@ const route = (path: string) => path.replace(/^\/latest(?=\/|$)/, "") || "/";
 const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
 const page = canonical ? route(new URL(canonical.href).pathname) : "/unknown/";
 const area = page.split("/")[1] || "home";
-const enabled = () => window.umami && navigator.doNotTrack !== "1";
+const acquisitionData = acquisition(new URL(location.href), document.referrer);
+const enabled = () => window.umami && navigator.doNotTrack !== "1"
+  && !("globalPrivacyControl" in navigator && navigator.globalPrivacyControl);
 const key = "rift:journey:" + base;
 const steps = ["demo", "layout", "workspace", "move", "stackline", "rules", "saved", "search", "install", "service", "config"] as const;
 type Step = typeof steps[number];
@@ -24,31 +31,47 @@ const milestones: Record<string, Step> = {
 let progress = new Set<Step>();
 let updated = 0;
 let entry = area;
+let landing = page;
+let { channel, ref_source } = acquisitionData;
+let firstLayout = "";
+let started = 0;
 let cta = "none";
 
 // What a visitor did before one of these is worth knowing. On anything else it only repeats itself.
-const outcomes = new Set(["homepage_cta", "install_copy", "service_copy", "config_copy", "outbound_click", "docs_feedback", "docs_feedback_reason"]);
+const outcomes = new Set(["page_entry", "demo_start", "homepage_cta", "verify_copy", "install_copy", "service_copy", "config_copy", "outbound_click", "docs_feedback", "docs_feedback_reason"]);
 
 // Only coarse milestones survive navigation. Never store a visitor ID or search text.
 function journey(name: string, properties: Properties) {
   const now = Date.now();
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (saved?.updated > updated && Array.isArray(saved.steps)) {
+    if (name !== "page_entry" && saved?.updated > updated && Array.isArray(saved.steps)) {
       progress = new Set(steps.filter(step => saved.steps.includes(step)));
       updated = saved.updated;
       entry = saved.entry;
+      landing = saved.landing ?? page;
+      channel = saved.channel ?? channel;
+      ref_source = saved.ref_source ?? ref_source;
+      firstLayout = saved.firstLayout ?? "";
+      started = saved.started ?? updated;
       cta = saved.cta ?? "none";
     }
   } catch { /* Storage may be disabled. */ }
-  if (now - updated > 30 * 60_000) {
+  if (name === "page_entry" || now - updated > 30 * 60_000) {
     progress.clear();
     entry = area;
+    landing = page;
+    ({ channel, ref_source } = acquisitionData);
+    started = now;
+    firstLayout = "";
     cta = "none";
   }
   if (name === "homepage_cta") cta = String(properties.placement);
+  if (name === "layout_select" && !firstLayout) firstLayout = String(properties.layout);
   const data = {
-    entry, cta, demo: !progress.has("demo") ? "none" : progress.has("move") ? "moved"
+    entry, landing, channel, ref_source, cta, journey_s: Math.round((now - started) / 1000),
+    ...(firstLayout && { first_layout: firstLayout }),
+    demo: !progress.has("demo") ? "none" : progress.has("move") ? "moved"
       : progress.has("workspace") ? "switched" : progress.has("layout") ? "layout" : "started",
     ...(progress.has("stackline") && { tried_stackline: true }),
     ...(progress.has("rules") && { tried_rules: true }),
@@ -59,7 +82,7 @@ function journey(name: string, properties: Properties) {
   if (milestones[name]) progress.add(milestones[name]);
   updated = now;
   try {
-    sessionStorage.setItem(key, JSON.stringify({ entry, cta, updated, steps: [...progress] }));
+    sessionStorage.setItem(key, JSON.stringify({ entry, landing, channel, ref_source, firstLayout, started, cta, updated, steps: [...progress] }));
   } catch { /* Keep page-local context. */ }
   return outcomes.has(name) ? data : {};
 }
@@ -67,7 +90,12 @@ function journey(name: string, properties: Properties) {
 export async function track(name: string, data: Properties) {
   if (!enabled()) return;
   try {
-    await window.umami?.track(name, { page, area, ...journey(name, data), ...data });
+    const context = journey(name, data);
+    await window.umami?.track(name, { page, area, ...context, ...data });
+    // Anonymous session properties for Umami filters. Never supply a distinct ID.
+    if (name === "page_entry") {
+      await window.umami?.identify?.({ landing: context.landing, channel: context.channel, ref_source: context.ref_source });
+    }
   } catch {
     // Analytics must never interrupt copying or navigation.
   }
@@ -137,12 +165,29 @@ function codeContext(node: Node) {
   return { source: page.replace(/^\/|\/$/g, "") || "homepage", heading: heading?.id ?? "overview" };
 }
 
+function setupCopy(code: string, via: "selection" | "button", node: Node) {
+  const context = { via, ...codeContext(node) };
+  if (code === "brew install acsandmann/tap/rift") {
+    void track("install_copy", { method: "homebrew", ...context });
+  } else if (code.includes("sudo install -m 755 rift rift-cli /usr/local/bin/") || code.startsWith("tar -xzf rift-universal-macos-")) {
+    void track("install_copy", { method: "archive", ...context });
+  } else if (/^rift service (start|install)$/.test(code)) {
+    void track("service_copy", context);
+  } else if (code === "rift-cli query displays" && (area === "installation" || area === "quick-start")) {
+    void track("verify_copy", context);
+  } else return false;
+  return true;
+}
+
 function observeCopies() {
-  // Some people select the command instead of using its button.
+  // Restrict selections to rendered commands. Expressive Code's clipboard
+  // fallback copies a temporary pre outside the block and reports success below.
   document.addEventListener("copy", () => {
     const selection = getSelection();
-    if (selection?.anchorNode && selection.toString().includes("brew install acsandmann/tap/rift"))
-      void track("install_copy", { method: "homebrew", via: "selection", ...codeContext(selection.anchorNode) });
+    const node = selection?.anchorNode;
+    if (selection && node?.parentElement?.closest(".expressive-code, .sl-markdown-content code")) {
+      setupCopy(selection.toString().trim(), "selection", node);
+    }
   });
   // Expressive Code adds .feedback to the live region only after a successful copy.
   const observer = new MutationObserver((records) => {
@@ -153,14 +198,9 @@ function observeCopies() {
       const block = target.closest(".expressive-code");
       const code = block?.querySelector<HTMLButtonElement>("button[data-code]")?.dataset.code;
       if (!block || !code) continue;
+      if (setupCopy(code.replaceAll("\u007f", "\n").trim(), "button", block)) continue;
       const context = codeContext(block);
-      if (code === "brew install acsandmann/tap/rift") {
-        void track("install_copy", { method: "homebrew", via: "button", ...context });
-      } else if (code.startsWith("tar -xzf rift-universal-macos-")) {
-        void track("install_copy", { method: "archive", via: "button", ...context });
-      } else if (code.startsWith("rift service install")) {
-        void track("service_copy", context);
-      } else if (block.querySelector('pre[data-language="toml"]')) {
+      if (block.querySelector('pre[data-language="toml"]')) {
         const examples = document.querySelectorAll('.expressive-code pre[data-language="toml"]');
         const index = Array.from(examples).indexOf(block.querySelector("pre")!) + 1;
         void track("config_copy", { section: context.source, example: context.heading, index });
@@ -292,7 +332,7 @@ export function initAnalytics() {
     if (document.readyState !== "complete") window.addEventListener("load", initAnalytics, { once: true });
     return;
   }
-  const origin = !document.referrer ? "direct" : new URL(document.referrer).origin === location.origin ? "internal" : "external";
+  const { origin } = acquisitionData;
   const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
   // Umami counts page views itself. This marks the page a visit starts on.
   if (origin !== "internal" && visit?.type === "navigate") void track("page_entry", { origin });
