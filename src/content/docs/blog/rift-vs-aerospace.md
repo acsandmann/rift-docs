@@ -1,47 +1,35 @@
 ---
 title: Rift vs. AeroSpace
-description: Rift and AeroSpace are both tiling window managers for Mac. Compare their layouts, workspaces, macOS tabs, and settings.
+description: Why people switch from AeroSpace to Rift on macOS, covering multi-monitor fullscreen, animations, scrolling, native tabs, performance, and settings.
 date: 2026-11-27
-excerpt: The same shortcuts under your fingers. Different ideas about Spaces, layouts, and settings.
+excerpt: I started Rift because AeroSpace felt sluggish and wouldn’t let me fullscreen a window on one monitor without blacking out the other.
 tags: [Comparisons]
 ---
 
-Your fingers won’t notice the difference at first. In both apps, **Option–H** goes left, **Option–Shift–H** moves a window left, and **Option–Tab** takes you back to the last workspace. Neither asks you to turn off System Integrity Protection.
+I built Rift because I was using AeroSpace every day and kept running into two things that bugged me. Performance wasn't great on my Mac, and I couldn't put a window into native macOS fullscreen on one monitor (mostly for watching soccer games) without my other display turning black.
 
-The differences are in what happens around those keys.
+A lot of people who switch from AeroSpace tell me they ran into the same stuff, or they came over from niri or Hyprland on Linux, tried AeroSpace first, and felt like it was missing too much. The nice part is your muscle memory carries straight over. **Option–H** focuses left, **Option–Shift–H** moves a window left, **Option–Tab** goes back to your last workspace, and neither app makes you turn off System Integrity Protection.
 
-## Spaces
+## Fullscreen and keeping macOS Spaces
 
-AeroSpace replaces Spaces with workspaces of its own. Its guide suggests keeping one Space on each display and leaving the rest of Mission Control alone. It also recommends turning off **Displays have separate Spaces**, unless you use full screen with more than one display.
+AeroSpace basically wants you to ditch macOS Spaces and turn off **Displays have separate Spaces**. If you turn that off, native fullscreen on one monitor blacks out your second monitor, and you also lose the menu bar on secondary displays.
 
-Rift’s workspaces live inside your Spaces, so you can keep both. Tile one Space and leave another as it is. **Displays have separate Spaces** has to be on, and that’s also what lets an app fill one display while you work on the other.
+Rift is built to run with **Displays have separate Spaces** turned on. Its virtual workspaces live inside each Space, so you can fullscreen a video or a Zoom call on one screen and keep tiling on the other like normal. You can also turn tiling on or off per Space with **Option–Z** (Spaces actually start untiled by default until you toggle them on, or you can set `default_disable = false` to tile everything automatically). If you keep one messy Space around for Keynote or Figma, Rift just leaves it alone.
 
-## Layouts
+## Animations, scrolling, and per-workspace layouts
 
-AeroSpace arranges windows in a tree, like i3. Any part of the tree can be tiles or an accordion, where windows overlap and you flip through them.
+AeroSpace only gives you i3-style trees and accordions, and it rules out window animations on purpose. On Reddit and in the Rift chat, animations and layouts are probably the biggest reasons AeroSpace users end up switching.
 
-Rift’s Traditional layout is a tree too, and it can stack windows the same way. There are five more: BSP, Master Stack, Scrolling, Stack, and Floating. Each workspace picks its own. [See all six](/blog/choose-a-window-layout/).
+Rift has six layouts ([Traditional](/layouts/traditional/), [Scrolling](/layouts/scrolling/), [Master Stack](/layouts/master-stack/), [BSP](/layouts/bsp/), [Stack](/layouts/stack/), and [Floating](/layouts/floating/)), and every workspace can use a different one. That sounds small until you actually try it. Putting your editor in [Master Stack](/layouts/master-stack/) on a big desk monitor while keeping your browser in niri-style [Scrolling](/layouts/scrolling/) on a laptop screen (so opening a fifth window doesn't squish everything into skinny strips) is way nicer than forcing one i3 tree everywhere.
 
-## Tabs
+Window animations are off by default (`animate = false`), and turning them on in Settings gives you smooth motion when windows move or scroll, which helps a lot when you're trying to track where a window just went.
 
-In Rift, a Finder window with four tabs takes one place in the layout. AeroSpace doesn’t support macOS tabs yet. It’s on the [list of work](https://github.com/nikitabobko/AeroSpace#project-status) for version 1.0.
+## Everyday Mac stuff
 
-## Settings
+A bunch of smaller things also make Rift feel less like you're fighting macOS. Native tabs in Finder and Terminal sit cleanly in one tile instead of breaking the layout or needing workarounds. Trackpad gestures work for switching workspaces, scrolling columns, and opening Rift's [Overview](/guides/overview/), where you can drag windows between workspaces and even across monitors. You can still drag a tile onto another tile with a drop preview to swap or split it, or hold **Fn** to move and resize from anywhere inside a window. If you're used to AeroSpace's shared workspaces across displays, Rift supports that too under `global` workspace mode alongside per-display workspaces.
 
-Both apps read a TOML file, and both come with a command-line tool.
+Rift also has a real Settings window (`rift --settings`, or from the menu bar) with search, a shortcut recorder, visual app rules, and built-in Homebrew auto-updates, whereas AeroSpace rules out a GUI settings window completely. Everything still backs onto a clean, hot-reloading TOML file if you prefer dotfiles, and installing through Homebrew uses a signed app bundle so upgrades don't keep wiping your Accessibility permission.
 
-AeroSpace stops there on purpose. Its [project values](https://github.com/nikitabobko/AeroSpace#project-values) rule out a settings window, and animations too. Rift has both. Animations are off until you turn them on.
+AeroSpace avoids undocumented Apple APIs on principle, which sounds safer on paper, except the private APIs Rift uses are what macOS itself and the Accessibility layer are already built on top of. Using them is why Rift feels so much snappier, keeps CPU usage noticeably lower, and lets Spaces, native tabs, and smooth animations actually work together without forcing you to give up half of macOS.
 
-## Private APIs
-
-AeroSpace sticks to Apple’s public APIs, with a single exception, so that macOS updates are less likely to break it. Rift uses more private APIs. That’s how it can work with Spaces, and it’s a fair reason to prefer AeroSpace.
-
-## Which one?
-
-**Choose AeroSpace** if you want i3 on a Mac, don’t use Spaces, and like your whole setup in one text file.
-
-**Choose Rift** if you use Spaces, full screen, or tabs, or want more than one kind of layout.
-
-You can [install Rift](/installation/) without removing AeroSpace. Quit one before you start the other, since they use the same shortcuts.
-
-*AeroSpace details are from its [guide](https://nikitabobko.github.io/AeroSpace/guide) and README, checked in December 2026.*
+You don't even have to uninstall AeroSpace to try Rift. Just quit AeroSpace first so they aren't both grabbing the same shortcuts, then follow the [installation guide](/installation/).

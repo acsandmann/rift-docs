@@ -56,7 +56,7 @@ Write to one person, about their windows. Lead with what they get, then give one
 
 ## Desktop artwork
 
-`MacWindow.astro` draws the window interiors, and one component serves every section. Inside a window, 1em is 13 macOS points; each section sets the font size on `.surface` to match its scale. Sidebars hide when a window gets narrow, as they do in the real apps. Only the focused window has colored buttons on the desktop.
+`MacWindow.astro` draws the window interiors, and one component serves every section. Inside a window, 1em is 13 macOS points; each section sets `--size` on `.surface` to match its scale. Windows are laid out at `--k` times that size and scaled down, so a browser's minimum font size cannot break them. Check with a minimum of 10 or 12 pixels at phone width. Write `var(--px)` for a one-pixel line. Sidebars hide when a window gets narrow, as they do in the real apps. Only the focused window has colored buttons on the desktop.
 
 Every app works. `windows.ts` and `viewers.ts` describe each one as a state, the HTML for that state, and the actions that change it. `draw.ts` holds the parts they share. The server renders the first state and `apps.ts` redraws it after a press or a key.
 

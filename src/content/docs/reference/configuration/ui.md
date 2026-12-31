@@ -293,6 +293,24 @@ Omitting the entire containing table gives <code>false</code> instead.
 
 </section>
 
+<section class="apple-entry" id="setting-settings-ui-mission_control-initial_zoom">
+
+### `initial_zoom`
+
+<p>Starting zoom when opening Overview: a factor (0.08–2.0), &quot;fit_workspace&quot;, or &quot;fit_all_workspaces&quot;.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd>number or <code>fit_workspace</code> or <code>fit_all_workspaces</code></dd></div><div><dt>Default</dt><dd><code>0.34</code></dd></div></dl>
+
+</section>
+
+<section class="apple-entry" id="setting-settings-ui-mission_control-window_layout">
+
+### `window_layout`
+
+<p>How windows are arranged within each workspace in Overview.</p>
+<dl class="apple-meta"><div><dt>Type</dt><dd><code>actual</code> or <code>spread</code></dd></div><div><dt>Default</dt><dd><code>&quot;actual&quot;</code></dd></div></dl>
+
+</section>
+
 <section class="apple-entry" id="setting-settings-ui-mission_control-enabled">
 
 ### `enabled`

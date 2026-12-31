@@ -76,7 +76,7 @@ function fields(typeName) {
     return { inherited, name: snake(m[2]), rust, description, flatten: /serde\(flatten\)/.test(attrs), skip: /serde\(skip/.test(attrs), hasDefault: Boolean(inherited) || /serde\(default(?:\s*(?:=|,|\)))/.test(attrs), default: (attrs.match(/serde\(default\s*=\s*"([^"]+)"/) || [])[1] || null };
   }).filter((f) => !f.skip);
 }
-function enumValues(typeName) {
+function enumVariants(typeName) {
   const t = types.get(typeName); if (!t || t.kind !== 'enum') return null;
   const rule = t.attrs.match(/rename_all\s*=\s*"([^"]+)"/)?.[1];
   function rename(name) {
@@ -92,8 +92,49 @@ function enumValues(typeName) {
       default: throw new Error(`Unsupported Serde enum rename rule: ${rule}`);
     }
   }
-  return [...t.body.matchAll(/(?:^|\n)([ \t]*(?:(?:#\[[^\]]*\]|\/\/\/[^\n]*)\n[ \t]*)*)(\w+)(?:\s*[,({])/g)]
-    .map((m) => m[1].match(/rename\s*=\s*"([^"]+)"/)?.[1] ?? rename(m[2]));
+  return [...t.body.matchAll(/(?:^|\n)([ \t]*(?:(?:#\[[^\]]*\]|\/\/\/[^\n]*)\n[ \t]*)*)(\w+)\s*([,({])(?:[ \t]*(\w+)[ \t]*\))?/g)]
+    .map(([, attrs, name, delimiter, payload]) => {
+      const untagged = /#\[serde\(untagged\)\]/.test(attrs);
+      return { name, value: attrs.match(/rename\s*=\s*"([^"]+)"/)?.[1] ?? rename(name),
+        unit: delimiter === ',', untagged, payload, isDefault: attrs.includes('#[default]') };
+    });
+}
+function enumValues(typeName) {
+  return enumVariants(typeName)?.map((variant) => variant.value) ?? null;
+}
+function numericValue(expression) {
+  if (/^-?\d+(?:\.\d+)?$/.test(expression)) return Number(expression);
+  const value = source.match(new RegExp(`\\bconst\\s+${expression}\\s*:\\s*(?:[fiu]\\d+|usize|isize)\\s*=\\s*(-?\\d+(?:\\.\\d+)?)\\s*;`))?.[1];
+  if (value === undefined) throw new Error(`Unsupported numeric expression: ${expression}`);
+  return Number(value);
+}
+function numericVariantSchema(type, variant) {
+  const schema = { type: variant.payload.startsWith('f') ? 'number' : 'integer' };
+  // Match a range check on the same binding introduced by the if-let pattern.
+  const range = source.match(new RegExp(
+    String.raw`if\s+let\s+${type}::${variant.name}\((\w+)\)\s*=\s*[\w.]+\s*&&\s*!\(([-\w.]+)\.\.=([-\w.]+)\)\.contains\(&\1\)`));
+  if (range) {
+    schema.minimum = numericValue(range[2]);
+    schema.maximum = numericValue(range[3]);
+  }
+  return schema;
+}
+function enumSchema(type) {
+  const variants = enumVariants(type);
+  if (!variants) return null;
+  const payloads = variants.filter((v) => v.untagged);
+  if (!payloads.length) return { type: 'string', enum: variants.map((v) => v.value) };
+  if (payloads.length !== 1 || !/^(?:[fiu]\d+|usize|isize)$/.test(payloads[0].payload)
+      || variants.some((v) => !v.unit && !v.untagged)) {
+    throw new Error(`Unsupported untagged variants in ${type}`);
+  }
+  const numeric = numericVariantSchema(type, payloads[0]);
+  const names = variants.filter((v) => v.unit).map((v) => v.value);
+  if (!names.length) return numeric;
+  return {
+    oneOf: [numeric, { type: 'string', enum: names }],
+    displayType: [numeric.type, ...names.map((name) => `\`${name}\``)].join(' or '),
+  };
 }
 function baseType(rust) {
   const optional = rust.startsWith('Option<'); const array = rust.startsWith('Vec<');
@@ -102,11 +143,9 @@ function baseType(rust) {
   if (inner === 'MouseModifier') return { type: 'string', optional };
   if (inner === 'WorkspaceSelector') return { oneOf: [{ type: 'integer', minimum: 0 }, { type: 'string' }], optional, displayType: 'workspace name or zero-based index' };
   if (inner === 'RuleDimension') return { oneOf: [{ type: 'number', exclusiveMinimum: 0 }, { type: 'string' }], optional, displayType: 'points, percentage, fraction, or comparison' };
-  let type = ({ bool: 'boolean', f64: 'number', f32: 'number', usize: 'integer', u32: 'integer', u64: 'integer', i32: 'integer', String: 'string', PathBuf: 'string', HotkeySpec: 'string' }[inner] || null);
-  const values = enumValues(inner); if (values) type = 'string';
+  const type = ({ bool: 'boolean', f64: 'number', f32: 'number', usize: 'integer', u32: 'integer', u64: 'integer', i32: 'integer', String: 'string', PathBuf: 'string', HotkeySpec: 'string' }[inner] || null);
   const hashMap = inner.match(/^(?:HashMap|BTreeMap)<\s*([^,]+),\s*(.+)>$/);
-  const schemaType = type;
-  const schema = type ? { type: schemaType, ...(values ? { enum: values } : {}) } : (hashMap ? { type: 'object', additionalProperties: {} } : { type: 'object' });
+  const schema = enumSchema(inner) ?? (type ? { type } : hashMap ? { type: 'object', additionalProperties: {} } : { type: 'object' });
   const displayType = hashMap ? `map of ${hashMap[1].trim()} to ${hashMap[2].trim()}` : undefined;
   if (array) return { type: 'array', items: schema, optional, ...(displayType ? { displayType: `array of ${displayType}` } : {}) };
   return { ...schema, optional, ...(displayType ? { displayType } : {}) };
@@ -135,7 +174,7 @@ function schemaFor(typeName, seen = new Set(), prefix = []) {
       s.additionalProperties = schemaFor(mapValue, new Set(branchSeen), pathParts);
     }
     if (mapValue && types.get(mapValue)?.kind === 'enum') {
-      s.additionalProperties = { type: 'string', enum: enumValues(mapValue) };
+      s.additionalProperties = enumSchema(mapValue);
       s.displayType = 'shortcut names mapped to commands';
     }
     const fieldOverride = overrides.overrides?.[pathParts.join('.')];
@@ -207,9 +246,16 @@ function defaultValue(f) {
   if (/^(f\d+|usize|u\d+|i\d+)$/.test(f.rust)) return 0;
   const t = types.get(f.rust);
   if (t?.kind === 'enum') {
-    const variant = t.body.match(/#\[default\]\s*(?:(?:\/\/\/[^\n]*|#\[[^\]]*\])\s*)*(\w+)/)?.[1];
-    if (!variant) throw new Error(`No explicit default found for ${f.rust}`);
-    return snake(variant);
+    const variants = enumVariants(f.rust);
+    const derived = variants.find((v) => v.isDefault);
+    if (derived) return snake(derived.name);
+    const impl = source.match(new RegExp(String.raw`impl\s+Default\s+for\s+${f.rust}\s*\{`));
+    const expr = impl && blockAfter(source, impl.index).match(new RegExp(
+      String.raw`fn\s+default\(\)\s*->\s*(?:Self|${f.rust})\s*\{\s*(?:Self|${f.rust})::(\w+)(?:\(\s*([-\w.]+)\s*\))?\s*\}`));
+    const variant = expr && variants.find((v) => v.name === expr[1]);
+    if (variant?.unit && !expr[2]) return variant.value;
+    if (variant?.untagged && expr[2]) return numericValue(expr[2]);
+    throw new Error(`No supported explicit default found for ${f.rust}`);
   }
   if (t?.kind === 'struct') return undefined; // Explain table defaults separately.
   throw new Error(`Cannot determine default for ${f.name}: ${f.rust}`);

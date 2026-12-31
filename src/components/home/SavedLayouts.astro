@@ -209,7 +209,7 @@ const apps = windows.map(([app]) => app);
   [data-app].dragging { z-index: 3; cursor: grabbing; scale: 1.025; box-shadow: 0 2cqw 6cqw #000a; }
   .target::after { content: ""; position: absolute; inset: 0; background: #158bff2e; }
   .zoomed { inset: 4% 2.5% !important; z-index: 2; }
-  [data-app] :global(.surface) { font-size: 1.6cqw; }
+  [data-app] :global(.surface) { --size: 1.6cqw; }
   [data-app]:focus-visible { outline: 3px solid #148aff; outline-offset: 1px; }
   [data-slot="0"] { inset: 4% 41% 4% 2.5%; z-index: 1; }
   [data-slot="1"] { inset: 4% 2.5% 45% 61%; }

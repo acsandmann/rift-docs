@@ -198,7 +198,7 @@ const wallpaper = `--sharp: url("${base}/desktop/sonoma.webp"); --blurred: url("
     box-shadow: 0 1.4cqw 5cqw #080b1c3d, 0 0 0 1px #0004;
   }
   :global([data-theme="light"]) .tile { background: #fff; }
-  .tile :global(.surface) { font-size: 1.87cqw; }
+  .tile :global(.surface) { --size: 1.87cqw; }
   .tile:not(.on) :global(.lights i) { background: #8e8e9366; }
   .open .tile { cursor: pointer; outline: 1.5cqw solid transparent; outline-offset: .7cqw; }
   /* A cover, since turning off pointer events would restyle everything in every window. */

@@ -333,7 +333,7 @@ const workspaces = [
     box-shadow: 0 8px 26px #080b1c42, 0 0 0 1px #0003;
   }
   :global([data-theme="light"]) .tile { background: #fff; }
-  .tile :global(.surface) { font-size: calc(var(--d) * .0108); }
+  .tile :global(.surface) { --size: calc(var(--d) * .0108); }
   .tile.closed { opacity: 0; scale: .9; pointer-events: none; }
   .tile:not(.on, :hover) :global(.lights i) { background: #8e8e9366; }
   figcaption {
@@ -376,6 +376,6 @@ const workspaces = [
   @media (prefers-reduced-motion: reduce) { .play { display: none; } }
   @media (max-width: 36rem) {
     .workspaces { --d: 86vw; }
-    .tile :global(.surface) { font-size: calc(var(--d) * .0185); }
+    .tile :global(.surface) { --size: calc(var(--d) * .0185); }
   }
 </style>

@@ -1,69 +1,98 @@
 ---
 title: Which window layout should you use?
-description: See Rift’s six window layouts for Mac (Traditional, BSP, Master Stack, Scrolling, Stack, and Floating) and what each one is good at.
+description: How Rift’s six layouts (Traditional, BSP, Master Stack, Scrolling, Stack, and Floating) feel in everyday use, and how to mix them across workspaces.
 date: 2026-11-27
-excerpt: Six layouts, and what each one is good at.
+excerpt: Per-workspace layouts are probably my favorite thing in Rift. Here is how all six work and where each one makes sense.
 tags: [Guides]
 ---
 
 import LayoutDiagram from '../../../components/LayoutDiagram.astro';
 
-Writing code and reading the news don’t need the same screen. Rift has six layouts, and each workspace keeps its own, so you don’t have to settle on one.
+Honestly, per-workspace layouts are probably my favorite feature in Rift. Most Mac window managers force your whole setup into one style (BSP in yabai, i3 trees in AeroSpace, fixed presets in Amethyst). That works fine until you unplug from a big desk monitor and try to read five windows on a laptop screen, or open a design app that hates being tiled.
 
-## Traditional
-
-<LayoutDiagram layout="traditional" />
-
-You decide how the screen is divided. Put a browser above a terminal, group them, and move the pair as if it were one window. This is where Rift starts, and if you’ve used i3 or Sway, you already know it.
-
-**Good for** a setup you build once and keep. [Use Traditional](/layouts/traditional/)
-
-## BSP
-
-<LayoutDiagram layout="bsp" />
-
-Every new window splits the selected one in two. Click a window, open another, and you know where it will land. The rest of the screen doesn’t move.
-
-**Good for** opening windows as you go. [Use BSP](/layouts/bsp/)
-
-## Master Stack
-
-<LayoutDiagram layout="master_stack" />
-
-One window gets most of the screen, 60 percent to begin with. The others share what’s left. If one of them needs your attention, promote it to the large spot.
-
-**Good for** one main app and a few you glance at. [Use Master Stack](/layouts/master-stack/)
+Rift has six layouts, and every workspace remembers its own. You don't have to settle for one compromise all day.
 
 ## Scrolling
 
 <LayoutDiagram layout="scrolling" />
 
-Windows stand in a row that runs past the edges of the display. Open ten and none of them shrinks. Move left or right, and the next one slides into view.
+If you work on a laptop screen or like keeping six or eight windows open at once, try Scrolling first. It works like niri on Linux: your windows sit in a horizontal strip of columns that runs past the left and right edges of the screen. Opening another window doesn't crush the rest into tiny slivers. The strip just grows sideways, and you slide through it with **Option–H** and **Option–L** (or trackpad swipes).
 
-**Good for** a small display, or a lot of windows. [Use Scrolling](/layouts/scrolling/)
+A column can hold one tall window or a couple stacked vertically. By default Rift keeps each window's existing width when it joins the strip (`preserve_window_sizes = true`), or you can give new columns a set width like 70% and cycle preset widths with a shortcut. Turning on `animate = true` feels especially nice here, because sliding windows sideways is way smoother on macOS than resizing them over and over.
+
+Two settings make Scrolling a lot better if you live in it. Setting `propagate_to_workspace_swipe = true` under `[settings.layout.scrolling.gestures]` lets you swipe past the end of one strip straight into the next workspace. And if you use multiple monitors, you can set column widths per display (`0.7` feels great on a MacBook screen and way too wide on a 40-inch ultrawide), stack your displays vertically in macOS settings so off-screen columns don't peek onto a neighbor, and turn on `horizontal_mouse_warp` so your cursor still crosses side-to-side like normal.
+
+See the [Scrolling layout guide](/layouts/scrolling/).
+
+## Master Stack
+
+<LayoutDiagram layout="master_stack" />
+
+If you're on a 27- or 32-inch monitor and spend most of your time in one main app (an editor, a browser, a document) with two or three reference windows beside it, Master Stack is hard to beat. One pane gets 60% of the width on the left by default, and everything else splits the remaining 40% on the right. Opening a fourth or fifth window never shrinks your main pane.
+
+You can adjust `master_ratio`, bump `master_count` to keep two big windows side by side on an ultrawide, move the master side to the right, top, or bottom, and bind `promote_to_master` to pull whichever side window needs attention into the main spot. Anyone coming from dwm or Amethyst's Tall layout will feel right at home.
+
+See the [Master Stack guide](/layouts/master-stack/).
+
+## Traditional
+
+<LayoutDiagram layout="traditional" />
+
+Traditional is Rift's default layout and works like i3 or Sway. Instead of an algorithm deciding where windows go, you build horizontal and vertical groups yourself. Keep an editor on the left, join a browser and Terminal on the right with **Option–Shift–Left Arrow**, flip that pair into a column with **Option–Slash**, or stack a group into tabs with **Option–Comma**.
+
+Once you bind `ascend` and `descend`, you can select a whole group and move or resize it as one piece. This fits best when you like setting up a deliberate layout and having every pane stay where you put it. When you get a layout just right, you can also [save it](/guides/saved-layouts/) and restore it from the menu bar later.
+
+See the [Traditional layout guide](/layouts/traditional/).
+
+## BSP
+
+<LayoutDiagram layout="bsp" />
+
+Binary space partitioning splits whichever window you have focused in half whenever a new window opens. Focus the left pane and open Terminal, and that half splits; focus the bottom-right pane and open Safari, and that corner splits instead. There are no manual groups to manage.
+
+BSP is quick on larger screens when you're opening and closing temporary windows while debugging. Setting `split_by_aspect_ratio = true` under `[settings.layout.bsp]` tells Rift to split along the longer side of a tile so narrow windows stop getting sliced into tall strips.
+
+See the [BSP layout guide](/layouts/bsp/).
 
 ## Stack
 
 <LayoutDiagram layout="stack" />
 
-Windows overlap, with an edge of each one showing. Click an edge or a tab to bring that window forward at nearly full size.
+Stack overlaps every window on the workspace at nearly full size, leaving a visible edge (`stack_offset`, 40 points by default) along with a tab bar on the top or side (or the separate [stackline](https://github.com/acsandmann/stackline) companion app if you prefer a different look). Click a tab, turn on `hover = "click"` to switch on hover, or use **Option–H** and **Option–L**.
 
-**Good for** several documents you read one at a time. [Use Stack](/layouts/stack/)
+A lot of Rift users keep a Stack workspace for all their messaging apps (Slack, Discord, Messages, Mail) or for reading long PDFs where halving the screen makes text wrap awkwardly. Every window stays near full width and switches in one click or keypress.
+
+See the [Stack layout guide](/layouts/stack/).
 
 ## Floating
 
 <LayoutDiagram layout="floating" />
 
-Nothing moves unless you move it. You still get Rift’s workspaces and shortcuts.
+Floating leaves every window wherever you drag it while keeping Rift's workspaces, shortcuts, and app rules active. It's the obvious choice for a workspace holding Figma, Blender, Affinity, or audio apps with floating panels. If you only want one window floating inside a tiled workspace, press **Option–Shift–Space** instead (and **Control–Option–Shift–Space** whenever you need to bring floated windows back to the front).
 
-**Good for** design tools, and apps that want to be a certain size. [Use Floating](/layouts/floating/)
+See the [Floating layout guide](/layouts/floating/).
 
-## Try one now
+## Mixing layouts across workspaces
 
-Open three windows, then run this in Terminal.
+You can assign layouts per workspace right in `rift --settings` under **Workspaces**, or in `~/.config/rift/config.toml`:
+
+```toml
+[virtual_workspaces]
+mode = "per_display"
+default_workspace_count = 4
+workspace_names = ["Code", "Web", "Chat", "Design"]
+workspace_rules = [
+  { workspace = "Code", layout = "master_stack" },
+  { workspace = "Web", layout = "scrolling" },
+  { workspace = "Chat", layout = "stack" },
+  { workspace = "Design", layout = "floating" },
+]
+```
+
+If you want to try layouts right now without touching your config, open three windows and run this in Terminal:
 
 ```sh
 rift-cli execute workspace set-layout scrolling
 ```
 
-Only the workspace you’re on changes. Swap `scrolling` for `bsp`, `master_stack`, `stack`, `floating`, or `traditional` to try the rest. When you find one you like, [make it the default](/guides/layouts/#set-the-default-layout) or [give it to a single workspace](/guides/layouts/#set-a-layout-per-workspace).
+Swap `scrolling` for `master_stack`, `bsp`, `traditional`, `stack`, or `floating` to see how each one feels on the active workspace (or try them right in your browser with the interactive demo on the [homepage](/)). Once you get used to having the right layout on each workspace instead of forcing one grid everywhere, it's really hard to go back to a single-layout window manager. For gaps and defaults, see [Adjust layouts](/guides/layouts/).

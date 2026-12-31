@@ -931,6 +931,7 @@ const folders = [
   .stage {
     position: absolute;
     isolation: isolate;
+    --strip: 2.8cqw;
     inset: 3.7cqw 0.6cqw 7.5cqw;
   }
   .desktop.dockless .stage {
@@ -1173,7 +1174,7 @@ const folders = [
   .stackline {
     z-index: 10;
     inset: 0.55cqw 0.55cqw auto;
-    height: 2.8cqw;
+    height: var(--strip);
     padding: 0.3cqw;
     gap: 0.2cqw;
     background: #f4f4f4da;
@@ -1181,8 +1182,8 @@ const folders = [
     box-shadow: inset 0 0 0 0.6px #fffb, 0 1px 5px #0002;
   }
   .stackline.pair {
-    top: calc(50% + 0.55cqw);
-    left: calc(50% + 0.55cqw);
+    top: calc(var(--y, 50) * 1% + 0.55cqw);
+    left: calc(var(--x, 50) * 1% + 0.55cqw);
   }
   .slot {
     position: relative;
@@ -1195,12 +1196,17 @@ const folders = [
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.8cqw;
-    width: 100%;
-    height: 100%;
-    padding: 0 2.2cqw;
+    /* Drawn large and scaled down, as in MacWindow.astro. */
+    --k: 2;
+    --text: 1.2cqw;
+    gap: calc(.8cqw * var(--k));
+    width: calc(100% * var(--k));
+    height: calc(100% * var(--k));
+    padding: 0 calc(2.2cqw * var(--k));
+    transform: scale(calc(1 / var(--k)));
+    transform-origin: 0 0;
     touch-action: pan-y;
-    font: 400 1.2cqw / 1 -apple-system, system-ui;
+    font: 400 calc(var(--text) * var(--k)) / 1 -apple-system, system-ui;
     color: #3c3c4399;
   }
   [data-tab] span {
@@ -1209,7 +1215,8 @@ const folders = [
     white-space: nowrap;
   }
   .stackline .icon {
-    font-size: 1.4cqw;
+    flex: none;
+    font-size: calc(var(--text) * var(--k) * 1.17);
     opacity: 0.85;
   }
   .slot:hover {
@@ -1228,12 +1235,12 @@ const folders = [
   [data-tab][aria-pressed="true"] .icon {
     opacity: 1;
   }
-  .slot.divider::before {
+  .slot.separator::before {
     content: "";
     position: absolute;
     left: -0.1cqw;
-    top: 0.5cqw;
-    height: 1.2cqw;
+    top: 23%;
+    height: 54%;
     width: 0.06cqw;
     background: #8886;
   }
@@ -1257,6 +1264,9 @@ const folders = [
     cursor: grabbing;
     box-shadow: 0 4px 12px #0004;
   }
+  :global([data-theme="dark"]) .slot.lift { background: #58585c; }
+  /* The tab being dragged stands in for the highlight. */
+  .stackline.sorting .thumb { opacity: 0; transition: none; }
   .close-tab {
     position: absolute;
     left: 0.55cqw;
@@ -1272,17 +1282,19 @@ const folders = [
   .close-tab:focus-visible {
     opacity: 1;
   }
+  /* A tap leaves its tab hovered. */
+  @media (hover: none) { .close-tab { display: none; } }
   .close-tab:hover {
     background: #8883;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .thumb {
+    .thumb, .stackline.sorting .slot:not(.lift) {
       transition: transform .42s var(--settle);
     }
   }
   .stage .window[data-stacked] {
-    top: calc(var(--y) * 1% + 3.35cqw);
-    height: calc(var(--h) * 1% - 3.9cqw);
+    top: calc(var(--y) * 1% + var(--strip) + 0.55cqw);
+    height: calc(var(--h) * 1% - var(--strip) - 1.1cqw);
   }
   .dock button.closed::after {
     display: none;
@@ -1333,8 +1345,10 @@ const folders = [
       padding-inline: 1.4cqw;
     }
     .stage {
+      --strip: 4cqw;
       top: 5.6cqw;
     }
+    .window :global(.surface) { --k: 4; }
     .about { font-size: 3cqw; padding-bottom: 1.3em; }
     .about .traffic { margin-bottom: .4em; }
     .about-mac { display: none; }
@@ -1347,7 +1361,8 @@ const folders = [
       top: 5.4cqw;
     }
     [data-tab] {
-      font-size: 1.65cqw;
+      --k: 3;
+      --text: 2.1cqw;
     }
     .app-menu { font-size: 2.6cqw; }
     .popover,
@@ -1435,8 +1450,8 @@ const folders = [
     }
     .divider { transition: left .52s var(--settle), top .52s var(--settle), width .52s var(--settle), height .52s var(--settle); }
     .divider::after { transition: opacity .2s, scale .3s var(--settle); }
-    .stackline { transition: opacity .2s; }
-    .stage.resizing :is(.window, .divider) { transition: none !important; }
+    .stackline { transition: opacity .2s, left .52s var(--settle), top .52s var(--settle); }
+    .stage.resizing :is(.window, .divider, .stackline) { transition: none !important; }
   }
   @media (prefers-reduced-motion: no-preference) {
     /* Previews move slowly enough to follow. */

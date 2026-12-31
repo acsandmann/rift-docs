@@ -794,6 +794,33 @@
                   "description": "Hide the camera and navigation controls in the corner of Overview.",
                   "default": false
                 },
+                "initial_zoom": {
+                  "oneOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0.08,
+                      "maximum": 2
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "fit_workspace",
+                        "fit_all_workspaces"
+                      ]
+                    }
+                  ],
+                  "description": "Starting zoom when opening Overview: a factor (0.08–2.0), \"fit_workspace\", or \"fit_all_workspaces\".",
+                  "default": 0.34
+                },
+                "window_layout": {
+                  "type": "string",
+                  "enum": [
+                    "actual",
+                    "spread"
+                  ],
+                  "description": "How windows are arranged within each workspace in Overview.",
+                  "default": "actual"
+                },
                 "enabled": {
                   "type": "boolean",
                   "description": "Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.",

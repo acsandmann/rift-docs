@@ -1,47 +1,39 @@
 ---
 title: Rift vs. yabai
-description: Rift and yabai are both tiling window managers for Mac. Compare their layouts, shortcuts, and what each needs from System Integrity Protection.
+description: "Switching from yabai to Rift on macOS: no disabling SIP, built-in shortcuts and Settings, six layouts per workspace, native tabs, and smooth animations."
 date: 2026-11-27
-excerpt: What each one can do with System Integrity Protection on, and how you set it up.
+excerpt: Fast macOS tiling, instant workspaces, animations, and built-in shortcuts without disabling SIP or maintaining skhd.
 tags: [Comparisons]
 ---
 
-yabai showed a lot of people that a Mac could tile its windows, and many of the apps that followed learned from it. Rift works with the same Spaces and needs the same Accessibility access. Where they differ is what you have to set up, and what you have to turn off.
+If you're on a work Mac with MDM, turning off System Integrity Protection isn't even an option. And even on a personal Mac, booting into Recovery Mode, partially disabling SIP, editing `sudoers`, and waiting for a fix whenever a macOS point update breaks yabai's scripting addition gets annoying pretty quickly.
 
-## System Integrity Protection
+yabai is what got a lot of us into tiling on macOS in the first place, and plenty of people still like it. These days, though, you don't really need to deal with SIP to get a fast tiling setup.
 
-Both apps tile windows with System Integrity Protection on.
+## Everything works with SIP on
 
-yabai can do more if you partly turn it off. Its [wiki](https://github.com/asmvik/yabai/wiki/Disabling-System-Integrity-Protection) lists what that adds: creating, moving, and removing Spaces, window animations, transparency, windows that stay on top, and windows that follow you to every Space.
+yabai does tile windows with SIP left enabled (using BSP, Stack, or Floating inside regular macOS Spaces), but most of the features people actually want are behind its scripting addition. Leaving SIP on means losing instant Space switching without macOS's slow slide animation, window animations, creating and moving Spaces, sticky windows, and window transparency.
 
-Rift never asks you to turn it off. Animations work with it on. Rift doesn’t create or rearrange Spaces, though. It gives you workspaces inside them.
+Rift never asks you to touch SIP. You install it via Homebrew (as a signed app bundle so upgrades don't keep breaking your Accessibility permission), allow Accessibility once, and you're done. Rift doesn't even ask for Input Monitoring permission. Because Rift runs virtual workspaces inside your existing Spaces, switching workspaces is instant, smooth animations work with SIP on, and keeping **Displays have separate Spaces** enabled means fullscreen on one monitor still works without blacking out your second screen.
 
-## Workspaces
+## No skhd, no shell-script glue
 
-yabai organizes windows with macOS Spaces. Rift adds its own workspaces to each Space, four to begin with. You can name them, give each one a layout, and send windows between them from the keyboard.
+With yabai, shortcuts aren't included, so almost everyone ends up installing `skhd` (or something similar) and maintaining a `yabairc` shell script alongside `skhdrc`. That's fine if you enjoy wiring scripts together, though keeping two background tools in sync is extra work when you just want your keys to reload cleanly.
 
-## Layouts
+Rift includes its own shortcuts, binding modes (like a Vim-style resize mode), and a hot-reloading TOML config in one app. You also get a native Settings window (`rift --settings`, or from the menu bar) where you can search settings, record shortcuts, build app rules, and turn on automatic Homebrew updates without touching a config file unless you want to.
 
-yabai splits the screen in two, then splits a half in two, and so on. That’s BSP, and it’s very good at it. A Space can also be a stack or left floating.
+If you do like scripting or running a custom status bar, `rift-cli` is super fast (one of my biggest gripes with other Mac window managers was how sluggish their CLI was) and streams live workspace and window events to SketchyBar or StableBar without polling. And if you used JankyBorders with yabai and noticed it eating RAM when inactive borders were on, [riftborders](https://github.com/acsandmann/riftborders) reads JankyBorders configs directly and is way lighter.
 
-Rift has BSP, Stack, and Floating as well. It adds Traditional, which works like i3, Master Stack, which keeps one window large, and Scrolling, which lines windows up in a row. [See all six](/blog/choose-a-window-layout/).
+## More than just BSP
 
-## Shortcuts and settings
+If your brain is already wired for yabai's binary splits, Rift has a full [BSP layout](/layouts/bsp/) (plus an option to split along the longer side of a tile so narrow windows don't keep getting sliced vertically).
 
-yabai is a set of commands. Its settings file is a shell script, and shortcuts come from a second app, usually skhd. If you like to build your own tools, that’s the appeal.
+The nicer part is you aren't stuck with BSP everywhere. Once you have five windows open on a laptop screen, BSP splits get cramped fast. In Rift, every workspace picks its own layout, so you can keep [BSP](/layouts/bsp/) or [Traditional](/layouts/traditional/) on an external monitor, run [Master Stack](/layouts/master-stack/) for coding, put browsers and docs in niri-style [Scrolling](/layouts/scrolling/) so windows stay wide and slide horizontally, or group messaging apps together in [Stack](/layouts/stack/).
 
-Rift includes its shortcuts, and you can record new ones in Settings. There’s a TOML file if you’d rather write it down, and `rift-cli` for scripts.
+## Small Mac annoyances that just work
 
-## Tabs
+A few everyday things stop needing workarounds in Rift. Native tabs in Finder and Terminal stay cleanly inside one tile instead of misbehaving and forcing you to float those apps. Rift also ships opt-in trackpad swipes (for switching workspaces, scrolling columns, and opening its [Overview](/guides/overview/), where you can drag windows across workspaces and displays), drag-and-drop previews when moving tiles by hand, **Fn**-drag moving and resizing from anywhere inside a window, and saved layouts you can restore from the menu bar. And because Rift auto-updates itself in the background through Homebrew once you're idle for a few minutes, staying current doesn't turn into a weekend chore.
 
-In Rift, a Finder or Terminal window with several tabs takes one place in the layout. yabai’s [README](https://github.com/asmvik/yabai#requirements-and-caveats) says these windows don’t behave correctly when you create tabs, and suggests floating them.
+Unless you specifically need to script native macOS Mission Control Spaces themselves (creating, destroying, or reordering Spaces) or you can't live without window transparency, there's not much reason to deal with SIP, `skhd`, and shell scripts anymore. Rift gives you the speed yabai users care about with way less setup and way fewer things that can break.
 
-## Which one?
-
-**Choose yabai** if you want to script macOS Spaces themselves, and you’re comfortable changing System Integrity Protection to do it.
-
-**Choose Rift** if you want to leave it on, set up shortcuts in one place, or try layouts other than BSP.
-
-Rift takes [one command to install](/installation/). Stop yabai first so the two don’t move the same windows.
-
-*yabai details are from its README and wiki, checked in December 2026.*
+Stop yabai first (`yabai --stop-service`) so they aren't both trying to move the same windows, then grab Rift from the [installation guide](/installation/).

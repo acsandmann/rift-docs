@@ -593,25 +593,47 @@ class RiftDesktop extends HTMLElement {
         tab.setPointerCapture(start.pointerId);
         const from = space.order.indexOf(apps[i]);
         const first = line.classList.contains("pair") ? 2 : 0;
-        let to = from;
+        const step = slot.offsetWidth + parseFloat(getComputedStyle(line).columnGap);
+        let to = from, offset = 0;
         tab.onpointermove = event => {
           const dx = event.clientX - start.clientX;
           if (Math.abs(dx) < 4 && !slot.classList.contains("lift")) return;
           slot.classList.add("lift");
-          const width = slot.offsetWidth;
+          line.classList.add("sorting");
           const clamp = (x:number) => Math.max(first,Math.min(space.order.length-1,x));
-          to = clamp(from + Math.round(dx / width));
-          slot.style.transform = `translateX(${(clamp(from+dx/width)-from)*width}px)`;
+          to = clamp(from + Math.round(dx / step));
+          offset = (clamp(from+dx/step)-from)*step;
+          slot.style.transform = `translateX(${offset}px)`;
+          // The others make room as it passes.
+          space.order.forEach((app,position) => {
+            if (position < first || position === from) return;
+            const shift = position > from && position <= to ? -1 : position < from && position >= to ? 1 : 0;
+            tabs[apps.indexOf(app)].parentElement!.style.transform = shift ? `translateX(${shift*step}px)` : "";
+          });
         };
         tab.onpointerup = () => {
+          const dragged = slot.classList.contains("lift");
           if (from !== to) report("demo_window_move", { action: "reorder", method: "stackline" });
           space.order.splice(to,0,...space.order.splice(from,1));
           space.selected = apps[i];
+          drop();
           render();
+          if (!dragged) return;
+          // Put the highlight under the tab before it can animate, then let both settle.
+          void line.offsetWidth;
+          line.classList.remove("sorting");
+          const rest = offset-(to-from)*step;
+          if (reduced.matches || Math.abs(rest) < 1) return;
+          for (const node of [slot,line.querySelector<HTMLElement>(".thumb")!])
+            node.animate([{translate:`${rest}px 0`},{translate:"0 0"}],settle());
+        };
+        const drop = () => {
+          tabs.forEach(other => other.parentElement!.style.transform = "");
+          slot.classList.remove("lift");
         };
         tab.onlostpointercapture = () => {
-          slot.style.transform = "";
-          slot.classList.remove("lift");
+          drop();
+          line.classList.remove("sorting");
           tab.onpointermove = tab.onpointerup = null;
         };
       };
@@ -653,7 +675,7 @@ class RiftDesktop extends HTMLElement {
         const slot = tab.parentElement!;
         slot.hidden = position < (pair ? 2 : 0);
         slot.style.order = String(position);
-        slot.classList.toggle("divider", !pair && position > 0 && position !== selectedIndex && position !== selectedIndex+1);
+        slot.classList.toggle("separator", !pair && position > 0 && position !== selectedIndex && position !== selectedIndex+1);
         tab.setAttribute("aria-pressed", String(pair ? position === space.pairIndex : apps[i] === selected));
       });
       launchers.forEach((button,i) => {
@@ -733,6 +755,8 @@ class RiftDesktop extends HTMLElement {
     const dividers = [...stage.querySelectorAll<HTMLElement>(".divider")];
     function placeDividers() {
       const at = divisions();
+      line.style.setProperty("--x",String(space.split.x ?? 50));
+      line.style.setProperty("--y",String(space.split.y ?? 50));
       for (const divider of dividers) {
         const axis = divider.dataset.axis as "x" | "y", home = at[axis];
         divider.hidden = home === undefined;
@@ -849,7 +873,9 @@ class RiftDesktop extends HTMLElement {
           const pair = tiling && state.mode === modes[0] && state.order.length >= 4 && i >= 2;
           app.inert = state.zoom ? app !== state.selected : pair && i !== state.pairIndex;
           app.toggleAttribute("data-stacked", tabbed(state) && (pair || state.mode === modes[4]));
-          app.style.zIndex = String(app === state.selected ? apps.length : i);
+          // In a stack the windows fan out on both sides of the selected one, nearest on top.
+          app.style.zIndex = String(tiling && state.mode === modes[4] ? apps.length - Math.abs(i - state.order.indexOf(state.selected))
+            : app === state.selected ? apps.length : i);
           app.setAttribute("aria-pressed", String(app === state.selected));
           app.tabIndex = app === state.selected ? 0 : -1;
         });

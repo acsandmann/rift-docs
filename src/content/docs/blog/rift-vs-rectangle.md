@@ -1,41 +1,37 @@
 ---
 title: Rift vs. Rectangle
-description: Rectangle snaps a Mac window into place when you ask. Rift keeps all of them arranged. See which suits the way you work.
+description: Why snapping windows by hand with Rectangle still leaves you tidying up all day, and how Rift automates layouts, workspaces, and mouse controls on macOS.
 date: 2026-11-27
-excerpt: One places a window when you ask. The other keeps them all in place.
+excerpt: Rectangle makes placing windows by hand faster. Rift takes care of the whole screen automatically when windows open, close, and resize.
 tags: [Comparisons]
 ---
 
-Press a shortcut in Rectangle and a window fills the left half of your screen. Press another and it’s in the corner. It stays there until you move it.
+Rectangle (and Apple's built-in snapping in macOS Sequoia) is great when you only have two windows open. Left half for your editor, right half for your browser, done.
 
-Rift does the arranging. Turn it on, and your windows share the screen from then on.
+The annoying part shows up as soon as you open a third window. Terminal opens right on top of your browser, so you snap Terminal to the bottom right, click the browser, snap it to the top right, close Terminal five minutes later, and now your browser is stuck in a little quarter-screen box until you snap it back to the right half. Rectangle makes each snap quick, so you barely notice how many times a day you're still moving the exact same boxes around.
 
-## Open a third window
+## Automatic tiling instead of constant tidying
 
-This is where you feel the difference.
+Rift handles the layout for you instead of waiting for you to snap each box. When you open Terminal next to your editor and browser, the existing windows slide over by themselves, and closing it gives that space right back. If you resize one window by dragging an edge or pressing **Option–Shift–Equal**, the tiles beside it resize along with it so nothing overlaps.
 
-With two windows side by side in Rectangle, a third opens on top of them. You choose where it goes, then make room for it. Rectangle can tile everything into rows or columns with one shortcut, and you press it again when something changes.
+If you turn animations on in Settings, windows glide smoothly into their new spots instead of jumping abruptly.
 
-In Rift, the first two move over. Close the third and they fill the space again.
+## Workspaces instead of stacking windows on top of each other
 
-## Put a window exactly where you want it
+Rectangle only knows about the windows currently in front of you. Once you have an editor, terminal, browser, Slack, Mail, and Spotify open, you end up piling windows on top of each other in the left half and tapping **Command–Tab** trying to remember where everything is.
 
-This is what Rectangle is for. Halves, thirds, quarters, almost full, centered. Drag a window to an edge and it shows you where it will land.
+Rift adds instant virtual workspaces inside your current macOS desktop. Put coding on **Option–0**, browser and docs on **Option–1**, chat on **Option–2**, and flip back to your previous workspace with **Option–Tab** (or a three-finger trackpad swipe if you turn gestures on). There's no slow sideways macOS Space animation when you switch. You can also set up [app rules](/guides/app-rules/) in Rift's Settings window so apps open on the right workspace automatically and small tools like Calculator float by themselves.
 
-Rift thinks about the whole layout. You can resize any tile, and its neighbors adjust. When one window needs its own size and place, press **Option–Shift–Space** and it floats.
+## You still get your mouse and floating windows
 
-## More than one task
+A lot of Rectangle users avoid tiling window managers because they think they'll lose mouse controls or get stuck editing text files just to float a tiny popup.
 
-Rectangle arranges the windows in front of you. Rift also gives you workspaces. Keep a project in one and your messages in another, and press **Option–1** to switch. App rules can send each app to the right one when it opens.
+Rift doesn't take any of that away. Press **Option–Shift–Space** and any window floats freely at whatever size you want; press it again to put it back. You can still drag a tiled window by its title bar onto another tile (Rift shows a drop preview so you can see whether dropping it will swap or split), and holding **Fn** lets you left-drag to move or right-drag to resize from anywhere inside a window without aiming for a skinny border.
 
-## Which one?
+If you want a normal overlapping desktop on a Space for a meeting or a design app, press **Option–Z** and Rift pauses tiling on that Space (Spaces actually start untiled by default until you toggle them on, unless you set `default_disable = false`). You can also leave a whole workspace in the [Floating](/layouts/floating/) layout, save favorite window arrangements in the menu bar to restore later, and change shortcuts, gaps, gestures, and layouts visually in Rift's Settings window (`rift --settings`).
 
-**Choose Rectangle** if you’re happy with your desktop and want a quicker way to size a window now and then.
+## Better on a laptop screen too
 
-**Choose Rift** if you keep moving the same windows back into the same places.
+Manual halves and quarters get cramped quickly on a laptop as soon as three or four windows are open. Rift gives you six layouts and lets each workspace pick its own. [Master Stack](/layouts/master-stack/) keeps one main window large on the left with supporting windows stacked on the right. [Scrolling](/layouts/scrolling/) puts full-size windows on a horizontal strip that slides past the edges of the screen (which feels great with trackpad swipes and animations turned on), so you can keep six windows wide and readable without shrinking them down. [Traditional](/layouts/traditional/), [BSP](/layouts/bsp/), [Stack](/layouts/stack/), and [Floating](/layouts/floating/) are all built in as well, and the whole thing is free and open source (workspaces, app rules, saved layouts, and all).
 
-You can go back and forth. Press **Option–Z** and Rift leaves that desktop alone. If you run both, check that they don’t use the same shortcuts.
-
-[Try Rift with two windows](/quick-start/).
-
-*Rectangle details are from its [README](https://github.com/rxhanson/Rectangle), checked in December 2026.*
+Once you spend a couple days letting Rift handle your windows automatically, going back to snapping halves and quarters by hand feels weirdly tedious. Give Rift ten minutes with the [quick start](/quick-start/). You can leave Rectangle installed while you test (just avoid overlapping shortcuts) and toggle Rift off on any Space with **Option–Z**.

@@ -74,11 +74,11 @@ Source: https://github.com/acsandmann/rift
 ## Optional
 
 - [Changelog](https://rift.software/changelog/): Release history and notable changes for Rift.
-- [Which window layout should you use?](https://rift.software/blog/choose-a-window-layout/): See Rift’s six window layouts for Mac (Traditional, BSP, Master Stack, Scrolling, Stack, and Floating) and what each one is good at.
-- [Two displays, one Mac](https://rift.software/blog/mac-multiple-displays-workspaces/): Set up Rift workspaces on more than one Mac display, and choose whether displays switch together or separately.
-- [Five shortcuts to start with](https://rift.software/blog/mac-window-management-keyboard-shortcuts/): Learn five keyboard shortcuts for managing windows on a Mac with Rift, then add your own.
-- [What is a tiling window manager?](https://rift.software/blog/macos-tiling-window-manager-guide/): A tiling window manager arranges your Mac windows for you, so they never overlap. Here’s how it works and how to try one.
-- [Rift vs. AeroSpace](https://rift.software/blog/rift-vs-aerospace/): Rift and AeroSpace are both tiling window managers for Mac. Compare their layouts, workspaces, macOS tabs, and settings.
-- [Rift vs. Amethyst](https://rift.software/blog/rift-vs-amethyst/): Rift and Amethyst both tile Mac windows automatically. Compare their layouts, workspaces, and settings.
-- [Rift vs. Rectangle](https://rift.software/blog/rift-vs-rectangle/): Rectangle snaps a Mac window into place when you ask. Rift keeps all of them arranged. See which suits the way you work.
-- [Rift vs. yabai](https://rift.software/blog/rift-vs-yabai/): Rift and yabai are both tiling window managers for Mac. Compare their layouts, shortcuts, and what each needs from System Integrity Protection.
+- [Which window layout should you use?](https://rift.software/blog/choose-a-window-layout/): How Rift’s six layouts (Traditional, BSP, Master Stack, Scrolling, Stack, and Floating) feel in everyday use, and how to mix them across workspaces.
+- [Two displays, one Mac](https://rift.software/blog/mac-multiple-displays-workspaces/): How Rift handles multiple monitors on macOS with Displays have separate Spaces, docking and undocking, per-display column widths, and horizontal mouse warp.
+- [Five shortcuts to start with](https://rift.software/blog/mac-window-management-keyboard-shortcuts/): The five Rift shortcuts you actually need on day one, how the rest follow one simple rule, and how to change keys in Settings.
+- [What is a tiling window manager?](https://rift.software/blog/macos-tiling-window-manager-guide/): What a tiling window manager does on macOS, how it differs from Sequoia’s built-in snapping, and why Rift fits normal Mac workflows without turning off SIP.
+- [Rift vs. AeroSpace](https://rift.software/blog/rift-vs-aerospace/): Why people switch from AeroSpace to Rift on macOS, covering multi-monitor fullscreen, animations, scrolling, native tabs, performance, and settings.
+- [Rift vs. Amethyst](https://rift.software/blog/rift-vs-amethyst/): Moving from Amethyst to Rift on macOS: directional focus, instant virtual workspaces, per-workspace layouts, smooth animations, and trackpad gestures.
+- [Rift vs. Rectangle](https://rift.software/blog/rift-vs-rectangle/): Why snapping windows by hand with Rectangle still leaves you tidying up all day, and how Rift automates layouts, workspaces, and mouse controls on macOS.
+- [Rift vs. yabai](https://rift.software/blog/rift-vs-yabai/): Switching from yabai to Rift on macOS: no disabling SIP, built-in shortcuts and Settings, six layouts per workspace, native tabs, and smooth animations.
