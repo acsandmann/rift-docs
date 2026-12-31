@@ -1,0 +1,5173 @@
+# Rift Documentation
+
+> Rift is a free, open-source tiling window manager for macOS supporting six layouts (Traditional, BSP, Master Stack, Stack, Scrolling, Floating), virtual workspaces, trackpad gestures, app rules, binding modes, and a JSON IPC CLI (`rift-cli`).
+
+Index: https://rift.software/llms.txt
+JSON Schema: https://rift.software/schema/rift-config.schema.json
+Source: https://github.com/acsandmann/rift
+
+# Start here
+
+## Quick start
+
+Source: https://rift.software/quick-start/
+
+Tile your browser and Terminal side by side, then move between them with the keyboard. No configuration file is needed.
+
+Already installed Rift? [Start Rift](#start-rift) or [try the shortcuts](#arrange-two-windows) if it’s running.
+
+### Install Rift
+
+Open **System Settings > Desktop & Dock**. Under **Mission Control**, turn on **Displays have separate Spaces**. If macOS asks you to log out, log back in before continuing.
+
+If you use Homebrew, open Terminal and run this command. You can also [install without Homebrew](https://rift.software/installation/#install-from-a-release-archive).
+
+```sh
+brew install acsandmann/tap/rift
+```
+
+### Start Rift
+
+Run this command in Terminal. Rift starts in the background and waits for permission to move windows.
+
+```sh
+rift service start
+```
+
+Choose **Open System Settings** when prompted, then allow Rift. If you missed the prompt, [open it again from the menu bar](https://rift.software/installation/#give-rift-accessibility-access).
+
+### Arrange two windows
+
+1. Keep Terminal and one browser window on the same desktop, both out of full screen. Minimize any other windows on that desktop.
+2. Press **Option (⌥)–Z** to turn on tiling. Skip this step if Rift is already arranging your windows.
+
+The two windows should fill the desktop side by side.
+
+> **Nothing moved?**
+> Press **Option–Z** once more, in case tiling was already on. If that doesn’t help, run `rift-cli query displays` in Terminal. If it lists your displays, [check window access](https://rift.software/guides/troubleshooting/#windows-are-not-being-managed). If it can’t connect, [check the service](https://rift.software/guides/troubleshooting/#the-terminal-tool-cannot-connect).
+
+### Switch windows, then move one
+
+Click the window on the right. Watch the app name next to the Apple menu as you try these shortcuts in order.
+
+| Press | What happens |
+| --- | --- |
+| **Option–H** | The app on the left becomes active. Both windows stay in place. |
+| **Option–L** | The app on the right becomes active again. |
+| **Option–Shift–H** | The active window moves to the left. |
+
+Now click your browser and press **Command–N** to open another window. Rift makes room for it automatically. Close the new window and the other two expand again.
+
+### Turn tiling off
+
+Press **Option–Z** again to stop tiling this desktop. Rift keeps running in the background. You can turn tiling on or off for each macOS desktop, also called a *Space*.
+
+To keep exploring, try the [keyboard shortcuts](https://rift.software/guides/shortcuts/) or [choose a layout](https://rift.software/layouts/).
+
+---
+
+## Installation
+
+Source: https://rift.software/installation/
+
+Rift runs on Apple silicon and Intel Macs. Install both tools from the same release. `rift` manages your windows and `rift-cli` lets you control it from Terminal.
+
+Before you start, open **System Settings > Desktop & Dock**. Under **Mission Control**, turn on **Displays have separate Spaces**. Log out and back in if macOS prompts you.
+
+### Install with Homebrew
+
+Run this command in Terminal, then [start Rift](#start-rift).
+
+```sh
+brew install acsandmann/tap/rift
+```
+
+### Install from a release archive
+
+Download the universal macOS archive from [Rift releases](https://github.com/acsandmann/rift/releases). Open it in Finder to extract it. In Terminal, change to the folder containing both tools. If `/usr/local/bin` is on your `PATH`, you can install them there.
+
+```sh
+sudo mkdir -p /usr/local/bin
+sudo install -m 755 rift rift-cli /usr/local/bin/
+```
+
+Run `command -v rift rift-cli`. You should see a path for each tool.
+
+### Start Rift
+
+Start Rift in the background. The first time you run this command, Rift installs the service for your account. You can close Terminal afterward.
+
+```sh
+rift service start
+```
+
+### Give Rift Accessibility access
+
+Rift needs permission to focus, move, and resize windows. Choose **Open System Settings** in the prompt and follow the instructions for the pane Rift opens under **Privacy & Security**.
+
+- In **Accessibility**, turn on Rift.
+- If Rift directs you to **System & App Protection Override**, add Rift there. This permission lets Rift control your Mac, so grant it only if you trust the installed copy.
+
+Rift waits for access and continues when you grant it. If you dismissed the prompt, click **Rift** in the menu bar and choose **Rift needs macOS permission to move windows** to open it again.
+
+### Verify the install
+
+```sh
+rift-cli query displays
+```
+
+If you see your displays listed in JSON, you’re ready to [arrange two windows](https://rift.software/quick-start/#arrange-two-windows). If the command can’t connect, see [Troubleshooting](https://rift.software/guides/troubleshooting/).
+
+### Update Rift
+
+If you installed Rift with Homebrew, open its settings, choose **About** and click **Check for Updates…**. Rift can also update itself automatically. See [Keep Rift up to date](https://rift.software/guides/updates/), which covers Terminal and release archives too.
+
+### Stop Rift
+
+Run `rift service stop` to stop Rift for now. Run `rift service start` to use it again.
+
+To remove the background service, stop it first, then run `rift service uninstall`. If you installed Rift with Homebrew, you can then remove the tools with `brew uninstall rift`.
+
+---
+
+## Keyboard shortcuts
+
+Source: https://rift.software/guides/shortcuts/
+
+These shortcuts come with Rift. If you’ve changed them, open [Rift Settings](https://rift.software/configuration/#open-settings) and choose **Keyboard** to see your own. In the configuration file, `Alt` means Option (⌥), `Ctrl` means Control (⌃), and `Meta` means Command (⌘).
+
+Many commands don’t come with a shortcut. To add your own, see [every command](https://rift.software/reference/configuration/keybindings/).
+
+### Get started
+
+| Action | Press |
+| --- | --- |
+| Turn tiling on or off for this macOS Space | Option–Z |
+| Open Terminal or bring it forward | Option–Return |
+
+### Focus and move windows
+
+Hold Option to change focus. Add Shift to move the selected window or group.
+
+| Direction | Focus | Move |
+| --- | --- | --- |
+| Left | Option–H | Option–Shift–H |
+| Down | Option–J | Option–Shift–J |
+| Up | Option–K | Option–Shift–K |
+| Right | Option–L | Option–Shift–L |
+
+If focus changes as soon as you move the mouse, check **Mouse & Trackpad** in Settings. Focus can follow the pointer, and the pointer can also follow keyboard focus.
+
+### Resize and float windows
+
+| Action | Press |
+| --- | --- |
+| Grow the selection | Option–Shift–Equal (=) |
+| Shrink the selection | Option–Shift–Minus (−) |
+| Fill the workspace or restore the window | Option–F |
+| Fill the workspace inside the outer gaps or restore the window | Option–Shift–F |
+| Float a window or return it to the layout | Option–Shift–Space |
+| Switch focus between floating and tiled windows | Control–Option–Shift–Space |
+
+### Work with groups
+
+Try these in [Traditional](https://rift.software/layouts/traditional/#work-with-groups) with three windows open.
+
+| Action | Press |
+| --- | --- |
+| Join the selected window with a neighbor | Option–Shift–Arrow key toward the neighbor |
+| Switch between horizontal and vertical arrangements | Option–Slash (/) |
+| Stack or unstack the group | Option–Comma (,) |
+| Separate joined windows | Control–Option–E |
+
+### Switch workspaces
+
+The first workspace uses **0**. To start at 1 instead, [change the number shortcuts](https://rift.software/guides/workspaces/#start-your-shortcuts-at-1).
+
+| Action | Press |
+| --- | --- |
+| Go to the first, second, third, or fourth workspace | Option–0, 1, 2, or 3 |
+| Send the focused window there | Option–Shift–0, 1, 2, or 3 |
+| Return to the previous workspace | Option–Tab |
+
+### Inspect or exit Rift
+
+| Action | Press |
+| --- | --- |
+| Print the layout tree | Option–Shift–D |
+| Print Rift’s serialized state | Control–Option–S |
+| Save the master layout and exit Rift | Control–Option–Q |
+
+When you run Rift as a service, [check the logs](https://rift.software/guides/troubleshooting/#find-the-logs) for diagnostic output. To stop the service, use `rift service stop`. To [save a layout](https://rift.software/guides/saved-layouts/) and keep working, use the [Rift menu](https://rift.software/configuration/#open-settings).
+
+### Create a resize mode
+
+A keyboard mode gives the same keys a different job for a while. Try this if you often resize several windows in a row.
+
+In your [configuration file](https://rift.software/configuration/#add-examples-to-an-existing-file), add the Option–R line to your existing `[keys]` table. Keep your other shortcuts. Add the new table after the last shortcut. If Option–R already has a command, choose a free combination.
+
+```toml
+[keys]
+"Alt + R" = { binding_mode = "resize" }
+
+[binding_modes.resize]
+"H" = { resize_window_shrink = "horizontal" }
+"L" = { resize_window_grow = "horizontal" }
+"K" = { resize_window_shrink = "vertical" }
+"J" = { resize_window_grow = "vertical" }
+"Escape" = { binding_mode = "default" }
+```
+
+1. Save the file and focus a tile with a neighbor beside it.
+2. Press **Option–R**, then release both keys.
+3. Tap **L** to grow the tile horizontally or **H** to shrink it. If there’s a tile above or below, try **J** and **K** to adjust the height.
+4. Press **Escape** before you resume typing.
+
+While the mode is active, its shortcuts replace your usual Rift shortcuts. Unbound keys go to the app. If you lose the exit shortcut, paste `rift-cli execute binding-mode default` into Terminal and press Return. Check the result with `rift-cli query binding-mode`.
+
+See [Customize keyboard shortcuts](https://rift.software/guides/window-management/#customize-keyboard-shortcuts) to change a single command or [Binding modes](https://rift.software/reference/configuration/binding-modes/) for the configuration details.
+
+---
+
+## Configuration
+
+Source: https://rift.software/configuration/
+
+Use Settings to change a shortcut or try a new layout. Use the configuration file when you want to review several changes together or share your setup across Macs.
+
+### Open Settings
+
+Run this command in Terminal while Rift is running.
+
+```sh
+rift --settings
+```
+
+To open Settings from the menu bar instead, choose **Menu Bar** and turn on **Show menu bar indicator**. Click the indicator to open the Rift menu, then choose **Settings…**. The same menu turns tiling on and off, changes layouts, and restores saved ones.
+
+Choose **Keyboard** to record a shortcut, **Mouse & Trackpad** to change how you move windows, or **Rules** to choose where apps open. Use the search field to find a setting by name.
+
+### Create a configuration file
+
+Rift uses `~/.config/rift/config.toml` unless you start it with `--config`. If the file already exists, [edit the matching sections](#add-examples-to-an-existing-file) and keep your other settings.
+
+To start with all the shortcuts that come with your version of Rift, run this command **only if you don’t have a file yet**. It writes the running configuration to disk.
+
+```sh
+rift-cli execute config save
+```
+
+Or create the folder with `mkdir -p ~/.config/rift` and save this complete example as `config.toml` inside it. It gives windows a little breathing room and includes a small set of shortcuts.
+
+> **Keep the shortcuts you use**
+> Your `[keys]` table replaces the bundled keymap. This example includes activation, focus, movement, and floating. Add any other shortcuts you want to keep.
+```toml
+[settings]
+hot_reload = true
+
+[settings.layout]
+mode = "traditional"
+
+[settings.layout.gaps.inner]
+horizontal = 8.0
+vertical = 8.0
+
+[keys]
+"Alt + Z" = "toggle_space_activated"
+"Alt + H" = { move_focus = "left" }
+"Alt + J" = { move_focus = "down" }
+"Alt + K" = { move_focus = "up" }
+"Alt + L" = { move_focus = "right" }
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + Shift + J" = { move_node = "down" }
+"Alt + Shift + K" = { move_node = "up" }
+"Alt + Shift + L" = { move_node = "right" }
+"Alt + Shift + Space" = "toggle_window_floating"
+```
+
+Run `rift-cli execute config reload`. With two windows tiled, look for a gap between them. Change both gap values to `16.0` and save again. With hot reload on, the gap should widen automatically.
+
+### Where settings belong
+
+| Section | What it controls |
+| --- | --- |
+| `[settings]` | Animation, focus, startup commands, and nested drag-and-drop, layout, gesture, and UI tables |
+| `[settings.drag_drop]` | Modifier-assisted window movement and tiled-window drops with previews |
+| `[settings.layout]` | The active layout and settings shared by layouts |
+| `[keys]` | Keyboard shortcuts and their commands |
+| `[virtual_workspaces]` | Workspace names, counts, app rules, and per-workspace layouts |
+| `[modifier_combinations]` | Names for combinations of keys such as Option + Shift |
+
+For field names, accepted values, and defaults, see the [configuration reference](https://rift.software/reference/configuration/).
+
+### Add examples to an existing file
+
+A TOML header applies to every setting below it until the next header. For example, put the default layout’s `mode` under `[settings.layout]`.
+
+If an example uses a table you already have, edit that table instead of pasting a second copy of its header. Repeating `[settings.layout]` is a TOML error. Headers with double brackets, such as `[[virtual_workspaces.app_rules]]`, are different: each one adds an entry to a list.
+
+`[settings.layout]` also creates its parent `[settings]` table, so files using it do not need a separate empty `[settings]` header. Leave out optional fields you do not need; TOML does not support `null`.
+
+If you see `app_rules = []` or `workspace_rules = []`, replace the empty list before adding entries with double brackets. If the list already contains rules, add your rule inside the list or convert all its entries to double brackets. Mixing the two forms for the same list causes a TOML error.
+
+### Understand the defaults
+
+Without a file, Rift loads its [bundled configuration](https://github.com/acsandmann/rift/blob/main/rift.default.toml). A custom file needs `[settings]` and `[keys]`. Rift fills in missing settings using the defaults in the reference. These can differ from the values in the bundled file.
+
+For example, the bundled file sets `mode = "per_display"` under `[virtual_workspaces]`. Leaving out the whole table also gives you separate lists. Adding the table without `mode` switches to `"global"`, even if you only added an app rule. [Choose a workspace mode](https://rift.software/guides/workspaces/#choose-a-workspace-mode) before moving your setup to a second display.
+
+### Change settings from the CLI
+
+Configuration commands apply to the running instance. Save explicitly to keep a change after restarting:
+
+```sh
+rift-cli execute config set-animate true
+rift-cli execute config save
+```
+
+`save` writes to the active config path, including a path selected with `--config`. It preserves unrelated comments, formatting, table order, and source keybindings such as `comb1 + H`. New files start from the bundled config template. Writes replace the file atomically, so hot reload does not read a partially written config.
+
+`rift-cli execute config get` shows the normalized runtime config. Modifier aliases and key names may be expanded there. Keep editing the original TOML file.
+
+### Reload and troubleshoot
+
+If a saved change does not apply, reload the file to check for an error:
+
+```sh
+rift-cli execute config reload
+```
+
+If reload fails, fix the reported field or value and try again. Rift keeps the running configuration until a replacement passes validation. See [Troubleshooting](https://rift.software/guides/troubleshooting/) if a valid change still has no effect.
+
+---
+
+# Guides
+
+## Windows and controls
+
+Source: https://rift.software/guides/window-management/
+
+Use the keyboard to move between windows, or drag a window to put it exactly where you want it. Start on a [Space with tiling turned on](https://rift.software/quick-start/#arrange-two-windows).
+
+### Focus, move, and resize
+
+Focus determines which window receives your typing. To read a document on the left, press **Option–H**. To put the current window on the left, press **Option–Shift–H**.
+
+These are some of the [shortcuts that come with Rift](https://rift.software/guides/shortcuts/). If you use a custom configuration, check **Settings > Keyboard** for your shortcuts.
+
+| Action | Shortcut |
+| --- | --- |
+| Focus left, down, up, or right | Option–H, J, K, or L |
+| Move the selection left, down, up, or right | Option–Shift–H, J, K, or L |
+| Grow or shrink the selection | Option–Shift–Equal or Option–Shift–Minus |
+| Fill the workspace | Option–F |
+| Fill the workspace and keep the outer gaps | Option–Shift–F |
+
+Press the same full-screen shortcut again to return to the layout. In Traditional and BSP, run `rift-cli execute layout balance` to even out the splits after resizing.
+
+### Float a utility window
+
+Click a window and press **Option–Shift–Space**. Drag it by the title bar and resize it by an edge. The tiled windows use the space it leaves behind. Press the shortcut again to put it back.
+
+To float the same app every time it opens, [create an app rule](https://rift.software/guides/app-rules/). To arrange every window in a workspace by hand, choose [Floating](https://rift.software/layouts/floating/).
+
+### Drag tiled windows
+
+Drag a window by its title bar over a second tile. Watch the preview before you release.
+
+- Drop in the center to swap the two windows.
+- Drop near an edge to place the window on that side.
+
+With the bundled settings, you can also hold **Fn** and drag from inside a window with the primary mouse button. Use the secondary button to resize. [Change the modifier, preview, or drop action](https://rift.software/reference/configuration/drag-drop/).
+
+### Customize keyboard shortcuts
+
+Open [Rift Settings](https://rift.software/configuration/#open-settings) and choose **Keyboard**. Add a shortcut, choose a command, then record the key combination. To change an existing shortcut, select its recorder and press the new keys.
+
+#### Add a shortcut in the file
+
+To grow a window horizontally with **Option–R**, add the last line below to your existing `[keys]` table. If you already use Option–R, edit that entry or choose another key.
+
+```toml
+[keys]
+"Alt + Z" = "toggle_space_activated"
+"Alt + R" = { resize_window_grow = "horizontal" }
+```
+
+Keep your other shortcuts, including the one that turns tiling on. A custom `[keys]` table replaces the bundled keymap.
+
+`Alt` is Option on macOS and `Meta` is Command. Rift also accepts `Ctrl` or `Control`, `Shift`, and arrow names such as `Left` or `ArrowLeft`. Spacing around `+` is optional for ordinary shortcuts. Named modifier combinations require the form `main + H`, with spaces around `+`.
+
+#### Everyday commands
+
+| Goal | Command value |
+| --- | --- |
+| Focus a neighboring window | `{ move_focus = "left" }` |
+| Move the selected window or group | `{ move_node = "left" }` |
+| Switch virtual workspace | `{ switch_to_workspace = 0 }` |
+| Move a window to a workspace | `{ move_window_to_workspace = 0 }` |
+| Toggle floating | `"toggle_window_floating"` |
+| Fill the screen with the selection | `"toggle_fullscreen"` |
+| Grow along the nearest useful split | `{ resize_window_grow = "smart" }` |
+| Change the active workspace's layout | `{ set_workspace_layout = { mode = "scrolling" } }` |
+
+Directions are `left`, `right`, `up`, or `down`. Workspace indexes are zero-based, so `0` is the first workspace.
+
+#### Reusable modifiers
+
+Give a combination a name to update several shortcuts at once. This example uses Option–Control to change focus.
+
+```toml
+[modifier_combinations]
+main = "Alt + Ctrl"
+
+[keys]
+"main + H" = { move_focus = "left" }
+"main + L" = { move_focus = "right" }
+```
+
+#### Apply and diagnose changes
+
+With hot reload enabled, saving a valid config updates the keymap. To check for an error, reload the file in Terminal.
+
+```sh
+rift-cli execute config reload
+```
+
+If reload fails, check the reported command or shortcut. Rift keeps the previous configuration until the new one passes validation.
+
+#### Give the same keys a second job
+
+[Create a resize mode](https://rift.software/guides/shortcuts/#create-a-resize-mode) to resize windows with single keys, then press Escape to return to your usual shortcuts.
+
+#### More commands
+
+See [every command](https://rift.software/reference/configuration/keybindings/) you can assign to a shortcut, with the bundled shortcut for each. The [CLI reference](https://rift.software/reference/cli/) covers Terminal commands, which use a different syntax.
+
+### Trackpad gestures
+
+You can swipe on your trackpad to switch workspaces or move through columns in the Scrolling layout. Both gestures are off by default. Rift uses the layout under your pointer to decide which gesture to handle.
+
+Add the settings you want to your config. If a table already exists, add the fields to that table instead of repeating its header.
+
+#### Swipe between workspaces
+
+Use three fingers to switch workspaces, including empty ones.
+
+```toml
+[settings.gestures]
+enabled = true
+fingers = 3
+skip_empty = false
+```
+
+Swipe left for the next workspace and right for the previous one. `skip_empty = false` lets you reach workspaces before moving windows into them; set it to `true` to skip workspaces with no windows.
+
+#### Scroll through columns
+
+Use four fingers for columns so you can still switch workspaces with three. If both gestures use the same number of fingers, column scrolling takes priority on Scrolling workspaces.
+
+```toml
+[settings.layout.scrolling.gestures]
+enabled = true
+fingers = 4
+```
+
+Add `propagate_to_workspace_swipe = true` in this table to switch workspaces when you scroll past the end of the column strip.
+
+#### Change gesture behavior
+
+- Reverse workspace swipes with `invert_horizontal_swipe` in `[settings.gestures]`, or column scrolling with `invert_horizontal` in the Scrolling gesture table.
+- `distance_pct` measures finger travel on the trackpad, not movement across the display. Smaller values need less travel.
+- Keep `[settings.gestures].consume_dock_swipe = true` to prevent macOS or the foreground app from also handling a gesture Rift consumes. This applies to both kinds of gesture.
+
+See the [workspace gesture reference](https://rift.software/reference/configuration/gestures/) or [Scrolling reference](https://rift.software/reference/configuration/scrolling/) for thresholds and defaults.
+
+#### When a gesture does not work
+
+Check that the Space is activated, the gesture settings for its layout are enabled, and the configured finger count matches your gesture. On multiple displays, place the pointer over the workspace you want to use.
+
+---
+
+## Adjust layouts
+
+Source: https://rift.software/guides/layouts/
+
+Try a layout on one workspace before you use it everywhere. Open three windows on an active Space so you can see how Rift divides the screen.
+
+### Try a layout now
+
+Run `rift-cli query workspace-layout` to check the current layout. Then try Master Stack on the active workspace.
+
+```sh
+rift-cli execute workspace set-layout master_stack
+```
+
+One window takes the main area and the other two share the space beside it. To return to Traditional, run `rift-cli execute workspace set-layout traditional`. You can substitute any [layout name](https://rift.software/layouts/).
+
+### Set the default layout
+
+In [Rift Settings](https://rift.software/configuration/#open-settings), choose **Layouts** and change **Default layout**. This sets the layout for new workspaces without a layout rule.
+
+To make the same choice in your file, update the existing `[settings.layout]` table. For this and the following examples, add only the fields you need and keep each table header once.
+
+```toml
+[settings.layout]
+mode = "master_stack"
+```
+
+Save your config, then reload it if the change has not already applied:
+
+```sh
+rift-cli execute config reload
+```
+
+### Add space between windows
+
+Outer gaps separate windows from display edges. Inner gaps separate neighboring windows. Start with eight points on each side. To keep more room for windows, reduce the outer gaps first.
+
+```toml
+[settings.layout.gaps.outer]
+top = 8.0
+left = 8.0
+bottom = 8.0
+right = 8.0
+
+[settings.layout.gaps.inner]
+horizontal = 8.0
+vertical = 8.0
+```
+
+### Set a layout per workspace
+
+In **Settings > Workspaces**, open a workspace and choose its layout. In your file, edit `workspace_rules`. This example uses Traditional for Code and Scrolling for Reading. Keep your existing workspace names and count if you already have them.
+
+```toml
+[virtual_workspaces]
+default_workspace_count = 3
+workspace_names = ["Main", "Code", "Reading"]
+workspace_rules = [
+  { workspace = "Code", layout = "traditional" },
+  { workspace = "Reading", layout = "scrolling" },
+]
+```
+
+Use a workspace name or a zero-based index. A workspace without a matching rule uses the default layout.
+
+### Return to an arrangement
+
+A layout choice tells Rift how to arrange new windows. To keep a particular arrangement of open windows, choose **Saved Layouts > Save Layout As…** in the [Rift menu](https://rift.software/configuration/#open-settings). See [Save and restore a layout](https://rift.software/guides/saved-layouts/) to bring it back later.
+
+### Make the layout comfortable
+
+- Windows too small: try Master Stack or Scrolling, or adjust `master_ratio` or `column_width_ratio` for those layouts.
+- Windows too tightly packed: add inner and outer gaps.
+- New windows appear in an unexpected place: check `window_insertion_point` and the layout-specific insertion setting.
+
+The [configuration reference](https://rift.software/reference/configuration/layouts/) lists layout settings, defaults, and accepted values.
+
+---
+
+## Workspaces and displays
+
+Source: https://rift.software/guides/workspaces/
+
+Keep your editor and Terminal together and give your browser a workspace of its own. When you switch workspaces, Rift shows one group of windows and moves the others out of view. Your macOS desktop stays the same.
+
+### Switch and move windows
+
+Try this with the bundled shortcuts on a [Space where Rift is active](https://rift.software/quick-start/#arrange-two-windows).
+
+1. Press **Option–0** to go to the first workspace. Open a browser window.
+2. Press **Option–Shift–1** to send the window to the second workspace. You stay on the first.
+3. Press **Option–1** to see the browser again.
+4. Press **Option–Tab** to return to the previous workspace.
+
+The bundled number keys run from **0** to **3**. Rift counts from zero in configuration files and Terminal commands, so `1` means the second workspace even when the menu bar shows **2**.
+
+To move the focused window and follow it in one step, run `rift-cli execute workspace move-window 1 --follow`. When you run this from Terminal, Terminal itself may be the focused window.
+
+### Find a window across workspaces
+
+[Open Overview](https://rift.software/guides/overview/) when you can’t remember where a window is. Use Up Arrow and Down Arrow to choose a workspace, then Left Arrow and Right Arrow to select a window. Press Return to switch to it.
+
+### Name your workspaces
+
+In [Rift Settings](https://rift.software/configuration/#open-settings), choose **Workspaces** and open a workspace to edit its name or layout. To make names visible in the menu bar, choose **Menu Bar** and use a name label.
+
+To set the names in your file, edit the existing table. Keep your preferred `mode`.
+
+```toml
+[virtual_workspaces]
+mode = "per_display"
+default_workspace_count = 4
+workspace_names = ["Main", "Code", "Web", "Chat"]
+default_workspace = 0
+```
+
+Names follow the order of the workspaces. Here `Main` is the first workspace and `Code` is the second. Run `rift-cli query workspaces` to check the list.
+
+### Start your shortcuts at 1
+
+If you prefer **Option–1** for the first workspace, replace the corresponding entries in `[keys]`. Update the remaining number shortcuts to match. Keep your activation shortcut.
+
+```toml
+[keys]
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + 2" = { switch_to_workspace = 1 }
+"Alt + Shift + 1" = { move_window_to_workspace = 0 }
+"Alt + Shift + 2" = { move_window_to_workspace = 1 }
+```
+
+### Give a workspace its own layout
+
+To keep your editor large and browse the web in columns, set these rules under the names above. Replace `workspace_rules = []` if present. If you already have rules, add the two entries to the list.
+
+```toml
+[virtual_workspaces]
+workspace_names = ["Main", "Code", "Web", "Chat"]
+workspace_rules = [
+  { workspace = "Code", layout = "master_stack" },
+  { workspace = "Web", layout = "scrolling" },
+]
+```
+
+Workspaces without a rule use the default layout in `[settings.layout].mode`. To send new app windows to a workspace, add an [app rule](https://rift.software/guides/app-rules/).
+
+### Adjust navigation
+
+In `[virtual_workspaces]`, `prevent_wrapping = true` stops next/previous navigation at the ends of the workspace list. `workspace_auto_back_and_forth = true` makes selecting the current workspace return to the previous one.
+
+For trackpad navigation, see [Trackpad gestures](https://rift.software/guides/window-management/#trackpad-gestures). The [workspace reference](https://rift.software/reference/configuration/virtual-workspaces/) explains every setting.
+
+### Multiple displays
+
+Rift can manage windows on each connected display. Before starting Rift, turn on **Displays have separate Spaces** in macOS **System Settings > Desktop & Dock > Mission Control**. This macOS setting is separate from Rift’s workspace mode.
+
+#### Choose a workspace mode
+
+In **Settings > Workspaces**, use **Displays have separate workspaces** to choose what happens when you switch workspaces.
+
+| Setting | What happens |
+| --- | --- |
+| On (`per_display`) | Each display has its own list for each macOS Space. Switching workspaces on your MacBook leaves the external display as it was. |
+| Off (`global`) | Your displays share one list. Selecting a workspace on another display moves focus to that display. |
+
+The bundled configuration sets `per_display`. You also get separate lists if you omit the entire `[virtual_workspaces]` table. If you supply a `[virtual_workspaces]` table and omit `mode`, Rift uses `global`.
+
+In global mode, each workspace appears on one display at a time. When you connect a display with no assigned workspace, Rift can create an empty one. Reconnecting a display can restore earlier placements. Rift keeps existing workspace numbers when you rearrange displays.
+
+#### Choose displays for workspaces
+
+In global mode, you can give a workspace an ordered list of preferred displays. Rift uses the first available display that can host it. Edit the existing `Code` rule if you have one. You can keep its `layout` and add `display` to the same entry. The example below includes the layout and display in one rule.
+
+```toml
+[virtual_workspaces]
+mode = "global"
+default_workspace_count = 4
+workspace_names = ["Main", "Code", "Web", "Chat"]
+
+workspace_rules = [
+  { workspace = "Code", layout = "master_stack", display = ["right", "builtin"] },
+]
+```
+
+This prefers the rightmost display for `Code`, falling back to the built-in display. Preferences can use display UUIDs, display names, `builtin`, `left`, `right`, `top`, or `bottom`. Directional preferences refer to the display arrangement. Use a UUID when displays have the same name; find display information with `rift-cli query displays`. Display preferences in workspace rules apply only in global mode. A rule may also set a workspace's layout.
+
+If a display disconnects, Rift can move its workspaces to an available display and restore their placement when the display returns. A display rule can provide a preferred fallback.
+
+#### Move between displays
+
+Choose one command. Each uses the display to the right of the current one.
+
+```sh
+# Move focus
+rift-cli execute display focus --direction right
+# Move one window
+rift-cli execute display move-window --direction right
+# Move the workspace
+rift-cli execute display move-workspace --direction right
+```
+
+In per-display mode, moving a workspace moves its windows into the destination display's workspace at the same position and activates it. In global mode, the workspace itself moves to the destination display. Display commands also accept an index or UUID; see the [display command reference](https://rift.software/reference/cli/execute/display/).
+
+For trackpad gestures, place the pointer over the workspace you want to use. See [Trackpad gestures](https://rift.software/guides/window-management/#trackpad-gestures) for setup.
+
+#### Arrange displays in macOS
+
+Open **System Settings > Displays > Arrange** to adjust the macOS arrangement. Rift moves windows from inactive workspaces just outside their display. It tries both bottom corners and side edges, choosing the position with the least overlap with other displays. When displays surround those positions, a parked window can still appear on another display. Leaving clear space around a display gives Rift more room to hide windows; the space needed depends on the window size.
+
+The shaded rectangles below illustrate possible window positions at the bottom corners. Red positions overlap another display; green positions are clear in these examples. The small overlap at each anchor is exaggerated for visibility; Rift leaves one pixel on the original display. Window size and display alignment affect whether a position stays clear.
+
+**Three displays:** When their bottom edges line up, both corners of the middle display overlap its neighbors. Raising the right display opens the middle display’s bottom-right corner.
+
+![Three displays with aligned bottom edges: both bottom corners of the middle display overlap neighboring displays.](../../../assets/corners-three-bad.svg)
+
+![Three displays with the right display raised: the middle display has a clear bottom-right corner.](../../../assets/corners-three-good.svg)
+
+**Stacked displays:** Directly aligned displays can block both bottom corners of the upper display. Offset the lower display to open one of those corners.
+
+![Two aligned stacked displays: both bottom corners of the upper display overlap the lower display.](../../../assets/corners-stacked-bad.svg)
+
+![Two offset stacked displays: the upper display has a clear bottom-left corner.](../../../assets/corners-stacked-good.svg)
+
+These examples are inspired by the [AeroSpace monitor arrangement diagrams](https://nikitabobko.github.io/AeroSpace/guide.html#_proper_monitor_arrangement). Rift also considers side placements, so a blocked bottom corner does not necessarily mean a window will appear on another display.
+
+For the scrolling layout, a vertical stack is recommended; see [multiple displays with scrolling](https://rift.software/layouts/scrolling/#how-scrolling-works). The macOS arrangement can differ from your physical setup.
+
+---
+
+## Find a window in Overview
+
+Source: https://rift.software/guides/overview/
+
+When you remember what a window looks like but forget where you left it, open Overview. It shows the windows in your Rift workspaces. The desktops you see in macOS Mission Control are separate.
+
+### Turn on Overview
+
+1. Open [Rift Settings](https://rift.software/configuration/#open-settings), choose **Overview**, and turn on **Enabled**.
+2. Choose **Keyboard**, click Add (+), select **Show all workspaces**, and record a shortcut. You can also open it from Terminal without a shortcut.
+3. Restart Rift. If you use the background service, run `rift service restart`.
+
+For a file-based setup, edit the matching sections below. Keep your other shortcuts. The example uses **Control–Option–M** and leaves previews off. Restart Rift after enabling Overview.
+
+```toml
+[settings.ui.mission_control]
+enabled = true
+window_previews = false
+show_empty_workspaces = true
+activate_on_hotkey_release = false
+
+[keys]
+"Alt + Ctrl + M" = "show_mission_control_all"
+```
+
+To see the contents of each window, turn on **Window previews**. Previews require Screen Recording access in macOS **System Settings > Privacy & Security**. You can use Overview with previews off.
+
+### Find a window
+
+Open two windows and send one to another [workspace](https://rift.software/guides/workspaces/). Press your Overview shortcut or run `rift-cli execute mission-control show-all`.
+
+| To do this | Press |
+| --- | --- |
+| Select a workspace | Up Arrow or Down Arrow |
+| Select a window | Left Arrow or Right Arrow |
+| Cycle forward or backward | Tab or Shift–Tab |
+| Switch to the selection | Return |
+| Close Overview without activating the selection | Escape |
+
+You can also click a window to switch to it. To zoom in on the selected workspace, press **F**.
+
+### Move a window
+
+Drag a window to another workspace in Overview. To use the keyboard, select the window and press your usual shortcut for sending it to a workspace. With the bundled shortcuts, **Option–Shift–1** sends it to the second workspace.
+
+If the destination is empty and you can’t see it, turn on **Show empty workspaces** in Overview settings.
+
+### Zoom in or out
+
+Press **F** to fit the selected workspace or **Shift–F** to see all workspaces. Press **Equal (=)** to zoom in, **Minus (−)** to zoom out, or **0** to return to actual size.
+
+To change these keys, choose **Overview** in Settings. A custom `[settings.ui.mission_control.keys]` table replaces the built-in zoom and fit shortcuts. See the [Overview settings](https://rift.software/reference/configuration/ui/#setting-settings-ui-mission_control-keys).
+
+### If Overview closes too soon
+
+Turn off **Switch windows when shortcut keys are released** to keep Overview open until you click a window or press Return. Reloading your configuration also closes an open Overview.
+
+---
+
+## Save and restore a layout
+
+Source: https://rift.software/guides/saved-layouts/
+
+When you have your windows just where you want them, save the arrangement. For example, keep a writing layout with a wide document beside a narrow reference window. You can rearrange them for a call and return to the saved layout afterward.
+
+A saved layout records window placement. Save your documents separately. Rift matches windows that are open when you restore the layout. It won’t launch apps or reopen closed documents.
+
+### Save a workspace arrangement
+
+1. On the workspace you want to save, open two windows and adjust their sizes.
+2. Open the [Rift menu](https://rift.software/configuration/#open-settings) and choose **Saved Layouts > Save Layout As…**.
+3. Give the layout a name you’ll recognize, such as **Writing**. Use the [layouts folder](https://rift.software/reference/configuration/ui/#setting-settings-ui-menu_bar-layout_folder) so the file appears in the restore menus.
+4. Resize one of the windows. Choose **Saved Layouts > Restore Workspace**, then choose **Writing** to bring back the arrangement.
+
+The workspace that was active when you saved the file is restored into the workspace you’re using now. Check the destination before you restore. To keep the current arrangement too, save it under a different name first.
+
+### Save and restore from Terminal
+
+Keep Terminal on the workspace you want to save. Use a new filename for each arrangement. These commands use the default layouts folder.
+
+```sh
+mkdir -p "$HOME/.config/rift/layouts"
+rift-cli execute save-layout "$HOME/.config/rift/layouts/Writing.ron"
+```
+
+After you move or resize the windows, run the following command on the destination workspace.
+
+```sh
+rift-cli execute load-layout "$HOME/.config/rift/layouts/Writing.ron"
+```
+
+### Choose how much to restore
+
+Add `--scope` to `load-layout` to restore more than one workspace. Start with the smallest scope that covers your changes.
+
+| Scope | What changes |
+| --- | --- |
+| `workspace` (default) | The active Rift workspace |
+| `space` | All Rift workspaces on the current macOS Space, in order |
+| `displays` | The current Spaces on displays that match the saved arrangement |
+
+For example, to restore all workspaces on the current Space, choose **Saved Layouts > Restore Space** or run this command.
+
+```sh
+rift-cli execute load-layout --scope space "$HOME/.config/rift/layouts/Writing.ron"
+```
+
+### Update the master layout
+
+Rift keeps its master layout in `~/.rift/layout.ron`. Choose **Saved Layouts > Update Master Layout** to replace it with the current arrangement. Keep named files for arrangements you want to return to later.
+
+With `rift-cli execute load-layout --master`, Rift looks up the current workspace by its position in the saved Space. To restore the master layout across displays, choose **Restore Master Layout on All Displays** in the same menu.
+
+### If a window is missing
+
+- Reopen the app and document, then restore again. A window with no live match can’t be placed. Windows absent from the file keep their workspace assignment and floating state.
+- If **Restore Space** fails, compare the current workspace count with the count when you saved. They must match. You can still try **Restore Workspace** for one arrangement.
+- If a file doesn’t appear in the menu, check its `.ron` extension and the configured layouts folder. You can also [load a file by path](https://rift.software/reference/cli/execute/other/#load-layout).
+
+---
+
+## App rules
+
+Source: https://rift.software/guides/app-rules/
+
+Use a rule when you find yourself moving the same app each time it opens. For example, keep Calculator floating over your work or send Safari windows to a workspace named Web.
+
+### Keep Calculator floating
+
+1. Open [Rift Settings](https://rift.software/configuration/#open-settings) and choose **Rules**.
+2. Click the Add button (+) and select Calculator.
+3. Under **Window behavior**, set **Floating** to **Float** and confirm the rule.
+4. Open a new Calculator window on a tiled workspace. You should be able to move it without rearranging the other windows.
+
+To make the same change in your file, add this entry to `app_rules` under `[virtual_workspaces]`. If you see an empty `app_rules = []`, replace it. Keep any existing entries. If this is your first `[virtual_workspaces]` table, include `mode = "per_display"` to keep separate workspace lists on each display.
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.apple.Calculator", floating = true },
+]
+```
+
+### Rule matching
+
+Each rule describes which windows to match and what to do with them. Every condition in a rule must match the same window. For example, this rule floats Terminal windows only when their title contains `ssh`.
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.apple.Terminal", title_substring = "ssh", floating = true },
+]
+```
+
+### Find the app ID
+
+A bundle ID identifies an application, for example `com.apple.Terminal`. Run this in Terminal, replacing the path with the app you want:
+
+```sh
+mdls -name kMDItemCFBundleIdentifier -r /Applications/Safari.app
+```
+
+You can use `app_name` when you do not want to look up an ID, but `app_id` is less likely to change with renaming or localization.
+
+### Match fields
+
+- `app_id` matches the application bundle ID without regard to letter case.
+- `app_name` performs a case-insensitive containment match in either direction: the rule can contain the app name, or the app name can contain the rule. Use `app_id` when you need an exact app match.
+- `is_resizable = false` matches fixed-size windows.
+- `title_substring` looks for text in the window title.
+- `title_regex` matches a regular expression against the title.
+- `ax_role` and `ax_subrole` match macOS Accessibility values, which can distinguish normal windows from dialogs and sheets.
+
+Use `title_substring` for simple cases. Use `title_regex` when the title follows a pattern:
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.example.Editor", title_regex = "^project-[0-9]+$", workspace = 1 },
+]
+```
+
+Regular expressions are case-insensitive. A config reload rejects an invalid expression and reports the error. If an invalid rule reaches startup configuration, Rift skips that rule and writes a warning to its log.
+
+#### Matching window size
+
+Comparison strings in `size.w` and `size.h` match the window’s initial dimensions in logical points, before Rift arranges it. Use `=`, `<`, `>`, `<=`, or `>=` with a positive number. Both conditions must match when both are present. A rule can match across apps by size alone. In Settings, use **Advanced matching**.
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { size = { w = "<50", h = "<50" }, floating = true },
+  { app_id = "com.apple.Safari", size = { w = "<400", h = 500 }, floating = true },
+]
+```
+
+The Safari rule matches by width and resizes the height to 500 points.
+
+### Position a floating window
+
+This example centers Calculator and requests a size of 420 by 680 points. The app may limit how far you can resize its window.
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.apple.Calculator", floating = true, position = { x = 0.5, y = 0.5 }, size = { w = 420.0, h = 680.0 } },
+]
+```
+
+### Choose what a rule does
+
+- `workspace` sends the window to a workspace by name or by zero-based index. `0` is the first workspace.
+- `floating = true` keeps the window out of the tiled layout.
+- `position` uses normalized coordinates: `0.0, 0.0` is top-left and `1.0, 1.0` is bottom-right.
+- For `size`, use `w` for width and `h` for height. A value above `1` sets a size in points. Use `"50%"` or `0.5` for half the available dimension. A value of `1` means 100%.
+- `focus = true` focuses the window after applying the rule, switching workspaces if needed.
+- `manage = false` tells Rift not to manage the window at all. `manage = true` overrides Rift's normal manageability checks for a visible window.
+
+Rift applies position and resize actions once when the rule applies. `position` requires `floating = true`. Tiled windows resize after insertion. With `manage = false`, use size comparisons as conditions and omit workspace, floating, position, resize, and focus actions.
+
+### When more than one rule matches
+
+Rift can take different actions from different rules. Here, all Terminal windows go to the second workspace. A window whose title starts with `ssh ` also floats.
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.apple.Terminal", workspace = 1, floating = false },
+  { app_id = "com.apple.Terminal", title_regex = "^ssh ", floating = true },
+]
+```
+
+The second rule has two conditions, so its `floating` value takes priority. It leaves `workspace` open, so Rift uses the destination from the first rule.
+
+When two rules set the same placement option, check these in order.
+
+1. The rule with more matching conditions has priority. Width and height comparisons each count once.
+2. For a tie, a rule that identifies an app, title, Accessibility role, subrole, or window tags takes priority over one based only on size or resizability.
+3. For a remaining tie, the earlier rule takes priority. Drag rules in **Settings > Rules** to reorder them.
+
+If Rift resolves `manage` to `false`, it skips placement and focus. A rule that requests focus can bring a managed window forward even if a different rule supplies its workspace.
+
+### Examples
+
+#### Send apps to named workspaces
+
+Send Safari to Web and VS Code to Code. If your workspaces already have names, use those names in the rules.
+
+```toml
+[virtual_workspaces]
+workspace_names = ["Main", "Code", "Web", "Chat"]
+
+app_rules = [
+  { app_id = "com.apple.Safari", workspace = "Web" },
+  { app_id = "com.microsoft.VSCode", workspace = "Code" },
+]
+```
+
+#### Float dialogs but tile the rest
+
+macOS reports window types through Accessibility roles and subroles. Replace `com.example.Editor` with the app’s bundle ID:
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.example.Editor", ax_subrole = "AXDialog", floating = true },
+  { app_id = "com.example.Editor", floating = false },
+]
+```
+
+#### Ignore an overlay
+
+Replace `com.example.Overlay` with the overlay app’s bundle ID:
+
+```toml
+[virtual_workspaces]
+app_rules = [
+  { app_id = "com.example.Overlay", manage = false },
+]
+```
+
+An unmanaged window is left out of Rift's tiling, floating, and workspace logic.
+
+### When titles change
+
+Some apps create a window before its final title is ready. If a title-based rule needs to react later, enable this:
+
+```toml
+[virtual_workspaces]
+reapply_app_rules_on_title_change = true
+```
+
+This is off by default. On a title change, only matching title rules can send the window to a workspace or request focus.
+
+### Test a rule
+
+After editing, run `rift-cli execute config reload` and open a matching window. If it does not match, start with just `app_id`, then add conditions one at a time. Run `rift-cli query windows` to see the windows Rift knows about.
+
+See the [app-rule reference](https://rift.software/reference/configuration/app-rules/) for all fields and accepted values.
+
+---
+
+## Keep Rift up to date
+
+Source: https://rift.software/guides/updates/
+
+Rift can update itself when you installed it [with Homebrew](https://rift.software/installation/#install-with-homebrew). Automatic updates are off until you turn them on.
+
+In-app updates start with Rift 0.9.6. If you have an earlier version, [update from Terminal](#update-from-terminal) once to get them.
+
+### Check for an update
+
+1. Click Rift in the menu bar, choose **Settings…**, then choose **About**. If Rift isn’t in your menu bar, [turn on its indicator](https://rift.software/configuration/#open-settings) first.
+2. Click **Check for Updates…**. If there’s a new version, click **What’s New** to read about it.
+3. Click **Update**. You can keep working while Rift downloads and installs it.
+4. Click **Restart Rift** to start using the new version.
+
+The restart button appears when Rift runs as the [background service](https://rift.software/installation/#start-rift) and you opened settings from the menu bar. Settings opened with `rift --settings` in Terminal can’t restart Rift. Run `rift service restart` instead.
+
+### Turn on automatic updates
+
+In settings, choose **General** and find **Updates**. Each switch needs the one above it.
+
+| Switch | What Rift does | What’s left for you |
+| --- | --- | --- |
+| **Automatically download updates** | Checks every six hours and downloads new versions | Install and restart |
+| **Automatically install updates** | Also installs them in the background | Restart |
+| **Automatically restart after updates** | Also restarts once you’ve been away from your Mac for five minutes | Nothing |
+
+Automatic restarts also need the background service.
+
+To set this in your configuration file, change these values in the `[settings]` table. Leave out the steps you’d rather do yourself.
+
+```toml
+[settings]
+auto_download_updates = true
+auto_install_updates = true
+auto_restart_after_updates = true
+```
+
+#### Keep your layout after a restart
+
+Turn on **Persist state between restarts**, also in **General**. Rift then saves your layout when it quits and restores it when it starts. Rift offers to turn this on when you choose automatic restarts.
+
+### Finish an update from the menu bar
+
+A small symbol beside your workspaces in the menu bar means an update is waiting. Click it to see what’s next.
+
+- **Install Update** installs the version Rift downloaded. With the background service, Rift then restarts right away.
+- **Restart to Update** starts the version that’s already installed.
+
+### Update from Terminal
+
+With Homebrew, run these commands.
+
+```sh
+brew update
+brew upgrade rift
+rift service restart
+```
+
+If you installed Rift from a release archive, **View Release** in **About** opens the download page. [Replace both tools](https://rift.software/installation/#install-from-a-release-archive), then run `rift service restart`.
+
+### If an update doesn’t work
+
+- **The switches are dimmed.** Rift wasn’t installed with Homebrew, or the switch above is off. For automatic restarts, quit Rift, run `rift service start`, then open settings from the menu bar rather than Terminal.
+- **“Homebrew doesn’t have version … yet.”** The release is newer than the Homebrew formula. Try again in a few minutes. Automatic updates try again after an hour.
+- **Windows stop moving after an update.** [Check Accessibility access](https://rift.software/installation/#give-rift-accessibility-access).
+
+---
+
+## Troubleshooting
+
+Source: https://rift.software/guides/troubleshooting/
+
+Start in Terminal with `rift-cli query displays`. If you see a list of displays, Rift is running. Skip to the issue that matches what you see.
+
+### The terminal tool cannot connect
+
+- If Terminal says **command not found**, run `command -v rift rift-cli`. If either path is missing, [check the installation](https://rift.software/installation/).
+- If both tools are available, run `rift service restart`. If the service isn’t installed, run `rift service start`.
+- If Rift stops again, [read the error log](#find-the-logs). Check **System Settings > Desktop & Dock > Mission Control** and turn on **Displays have separate Spaces**.
+
+Run `rift-cli query displays` again before testing shortcuts.
+
+### Windows are not being managed
+
+1. Check that [Rift has permission to move windows](https://rift.software/installation/#give-rift-accessibility-access).
+2. Open two ordinary, resizable windows on the same macOS desktop. Press **Option–Z** with the bundled shortcuts. If the windows still don’t move, press it again, since tiling may already have been on.
+3. Run `rift-cli query workspace-layout`. If you’re using Floating, [try Traditional](https://rift.software/guides/layouts/).
+4. If only one window stays in place, check **Settings > Rules** for a rule that floats it or excludes it from management.
+
+### Keyboard shortcuts do nothing
+
+Try `rift-cli execute space toggle-activated` once. If that changes tiling, check **Settings > Keyboard** for the activation shortcut. Check for conflicts with macOS shortcuts or another window manager.
+
+Your `[keys]` table replaces all bundled shortcuts. Restore `"Alt + Z" = "toggle_space_activated"` under `[keys]` if it’s missing. If you use [binding modes](https://rift.software/reference/configuration/binding-modes/), run `rift-cli execute binding-mode default` to return to your main shortcuts.
+
+### A config change fails to reload
+
+Run `rift-cli execute config reload`. Rift keeps the previous settings if the new file fails validation.
+
+- Check the file path. Rift normally reads `~/.config/rift/config.toml`. If you launched it with `--config`, edit that file.
+- For a duplicate key or table, [merge the example into the existing section](https://rift.software/configuration/#add-examples-to-an-existing-file). Check for an empty `app_rules = []` above a new rule.
+- For an unknown field or invalid value, check the [configuration reference](https://rift.software/reference/configuration/). Fix the reported entry and reload again.
+
+Use `rift-cli execute config get` to check the running values. The `rift --validate` option checks a saved layout snapshot.
+
+### A window goes to the wrong workspace
+
+Run `rift-cli query workspaces` and check the destination. Index `0` is the first workspace. Open a new window to test the rule. If more than one rule matches, [check which settings each supplies](https://rift.software/guides/app-rules/#when-more-than-one-rule-matches).
+
+If part of a hidden window appears on another display, [check the display arrangement](https://rift.software/guides/workspaces/#arrange-displays-in-macos).
+
+### Overview doesn’t open
+
+Turn on **Enabled** in **Rift Settings > Overview** and restart Rift. Reloading the file alone won’t start Overview. Run `rift-cli execute mission-control show-all` to test it without a shortcut. If Overview opens but the windows have no previews, [check the preview setting and permission](https://rift.software/guides/overview/#turn-on-overview).
+
+### Find the logs
+
+The service writes errors to `/tmp/rift_$USER.err.log` and other output to `/tmp/rift_$USER.out.log`. To read the most recent errors, run this command.
+
+```sh
+tail -n 100 "/tmp/rift_$USER.err.log"
+```
+
+### More help
+
+Use the [Rift issues](https://github.com/acsandmann/rift/issues) for bugs and the [Matrix room](https://matrix.to/#/#rift:matrix.org) for discussion and setup help. Include your macOS version, Rift version, layout, and the smallest config that reproduces the problem.
+
+Review logs and configuration excerpts for private window titles, paths, and credentials before posting.
+
+---
+
+# Layouts
+
+## Layouts
+
+Source: https://rift.software/layouts/
+
+Choose a layout for the way you work. Each workspace keeps its own, so your editor and Terminal can sit side by side on one while you read full-width documents on another.
+
+### Try a layout
+
+Open three windows on a Space with tiling turned on, then run this in Terminal.
+
+```sh
+rift-cli execute workspace set-layout scrolling
+```
+
+Press **Option–H** or **Option–L** to move between columns. Only this workspace changes. For the others, use `traditional`, `bsp`, `master_stack`, `stack`, or `floating`.
+
+Rift starts with Traditional. Once you’ve chosen a layout, [set it as the default or assign it to a workspace](https://rift.software/guides/layouts/).
+
+---
+
+## Traditional layout
+
+Source: https://rift.software/layouts/traditional/
+
+Traditional is Rift’s default layout. It arranges windows in horizontal and vertical groups. For example, you can keep an editor on the left and a browser above a terminal on the right.
+
+Groups can contain other groups, giving you control over how the screen is divided. This structure will feel familiar if you have used i3 or Sway.
+
+### Try it on this workspace
+
+Run `rift-cli execute workspace set-layout traditional` in Terminal. Open three windows. With the bundled shortcuts, press **Option–Shift–Left Arrow** to join a window with its neighbor on the left. Press **Option–Slash** to change orientation, or **Option–Control–E** to separate joined windows.
+
+### Set it up
+
+To use this layout by default, edit the matching sections in your [configuration file](https://rift.software/configuration/).
+
+```toml
+[settings.layout]
+mode = "traditional"
+
+[settings.layout.traditional]
+equalize_nodes = true
+```
+
+New windows appear next to the current selection by default. `equalize_nodes = true` gives a newly inserted node the average sibling weight instead of splitting the selected node’s share. You can resize the windows afterward.
+
+### Work with groups
+
+A group lets you change part of the screen while the other windows stay in place. Try this with three tiles in a row. In this example, the editor stays on the left while you arrange the browser and Terminal on the right.
+
+1. Focus the rightmost window. With the bundled shortcuts, press **Option–Shift–Left Arrow** to join it with the middle window. Rift selects the pair.
+2. Press **Option–Slash** to turn the pair into a column. The editor stays beside the group.
+
+Press **Option–Slash** again to put the pair side by side. To separate the windows, press **Control–Option–E**.
+
+#### Select a group from inside it
+
+Think of the layout as a tree. A window is a leaf. The first group around it is its parent. Selecting the parent lets you move the entire group with the same keys you use for one window.
+
+Add these shortcuts to your existing `[keys]` table. Keep your other shortcuts.
+
+```toml
+[keys]
+"Alt + A" = "ascend"
+"Alt + D" = "descend"
+```
+
+Click a window in the pair. Press **Option–A** to select the pair, then **Option–D** to go back inside. In a deeper layout, each press of **Option–A** selects the next group up. Run `rift-cli query layout` to inspect the tree.
+
+### Choose where new windows go
+
+To append new windows at the end of the tree, add this field to your existing `[settings.layout.traditional]` table:
+
+```toml
+[settings.layout.traditional]
+window_insertion_point = "end_of_tree"
+```
+
+This overrides the layout-wide insertion setting only for Traditional. See the [layout reference](https://rift.software/reference/configuration/layouts/) for gaps and other shared options.
+
+For a fixed primary area with supporting windows, try [Master Stack](https://rift.software/layouts/master-stack/).
+
+---
+
+## BSP layout
+
+Source: https://rift.software/layouts/bsp/
+
+BSP divides the screen into two regions, then divides those regions again as you add windows. Each region holds either a window or another split. There is no fixed primary window.
+
+It works well when several windows should share the screen. They will not necessarily be the same size: their place in the split tree and any resizing both matter. BSP stands for binary space partitioning.
+
+### Try it on this workspace
+
+Run `rift-cli execute workspace set-layout bsp` in Terminal. Open two windows, click one of them, then open a third. With the usual insertion setting, the selected region splits again. Click a different region before you open the next window to choose where the split goes.
+
+### Set it up
+
+To use this layout by default, edit the matching sections in your [configuration file](https://rift.software/configuration/).
+
+```toml
+[settings.layout]
+mode = "bsp"
+```
+
+Use directional focus and movement bindings to navigate the layout. The [window management guide](https://rift.software/guides/window-management/) explains those controls.
+
+### Choose where new windows go
+
+New windows are inserted next to the selection by default. To append them at the end of the tree instead:
+
+```toml
+[settings.layout.bsp]
+window_insertion_point = "end_of_tree"
+```
+
+BSP uses the shared inner and outer [gap settings](https://rift.software/reference/configuration/layouts/). Its insertion setting overrides the layout-wide setting.
+
+If you want one window to consistently receive more space, try [Master Stack](https://rift.software/layouts/master-stack/). For groups with more than two children, use [Traditional](https://rift.software/layouts/traditional/).
+
+---
+
+## Master Stack layout
+
+Source: https://rift.software/layouts/master-stack/
+
+Master Stack divides the tiled area into two parts. With multiple windows and the default settings, one occupies the left 60% and the others share the right side. The supporting “stack” is tiled; it does not overlap like the separate Stack layout.
+
+For example, keep an editor in the main area and terminals beside it. If you do not need a fixed main area, try [BSP](https://rift.software/layouts/bsp/).
+
+### Try it on this workspace
+
+Run `rift-cli execute workspace set-layout master_stack` in Terminal. Open three windows. With the bundled settings, the newest window takes the main area. To keep an editor there while you open more windows, use the configuration below and open the editor first.
+
+### Set it up
+
+To use this layout by default, edit the matching sections in your [configuration file](https://rift.software/configuration/).
+
+```toml
+[settings.layout]
+mode = "master_stack"
+
+[settings.layout.master_stack]
+master_ratio = 0.6
+master_count = 1
+master_side = "left"
+new_window_placement = "stack"
+```
+
+To bring a supporting window into the main area, focus it and use the `promote_to_master` command in a [shortcut](https://rift.software/guides/window-management/#customize-keyboard-shortcuts).
+
+### Choose where new windows go
+
+The default `new_window_placement` is `master`. A new window enters the master area, and an existing window moves to the stack to maintain `master_count`.
+
+| Value | When the master area is full |
+| --- | --- |
+| `master` | Put the new window in the master area and move an existing one to the stack |
+| `stack` | Put the new window in the supporting area |
+| `focused` | Insert into the area containing the focused window, then maintain the master count |
+
+### Adjust the proportions
+
+`master_ratio` accepts `0.05` through `0.95`. With the master on the left or right, it controls width; with the master on the top or bottom, it controls height. `master_count` must be at least `1`.
+
+For the full set of controls, including how windows are divided inside each area, see the [layout reference](https://rift.software/reference/configuration/layouts/).
+
+---
+
+## Stack layout
+
+Source: https://rift.software/layouts/stack/
+
+Stack overlaps windows, leaving an edge of each visible. Focus a window to bring it forward. Unlike tiled panes, each window can use most of the available space.
+
+It is useful for a few related documents or terminals when you only need to read one at a time.
+
+### Try it on this workspace
+
+Run `rift-cli execute workspace set-layout stack` in Terminal. Open two documents and click an exposed edge or a stack tab to bring the document forward. If too little of each document is visible, increase the offset below.
+
+### Set it up
+
+To use this layout by default, edit the matching sections in your [configuration file](https://rift.software/configuration/).
+
+```toml
+[settings.layout]
+mode = "stack"
+
+[settings.layout.stack]
+stack_offset = 40.0
+default_orientation = "perpendicular"
+```
+
+`stack_offset` is the spacing between successive windows along the stack’s axis, in points. A larger offset exposes more of each background window but leaves less room for its contents. `0` makes the windows overlap completely.
+
+### Choose a stack direction
+
+| Value | Stack direction |
+| --- | --- |
+| `perpendicular` | Across the parent layout’s axis; the default |
+| `same` | Along the parent layout’s axis |
+| `horizontal` | Force a horizontal stack |
+| `vertical` | Force a vertical stack |
+
+Rift shows tabs beside stacked windows by default. To adjust or turn off the tabs, see the [UI reference](https://rift.software/reference/configuration/ui/).
+
+The supporting area in [Master Stack](https://rift.software/layouts/master-stack/) is a different arrangement: its windows are tiled rather than overlapped.
+
+---
+
+## Scrolling layout
+
+Source: https://rift.software/layouts/scrolling/
+
+Scrolling arranges windows in a horizontal row of columns. The row can extend beyond the display, so you can keep many windows open without squeezing them all onto the screen.
+
+Run `rift-cli execute workspace set-layout scrolling`. Open three windows and use **Option–H** and **Option–L** with the bundled shortcuts to move between columns.
+
+### How scrolling works
+
+A column can contain one window or several stacked vertically. Move focus left or right to bring another column into view; move up or down to select a window within a column.
+
+> **Multiple displays**
+> With Scrolling, arrange multiple displays in a vertical stack in macOS. Because macOS places all display coordinates in one shared space, side-by-side displays can allow off-screen columns to leak onto another display.
+
+### Configure scrolling
+
+To start each column at 70% of the available width and center it when focused, edit these sections in your [configuration file](https://rift.software/configuration/).
+
+```toml
+[settings.layout]
+mode = "scrolling"
+
+[settings.layout.scrolling]
+column_width_ratio = 0.7
+preserve_window_sizes = false
+alignment = "center"
+focus_navigation_style = "anchored"
+```
+
+`column_width_ratio = 0.7` gives a column 70% of the tiling area’s width. `min_column_width_ratio` and `max_column_width_ratio` bound resizing.
+
+`preserve_window_sizes = true` (the default) keeps each window's existing width when it enters a scrolling workspace, including at startup and after a workspace move. Widths outside the minimum and maximum column ratios are clamped. Set it to `false` to use the configured column width instead.
+
+The default `niri` navigation scrolls only enough to reveal the focused column. Use `anchored` to place it consistently at `alignment`: `left`, `center`, or `right`.
+
+### Gestures
+
+To swipe between columns, [set up a scrolling gesture](https://rift.software/guides/window-management/#scroll-through-columns). You can enable them under `[settings.layout.scrolling.gestures]`. With `propagate_to_workspace_swipe = true`, swiping beyond the end of the strip can continue into the next or previous virtual workspace.
+
+See the [Scrolling reference](https://rift.software/reference/configuration/scrolling/) for defaults, resizing limits, and gesture thresholds.
+
+### Horizontal mouse warp
+
+If your displays are physically side-by-side, horizontal mouse warp lets the pointer cross between them horizontally while keeping the vertical macOS arrangement recommended above.
+
+```text
+macOS arrangement:    Physical arrangement:
+┌─────┐              ┌─────┐ ┌─────┐
+│  A  │              │  A  │ │  B  │
+└─────┘              └─────┘ └─────┘
+┌─────┐
+│  B  │
+└─────┘
+```
+
+Add this under `[settings]` (not `[settings.layout.scrolling]`):
+
+```toml
+[settings]
+horizontal_mouse_warp = "top-to-bottom"
+```
+
+With `top-to-bottom`, higher displays behave as being farther left: moving right through A’s edge enters B, and moving left through B’s edge returns to A. Use `bottom-to-top` to reverse that order. With more displays, the pointer crosses to the next logical neighbor; it does not wrap from the last display to the first.
+
+Crossing also works while dragging. The pointer keeps its distance from the source display’s top edge, so crossing into a shorter display only works where the corresponding vertical position exists. This changes pointer crossing only; it does not change the macOS display arrangement.
+
+The feature is disabled by default. Remove the setting to disable it again. See [`horizontal_mouse_warp`](https://rift.software/reference/configuration/general/#setting-settings-horizontal_mouse_warp) for the configuration reference.
+
+---
+
+## Floating layout
+
+Source: https://rift.software/layouts/floating/
+
+Choose Floating for a workspace where you want to position every window yourself. For example, arrange a canvas and tool palettes around each other and leave them there as you open new windows.
+
+### Try it on the current workspace
+
+Run `rift-cli execute workspace set-layout floating`. Drag a window by its title bar, then open another window. Rift leaves the first window where you put it.
+
+Switch to a tiled layout with `rift-cli execute workspace set-layout traditional`. To keep one workspace floating, choose **Workspaces** in [Rift Settings](https://rift.software/configuration/#open-settings), open the workspace, and select **Floating** for its layout.
+
+### Use Floating by default
+
+Set the mode in your existing configuration. Floating has no additional layout settings.
+
+```toml
+[settings.layout]
+mode = "floating"
+```
+
+### Float just one window
+
+On a tiled workspace, press **Option–Shift–Space** with the bundled shortcuts. The other windows stay tiled. Press the shortcut again to return the window to the layout. For an app that should always float, [add a rule](https://rift.software/guides/app-rules/).
+
+---
+
+# Ecosystem
+
+## Integrations
+
+Source: https://rift.software/ecosystem/integrations/
+
+To show the current workspace in the menu bar, start with **Rift Settings > Menu Bar**. For a custom status bar or a script that responds to window changes, use the tools below.
+
+### Status bars
+
+- [StableBar](https://stablebar.app) has a built-in Rift widget for viewing and switching workspaces per display, focusing windows, and dragging windows between workspaces on the same display.
+- [SketchyBar](https://github.com/FelixKratz/SketchyBar) can show Rift workspaces through custom scripts. See the [event subscription example](#subscribe-to-events) below.
+
+### Companion tools
+
+These tools are installed separately and run alongside Rift.
+
+| Project | What it does |
+| --- | --- |
+| [Rift App Indicator](https://github.com/Chandraprakash-Darji/rift-companian) | Shows app icons grouped by workspace in the macOS menu bar |
+| [riftborders](https://github.com/acsandmann/riftborders) | Draws configurable borders around focused and unfocused windows |
+| [rift-container-highlighter](https://github.com/ubuntudroid/rift-container-highlighter) | Outlines nested window groups so you can see what a group command will affect |
+| [rift-pip](https://github.com/acsandmann/rift-pip) | Mirrors the focused window in picture-in-picture |
+| [rift-scratchpad](https://github.com/rojnwa/rift-scratchpad) | Adds i3-style scratchpads |
+| [stackline](https://github.com/acsandmann/stackline) | Shows indicators for window stacks |
+
+### Query and control Rift
+
+Use `rift-cli` from Terminal or scripts. First list your workspaces. If you have at least three, the second command switches to the third. Workspace numbers in Terminal start at zero.
+
+```sh
+rift-cli query workspaces
+rift-cli execute workspace switch 2
+```
+
+See the [CLI reference](https://rift.software/reference/cli/) for all queries, commands, and options.
+
+#### Focus a particular window
+
+If a script runs in Terminal, a command that acts on the focused window may affect Terminal itself. To target a particular browser window, ask Rift for its ID first.
+
+1. Open the browser window on the same Space as Terminal.
+2. Run `RIFT_CLI_PRETTY=1 rift-cli query windows` and find the window by its `title` and `app_name`.
+3. Copy its `id`, including both `pid` and `idx`. Replace the sample numbers below with yours. Keep the single quotes so the shell passes the JSON as one argument.
+
+```sh
+rift-cli query window '{"pid":123,"idx":456}'
+rift-cli execute window focus --window-id '{"pid":123,"idx":456}'
+```
+
+The first command lets you confirm the title. The second gives that window keyboard focus. Query again if you close and reopen the window.
+
+| When you need to… | Use this value |
+| --- | --- |
+| Focus or inspect a specific window | The complete `id` object from `query windows` |
+| Send a window to another workspace with `workspace move-window` | The workspace’s `index` followed by the window’s numeric `id.idx` |
+| Identify an app in an [app rule](https://rift.software/guides/app-rules/) | The app’s `bundle_id` as the rule’s `app_id` |
+| Select a display in a query | The UUID from `query displays` with `--display` |
+
+#### Subscribe to events
+
+To see an event before writing a script, run `rift-cli subscribe mach workspace_changed` and switch workspaces. Return to Terminal and press Control–C to stop listening.
+
+`rift-cli subscribe cli` runs a command when an event occurs. The event JSON is passed as the final argument and in `RIFT_EVENT_JSON`. Other environment variables depend on the event.
+
+If your SketchyBar configuration handles an event named `rift_workspace_changed`, send it updates with this command.
+
+```sh
+rift-cli subscribe cli \
+  --event workspace_changed \
+  --command sh \
+  --args -c \
+  --args 'sketchybar --trigger rift_workspace_changed RIFT_WORKSPACE_NAME="$RIFT_WORKSPACE_NAME" RIFT_WORKSPACE_ID="$RIFT_WORKSPACE_ID"'
+```
+
+Repeat `--args` for each argument. To start the subscription with Rift, add the command to `settings.run_on_start` and restart the service. See [Commands and startup](https://rift.software/reference/configuration/commands/).
+
+### Client libraries
+
+- [rift-client](https://github.com/acsandmann/rift/tree/main/crates/rift-client) is the typed Rust client.
+- [rift.lua](https://github.com/acsandmann/rift.lua) is the low-level Lua client.
+- [riftapi](https://github.com/pyrorhythm/riftapi) provides higher-level Lua helpers for workspaces, windows, layouts, displays, and events. A [community fork](https://github.com/zacharyeller13/riftapi) is also available.
+
+### Suggest a project
+
+Open an [issue](https://github.com/acsandmann/rift-docs/issues) with the project URL, its purpose, supported Rift version, and installation requirements.
+
+---
+
+## Community configurations
+
+Source: https://rift.software/ecosystem/configurations/
+
+See how other Rift users arrange their desktops, from tiled terminals to custom workspace indicators.
+
+### Try a setup
+
+Start with one change, such as a layout or a shortcut. [Merge the setting](https://rift.software/configuration/#add-examples-to-an-existing-file) into your own file and keep your activation shortcut. Review `run_on_start` and `exec` entries before using someone else’s configuration. They can launch programs on your Mac.
+
+### Community posts
+
+- Posted by **[@tahminator](https://github.com/tahminator)** · [View original post](https://github.com/acsandmann/rift/discussions/226#discussioncomment-20248704) · [Dotfiles](https://github.com/tahminator/dotfiles)
+
+- Posted by **[@unsecretised](https://github.com/unsecretised)** · [View original post](https://github.com/acsandmann/rift/discussions/226#discussioncomment-15512922)
+
+### Share your setup
+
+Post a screenshot or short recording. A link to your dotfiles helps others try your setup.
+
+[Share on GitHub](https://github.com/acsandmann/rift/discussions/226)
+
+---
+
+# Configuration reference
+
+## Configuration reference
+
+Source: https://rift.software/reference/configuration/
+
+Look up setting names, accepted values, and defaults. To get started, [create a configuration file](https://rift.software/configuration/#create-a-configuration-file).
+
+> **Keep your shortcuts**
+> A custom config must contain `[settings]` and `[keys]`. Omitted settings use defaults, but `[keys]` replaces the bundled keymap. An empty table registers no keyboard shortcuts.
+
+### Find a setting
+
+- [General](https://rift.software/reference/configuration/general/): Animation, focus behavior, activation, hot reload
+- [Drag and drop](https://rift.software/reference/configuration/drag-drop/): Modifier-assisted movement and tiled-window drops
+- [Layouts](https://rift.software/reference/configuration/layouts/): Default layout, Floating, splits, stacks, and gaps
+- [Scrolling](https://rift.software/reference/configuration/scrolling/): Column widths, focus navigation, column gestures
+- [Gestures](https://rift.software/reference/configuration/gestures/): Trackpad workspace navigation
+- [User interface](https://rift.software/reference/configuration/ui/): Menu bar, stack indicators, Mission Control
+- [Virtual workspaces](https://rift.software/reference/configuration/virtual-workspaces/): Names, count, navigation, per-workspace layouts
+- [App rules](https://rift.software/reference/configuration/app-rules/): Match windows and control placement
+- [Keybindings](https://rift.software/reference/configuration/keybindings/): Keyboard shortcuts and command syntax
+- [Binding modes](https://rift.software/reference/configuration/binding-modes/): Named keymaps and mode transitions
+- [Modifiers](https://rift.software/reference/configuration/modifiers/): Reusable shortcut combinations
+- [Startup commands](https://rift.software/reference/configuration/commands/): Launch helpers and event subscriptions
+
+### How to use this reference
+
+1. Open the category that matches what you want to change.
+2. Merge the example into the matching table in your config. Do not repeat an existing table header.
+3. Change the value, save, and run `rift-cli execute config reload` if hot reload is disabled or the change does not appear.
+
+### Read defaults and types
+
+- Default applies when the containing table exists but the field is omitted. Notes explain exceptions when a whole table is omitted. The bundled config may set a different value.
+- Not set means an optional field is omitted. Its description explains any inherited value. TOML has no `null`.
+- Required means you must supply the field when using its containing table.
+- Boolean means `true` or `false`, without quotes. Text values need quotes; lists use square brackets.
+
+The [JSON Schema](https://rift.software/schema/rift-config.schema.json) supports editor autocomplete and checks names, types, and some bounds. Use config reload to also check shortcuts, commands, and relationships between settings.
+
+---
+
+## General
+
+Source: https://rift.software/reference/configuration/general/
+
+Control how Rift starts, moves focus, animates windows, and reloads your changes.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[settings]
+animate = true
+animation_duration = 0.2
+```
+
+**Table**
+
+### `[settings]`
+
+Global behavior shared by the active layout and the rest of Rift.
+
+#### `animate`
+
+Animate layout changes and focus transitions. Keep this off while troubleshooting layout behavior.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `animation_duration`
+
+Animation duration in seconds when [`animate`](https://rift.software/reference/configuration/general/#setting-settings-animate) is enabled. Must not be negative.
+
+- **Type**: number
+- **Default**: `0.18`
+
+#### `animation_fps`
+
+Target animation frame rate. Higher values look smoother but use more CPU. Must be greater than zero.
+
+- **Type**: number
+- **Default**: `0`
+
+#### `animation_easing`
+
+Curve used to accelerate and decelerate animations.
+
+- **Type**: text
+- **Default**: `"spring"`
+
+**Possible values**
+
+`spring`, `ease_in_out`, `linear`, `ease_in_sine`, `ease_out_sine`, `ease_in_out_sine`, `ease_in_quad`, `ease_out_quad`, `ease_in_out_quad`, `ease_in_cubic`, `ease_out_cubic`, `ease_in_out_cubic`, `ease_in_quart`, `ease_out_quart`, `ease_in_out_quart`, `ease_in_quint`, `ease_out_quint`, `ease_in_out_quint`, `ease_in_expo`, `ease_out_expo`, `ease_in_out_expo`, `ease_in_circ`, `ease_out_circ`, `ease_in_out_circ`
+
+#### `respect_reduce_motion`
+
+Keep layout animations off while macOS Reduce Motion is enabled, even when [`animate`](https://rift.software/reference/configuration/general/#setting-settings-animate) is on.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `default_disable`
+
+Start each newly encountered macOS Space inactive. Press your activation key before Rift manages it.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `persist_state_between_restarts`
+
+Save the layout when Rift quits and restore it on the next start.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `auto_download_updates`
+
+Check for new versions and fetch them with Homebrew. Requires a Homebrew install.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `auto_install_updates`
+
+Install downloaded updates in the background, ready for Rift's next start. Requires [`auto_download_updates`](https://rift.software/reference/configuration/general/#setting-settings-auto_download_updates).
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `auto_restart_after_updates`
+
+Restart Rift after an update is installed, once the Mac is idle. Requires [`auto_install_updates`](https://rift.software/reference/configuration/general/#setting-settings-auto_install_updates) and `rift service`.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `mouse_follows_focus`
+
+Allow Rift to move the pointer with keyboard-driven focus and workspace changes.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `mouse_hides_on_focus`
+
+Hide the pointer after Rift changes the focused window. Rift also hides it after a pointer warp when [`mouse_follows_focus`](https://rift.software/reference/configuration/general/#setting-settings-mouse_follows_focus) is enabled.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `focus_follows_mouse`
+
+Ask Rift to focus a managed window when the pointer moves over it.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `horizontal_mouse_warp`
+
+Treat displays stacked in macOS as a horizontal mouse chain when they are physically side-by-side. `top-to-bottom` puts the upper display logically left; `bottom-to-top` reverses that order. Crossing a left/right edge enters the neighboring display at the same vertical offset only if that position exists. This does not change macOS display arrangement.
+
+- **Type**: `top-to-bottom` or `bottom-to-top` (optional)
+- **Default**: Not set
+
+**Example**
+
+```toml
+[settings]
+horizontal_mouse_warp = "top-to-bottom"
+```
+
+#### `focus_follows_mouse_disable_hotkey`
+
+Optional hotkey held to temporarily suspend focus-follows-mouse. Use a full hotkey such as `Ctrl + A` or a modifier such as `Ctrl`.
+
+- **Type**: hotkey (optional)
+- **Default**: Not set
+
+**Example**
+
+```toml
+[settings]
+focus_follows_mouse_disable_hotkey = "Ctrl"
+```
+
+#### `auto_switch_workspace_on_activation`
+
+Follow app activation and same-app window focus to another workspace.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `auto_focus_blacklist`
+
+Bundle identifiers that should not cause Rift to switch workspaces when those applications become active, such as Spotlight.
+
+- **Type**: list of text values
+- **Default**: Empty list
+
+#### `hot_reload`
+
+With `true`, Rift reloads the config automatically when the file changes. With `false`, Rift still reloads the whole config when the parsed `[keys]` bindings change. For other edits, run `rift-cli execute config reload` or restart Rift.
+
+- **Type**: boolean
+- **Default**: `true`
+
+### See also
+
+- [Quick start](https://rift.software/quick-start/)
+- [Configuration guide](https://rift.software/configuration/)
+- [Keybindings](https://rift.software/guides/window-management/#customize-keyboard-shortcuts)
+
+---
+
+## Drag and drop
+
+Source: https://rift.software/reference/configuration/drag-drop/
+
+Choose a modifier key and decide what happens when you drop a window on another tile.
+
+Native title-bar dragging and modifier-assisted dragging use the same tiled-window drop targets.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[settings.drag_drop]
+enabled = true
+modifier = "fn"
+action1 = "move"
+action2 = "none"
+drop_action = "swap"
+preview = true
+```
+
+**Table**
+
+### `[settings.drag_drop]`
+
+Modifier-assisted dragging and tiled-window drop settings.
+
+#### `haptics_enabled`
+
+Enable trackpad feedback after a successful window drop.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `enabled`
+
+Enables native drag targeting and modifier mouse actions.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `modifier`
+
+Modifier held with [`action1`](https://rift.software/reference/configuration/drag-drop/#setting-settings-drag_drop-action1) or [`action2`](https://rift.software/reference/configuration/drag-drop/#setting-settings-drag_drop-action2): `cmd`, `alt`, `shift`, `ctrl`, `fn`, or a combination such as `Ctrl + Alt + Shift + Meta` (`fn` can't be combined). Left/right spellings such as `AltRight` match either side. A single modifier works while held; a combination must be held exactly.
+
+- **Type**: string
+- **Default**: `"fn"`
+
+#### `action1`
+
+Left-button action while the configured modifier is held.
+
+- **Type**: `none` or `move` or `resize`
+- **Default**: `"move"`
+
+#### `action2`
+
+Right-button action while the configured modifier is held.
+
+- **Type**: `none` or `move` or `resize`
+- **Default**: `"resize"`
+
+#### `drop_action`
+
+Center-zone action for tiled move drops.
+
+- **Type**: `swap` or `stack`
+- **Default**: `"swap"`
+
+#### `drop_zone_fraction`
+
+Depth of each edge zone as a fraction of the destination window's size. Valid values are `0.10..=0.45`; the default is `0.25`.
+
+- **Type**: number
+- **Default**: `0.25`
+
+#### `preview`
+
+Shows a translucent, rounded WindowServer overlay for the pending drop. The overlay is updated only when the target tile or drop zone changes.
+
+- **Type**: boolean
+- **Default**: `true`
+
+### See also
+
+- [Window management](https://rift.software/guides/window-management/)
+- [Layout settings](https://rift.software/reference/configuration/layouts/)
+- [Configuration guide](https://rift.software/configuration/)
+
+---
+
+## Layouts
+
+Source: https://rift.software/reference/configuration/layouts/
+
+Choose how Rift places windows and adjust spacing for each display.
+
+Compare [layouts](https://rift.software/layouts/) before choosing a mode.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[settings.layout]
+mode = "master_stack"
+
+[settings.layout.gaps.inner]
+horizontal = 8.0
+vertical = 8.0
+```
+
+**Table**
+
+### `[settings.layout]`
+
+Choose the default layout and set options shared by every layout. A layout-specific table can override a shared option.
+
+#### `window_insertion_point`
+
+Where Rift inserts a newly managed window. A layout-specific value wins; if neither value is set, Rift uses `next_to_selection`.
+
+- **Type**: `next_to_selection` or `end_of_tree` (optional)
+- **Default**: Not set
+
+#### `mode`
+
+Layout used for a workspace that does not match a [`virtual_workspaces.workspace_rules`](https://rift.software/reference/configuration/virtual-workspaces/#virtual_workspacesworkspace_rules) entry.
+
+- **Type**: text
+- **Default**: `"traditional"`
+
+**Possible values**
+
+`traditional`, `bsp`, `stack`, `master_stack`, `scrolling`, `floating`
+
+#### `exit_fullscreen_on_move_focus`
+
+Exit fullscreen on the selected window when moving focus directionally.
+
+- **Type**: boolean
+- **Default**: `false`
+
+**Table**
+
+### `[settings.layout.traditional]`
+
+Options specific to the Traditional tree layout.
+
+#### `window_insertion_point`
+
+Override the layout-wide insertion point for Traditional. Leave it unset to inherit [`[settings.layout].window_insertion_point`](https://rift.software/reference/configuration/layouts/#setting-settings-layout-window_insertion_point).
+
+- **Type**: `next_to_selection` or `end_of_tree` (optional)
+- **Default**: Not set
+
+#### `equalize_nodes`
+
+Give a new window the average share of its siblings when inserting it. When false, split the selected window’s share instead. Manual resizing remains available.
+
+- **Type**: boolean
+- **Default**: `true`
+
+**Table**
+
+### `[settings.layout.bsp]`
+
+Options specific to the BSP layout. Shared layout settings can still be set here.
+
+#### `split_by_aspect_ratio`
+
+Split along the longer side of the current tile.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `window_insertion_point`
+
+Override the layout-wide insertion point for BSP. Leave it unset to inherit [`[settings.layout].window_insertion_point`](https://rift.software/reference/configuration/layouts/#setting-settings-layout-window_insertion_point).
+
+- **Type**: `next_to_selection` or `end_of_tree` (optional)
+- **Default**: Not set
+
+#### `single_window_aspect_ratio`
+
+Center a lone window at this width-to-height ratio.
+
+- **Type**: number (optional)
+- **Default**: Not set
+
+**Table**
+
+### `[settings.layout.stack]`
+
+Options specific to the Stack layout.
+
+#### `window_insertion_point`
+
+Override the layout-wide insertion point for Stack. Leave it unset to inherit [`[settings.layout].window_insertion_point`](https://rift.software/reference/configuration/layouts/#setting-settings-layout-window_insertion_point).
+
+- **Type**: `next_to_selection` or `end_of_tree` (optional)
+- **Default**: Not set
+
+#### `stack_offset`
+
+Number of pixels by which each window is offset from the previous window in a stack. Must not be negative.
+
+- **Type**: number
+- **Default**: `40`
+
+#### `default_orientation`
+
+Direction of a new stack. `perpendicular` uses the axis across its parent, `same` uses the parent's axis, and `horizontal` or `vertical` forces an axis.
+
+- **Type**: `perpendicular` or `same` or `horizontal` or `vertical`
+- **Default**: `"perpendicular"`
+
+#### `prevent_focus_escape`
+
+Stop directional focus at the edge of a stack instead of escaping to another container or display.
+
+- **Type**: boolean
+- **Default**: `false`
+
+**Table**
+
+### `[settings.layout.master_stack]`
+
+Options specific to the Master Stack layout.
+
+#### `window_insertion_point`
+
+Override the layout-wide insertion point for Master Stack. Leave it unset to inherit [`[settings.layout].window_insertion_point`](https://rift.software/reference/configuration/layouts/#setting-settings-layout-window_insertion_point).
+
+- **Type**: `next_to_selection` or `end_of_tree` (optional)
+- **Default**: Not set
+
+#### `master_ratio`
+
+Fraction of the tiling area reserved for the master side, from 0.05 through 0.95.
+
+- **Type**: number
+- **Default**: `0.6`
+
+#### `master_count`
+
+Number of windows kept on the master side. Must be at least 1.
+
+- **Type**: whole number
+- **Default**: `1`
+
+#### `master_side`
+
+Edge occupied by the master side: `left`, `right`, `top`, or `bottom`.
+
+- **Type**: `left` or `right` or `top` or `bottom`
+- **Default**: `"left"`
+
+#### `new_window_placement`
+
+Where to insert a new window after the master area is full. `master` puts it in the main area and moves an existing window to the stack; `stack` keeps it in the supporting area; `focused` uses the focused area. Rift maintains [`master_count`](https://rift.software/reference/configuration/layouts/#setting-settings-layout-master_stack-master_count).
+
+- **Type**: `master` or `stack` or `focused`
+- **Default**: `"master"`
+
+#### `master_arrangement`
+
+Optional direction used to divide multiple windows inside the master side. When omitted, Rift uses the direction perpendicular to the master/stack split.
+
+- **Type**: `horizontal` or `vertical` (optional)
+- **Default**: Not set
+
+#### `stack_arrangement`
+
+Optional direction used to divide windows inside the stack side. When omitted, Rift uses the direction perpendicular to the master/stack split.
+
+- **Type**: `horizontal` or `vertical` (optional)
+- **Default**: Not set
+
+**Table**
+
+### `[settings.layout.gaps]`
+
+Space between tiled windows and the screen edges, plus space between neighboring windows.
+
+#### `per_display`
+
+Optional display-specific gap overrides keyed by display UUID. An override replaces the complete outer or inner gap group for that display.
+
+- **Type**: map of text to gap override tables
+- **Default**: Empty table
+
+> **Note**
+> Run `rift-cli query displays` and replace `YOUR-DISPLAY-UUID` with the display UUID. Set any of `top`, `bottom`, `left`, and `right` in an [`outer`](https://rift.software/reference/configuration/layouts/#settingslayoutgapsouter) table, or `horizontal` and `vertical` in an [`inner`](https://rift.software/reference/configuration/layouts/#settingslayoutgapsinner) table. Omitted values within an overridden group become `0`; omitting the entire group inherits the global group.
+
+**Example**
+
+```toml
+[settings.layout.gaps.per_display."YOUR-DISPLAY-UUID".outer]
+top = 8.0
+bottom = 8.0
+left = 16.0
+right = 16.0
+```
+
+**Table**
+
+### `[settings.layout.gaps.outer]`
+
+Insets between the tiled area and each edge of the display. Gap values must not be negative.
+
+#### `top`
+
+Gap at the top of the screen
+
+- **Type**: number
+- **Default**: `0`
+
+#### `left`
+
+Gap at the left of the screen
+
+- **Type**: number
+- **Default**: `0`
+
+#### `bottom`
+
+Gap at the bottom of the screen
+
+- **Type**: number
+- **Default**: `0`
+
+#### `right`
+
+Gap at the right of the screen
+
+- **Type**: number
+- **Default**: `0`
+
+**Table**
+
+### `[settings.layout.gaps.inner]`
+
+Space between neighboring tiled windows. Gap values must not be negative.
+
+#### `horizontal`
+
+Horizontal gap between windows
+
+- **Type**: number
+- **Default**: `0`
+
+#### `vertical`
+
+Vertical gap between windows
+
+- **Type**: number
+- **Default**: `0`
+
+### See also
+
+- [Compare layouts](https://rift.software/layouts/)
+- [Adjust layouts](https://rift.software/guides/layouts/)
+- [Scrolling settings](https://rift.software/reference/configuration/scrolling/)
+
+---
+
+## Scrolling layout
+
+Source: https://rift.software/reference/configuration/scrolling/
+
+Choose a column width, follow the focused window, and swipe between columns.
+
+See [Scrolling](https://rift.software/layouts/scrolling/) for column navigation and multiple-display limitations.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[settings.layout]
+mode = "scrolling"
+
+[settings.layout.scrolling]
+column_width_ratio = 0.7
+preserve_window_sizes = false
+focus_navigation_style = "anchored"
+alignment = "center"
+```
+
+**Table**
+
+### `[settings.layout.scrolling]`
+
+Options specific to the Scrolling layout.
+
+#### `window_insertion_point`
+
+Override the layout-wide insertion point for Scrolling. Leave it unset to inherit [`[settings.layout].window_insertion_point`](https://rift.software/reference/configuration/layouts/#setting-settings-layout-window_insertion_point).
+
+- **Type**: `next_to_selection` or `end_of_tree` (optional)
+- **Default**: Not set
+
+#### `animate`
+
+Animate transitions in Scrolling workspaces independently of [`settings.animate`](https://rift.software/reference/configuration/general/#setting-settings-animate) and Low Power Mode. Set to `false` to disable scrolling animations. Leave unset to enable them.
+
+- **Type**: boolean (optional)
+- **Default**: `true`
+
+#### `column_width_ratio`
+
+Normal width of a column as a fraction of the tiling area. It must stay between [`min_column_width_ratio`](https://rift.software/reference/configuration/scrolling/#setting-settings-layout-scrolling-min_column_width_ratio) and [`max_column_width_ratio`](https://rift.software/reference/configuration/scrolling/#setting-settings-layout-scrolling-max_column_width_ratio).
+
+- **Type**: number
+- **Default**: `0.7`
+
+#### `preset_column_widths`
+
+Proportional column widths cycled in configured order.
+
+- **Type**: list of numbers
+- **Default**: `[0.3333333333333333, 0.5, 0.6666666666666666]`
+
+#### `preserve_window_sizes`
+
+Keep a window's existing column width when it enters scrolling layout.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `expand_single_column`
+
+Fill the usable width when a workspace has only one scrolling column. The column's stored width is restored when another column is added.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `min_column_width_ratio`
+
+Smallest column width allowed by resize commands, from `0.0` through `1.0`.
+
+- **Type**: number
+- **Default**: `0.3`
+
+#### `max_column_width_ratio`
+
+Largest column width allowed by resize commands, from `0.0` through `1.0`.
+
+- **Type**: number
+- **Default**: `0.9`
+
+#### `per_display`
+
+Sparse width overrides keyed by display UUID.
+
+- **Type**: map of text to ScrollingWidthOverride
+- **Default**: Empty table
+
+#### `alignment`
+
+Position used when aligning the focused column: left edge, center, or right edge. [`focus_navigation_style`](https://rift.software/reference/configuration/scrolling/#setting-settings-layout-scrolling-focus_navigation_style) determines when that alignment is applied.
+
+- **Type**: `left` or `center` or `right`
+- **Default**: `"center"`
+
+#### `focus_navigation_style`
+
+Choose how horizontal focus reveals a column. `niri` scrolls only as needed in the navigation direction; `anchored` always places the focused column at the chosen [`alignment`](https://rift.software/reference/configuration/scrolling/#setting-settings-layout-scrolling-alignment).
+
+- **Type**: `niri` or `anchored`
+- **Default**: `"niri"`
+
+**Table**
+
+### `[settings.layout.scrolling.gestures]`
+
+Optional horizontal gestures for moving between columns in a Scrolling workspace. The finger count is configurable.
+
+#### `enabled`
+
+Enable horizontal swipes for moving between columns in a Scrolling workspace.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `invert_horizontal`
+
+Reverse the meaning of left and right column swipes.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `vertical_tolerance`
+
+Allowed vertical finger movement while recognizing the start of a column scroll. Measured in trackpad coordinates: `0.4` and `40` both mean 40% of the trackpad height.
+
+- **Type**: number
+- **Default**: `0.4`
+
+#### `fingers`
+
+Number of fingers required for a column swipe.
+
+- **Type**: whole number
+- **Default**: `3`
+
+#### `propagate_to_workspace_swipe`
+
+After reaching the end of the column strip, continue the gesture into the adjacent virtual workspace.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `workspace_switch_threshold`
+
+Overscroll, in normalized steps, required before the gesture switches workspaces.
+
+- **Type**: number
+- **Default**: `0.55`
+
+### See also
+
+- [Scrolling layout guide](https://rift.software/layouts/scrolling/)
+- [Layout settings](https://rift.software/reference/configuration/layouts/)
+- [Gesture settings](https://rift.software/reference/configuration/gestures/)
+
+---
+
+## Gestures
+
+Source: https://rift.software/reference/configuration/gestures/
+
+Swipe between workspaces on a trackpad. Turn on gestures to use these settings.
+
+On a Scrolling workspace, [column gestures](https://rift.software/reference/configuration/scrolling/) take priority when both gestures use the same number of fingers.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[settings.gestures]
+enabled = true
+fingers = 3
+```
+
+**Table**
+
+### `[settings.gestures]`
+
+Optional horizontal gestures for switching virtual workspaces. The finger count is configurable.
+
+#### `enabled`
+
+Enable horizontal trackpad swipes for switching virtual workspaces.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `consume_dock_swipe`
+
+Prevent macOS or the foreground app from also handling a swipe Rift consumed.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `invert_horizontal_swipe`
+
+Reverse the meaning of left and right swipes.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `swipe_vertical_tolerance`
+
+Allowed vertical finger travel, measured in trackpad coordinates. `0.4` and `40` both mean 40% of the trackpad height; smaller values require a straighter swipe.
+
+- **Type**: number
+- **Default**: `0.4`
+
+#### `skip_empty`
+
+Skip workspaces with no windows when swiping.
+
+- **Type**: boolean
+- **Default**: `false`
+
+> **Note**
+> Omitting the entire [`[settings.gestures]`](https://rift.software/reference/configuration/gestures/#settingsgestures) table gives `true`; including the table but omitting this field gives `false`.
+
+#### `fingers`
+
+Number of fingers required for a workspace swipe.
+
+- **Type**: whole number
+- **Default**: `3`
+
+#### `distance_pct`
+
+Horizontal finger travel needed to switch workspaces, measured in trackpad coordinates. `0.08` is roughly 8% of the trackpad width. Rift clamps the value from `0.01` to `1.0`.
+
+- **Type**: number
+- **Default**: `0.08`
+
+#### `haptics_enabled`
+
+Provide a tactile pulse when a workspace swipe is recognized.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `haptic_pattern`
+
+Pattern of tactile feedback used for workspace swipes.
+
+- **Type**: `generic` or `alignment` or `level_change`
+- **Default**: `"level_change"`
+
+### See also
+
+- [Gestures guide](https://rift.software/guides/window-management/#trackpad-gestures)
+- [Virtual workspaces](https://rift.software/guides/workspaces/)
+
+---
+
+## User interface
+
+Source: https://rift.software/reference/configuration/ui/
+
+Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview.
+
+The bundled config enables the stack line and disables the menu bar indicator and Mission Control.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[settings.ui.menu_bar]
+enabled = true
+display_style = "label"
+active_label = "name"
+```
+
+**Table**
+
+### `[settings.ui]`
+
+Settings for Rift's visual indicators and workspace overview.
+
+**Table**
+
+### `[settings.ui.menu_bar]`
+
+Show workspace status in the macOS menu bar.
+
+#### `enabled`
+
+Enable the menu bar workspace indicator.
+
+- **Type**: boolean
+- **Default**: `true`
+
+> **Note**
+> The bundled config sets this to `false`, and omitting the whole [`[settings.ui.menu_bar]`](https://rift.software/reference/configuration/ui/#settingsuimenu_bar) table also leaves the indicator off. When you include the table without [`enabled`](https://rift.software/reference/configuration/ui/#setting-settings-ui-menu_bar-enabled), the field defaults to `true`.
+
+#### `show_empty`
+
+Include workspaces without windows in the menu bar.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `show_binding_mode`
+
+Show the active binding mode beside workspaces, except in default mode.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `current_display_only`
+
+Only show workspaces from the display currently hosting the active menu bar.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `mode`
+
+Choose whether to show all workspaces or only the active one.
+
+- **Type**: `all` or `active`
+- **Default**: `"all"`
+
+#### `active_label`
+
+Label a workspace with its one-based workspace number or its configured name.
+
+- **Type**: `index` or `name`
+- **Default**: `"index"`
+
+#### `display_style`
+
+Draw a miniature representation of each workspace’s windows (`layout`) or show a number or name (`label`).
+
+- **Type**: `layout` or `label` or `text`
+- **Default**: `"layout"`
+
+#### `text_indicator_style`
+
+Show the current workspace label or symbol plain or inside a rounded badge in Text style.
+
+- **Type**: `plain` or `badge`
+- **Default**: `"plain"`
+
+#### `binding_mode_style`
+
+In Text style, show the binding mode name or swap the plain and badge appearance.
+
+- **Type**: `text` or `highlight`
+- **Default**: `"text"`
+
+#### `workspace_symbols`
+
+In text style, replace the current workspace name with an SF Symbol. Keys are exact workspace names. Missing or unavailable symbols use text.
+
+- **Type**: map of text to String
+- **Default**: Empty table
+
+#### `show_fullscreen_indicator`
+
+Wrap a fullscreen workspace indicator in brackets.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `layout_folder`
+
+Folder containing saved .ron layouts shown in the menu bar’s restore menus. ~ expands to your home directory.
+
+- **Type**: path
+- **Default**: `"~/.config/rift/layouts"`
+
+**Table**
+
+### `[settings.ui.stack_line]`
+
+Show a small edge indicator for stacked windows.
+
+#### `enabled`
+
+Enable the stack-line indicator.
+
+- **Type**: boolean
+- **Default**: `true`
+
+**Example**
+
+```toml
+[settings.ui.stack_line]
+enabled = true
+hover = "click"
+```
+
+#### `hover`
+
+Choose whether the indicator responds to a click or pointer hover.
+
+- **Type**: `click` or `hover`
+- **Default**: `"hover"`
+
+#### `horiz_placement`
+
+Place the stack line at the top or bottom edge of the window.
+
+- **Type**: `top` or `bottom`
+- **Default**: `"top"`
+
+#### `vert_placement`
+
+Place the stack line at the left or right edge of the window.
+
+- **Type**: `left` or `right`
+- **Default**: `"left"`
+
+#### `thickness`
+
+Thickness of the stack-line indicator in points. Must be at least 20.
+
+- **Type**: number
+- **Default**: `28`
+
+#### `spacing`
+
+Distance from the window edge to the indicator, in macOS points.
+
+- **Type**: number
+- **Default**: `0`
+
+**Table**
+
+### `[settings.ui.mission_control]`
+
+Rift’s own Mission Control-style workspace overview.
+
+#### `keys`
+
+Assign zoom and fit shortcuts that work only in Overview. Supplying this table replaces the built-in zoom and fit shortcuts. Leave it out to keep them.
+
+- **Type**: map of text to OverviewCommand (optional)
+- **Default**: Not set
+
+**Example**
+
+```toml
+[settings.ui.mission_control.keys]
+Equal = "zoom_in"
+Minus = "zoom_out"
+"0" = "actual_size"
+F = "fit_workspace"
+"Shift + F" = "fit_all_workspaces"
+```
+
+#### `activate_on_hotkey_release`
+
+Release the shortcut key and all modifier keys to switch to the selected window or workspace. When turned off, press Return or click to switch.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `prevent_wrapping`
+
+Stop directional window selection at the first and last windows in Overview.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `show_empty_workspaces`
+
+Include workspaces without windows in Overview.
+
+- **Type**: boolean
+- **Default**: `true`
+
+#### `window_previews`
+
+Show a preview of each window in Overview. Requires Screen Recording permission.
+
+- **Type**: boolean
+- **Default**: `true`
+
+> **Note**
+> Omitting the entire containing table gives `false` instead.
+
+#### `hide_toolbar`
+
+Hide the camera and navigation controls in the corner of Overview.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `enabled`
+
+Turn on Overview to see windows across Rift workspaces. Restart Rift after enabling this setting.
+
+- **Type**: boolean
+- **Default**: `false`
+
+**Example**
+
+```toml
+[settings.ui.mission_control]
+enabled = true
+```
+
+#### `fade_enabled`
+
+Fade Overview labels and decorations in and out.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `fade_duration_ms`
+
+Duration of Overview entry and camera navigation, in milliseconds.
+
+- **Type**: number
+- **Default**: `180`
+
+> **Note**
+> Omitting the entire containing table gives `0` instead.
+
+**Table**
+
+### `[settings.ui.mission_control.gestures]`
+
+Configure vertical trackpad swipes to open and close Overview. Enable Overview first with `settings.ui.mission_control.enabled = true`.
+
+#### `enabled`
+
+Swipe up to open Overview and down to dismiss it.
+
+- **Type**: boolean
+- **Default**: `false`
+
+**Example**
+
+```toml
+[settings.ui.mission_control]
+enabled = true
+
+[settings.ui.mission_control.gestures]
+enabled = true
+fingers = 3
+```
+
+#### `fingers`
+
+Number of fingers required for a vertical swipe.
+
+- **Type**: whole number
+- **Default**: `3`
+
+#### `invert_vertical`
+
+Swipe down to open Overview and up to dismiss it.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `distance_pct`
+
+Fraction of trackpad height needed to travel all the way into Overview.
+
+- **Type**: number
+- **Default**: `0.22`
+
+#### `commit_threshold`
+
+Fraction of the transition needed to finish a slow swipe on release.
+
+- **Type**: number
+- **Default**: `0.25`
+
+#### `horizontal_tolerance`
+
+Maximum sideways drift as a fraction of trackpad width or a percentage above 1.
+
+- **Type**: number
+- **Default**: `0.4`
+
+### See also
+
+- [Find a window in Overview](https://rift.software/guides/overview/)
+- [Save and restore a layout](https://rift.software/guides/saved-layouts/)
+
+---
+
+## Virtual workspaces
+
+Source: https://rift.software/reference/configuration/virtual-workspaces/
+
+Name workspaces, choose how to move between them, and assign layouts and displays.
+
+See [Virtual workspaces](https://rift.software/guides/workspaces/) for the difference from macOS Spaces and how to navigate them.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[virtual_workspaces]
+default_workspace_count = 3
+workspace_names = ["Main", "Code", "Chat"]
+default_workspace = 0
+```
+
+**Table**
+
+### `[virtual_workspaces]`
+
+Rift’s named or numbered work areas. A workspace is a logical layer on top of a macOS Space.
+
+#### `mode`
+
+Use `per_display` for separate lists on each macOS desktop. Use `global` to share one list across displays and focus the display that owns the selected workspace.
+
+- **Type**: `per_display` or `global`
+- **Default**: `"global"`
+
+> **Note**
+> The bundled file sets `per_display`. Omitting the entire `[virtual_workspaces]` table also gives `per_display`. Supplying the table without [`mode`](https://rift.software/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-mode) gives `global`.
+
+#### `enabled`
+
+- Unavailable
+
+Accepted for compatibility with existing configs.
+
+- **Type**: boolean
+- **Default**: `true`
+
+> **Note**
+> Rift uses virtual workspaces on every macOS Space it manages.
+
+#### `default_workspace_count`
+
+Number of virtual workspaces to create by default. Rift's config validator accepts 1 through 128.
+
+- **Type**: whole number
+- **Default**: `4`
+
+#### `auto_assign_windows`
+
+- Unavailable
+
+Accepted for compatibility with existing configs.
+
+- **Type**: boolean
+- **Default**: `true`
+
+> **Note**
+> Rift applies matching [`app_rules`](https://rift.software/reference/configuration/app-rules/#virtual_workspacesapp_rules) to new windows regardless of this field.
+
+#### `preserve_focus_per_workspace`
+
+- Unavailable
+
+Accepted for compatibility with existing configs.
+
+- **Type**: boolean
+- **Default**: `true`
+
+> **Note**
+> Rift tracks the last focused window for each workspace regardless of this field.
+
+#### `restore_windows_to_active_workspace`
+
+Bring windows to the active workspace when restoring them or showing a hidden app.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `workspace_auto_back_and_forth`
+
+Switching to the workspace you are already on returns to the previously active workspace.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `switch_back_when_empty`
+
+After closing the last window on the active workspace, return to the previous workspace if it has windows.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `prevent_wrapping`
+
+Stop workspace navigation at the first and last workspace.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `workspace_names`
+
+Names for workspaces in index order. Names make app and workspace rules easier to read; the list cannot be longer than [`default_workspace_count`](https://rift.software/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-default_workspace_count).
+
+- **Type**: list of text values
+- **Default**: `["Main", "Development", "Communication", "Utilities"]`
+
+#### `default_workspace`
+
+Zero-based workspace selected when a new macOS Space is first managed. It must be less than [`default_workspace_count`](https://rift.software/reference/configuration/virtual-workspaces/#setting-virtual_workspaces-default_workspace_count).
+
+- **Type**: whole number
+- **Default**: `0`
+
+#### `reapply_app_rules_on_title_change`
+
+Re-check title-based app rules when a window title changes. Useful for apps that finish naming a window after launch, but it can move a window again later.
+
+- **Type**: boolean
+- **Default**: `false`
+
+**Array of tables**
+
+### `[[virtual_workspaces.workspace_rules]]`
+
+Rules that select a layout for a workspace by name or zero-based index.
+
+**Example**
+
+```toml
+[[virtual_workspaces.workspace_rules]]
+workspace = 1
+layout = "traditional"
+```
+
+#### `workspace`
+
+Workspace name or zero-based index to match.
+
+- **Type**: workspace name or zero-based index
+- **Requirement**: Required
+
+#### `layout`
+
+Layout to use in the matching workspace.
+
+- **Type**: text
+- **Default**: Not set
+
+**Possible values**
+
+`traditional`, `bsp`, `stack`, `master_stack`, `scrolling`, `floating`
+
+#### `display`
+
+Ordered display UUIDs, names, or builtin/left/right/top/bottom selectors. The first eligible preference wins. Only applies when `mode = "global"`.
+
+- **Type**: text or array of text (optional)
+- **Default**: Not set
+
+### See also
+
+- [Virtual workspaces guide](https://rift.software/guides/workspaces/)
+- [App rules](https://rift.software/reference/configuration/app-rules/)
+- [Layout settings](https://rift.software/reference/configuration/layouts/)
+
+---
+
+## App rules
+
+Source: https://rift.software/reference/configuration/app-rules/
+
+Match windows and control their placement, size, focus, or management.
+
+See how [matching rules work together](https://rift.software/guides/app-rules/#when-more-than-one-rule-matches). If this is your first rule, check your [workspace mode](https://rift.software/guides/workspaces/#choose-a-workspace-mode).
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+Send Terminal to the second workspace and keep Calculator floating. Replace an empty `app_rules = []` before adding these entries. If you already have an inline list, [add the rules inside it](https://rift.software/guides/app-rules/#keep-calculator-floating).
+
+**Example**
+
+```toml
+[[virtual_workspaces.app_rules]]
+app_id = "com.apple.Terminal"
+workspace = 1
+
+[[virtual_workspaces.app_rules]]
+app_id = "com.apple.Calculator"
+floating = true
+```
+
+**Array of tables**
+
+### `[[virtual_workspaces.app_rules]]`
+
+Every condition in a rule must match. Rules can contribute different actions to the same window. More specific rules take priority for placement.
+
+#### `app_id`
+
+Full application bundle ID, such as `com.apple.Terminal`. The match ignores ASCII letter case.
+
+- **Type**: text (optional)
+- **Default**: Not set
+
+#### `workspace`
+
+Use a name from `workspace_names` or a zero-based index. If you omit this field, another matching rule can supply the destination.
+
+- **Type**: workspace name or zero-based index (optional)
+- **Default**: Not set
+
+#### `floating`
+
+Set `true` to float a window or `false` to tile it. Omit this field to let another matching rule supply it or leave the floating state unchanged.
+
+- **Type**: boolean (optional)
+- **Default**: Not set
+
+#### `position`
+
+Initial normalized position for a floating window. Both `x` and `y` are between `0.0` and `1.0`; position is only valid when `floating = true`.
+
+- **Type**: [table](https://rift.software/reference/configuration/app-rules/#virtual_workspacesapp_rulesposition) (optional)
+- **Default**: Not set
+
+**Example**
+
+```toml
+[[virtual_workspaces.app_rules]]
+app_id = "com.apple.Calculator"
+floating = true
+position = { x = 0.5, y = 0.5 }
+```
+
+#### `size`
+
+Set width or height once with a number above `1` in points or a percentage such as `"50%"`. Numbers greater than `0` and at most `1` are fractions of the display dimension. Comparison strings use `=`, `<`, `>`, `<=`, or `>=` to match the initial size before Rift arranges the window. Both comparisons must match when specified.
+
+- **Type**: [table](https://rift.software/reference/configuration/app-rules/#virtual_workspacesapp_rulessize) (optional)
+- **Default**: Not set
+
+**Example**
+
+```toml
+[[virtual_workspaces.app_rules]]
+app_id = "com.apple.Safari"
+floating = true
+size = { w = "<400", h = 500 }
+```
+
+#### `focus`
+
+Focus the window after applying this rule, switching virtual workspaces if needed.
+
+- **Type**: boolean
+- **Default**: `false`
+
+#### `disable_focus_follows_mouse`
+
+Optional: Pause focus-follows-mouse while a matching window is active.
+
+- **Type**: boolean (optional)
+- **Default**: Not set
+
+#### `manage`
+
+Set `false` to exclude matching windows from Rift. Set `true` to override the normal manageability checks for visible windows. Omit it to keep the normal checks. With `false`, omit placement and focus actions because they are ignored.
+
+- **Type**: boolean (optional)
+- **Default**: Not set
+
+#### `app_name`
+
+Case-insensitive containment match against the app name. Rift matches when the rule contains the app name or the app name contains the rule. Prefer [`app_id`](https://rift.software/reference/configuration/app-rules/#setting-virtual_workspaces-app_rules-app_id) for an exact application match.
+
+- **Type**: text (optional)
+- **Default**: Not set
+
+#### `title_regex`
+
+Case-insensitive regular expression matched against the window title. Use [`title_substring`](https://rift.software/reference/configuration/app-rules/#setting-virtual_workspaces-app_rules-title_substring) when you do not need a pattern.
+
+- **Type**: text (optional)
+- **Default**: Not set
+
+#### `title_substring`
+
+Case-insensitive literal text matched anywhere in the window title.
+
+- **Type**: text (optional)
+- **Default**: Not set
+
+#### `ax_role`
+
+Exact macOS Accessibility role, such as `AXWindow`. Useful when an app creates several kinds of windows.
+
+- **Type**: text (optional)
+- **Default**: Not set
+
+#### `ax_subrole`
+
+Exact macOS Accessibility subrole, such as `AXDialog`, to distinguish dialogs from normal windows.
+
+- **Type**: text (optional)
+- **Default**: Not set
+
+#### `is_resizable`
+
+Optional: Match whether macOS reports the window as resizable (`AXSize` settable).
+
+- **Type**: boolean (optional)
+- **Default**: Not set
+
+#### `window_tags`
+
+Required SLS window tags; all bits must be present.
+
+- **Type**: whole number (optional)
+- **Default**: Not set
+
+**Table**
+
+### `[virtual_workspaces.app_rules.position]`
+
+#### `x`
+
+Horizontal position: `0.0` is the left edge and `1.0` is the right edge.
+
+- **Type**: number
+- **Requirement**: Required
+
+#### `y`
+
+Vertical position: `0.0` is the top edge and `1.0` is the bottom edge.
+
+- **Type**: number
+- **Requirement**: Required
+
+**Table**
+
+### `[virtual_workspaces.app_rules.size]`
+
+#### `w`
+
+Resize width or compare the initial width. Use points, a percentage, or a comparison such as `"<400"`.
+
+- **Type**: points, percentage, fraction, or comparison (optional)
+- **Default**: Not set
+
+#### `h`
+
+Resize height or compare the initial height. Use points, a percentage, or a comparison such as `"<400"`.
+
+- **Type**: points, percentage, fraction, or comparison (optional)
+- **Default**: Not set
+
+### See also
+
+- [App rules guide](https://rift.software/guides/app-rules/)
+- [Virtual workspaces](https://rift.software/guides/workspaces/)
+
+---
+
+## Keybindings
+
+Source: https://rift.software/reference/configuration/keybindings/
+
+Assign keyboard shortcuts to Rift commands in the `[keys]` table.
+
+Your `[keys]` table replaces the bundled keymap. An empty table registers no shortcuts. Add named keymaps with [binding modes](https://rift.software/reference/configuration/binding-modes/).
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[keys]
+"Alt + Z" = "toggle_space_activated"
+"Alt + H" = { move_focus = "left" }
+"Alt + Shift + H" = { move_node = "left" }
+"Alt + 1" = { switch_to_workspace = 0 }
+"Alt + Shift + Space" = "toggle_window_floating"
+```
+
+Simple commands are quoted strings. Commands that need a direction, workspace, amount, or other option use an inline table. [Customize keyboard shortcuts](https://rift.software/guides/window-management/#customize-keyboard-shortcuts) shows how to add one.
+
+### Run several commands at once
+
+Put the commands in an array. Rift runs them in order.
+
+```toml
+[keys]
+"Alt + Ctrl + 1" = [
+  { move_window_to_workspace = 1 },
+  { switch_to_workspace = 1 },
+]
+```
+
+### Run a program with `exec`
+
+Bind `exec` with an inline table. Rift splits the string form on spaces and launches the program directly. Use the array form to keep arguments containing spaces together. To use shell features such as pipes or variable expansion, pass the shell, `-c`, and the script as separate array items.
+
+```toml
+[keys]
+"Ctrl + Alt + T" = { exec = "/usr/bin/open -a Terminal" }
+"Ctrl + Alt + M" = { exec = ["/usr/bin/open", "-a", "Activity Monitor"] }
+```
+
+### macOS Spaces
+
+#### `toggle_space_activated`
+
+Turn tiling on or off for the current macOS Space.
+
+- **Shortcut**: Option–Z
+
+```
+"toggle_space_activated"
+```
+
+#### `switch_space`
+
+Switch to the neighboring macOS Space.
+
+```
+{ switch_space = "left" }
+```
+
+**Possible values**
+
+`left`, `right`, `up`, `down`
+
+### Focus
+
+#### `move_focus`
+
+Focus the neighboring window.
+
+- **left**: Option–H
+- **down**: Option–J
+- **up**: Option–K
+- **right**: Option–L
+
+```
+{ move_focus = "left" }
+```
+
+#### `next_window`
+
+Focus the next window, starting again after the last.
+
+```
+"next_window"
+```
+
+#### `prev_window`
+
+Focus the previous window, continuing from the last after the first.
+
+```
+"prev_window"
+```
+
+#### `cycle_workspace_windows`
+
+Go through every window by app name, including stacked and floating ones.
+
+```
+{ cycle_workspace_windows = { backwards = false } }
+```
+
+**Options**
+
+- **`backwards`**: Go in reverse order.
+
+#### `ascend`
+
+Select the group that contains the selection.
+
+```
+"ascend"
+```
+
+#### `descend`
+
+Select a window or group inside the selected group.
+
+```
+"descend"
+```
+
+#### `focus_window`
+
+Focus one window by ID.
+
+```
+{ focus_window = { window_id = { pid = 123, idx = 456 } } }
+```
+
+**Options**
+
+- **`window_id`**: The Rift window ID, from `rift-cli query windows`.
+- **`window_server_id`**: The macOS window ID, if you know it.
+
+### Move windows
+
+#### `move_node`
+
+Move the selected window or group.
+
+- **left**: Option–Shift–H
+- **down**: Option–Shift–J
+- **up**: Option–Shift–K
+- **right**: Option–Shift–L
+
+```
+{ move_node = "left" }
+```
+
+#### `swap_windows`
+
+Swap two windows by ID. IDs change, so this suits scripts better than shortcuts.
+
+```
+{ swap_windows = [{ pid = 123, idx = 456 }, { pid = 123, idx = 456 }] }
+```
+
+### Workspaces
+
+#### `switch_to_workspace`
+
+Go to a workspace by index or name. Indexes start at `0`.
+
+- **0**: Option–0
+- **1**: Option–1
+- **2**: Option–2
+- **3**: Option–3
+
+```
+{ switch_to_workspace = 0 }
+```
+
+#### `move_window_to_workspace`
+
+Send the window to a workspace by index or name, or to the next or previous one.
+
+- **0**: Option–Shift–0
+- **1**: Option–Shift–1
+- **2**: Option–Shift–2
+- **3**: Option–Shift–3
+
+```
+{ move_window_to_workspace = 0 }
+{ move_window_to_workspace = "next" }
+{ move_window_to_workspace = { workspace = 0, follow = true } }
+```
+
+**Options**
+
+- **`workspace`**: A workspace index or name, `"next"`, or `"prev"`.
+- **`follow`**: Go to the workspace with the window.
+- **`window_id`**: The window to move. Rift moves the focused window if you leave this out.
+
+#### `switch_to_last_workspace`
+
+Return to the workspace you used last.
+
+- **Shortcut**: Option–Tab
+
+```
+"switch_to_last_workspace"
+```
+
+#### `next_workspace`
+
+Go to the next workspace. With `true`, skip empty ones.
+
+```
+"next_workspace"
+{ next_workspace = true }
+```
+
+#### `prev_workspace`
+
+Go to the previous workspace. With `true`, skip empty ones.
+
+```
+"prev_workspace"
+{ prev_workspace = true }
+```
+
+#### `create_workspace`
+
+Add a workspace.
+
+```
+"create_workspace"
+```
+
+#### `set_workspace_layout`
+
+Change the active workspace’s layout.
+
+```
+{ set_workspace_layout = { mode = "scrolling" } }
+```
+
+**Options**
+
+- **`mode`**: The layout to use. Use `traditional`, `bsp`, `stack`, `master_stack`, `scrolling`, or `floating`.
+- **`workspace`**: A workspace index. Rift changes the active workspace if you leave this out.
+
+### Groups and stacks
+
+#### `join_window`
+
+Group the selected window with its neighbor.
+
+- **left**: Option–Shift–Left Arrow
+- **right**: Option–Shift–Right Arrow
+- **up**: Option–Shift–Up Arrow
+- **down**: Option–Shift–Down Arrow
+
+```
+{ join_window = "left" }
+```
+
+#### `toggle_stack`
+
+Stack or unstack the selected group.
+
+- **Shortcut**: Option–Comma
+
+```
+"toggle_stack"
+```
+
+#### `toggle_orientation`
+
+Switch the group between horizontal and vertical.
+
+- **Shortcut**: Option–Slash
+
+```
+"toggle_orientation"
+```
+
+#### `unjoin_windows`
+
+Separate joined windows.
+
+- **Shortcut**: Control–Option–E
+
+```
+"unjoin_windows"
+```
+
+#### `consume_or_expel_window`
+
+Join the selected window with its neighbor, or separate it if it’s already joined.
+
+```
+{ consume_or_expel_window = "left" }
+```
+
+**Possible values**
+
+`left`, `right`, `up`, `down`
+
+#### `move_stack_tab`
+
+Move one stack tab to another’s position, by window ID.
+
+```
+{ move_stack_tab = { window = { pid = 123, idx = 456 }, target = { pid = 123, idx = 456 } } }
+```
+
+**Options**
+
+- **`window`**: The window whose tab moves.
+- **`target`**: The window whose position it takes.
+
+### Floating and fullscreen
+
+#### `toggle_window_floating`
+
+Float a window or return it to the layout.
+
+- **Shortcut**: Option–Shift–Space
+
+```
+"toggle_window_floating"
+{ toggle_window_floating = { center = true, size = { w = 640, h = 480 } } }
+```
+
+**Options**
+
+- **`center`**: Center the window as it floats.
+- **`size`**: A width and height in points, or `"smart"` to let Rift choose.
+
+#### `toggle_fullscreen`
+
+Fill the screen with the window, or restore it.
+
+- **Shortcut**: Option–F
+
+```
+"toggle_fullscreen"
+```
+
+#### `toggle_fullscreen_within_gaps`
+
+Fill the area inside the outer gaps, or restore the window.
+
+- **Shortcut**: Option–Shift–F
+
+```
+"toggle_fullscreen_within_gaps"
+```
+
+#### `toggle_focus_floating`
+
+Switch focus between floating and tiled windows.
+
+- **Shortcut**: Control–Option–Shift–Space
+
+```
+"toggle_focus_floating"
+```
+
+#### `close_window`
+
+Close the focused window.
+
+```
+"close_window"
+{ close_window = { window_server_id = 123 } }
+```
+
+**Options**
+
+- **`window_server_id`**: The macOS window ID to close. Rift closes the focused window if you leave this out.
+
+### Resize
+
+#### `resize_window_grow`
+
+Grow the window by 5%. Rift grows it horizontally unless you choose an axis. With `smart`, it picks the nearest split.
+
+- **Shortcut**: Option–Shift–Equal
+
+```
+"resize_window_grow"
+{ resize_window_grow = "horizontal" }
+```
+
+**Possible values**
+
+`horizontal`, `vertical`, `smart`
+
+#### `resize_window_shrink`
+
+Shrink the window by 5%. Rift shrinks it horizontally unless you choose an axis. With `smart`, it picks the nearest split.
+
+- **Shortcut**: Option–Shift–Minus
+
+```
+"resize_window_shrink"
+{ resize_window_shrink = "horizontal" }
+```
+
+**Possible values**
+
+`horizontal`, `vertical`, `smart`
+
+#### `resize_window_by`
+
+Resize the window horizontally.
+
+```
+{ resize_window_by = { amount = 0.05 } }
+```
+
+**Options**
+
+- **`amount`**: A fraction. `0.05` grows the window by 5%, and `-0.05` shrinks it.
+
+#### `balance`
+
+Even out split sizes in Traditional, BSP, and Scrolling.
+
+```
+"balance"
+```
+
+### Displays
+
+#### `move_mouse_to_display`
+
+Move the pointer to another display. Use `left`, `right`, `up`, `down`, `next`, `prev`, an index from `0`, or a display UUID.
+
+```
+{ move_mouse_to_display = "next" }
+```
+
+#### `focus_display`
+
+Focus another display. Use `left`, `right`, `up`, `down`, `next`, `prev`, an index from `0`, or a display UUID.
+
+```
+{ focus_display = "next" }
+```
+
+#### `move_window_to_display`
+
+Send the window to another display.
+
+```
+{ move_window_to_display = { selector = "next" } }
+```
+
+**Options**
+
+- **`selector`**: The display to send it to. Use `left`, `right`, `up`, `down`, `next`, `prev`, an index from `0`, or a display UUID.
+- **`window_id`**: The window to move. Rift moves the focused window if you leave this out.
+
+#### `move_workspace_to_display`
+
+Move the active workspace’s windows to another display.
+
+```
+{ move_workspace_to_display = { selector = "next" } }
+```
+
+**Options**
+
+- **`selector`**: The display to move it to. Use `left`, `right`, `up`, `down`, `next`, `prev`, an index from `0`, or a display UUID.
+- **`wrap_around`**: Continue from the opposite edge when there’s no display in that direction.
+
+### Overview
+
+Overview must be [turned on](https://rift.software/guides/overview/). It also has its own [zoom and fit keys](https://rift.software/reference/configuration/ui/#setting-settings-ui-mission_control-keys), which work only while it’s open.
+
+#### `show_mission_control_all`
+
+Open Overview.
+
+```
+"show_mission_control_all"
+```
+
+#### `dismiss_mission_control`
+
+Close Overview.
+
+```
+"dismiss_mission_control"
+```
+
+### Programs and Rift
+
+#### `exec`
+
+[Run a program](#run-a-program-with-exec). The bundled shortcut opens Terminal.
+
+- **Shortcut**: Option–Return
+
+```
+{ exec = "open -a Safari" }
+```
+
+#### `debug`
+
+Print the layout tree to the log.
+
+- **Shortcut**: Option–Shift–D
+
+```
+"debug"
+```
+
+#### `serialize`
+
+Print Rift’s state to the log.
+
+- **Shortcut**: Control–Option–S
+
+```
+"serialize"
+```
+
+#### `save_and_exit`
+
+Save the layout and quit Rift.
+
+- **Shortcut**: Control–Option–Q
+
+```
+"save_and_exit"
+```
+
+#### `save_layout`
+
+Save the layout to a file.
+
+```
+{ save_layout = { path = "/path/to/layout.json" } }
+```
+
+**Options**
+
+- **`path`**: The file to write.
+
+#### `restore_layout`
+
+Restore a layout from a file.
+
+```
+{ restore_layout = { path = "/path/to/layout.json", scope = "workspace" } }
+```
+
+**Options**
+
+- **`path`**: The file to read.
+- **`scope`**: How much to restore. Use `workspace`, `space`, or `displays`.
+- **`source`**: Where in the file to restore from. Use `saved_active_space` or `current_space`.
+
+#### `reload_config`
+
+Reload the configuration file.
+
+```
+"reload_config"
+```
+
+#### `open_settings`
+
+Open Rift Settings.
+
+```
+"open_settings"
+```
+
+#### `binding_mode`
+
+Switch to a [binding mode](https://rift.software/reference/configuration/binding-modes/) by name. `default` returns to `[keys]`.
+
+```
+{ binding_mode = "default" }
+```
+
+### Master Stack
+
+For the [Master Stack](https://rift.software/layouts/master-stack/) layout only.
+
+#### `adjust_master_ratio`
+
+Grow the main area by a fraction, or shrink it with a negative value.
+
+```
+{ adjust_master_ratio = 0.05 }
+```
+
+#### `adjust_master_count`
+
+Change how many windows share the main area.
+
+```
+{ adjust_master_count = { delta = 1 } }
+```
+
+**Options**
+
+- **`delta`**: The number of windows to add. Negative values remove them.
+
+#### `promote_to_master`
+
+Move the selected window into the main area.
+
+```
+"promote_to_master"
+```
+
+#### `swap_master_stack`
+
+Swap the first main window with the first supporting window.
+
+```
+"swap_master_stack"
+```
+
+#### `rotate_master_stack_next`
+
+Move every window one position toward the first main position.
+
+```
+"rotate_master_stack_next"
+```
+
+#### `rotate_master_stack_prev`
+
+Move every window one position away from the first main position.
+
+```
+"rotate_master_stack_prev"
+```
+
+### Scrolling
+
+For the [Scrolling](https://rift.software/layouts/scrolling/) layout only.
+
+#### `scroll_strip`
+
+Scroll the strip.
+
+```
+{ scroll_strip = { delta = 0.5 } }
+```
+
+**Options**
+
+- **`delta`**: The number of columns. Negative values scroll back.
+
+#### `snap_strip`
+
+Snap the strip to the nearest column.
+
+```
+"snap_strip"
+```
+
+#### `center_selection`
+
+Center the selected column, or undo centering.
+
+```
+"center_selection"
+```
+
+#### `switch_preset_column_width`
+
+Go to the next preset column width.
+
+```
+"switch_preset_column_width"
+{ switch_preset_column_width = { backwards = true } }
+```
+
+**Options**
+
+- **`backwards`**: Go to the previous width.
+
+### See also
+
+- [Bundled shortcuts](https://rift.software/guides/shortcuts/)
+- [Keybindings guide](https://rift.software/guides/window-management/#customize-keyboard-shortcuts)
+- [Binding modes](https://rift.software/reference/configuration/binding-modes/)
+- [Modifier combinations](https://rift.software/reference/configuration/modifiers/)
+- [Commands and startup](https://rift.software/reference/configuration/commands/)
+
+---
+
+## Binding modes
+
+Source: https://rift.software/reference/configuration/binding-modes/
+
+Create named keymaps for workflows such as resizing windows.
+
+`[keys]` is the default mode. A custom mode replaces it until a binding switches back to `default`; unbound keys pass through to the foreground app.
+
+> **Place binding modes after keys**
+> TOML table headers set the scope for following entries. After `[binding_modes.resize]`, later key/value entries belong to that mode. Finish all `[keys]` entries before the first `[binding_modes.*]` table.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[keys]
+"Alt + R" = { binding_mode = "resize" }
+
+[binding_modes.resize]
+"H" = { resize_window_shrink = "horizontal" }
+"L" = { resize_window_grow = "horizontal" }
+"Escape" = { binding_mode = "default" }
+```
+
+Mode names can be any TOML key. The default mode is reserved and is defined by `[keys]`.
+
+### See also
+
+- [Create a resize mode](https://rift.software/guides/shortcuts/#create-a-resize-mode)
+- [Keybindings](https://rift.software/reference/configuration/keybindings/)
+- [Modifier combinations](https://rift.software/reference/configuration/modifiers/)
+
+---
+
+## Modifier combinations
+
+Source: https://rift.software/reference/configuration/modifiers/
+
+Name a combination of modifier keys, such as Option + Shift, and reuse it in shortcuts.
+
+Use spaces around `+` when referencing a name: `main + H`.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+**Example**
+
+```toml
+[modifier_combinations]
+main = "Alt + Shift"
+
+[keys]
+"main + H" = { move_focus = "left" }
+```
+
+### See also
+
+- [Keybindings guide](https://rift.software/guides/window-management/#customize-keyboard-shortcuts)
+- [Keybinding reference](https://rift.software/reference/configuration/keybindings/)
+
+---
+
+## Commands and startup
+
+Source: https://rift.software/reference/configuration/commands/
+
+Launch helper programs when Rift starts.
+
+> **Add this to your configuration**
+> Edit the matching section once and keep your other shortcuts. See [how to merge examples](https://rift.software/configuration/#add-examples-to-an-existing-file) or [start with a complete file](https://rift.software/configuration/#create-a-configuration-file).
+
+To open Terminal when Rift starts:
+
+**Example**
+
+```toml
+[settings]
+run_on_start = ["open -a Terminal"]
+```
+
+For a helper that must restart after failure, use a macOS LaunchAgent (a background service). CLI subscriptions accept `workspace_changed`, `windows_changed`, `window_title_changed`, `focused_window_changed`, `stacks_changed`, `layout_changed`, `selection_changed`, `binding_mode_changed`, `config_changed`, or `*`. Each event’s JSON data is passed as the command’s final argument and in `RIFT_EVENT_JSON`. `RIFT_EVENT_TYPE` identifies the event; other variables depend on its contents. See [Integrations](https://rift.software/ecosystem/integrations/) for a working subscription.
+
+**Table**
+
+### `[settings]`
+
+#### `run_on_start`
+
+Command lines to run once Rift starts. Rift splits quoted arguments and launches the executable directly; use `sh -c` explicitly when shell syntax is required.
+
+- **Type**: list of text values
+- **Default**: Empty list
+
+> **Note**
+> Reloading does not run these entries again. Restart Rift after changing startup commands. Commands launch independently, so do not rely on list order to wait for another helper.
+
+### See also
+
+- [Integrations](https://rift.software/ecosystem/integrations/)
+- [Keybindings](https://rift.software/guides/window-management/#customize-keyboard-shortcuts)
+
+---
+
+# CLI reference
+
+## CLI reference
+
+Source: https://rift.software/reference/cli/
+
+With Rift running, open Terminal and enter `rift-cli query displays`. If you see a list of displays, you can run the examples below. If the command fails, [check the service](https://rift.software/guides/troubleshooting/).
+
+> **Explore from Terminal**
+> Add `--help` at any level to see what comes next. For example, `rift-cli execute window --help` lists every window action.
+
+### Choose an area
+
+- [Queries](https://rift.software/reference/cli/query/): Inspect workspaces, windows, displays, layouts, and metrics
+- [Execute](https://rift.software/reference/cli/execute/): Control windows, workspaces, layouts, configuration, displays, and macOS Spaces
+- [Subscriptions](https://rift.software/reference/cli/subscribe/): Stream events or run a command when Rift changes
+- [Service](https://rift.software/reference/cli/service/): Find the corresponding `rift service` commands
+
+### Quick examples
+
+```sh
+# See the windows Rift is managing
+rift-cli query windows
+
+# Focus the window to the left
+rift-cli execute window focus left
+
+# Move to the next virtual workspace
+rift-cli execute workspace next
+
+# Reload the configuration file
+rift-cli execute config reload
+```
+
+Queries print JSON. Set `RIFT_CLI_PRETTY=1` for readable output. Commands under `execute` act on the running Rift instance. Virtual workspace indexes are zero-based, so `0` means the first workspace.
+
+### Reading command values
+
+Command synopses use angle brackets for required values and square brackets for optional values:
+
+- **Required**: `<VALUE>`
+- **Optional**: `[VALUE]`
+- **Linked to its definition**: [`<DIRECTION>`](#value-direction)
+
+Placeholders shown as links, such as [`<DIRECTION>`](#value-direction), lead to their accepted values or identifier format.
+
+### Accepted values
+
+These placeholders have a fixed set of accepted values.
+
+### Identifiers
+
+These placeholders identify Rift or macOS objects rather than choosing from a fixed set.
+
+### See also
+
+- [Window management](https://rift.software/guides/window-management/)
+- [Virtual workspaces](https://rift.software/guides/workspaces/)
+- [Keybindings](https://rift.software/guides/window-management/#customize-keyboard-shortcuts)
+- [Configuration reference](https://rift.software/reference/configuration/)
+
+---
+
+## Query commands
+
+Source: https://rift.software/reference/cli/query/
+
+Run `RIFT_CLI_PRETTY=1 rift-cli query windows` to list windows in readable JSON. Use the IDs in the result to inspect a specific window.
+
+### `workspaces`
+
+List virtual workspaces (optionally for a specific macOS space).
+
+```
+rift-cli query workspaces [OPTIONS]
+```
+
+**Options**
+
+- **`--space-id <SPACE_ID>`**: macOS space ID; defaults to the active display space.
+- **`--display <UUID>`**: Display UUID; uses the display's current macOS space.
+
+### `windows`
+
+List windows (optionally filtered by space).
+
+```
+rift-cli query windows [OPTIONS]
+```
+
+**Options**
+
+- **`--space-id <SPACE_ID>`**: macOS space ID; defaults to the active display space.
+- **`--display <UUID>`**: Display UUID; uses the display's current macOS space.
+
+### `displays`
+
+List connected displays.
+
+```
+rift-cli query displays
+```
+
+### `window`
+
+Get information about a specific window.
+
+```
+rift-cli query window <WINDOW_ID>
+```
+
+**Arguments**
+
+- **`<WINDOW_ID>`**: Use the window ID from `rift-cli query windows`.
+
+### `applications`
+
+List running applications.
+
+```
+rift-cli query applications
+```
+
+### `layout`
+
+Get layout state and normalized container tree for a space.
+
+```
+rift-cli query layout [OPTIONS]
+```
+
+**Options**
+
+- **`--space-id <SPACE_ID>`**: macOS space ID; defaults to the active display space.
+- **`--display <UUID>`**: Display UUID; uses the display's current macOS space.
+- **`--workspace-id <WORKSPACE_ID>`**: Virtual workspace index; defaults to the active workspace.
+
+### `workspace-layout`
+
+Get workspace layout-engine mode(s).
+
+```
+rift-cli query workspace-layout [OPTIONS]
+```
+
+**Options**
+
+- **`--space-id <SPACE_ID>`**: macOS space ID; defaults to the active display space.
+- **`--display <UUID>`**: Display UUID; uses the display's current macOS space.
+- **`--workspace-id <WORKSPACE_ID>`**: A zero-based Rift virtual-workspace index. `0` identifies the first workspace.
+
+### `binding-mode`
+
+Get the active binding mode name.
+
+```
+rift-cli query binding-mode
+```
+
+### `metrics`
+
+Get performance metrics.
+
+```
+rift-cli query metrics
+```
+
+### See also
+
+- [Focus a particular window](https://rift.software/ecosystem/integrations/#focus-a-particular-window)
+- [Execute commands](https://rift.software/reference/cli/execute/)
+- [Subscriptions](https://rift.software/reference/cli/subscribe/)
+
+---
+
+## Execute commands
+
+Source: https://rift.software/reference/cli/execute/
+
+Commands under `execute` change windows, workspaces, layouts, and runtime state.
+
+### Choose a command group
+
+- [`window`](https://rift.software/reference/cli/execute/window/): Focus, resize, or close a window
+- [`workspace`](https://rift.software/reference/cli/execute/workspace/): Switch workspaces, move a window, or try a layout
+- [`layout`](https://rift.software/reference/cli/execute/layout/): Arrange the selected window or group
+- [`config`](https://rift.software/reference/cli/execute/config/): Inspect or change the running configuration
+- [`mission-control`](https://rift.software/reference/cli/execute/mission-control/): Open or dismiss Rift’s Overview
+- [`display`](https://rift.software/reference/cli/execute/display/): Move focus, a window, or a workspace to another display
+- [`space`](https://rift.software/reference/cli/execute/space/): Control macOS desktops
+- [Other actions](https://rift.software/reference/cli/execute/other/): Save or restore layouts, inspect debug state, and exit Rift
+
+### See also
+
+- [Queries](https://rift.software/reference/cli/query/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Configuration commands
+
+Source: https://rift.software/reference/cli/execute/config/
+
+Inspect or change the running configuration. Use `rift-cli execute config save` to write changes to the active file or `rift-cli execute config reload` to read that file again. See [Configuration](https://rift.software/configuration/) for examples.
+
+### `set-animate`
+
+Turn animations on or off.
+
+```
+rift-cli execute config set-animate <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: Use `true` to animate window changes or `false` to turn animations off.
+
+### `set-animation-duration`
+
+Set the animation duration in seconds.
+
+```
+rift-cli execute config set-animation-duration <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: Duration in seconds, such as `0.2`.
+
+### `set-animation-fps`
+
+Set the animation frame rate.
+
+```
+rift-cli execute config set-animation-fps <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: Frame rate limit. Use `0` to follow the display.
+
+### `set-animation-easing`
+
+Set the motion style (spring, linear, ease_out_cubic, etc.).
+
+```
+rift-cli execute config set-animation-easing <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: Motion curve, such as `spring` or `linear`.
+
+### `set-mouse-follows-focus`
+
+Choose whether the pointer moves to the newly focused window.
+
+```
+rift-cli execute config set-mouse-follows-focus <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: **Values**: `true`, `false`
+
+### `set-mouse-hides-on-focus`
+
+Show or hide the pointer after focus changes.
+
+```
+rift-cli execute config set-mouse-hides-on-focus <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: **Values**: `true`, `false`
+
+### `set-focus-follows-mouse`
+
+Enable or disable focusing windows under the pointer.
+
+```
+rift-cli execute config set-focus-follows-mouse <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: **Values**: `true`, `false`
+
+### `set-stack-offset`
+
+Set the distance between overlapping windows in Stack.
+
+```
+rift-cli execute config set-stack-offset <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: Distance between successive windows in points.
+
+### `set-stack-default-orientation`
+
+Set the default stack orientation behavior. Value should be one of: "perpendicular", "same", "horizontal", or "vertical".
+
+```
+rift-cli execute config set-stack-default-orientation <VALUE>
+```
+
+**Arguments**
+
+- **`<VALUE>`**: Use `same`, `perpendicular`, `horizontal`, or `vertical`.
+
+### `set-outer-gaps`
+
+Set the outer gap on each screen edge.
+
+```
+rift-cli execute config set-outer-gaps <TOP> <LEFT> <BOTTOM> <RIGHT>
+```
+
+**Arguments**
+
+- **`<TOP>`**: Distance from the top edge in points.
+- **`<LEFT>`**: Distance from the left edge in points.
+- **`<BOTTOM>`**: Distance from the bottom edge in points.
+- **`<RIGHT>`**: Distance from the right edge in points.
+
+### `set-inner-gaps`
+
+Set the horizontal and vertical gaps between windows.
+
+```
+rift-cli execute config set-inner-gaps <HORIZONTAL> <VERTICAL>
+```
+
+**Arguments**
+
+- **`<HORIZONTAL>`**: Horizontal distance between windows in points.
+- **`<VERTICAL>`**: Vertical distance between windows in points.
+
+### `set-workspace-names`
+
+Name workspaces in the order they appear.
+
+```
+rift-cli execute config set-workspace-names [NAMES]...
+```
+
+**Arguments**
+
+- **`[NAMES]...`**: Workspace names in order, separated by spaces. Quote names that contain spaces.
+
+### `set`
+
+Change one setting by its path. For example, `rift-cli execute config set settings.animate true` turns on animations.
+
+```
+rift-cli execute config set <KEY> <VALUE>
+```
+
+**Arguments**
+
+- **`<KEY>`**: Dot-separated key path (e.g. settings.animate or settings.layout.gaps.outer.top).
+- **`<VALUE>`**: Value should be valid JSON (true, 1, "string", {"a":1}), but if it's not valid JSON it will be treated as a string.
+
+### `get`
+
+Show the current settings as JSON.
+
+```
+rift-cli execute config get
+```
+
+### `save`
+
+Write the current settings to the active configuration file.
+
+```
+rift-cli execute config save
+```
+
+### `reload`
+
+Read and validate the file. If validation fails, Rift keeps the previous settings.
+
+```
+rift-cli execute config reload
+```
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Display commands
+
+Source: https://rift.software/reference/cli/execute/display/
+
+Move focus, a window, or a workspace to another display. Run `rift-cli query displays` to find its index or UUID, or choose a direction such as `--direction right`.
+
+### `focus`
+
+Focus a display by direction, index, or UUID.
+
+```
+rift-cli execute display focus <--direction <DIRECTION>|--cycle <CYCLE>|--index <INDEX>|--uuid <UUID>>
+```
+
+**Options**
+
+- **`--direction <DIRECTION>`**: Direction relative to the current display (left, right, up, down).
+- **`--cycle <CYCLE>`**: Cycle relative to the current display in display order (next, prev).
+- **`--index <INDEX>`**: Display index (0-based).
+- **`--uuid <UUID>`**: Display UUID.
+
+### `move-mouse`
+
+Move the mouse cursor to a display by direction, index, or UUID.
+
+```
+rift-cli execute display move-mouse <--direction <DIRECTION>|--cycle <CYCLE>|--index <INDEX>|--uuid <UUID>>
+```
+
+**Options**
+
+- **`--direction <DIRECTION>`**: Direction relative to the current display (left, right, up, down).
+- **`--cycle <CYCLE>`**: Cycle relative to the current display in display order (next, prev).
+- **`--index <INDEX>`**: Display index (0-based).
+- **`--uuid <UUID>`**: Display UUID.
+
+### `move-mouse-to-index`
+
+Move mouse cursor to a display by index (0-based).
+
+```
+rift-cli execute display move-mouse-to-index <INDEX>
+```
+
+**Arguments**
+
+- **`<INDEX>`**: Display index (0-based).
+
+### `move-mouse-to-uuid`
+
+Move mouse cursor to a display by UUID.
+
+```
+rift-cli execute display move-mouse-to-uuid <UUID>
+```
+
+**Arguments**
+
+- **`<UUID>`**: Display UUID.
+
+### `move-window`
+
+Move a window to a display by direction, index, or UUID.
+
+```
+rift-cli execute display move-window [OPTIONS] <--direction <DIRECTION>|--cycle <CYCLE>|--index <INDEX>|--uuid <UUID>>
+```
+
+**Options**
+
+- **`--direction <DIRECTION>`**: Direction relative to the current display (left, right, up, down).
+- **`--cycle <CYCLE>`**: Cycle relative to the current display in display order (next, prev).
+- **`--index <INDEX>`**: Display index (0-based).
+- **`--uuid <UUID>`**: Display UUID.
+- **`--window-id <WINDOW_ID>`**: Optional window id (window idx); defaults to the focused window if omitted.
+
+### `move-workspace`
+
+Move the active workspace to a display by direction, index, or UUID.
+
+```
+rift-cli execute display move-workspace [OPTIONS] <--direction <DIRECTION>|--cycle <CYCLE>|--index <INDEX>|--uuid <UUID>>
+```
+
+**Options**
+
+- **`--direction <DIRECTION>`**: Direction relative to the current display (left, right, up, down).
+- **`--cycle <CYCLE>`**: Cycle relative to the current display in display order (next, prev).
+- **`--index <INDEX>`**: Display index (0-based).
+- **`--uuid <UUID>`**: Display UUID.
+- **`--wrap-around`**: Continue from the opposite edge for directional selectors.
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Layout commands
+
+Source: https://rift.software/reference/cli/execute/layout/
+
+Arrange the selected window or group. In Traditional and BSP, use `rift-cli execute layout balance` to even out the splits.
+
+### `ascend`
+
+Select the group that contains the current selection.
+
+```
+rift-cli execute layout ascend
+```
+
+### `descend`
+
+Select a child of the current group.
+
+```
+rift-cli execute layout descend
+```
+
+### `move-node`
+
+Move the selected node in a direction.
+
+```
+rift-cli execute layout move-node <DIRECTION>
+```
+
+**Arguments**
+
+- **`<DIRECTION>`**: One of `left`, `right`, `up`, or `down`, relative to the current window, selection, display, or macOS Space.
+
+### `join-window`
+
+Group the selected window with its neighbor in the chosen direction.
+
+```
+rift-cli execute layout join-window <DIRECTION>
+```
+
+**Arguments**
+
+- **`<DIRECTION>`**: One of `left`, `right`, `up`, or `down`, relative to the current window, selection, display, or macOS Space.
+
+### `consume-or-expel-window`
+
+Join with a neighbor, or unjoin when the selected window is already joined.
+
+```
+rift-cli execute layout consume-or-expel-window <DIRECTION>
+```
+
+**Arguments**
+
+- **`<DIRECTION>`**: One of `left`, `right`, `up`, or `down`, relative to the current window, selection, display, or macOS Space.
+
+### `toggle-stack`
+
+Toggle stacked state for the selected container.
+
+```
+rift-cli execute layout toggle-stack
+```
+
+### `toggle-orientation`
+
+Switch between horizontal and vertical arrangements.
+
+```
+rift-cli execute layout toggle-orientation
+```
+
+### `balance`
+
+Even out split sizes along each axis (bsp, traditional, and scrolling layouts).
+
+```
+rift-cli execute layout balance
+```
+
+### `unjoin`
+
+Unjoin previously joined windows.
+
+```
+rift-cli execute layout unjoin
+```
+
+### `toggle-focus-float`
+
+Switch focus between tiled and floating windows.
+
+```
+rift-cli execute layout toggle-focus-float
+```
+
+### `adjust-master-ratio`
+
+Change how much space the main area occupies in Master Stack.
+
+```
+rift-cli execute layout adjust-master-ratio <DELTA>
+```
+
+**Arguments**
+
+- **`<DELTA>`**: Change in the main area’s share. Use `0.05` to add five percentage points.
+
+### `adjust-master-count`
+
+Change how many windows share the main area in Master Stack.
+
+```
+rift-cli execute layout adjust-master-count <DELTA>
+```
+
+**Arguments**
+
+- **`<DELTA>`**: Number of windows to add to or remove from the main area.
+
+### `promote-to-master`
+
+Move the selected window into the main area in Master Stack.
+
+```
+rift-cli execute layout promote-to-master
+```
+
+### `swap-master-stack`
+
+Swap the first main window with the first supporting window in Master Stack.
+
+```
+rift-cli execute layout swap-master-stack
+```
+
+### `rotate-master-stack-next`
+
+Rotate windows toward the first main position in Master Stack.
+
+```
+rift-cli execute layout rotate-master-stack-next
+```
+
+### `rotate-master-stack-prev`
+
+Rotate windows away from the first main position in Master Stack.
+
+```
+rift-cli execute layout rotate-master-stack-prev
+```
+
+### `swap-windows`
+
+Swap two windows by window id (`WindowId { pid: ..., idx: ... }`).
+
+```
+rift-cli execute layout swap-windows <A> <B>
+```
+
+**Arguments**
+
+- **`<A>`**: First window ID from `rift-cli query windows`.
+- **`<B>`**: Second window ID from `rift-cli query windows`.
+
+### `scroll-strip`
+
+Scroll the strip by a normalized delta (scrolling layout only).
+
+```
+rift-cli execute layout scroll-strip <DELTA>
+```
+
+**Arguments**
+
+- **`<DELTA>`**: Amount to scroll as a fraction of the strip viewport.
+
+### `snap-strip`
+
+Snap the strip to the nearest column boundary (scrolling layout only).
+
+```
+rift-cli execute layout snap-strip
+```
+
+### `switch-preset-column-width`
+
+Switch to the next preset column width (scrolling layout only).
+
+```
+rift-cli execute layout switch-preset-column-width [OPTIONS]
+```
+
+**Options**
+
+- **`--backwards`**: Step through the choices in reverse order.
+
+### `center-selection`
+
+Toggle centering of the selected column in scrolling layout. If invoked again on the same selection, centering is removed.
+
+```
+rift-cli execute layout center-selection
+```
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Mission Control commands
+
+Source: https://rift.software/reference/cli/execute/mission-control/
+
+Open or dismiss Rift’s Overview. Enable it in **Rift Settings > Overview**, then restart Rift. See [Find a window in Overview](https://rift.software/guides/overview/) for navigation shortcuts.
+
+### `show-all`
+
+Show all workspaces in Overview.
+
+```
+rift-cli execute mission-control show-all
+```
+
+### `show-current`
+
+Open the same Overview as show-all. Press F to fit the selected workspace.
+
+```
+rift-cli execute mission-control show-current
+```
+
+### `dismiss`
+
+Close Overview.
+
+```
+rift-cli execute mission-control dismiss
+```
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Other actions
+
+Source: https://rift.software/reference/cli/execute/other/
+
+Switch keyboard modes, save or restore an arrangement, and inspect Rift. To leave a custom keyboard mode, run `rift-cli execute binding-mode default`.
+
+### `binding-mode`
+
+Switch to a configured binding mode (use default to reset).
+
+```
+rift-cli execute binding-mode <MODE>
+```
+
+**Arguments**
+
+- **`<MODE>`**: A configured keyboard mode name or `default` to restore the main shortcuts.
+
+### `save-and-exit`
+
+Save the master file and exit Rift.
+
+```
+rift-cli execute save-and-exit
+```
+
+### `save-layout`
+
+Save Rift's current layout state without exiting.
+
+```
+rift-cli execute save-layout <PATH|--master>
+```
+
+**Arguments**
+
+- **`[PATH]`**: Layout file path.
+
+**Options**
+
+- **`--master`**: Use Rift's master file (~/.rift/layout.ron).
+
+### `load-layout`
+
+Restore a layout file to the current workspace, macOS Space, or every display.
+
+```
+rift-cli execute load-layout [OPTIONS] <PATH|--master>
+```
+
+**Arguments**
+
+- **`[PATH]`**: Layout file path.
+
+**Options**
+
+- **`--master`**: Use Rift's master file (~/.rift/layout.ron).
+- **`--scope <SCOPE>`**: Restore one workspace, the current macOS Space, or the current Space of every display.
+- **Default**: `workspace`
+- **Values**: `workspace`, `space`, `displays`
+
+### `debug`
+
+Print layout tree debugging output in the running rift instance.
+
+```
+rift-cli execute debug
+```
+
+### `serialize`
+
+Serialize and print runtime state.
+
+```
+rift-cli execute serialize
+```
+
+### `toggle-space-activated`
+
+this command is deprecated, use `rift-cli execute space toggle-activated`.
+
+```
+rift-cli execute toggle-space-activated
+```
+
+### `show-timing`
+
+Show timing metrics.
+
+```
+rift-cli execute show-timing
+```
+
+### See also
+
+- [Save and restore a layout](https://rift.software/guides/saved-layouts/)
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [Configuration commands](https://rift.software/reference/cli/execute/config/)
+
+---
+
+## macOS Space commands
+
+Source: https://rift.software/reference/cli/execute/space/
+
+Control macOS desktops. Run `rift-cli execute space toggle-activated` to turn tiling on or off for the current Space. For Rift workspaces, use [workspace commands](https://rift.software/reference/cli/execute/workspace/).
+
+### `toggle-activated`
+
+Turn window management on or off for the current macOS Space.
+
+```
+rift-cli execute space toggle-activated
+```
+
+### `switch`
+
+Switch to an adjacent macOS desktop.
+
+```
+rift-cli execute space switch <DIRECTION>
+```
+
+**Arguments**
+
+- **`<DIRECTION>`**: Direction to switch (left, right, up, down).
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Window commands
+
+Source: https://rift.software/reference/cli/execute/window/
+
+Focus, resize, or close a window. To move focus to the window on the left, run `rift-cli execute window focus left`.
+
+### `next`
+
+Focus the next window.
+
+```
+rift-cli execute window next
+```
+
+### `prev`
+
+Focus the previous window.
+
+```
+rift-cli execute window prev
+```
+
+### `cycle`
+
+Cycle through all windows on the active workspace by app name and window ID.
+
+```
+rift-cli execute window cycle [OPTIONS]
+```
+
+**Options**
+
+- **`--backwards`**: Visit windows in reverse order.
+
+### `focus`
+
+Focus a window by direction or by a specific window ID.
+
+```
+rift-cli execute window focus [OPTIONS] [DIRECTION]
+```
+
+**Arguments**
+
+- **`[DIRECTION]`**: Direction to focus (left, right, up, down).
+
+**Options**
+
+- **`--window-id <WINDOW_ID>`**: Rift window ID as JSON (`{"pid":123,"idx":456}`) or debug text.
+- **`--window-server-id <WINDOW_SERVER_ID>`**: Optional macOS window server ID for the target window.
+
+### `toggle-float`
+
+Float the focused window or return it to the tiled layout.
+
+```
+rift-cli execute window toggle-float
+```
+
+### `toggle-fullscreen`
+
+Toggle fullscreen mode (fills the whole screen, ignores outer gaps).
+
+```
+rift-cli execute window toggle-fullscreen
+```
+
+### `toggle-fullscreen-within-gaps`
+
+Fill the available area inside the outer gaps. Run again to restore the window.
+
+```
+rift-cli execute window toggle-fullscreen-within-gaps
+```
+
+### `resize-grow`
+
+Grow the current window size (increments by ~5%).
+
+```
+rift-cli execute window resize-grow [OPTIONS]
+```
+
+**Options**
+
+- **`--orientation <ORIENTATION>`**: Axis to resize; smart chooses the nearest applicable split.
+- **Default**: `horizontal`
+- **Values**: `horizontal`, `vertical`, `smart`
+
+### `resize-shrink`
+
+Shrink the current window size (decrements by ~5%).
+
+```
+rift-cli execute window resize-shrink [OPTIONS]
+```
+
+**Options**
+
+- **`--orientation <ORIENTATION>`**: Axis to resize; smart chooses the nearest applicable split.
+- **Default**: `horizontal`
+- **Values**: `horizontal`, `vertical`, `smart`
+
+### `resize-by`
+
+Grow the selection with a positive fraction or shrink it with a negative one. For example, `--amount -0.10` shrinks it by 10%.
+
+```
+rift-cli execute window resize-by --amount <AMOUNT>
+```
+
+**Options**
+
+- **`--amount <AMOUNT>`**: Change as a fraction of the current size. Use `0.05` to grow by 5%.
+
+### `close`
+
+Close a window as you would with Command–W.
+
+```
+rift-cli execute window close [OPTIONS]
+```
+
+**Options**
+
+- **`--window-id <WINDOW_ID>`**: Optional window server ID; defaults to the focused window [aliases: --window-server-id].
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Workspace commands
+
+Source: https://rift.software/reference/cli/execute/workspace/
+
+Switch workspaces, move a window, or try a layout. Run `rift-cli query workspaces` first. Index `0` selects the first workspace.
+
+### `next`
+
+Switch to next workspace.
+
+```
+rift-cli execute workspace next [SKIP_EMPTY]
+```
+
+**Arguments**
+
+- **`[SKIP_EMPTY]`**: **Values**: `true`, `false`
+
+### `prev`
+
+Switch to previous workspace.
+
+```
+rift-cli execute workspace prev [SKIP_EMPTY]
+```
+
+**Arguments**
+
+- **`[SKIP_EMPTY]`**: **Values**: `true`, `false`
+
+### `switch`
+
+Switch to specific workspace.
+
+```
+rift-cli execute workspace switch <WORKSPACE_ID>
+```
+
+**Arguments**
+
+- **`<WORKSPACE_ID>`**: A zero-based Rift virtual-workspace index. `0` identifies the first workspace.
+
+### `move-window`
+
+Move current window to workspace.
+
+```
+rift-cli execute workspace move-window [OPTIONS] <WORKSPACE_ID> [WINDOW_ID]
+```
+
+**Arguments**
+
+- **`<WORKSPACE_ID>`**: A zero-based Rift virtual-workspace index. `0` identifies the first workspace.
+- **`[WINDOW_ID]`**: Numeric window index (`idx`). Omit it to move the focused window.
+
+**Options**
+
+- **`--follow`**: Switch to the destination workspace after moving the window.
+
+### `create`
+
+Create a new workspace.
+
+```
+rift-cli execute workspace create
+```
+
+### `last`
+
+Return to the previously active workspace.
+
+```
+rift-cli execute workspace last
+```
+
+### `set-layout`
+
+Set layout mode for a workspace (or active workspace when omitted).
+
+```
+rift-cli execute workspace set-layout [OPTIONS] <MODE>
+```
+
+**Arguments**
+
+- **`<MODE>`**: Layout mode: traditional, bsp, stack, master_stack, scrolling, floating.
+
+**Options**
+
+- **`--workspace-id <WORKSPACE_ID>`**: Workspace index (0-based). Defaults to active workspace if omitted.
+
+### See also
+
+- [Execute overview](https://rift.software/reference/cli/execute/)
+- [CLI overview](https://rift.software/reference/cli/)
+
+---
+
+## Subscriptions
+
+Source: https://rift.software/reference/cli/subscribe/
+
+Run `rift-cli subscribe mach workspace_changed`, then switch workspaces to see an event. Press Control–C to stop. Use `subscribe cli` to run a command for each event.
+
+### `mach`
+
+Subscribe to Mach IPC events.
+
+```
+rift-cli subscribe mach <EVENT>
+```
+
+**Arguments**
+
+- **`<EVENT>`**: Event to subscribe to (workspace_changed, windows_changed, window_title_changed, focused_window_changed, stacks_changed, layout_changed, selection_changed, binding_mode_changed, config_changed, displays_changed, *).
+
+### `cli`
+
+Subscribe to events via CLI command execution.
+
+```
+rift-cli subscribe cli [OPTIONS] --event <EVENT> --command <COMMAND>
+```
+
+**Options**
+
+- **`--event <EVENT>`**: Event to subscribe to (workspace_changed, windows_changed, window_title_changed, focused_window_changed, stacks_changed, layout_changed, selection_changed, binding_mode_changed, config_changed, displays_changed, *).
+- **`--command <COMMAND>`**: Command to execute when event occurs.
+- **`--args <ARGS>`**: Arguments to pass to command (event data will be appended as JSON).
+
+### `unsub-mach`
+
+Unsubscribe from Mach IPC events.
+
+```
+rift-cli subscribe unsub-mach <EVENT>
+```
+
+**Arguments**
+
+- **`<EVENT>`**: Event to unsubscribe from.
+
+### `unsub-cli`
+
+Unsubscribe from CLI events.
+
+```
+rift-cli subscribe unsub-cli <EVENT>
+```
+
+**Arguments**
+
+- **`<EVENT>`**: Event to unsubscribe from.
+
+### `list-cli`
+
+List current CLI subscriptions.
+
+```
+rift-cli subscribe list-cli
+```
+
+### See also
+
+- [Queries](https://rift.software/reference/cli/query/)
+- [Integrations](https://rift.software/ecosystem/integrations/)
+
+---
+
+## Service commands
+
+Source: https://rift.software/reference/cli/service/
+
+Run these commands with `rift`. The old `rift-cli service` commands only print a reminder. The first start installs the service automatically. Use `rift service install` to install it without starting it. Stop the service before you uninstall it.
+
+### `install`
+
+Install the background service for your account.
+
+```
+rift service install
+```
+
+### `uninstall`
+
+Remove the stopped service from your account.
+
+```
+rift service uninstall
+```
+
+### `start`
+
+Start Rift in the background.
+
+```
+rift service start
+```
+
+### `stop`
+
+Stop Rift and leave the service installed.
+
+```
+rift service stop
+```
+
+### `restart`
+
+Restart Rift after an update or a change to Accessibility access.
+
+```
+rift service restart
+```
+
+### See also
+
+- [Installation](https://rift.software/installation/)
+- [Troubleshooting](https://rift.software/guides/troubleshooting/)
+
+---

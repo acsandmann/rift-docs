@@ -1,0 +1,84 @@
+# Rift
+
+> Rift is a free, open-source tiling window manager for macOS supporting six layouts (Traditional, BSP, Master Stack, Stack, Scrolling, Floating), virtual workspaces, trackpad gestures, app rules, binding modes, and a JSON IPC CLI (`rift-cli`).
+
+Full documentation: https://rift.software/llms-full.txt
+JSON Schema: https://rift.software/schema/rift-config.schema.json
+Source: https://github.com/acsandmann/rift
+
+## Start here
+
+- [Quick start](https://rift.software/quick-start/): Install Rift, tile two windows, and use the keyboard to switch between them or move them.
+- [Installation](https://rift.software/installation/): Install Rift, allow access to your windows, and manage the background service.
+- [Keyboard shortcuts](https://rift.software/guides/shortcuts/): Look up every shortcut that comes with Rift and create a keyboard mode for resizing.
+- [Configuration](https://rift.software/configuration/): Configure Rift in Settings or edit its TOML file.
+
+## Guides
+
+- [Windows and controls](https://rift.software/guides/window-management/): Move and resize windows, customize shortcuts, and set up gestures.
+- [Adjust layouts](https://rift.software/guides/layouts/): Set a default layout, add gaps, and choose layouts by workspace.
+- [Workspaces and displays](https://rift.software/guides/workspaces/): Organize windows into workspaces and use Rift across displays.
+- [Find a window in Overview](https://rift.software/guides/overview/): See Rift workspaces together, move a window between them, and zoom in on a group.
+- [Save and restore a layout](https://rift.software/guides/saved-layouts/): Save an arrangement of windows and return to it on one workspace or across displays.
+- [App rules](https://rift.software/guides/app-rules/): Automatically place, float, focus, or ignore windows.
+- [Keep Rift up to date](https://rift.software/guides/updates/): Update Rift from its settings, or let it download, install and restart into new versions by itself.
+- [Troubleshooting](https://rift.software/guides/troubleshooting/): Check the service, restore shortcuts, and find out why a window stays in place.
+
+## Layouts
+
+- [Layouts](https://rift.software/layouts/): Choose how windows share a workspace and try a layout without editing your file.
+- [Traditional layout](https://rift.software/layouts/traditional/): Arrange windows in horizontal and vertical groups.
+- [BSP layout](https://rift.software/layouts/bsp/): Divide the screen into a tree of two-way splits.
+- [Master Stack layout](https://rift.software/layouts/master-stack/): Keep a primary window beside a supporting group.
+- [Stack layout](https://rift.software/layouts/stack/): Keep a group of overlapping windows large.
+- [Scrolling layout](https://rift.software/layouts/scrolling/): Move between columns and choose how much of the display each one uses.
+- [Floating layout](https://rift.software/layouts/floating/): Arrange windows by hand on one workspace while keeping your other workspaces tiled.
+
+## Ecosystem
+
+- [Integrations](https://rift.software/ecosystem/integrations/): Find status bars, companion tools, and client libraries for Rift, or connect your own scripts.
+- [Community configurations](https://rift.software/ecosystem/configurations/): See how the Rift community sets up their desktops and share your own.
+
+## Configuration reference
+
+- [Configuration reference](https://rift.software/reference/configuration/): Find Rift settings, accepted values, defaults, and examples.
+- [General](https://rift.software/reference/configuration/general/): Control how Rift starts, moves focus, animates windows, and reloads your changes.
+- [Drag and drop](https://rift.software/reference/configuration/drag-drop/): Choose a modifier key and decide what happens when you drop a window on another tile.
+- [Layouts](https://rift.software/reference/configuration/layouts/): Choose how Rift places windows and adjust spacing for each display.
+- [Scrolling layout](https://rift.software/reference/configuration/scrolling/): Choose a column width, follow the focused window, and swipe between columns.
+- [Gestures](https://rift.software/reference/configuration/gestures/): Swipe between workspaces on a trackpad. Turn on gestures to use these settings.
+- [User interface](https://rift.software/reference/configuration/ui/): Show workspace names in the menu bar, adjust stack tabs, and configure Rift’s Overview.
+- [Virtual workspaces](https://rift.software/reference/configuration/virtual-workspaces/): Name workspaces, choose how to move between them, and assign layouts and displays.
+- [App rules](https://rift.software/reference/configuration/app-rules/): Match windows and control their placement, size, focus, or management.
+- [Keybindings](https://rift.software/reference/configuration/keybindings/): Assign keyboard shortcuts to Rift commands in the `[keys]` table.
+- [Binding modes](https://rift.software/reference/configuration/binding-modes/): Create named keymaps for workflows such as resizing windows.
+- [Modifier combinations](https://rift.software/reference/configuration/modifiers/): Name a combination of modifier keys, such as Option + Shift, and reuse it in shortcuts.
+- [Commands and startup](https://rift.software/reference/configuration/commands/): Launch helper programs when Rift starts.
+
+## CLI reference
+
+- [CLI reference](https://rift.software/reference/cli/): Inspect and control Rift from Terminal or a script.
+- [Query commands](https://rift.software/reference/cli/query/): Inspect Rift state as JSON.
+- [Execute commands](https://rift.software/reference/cli/execute/): Control the running Rift instance.
+- [Configuration commands](https://rift.software/reference/cli/execute/config/): Inspect or change the running configuration
+- [Display commands](https://rift.software/reference/cli/execute/display/): Move focus, a window, or a workspace to another display
+- [Layout commands](https://rift.software/reference/cli/execute/layout/): Arrange the selected window or group
+- [Mission Control commands](https://rift.software/reference/cli/execute/mission-control/): Open or dismiss Rift’s Overview
+- [Other actions](https://rift.software/reference/cli/execute/other/): Save layouts, inspect Rift, or exit.
+- [macOS Space commands](https://rift.software/reference/cli/execute/space/): Control macOS desktops
+- [Window commands](https://rift.software/reference/cli/execute/window/): Focus, resize, or close a window
+- [Workspace commands](https://rift.software/reference/cli/execute/workspace/): Switch workspaces, move a window, or try a layout
+- [Subscriptions](https://rift.software/reference/cli/subscribe/): Stream Rift events or run commands when state changes.
+- [Service commands](https://rift.software/reference/cli/service/): Start and stop Rift for your macOS account.
+
+## Optional
+
+- [Changelog](https://rift.software/changelog/): Release history and notable changes for Rift.
+- [Which window layout should you use?](https://rift.software/blog/choose-a-window-layout/): See Rift’s six window layouts for Mac (Traditional, BSP, Master Stack, Scrolling, Stack, and Floating) and what each one is good at.
+- [Two displays, one Mac](https://rift.software/blog/mac-multiple-displays-workspaces/): Set up Rift workspaces on more than one Mac display, and choose whether displays switch together or separately.
+- [Five shortcuts to start with](https://rift.software/blog/mac-window-management-keyboard-shortcuts/): Learn five keyboard shortcuts for managing windows on a Mac with Rift, then add your own.
+- [What is a tiling window manager?](https://rift.software/blog/macos-tiling-window-manager-guide/): A tiling window manager arranges your Mac windows for you, so they never overlap. Here’s how it works and how to try one.
+- [Rift vs. AeroSpace](https://rift.software/blog/rift-vs-aerospace/): Rift and AeroSpace are both tiling window managers for Mac. Compare their layouts, workspaces, macOS tabs, and settings.
+- [Rift vs. Amethyst](https://rift.software/blog/rift-vs-amethyst/): Rift and Amethyst both tile Mac windows automatically. Compare their layouts, workspaces, and settings.
+- [Rift vs. Rectangle](https://rift.software/blog/rift-vs-rectangle/): Rectangle snaps a Mac window into place when you ask. Rift keeps all of them arranged. See which suits the way you work.
+- [Rift vs. yabai](https://rift.software/blog/rift-vs-yabai/): Rift and yabai are both tiling window managers for Mac. Compare their layouts, shortcuts, and what each needs from System Integrity Protection.

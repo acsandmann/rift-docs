@@ -169,6 +169,20 @@ if (/top_to_bottom|bottom_to_top/.test(generatedReferenceText)) {
   errors.push('Generated reference contains invalid snake_case horizontal warp values');
 }
 
+for (const file of ['llms.txt', 'llms-full.txt']) {
+  const fullPath = path.join(publicRoot, file);
+  if (!fs.existsSync(fullPath)) {
+    errors.push(`Missing generated public/${file}`);
+    continue;
+  }
+  const text = fs.readFileSync(fullPath, 'utf8');
+  if (!text.startsWith('# Rift')) errors.push(`public/${file} is missing the Rift header`);
+  const withoutCode = text.replace(/```[\s\S]*?```/g, '');
+  if (/<(?:section|dl|figure|video|LayoutPlayground|LayoutGallery|LayoutDiagram)\b/.test(withoutCode)) {
+    errors.push(`public/${file} contains uncleaned HTML or MDX component markup`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
