@@ -41,6 +41,7 @@ export default defineConfig({
   },
   integrations: [starlight({
     title: 'rift',
+    routeMiddleware: './src/seo.ts',
     customCss: ['./src/styles/wordmark.css', './src/styles/keycaps.css', './src/styles/tiling.css'],
     components: {
       Hero: './src/components/home/HomeHero.astro',

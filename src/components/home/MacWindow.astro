@@ -8,7 +8,7 @@ const state = apps[app].state(variant);
 const first = hosted === undefined || hosted === false ? undefined : Number(hosted === true ? 0 : hosted);
 if (first !== undefined && "hosted" in state) Object.assign(state, { hosted: true, next: first });
 ---
-<span class={`surface ${app.toLowerCase()}`} data-window={app} data-title={apps[app].title(state)} data-variant={variant} data-hosted={first} aria-hidden="true" set:html={apps[app].html(state)} />
+<span data-nosnippet class={`surface ${app.toLowerCase()}`} data-window={app} data-title={apps[app].title(state)} data-variant={variant} data-hosted={first} aria-hidden="true" set:html={apps[app].html(state)} />
 <script>
   import "./apps";
 </script>

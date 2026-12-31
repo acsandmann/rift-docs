@@ -133,6 +133,8 @@ jobs:
         run: |
           bun run check
           bun run build:site
+          # Only publish discovery files for the indexable stable site.
+          rm -f dist/sitemap-*.xml dist/robots.txt
           mkdir -p site/latest
           cp -R dist/. site/latest/
 
